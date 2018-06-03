@@ -1,0 +1,61 @@
+/* You can add global styles to this file, and also import other style files */
+// Bootstrap 3.3.7
+@import './assets/bower_components/bootstrap/dist/css/bootstrap.css';
+//  Font Awesome -->
+@import './assets/bower_components/font-awesome/css/font-awesome.min.css';
+//  Ionicons -->
+@import './assets/bower_components/Ionicons/css/ionicons.min.css';
+//  Theme style -->
+@import 'assets/css/AdminLTE';
+@import 'assets/css/skins/skin-blue';
+//  Morris chart -->
+@import './assets/bower_components/morris.js/morris.css';
+//  jvectormap -->
+@import './assets/bower_components/jvectormap/jquery-jvectormap.css';
+//  Date Picker -->
+@import './assets/bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css';
+//  Daterange picker -->
+@import './assets/bower_components/bootstrap-daterangepicker/daterangepicker.css';
+//  bootstrap wysihtml5 - text editor -->
+@import './assets/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css';
+
+@import '~@swimlane/ngx-datatable/release/index.css';
+@import '~@swimlane/ngx-datatable/release/themes/material.css';
+@import '~@swimlane/ngx-datatable/release/assets/icons.css';
+
+@import "~@angular/cdk/a11y-prebuilt.css";
+@import "~@angular/cdk/overlay-prebuilt.css";
+
+.backdrop-primary {
+  background: rgba(60, 141, 188, 0.68);
+}
+
+.cdk-overlay-container {
+  z-index: 1050;
+}
+
+.datatable-body {
+  cursor: pointer;
+}
+
+.modal-form {
+  min-width: 500px;
+  max-width: calc(100vw - 30px);
+}
+
+app-filters {
+  display: flex;
+  margin-bottom: 15px;
+
+  .item {
+    margin-right: 20px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+
+  .item-right {
+    margin-left: auto;
+  }
+}

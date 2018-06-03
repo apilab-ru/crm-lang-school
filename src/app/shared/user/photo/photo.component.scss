@@ -1,0 +1,51 @@
+@import "../../../../styles/variables";
+
+:host {
+  display: inline-block;
+
+  .placeholder {
+    border: 1px solid $background-dark;
+    border-radius: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $primary;
+    background: $background;
+  }
+
+  .photo {
+    background-position: center;
+    background-size: contain;
+  }
+
+  &.xl {
+
+    .photo-box {
+      height: 90px;
+      width: 90px;
+      font-size: 55px;
+    }
+  }
+
+  &.md {
+
+    .photo-box {
+      height: 45px;
+      width: 45px;
+      font-size: 30px;
+    }
+  }
+
+  &.sm {
+
+    .photo-box {
+      height: 21px;
+      width: 21px;
+      font-size: 15px;
+    }
+
+  }
+
+}
+

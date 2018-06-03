@@ -1,0 +1,5 @@
+{
+  "http://localhost:4200/api": {
+    "target": "http://apiphp.pm/api"
+  }
+}

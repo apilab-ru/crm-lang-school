@@ -1,0 +1,33 @@
+<ul class="nav navbar-nav">
+  <!-- User Account: style can be found in dropdown.less -->
+  <li class="dropdown user user-menu">
+    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+      <app-user-photo class="user-mini-photo" size="sm" [user]="user"></app-user-photo>
+      <span class="hidden-xs">{{ user?.name }}</span>
+    </a>
+    <ul class="dropdown-menu">
+      <li class="user-header">
+        <app-user-photo class="user-photo" size="xl" [user]="user"></app-user-photo>
+
+        <p>
+          {{ user?.name }} - {{ user?.email }}
+          <small [ngSwitch]="user?.role">
+            <ng-template ngSwitchCase="admin">Администратор</ng-template>
+            <ng-template ngSwitchCase="simple">Пользователь</ng-template>
+          </small>
+        </p>
+      </li>
+      <li class="user-footer">
+        <div class="pull-left">
+        </div>
+        <div class="pull-right">
+          <a (click)="logout()" class="btn btn-default btn-flat">Выйти</a>
+        </div>
+      </li>
+    </ul>
+  </li>
+  <!-- Control Sidebar Toggle Button -->
+  <!--li>
+    <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
+  </li-->
+</ul>
