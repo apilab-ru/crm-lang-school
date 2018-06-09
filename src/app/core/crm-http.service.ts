@@ -7,7 +7,7 @@ import { Observable } from 'rxjs/index';
 })
 export class CrmHttpService {
 
-  private api = 'http://apiphp.pm/api/';
+  private api = 'http://192.168.0.111/api/';
 
   constructor(private httpClient: HttpClient) {
   }
