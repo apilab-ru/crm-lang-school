@@ -1,0 +1,96 @@
+$checkbox-size: 18px;
+$border-input: #d2d6de;
+$border-input-focus: #3c8dbc;
+$primary: #3c8dbc;
+$text: #555;
+
+label {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  position: relative;
+
+  [type="checkbox"] {
+    opacity: 0;
+    position: absolute;
+
+    & + .label {
+      color: $text;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1em;
+      min-height: $checkbox-size;
+      padding-left: #{$checkbox-size + 10px};
+      position: relative;
+      transition: color .1s ease-in;
+
+      &::before {
+        border: 1px solid $border-input;
+        content: '';
+        display: inline-block;
+        height: $checkbox-size;
+        left: 0;
+        position: absolute;
+        top: 0;
+        transition: border .1s ease-in, background .1s ease-in;
+        width: $checkbox-size;
+
+      }
+
+      &::after {
+        content: '';
+        height: 0;
+        left: 0;
+        position: absolute;
+        top: 0;
+        transition: height .1s ease-in-out, width .1s ease-in-out;
+        width: 0;
+      }
+    }
+
+    &[disabled] + .label {
+      color: $border-input;
+      cursor: not-allowed;
+    }
+
+    &:not(:checked) {
+
+      &[disabled] + .label {
+        &::before {
+          background: #fff9e5;
+        }
+      }
+    }
+
+    &:checked {
+
+      & + .label {
+
+        &::after {
+          border-bottom: 2px solid $primary;
+          border-left: 2px solid $primary;
+          height: 4px;
+          transform: translate(6px, 6px) rotate(-45deg);
+          width: 8px;
+        }
+      }
+
+      &[disabled] + .label {
+        &::before {
+          background: $border-input;
+          border-color: $border-input;
+        }
+
+        &::after {
+          border-color: $border-input;
+        }
+      }
+    }
+
+  }
+
+  &:hover [type="checkbox"] + .label:before {
+    border-color: $border-input-focus;
+  }
+
+}

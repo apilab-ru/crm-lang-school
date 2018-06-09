@@ -1,0 +1,12 @@
+.user-photo {
+  margin: 0 auto;
+}
+
+.user-mini-photo {
+  margin-right: 5px;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+}
