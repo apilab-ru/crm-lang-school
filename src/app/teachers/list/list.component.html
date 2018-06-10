@@ -1,53 +1,32 @@
 <ngx-datatable
-  class="material"
-  [rows]="listFromFilter"
-  [loadingIndicator]="loading"
-  [columnMode]="'force'"
-  [sortType]="'single'"
-  [headerHeight]="40"
-  [footerHeight]="40"
-  [limit]="10"
-  [rowHeight]="'auto'"
-  (activate)="onClick($event)"
-  [reorderable]="true">
+        class="material"
+        [rows]="listFromFilter"
+        [loadingIndicator]="loading"
+        [columnMode]="'force'"
+        [sortType]="'single'"
+        [headerHeight]="40"
+        [footerHeight]="40"
+        [limit]="10"
+        [rowHeight]="'auto'"
+        (activate)="onClick($event)"
+        [reorderable]="true">
 
-  <ngx-datatable-column name="Статус" prop="status"></ngx-datatable-column>
-  <ngx-datatable-column name="Дата начала" prop="begin">
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Роль" prop="role">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value === 'teacher' ? 'Педагог' : 'Ученик'}}
     </ng-template>
   </ngx-datatable-column>
-  <ngx-datatable-column prop="end" name="Дата окончания">
+
+  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата рождения" prop="birthday">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value | appDate}}
     </ng-template>
   </ngx-datatable-column>
-  <ngx-datatable-column prop="stocks" name="Состав заказа">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <div *ngFor="let item of value">
-        {{ item.name }} - {{ item.count }}
-      </div>
-    </ng-template>
-  </ngx-datatable-column>
-  <ngx-datatable-column name="Аренда" prop="total_amount"></ngx-datatable-column>
-  <ngx-datatable-column name="Залог" prop="total_deposit"></ngx-datatable-column>
-  <ngx-datatable-column name="Доставка" prop="total_deposit"></ngx-datatable-column>
-  <ngx-datatable-column name="Примечание" prop="comment"></ngx-datatable-column>
-  <ngx-datatable-column prop="giver" name="Кто выдаёт">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value.name }}
-    </ng-template>
-  </ngx-datatable-column>
-  <ngx-datatable-column prop="taker" name="Кто забирает">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value.name }}
-    </ng-template>
-  </ngx-datatable-column>
-  <ngx-datatable-column prop="id" name="Редактирование">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-          <span class="btn btn-primary" (click)="editOrder(value); $event.stopPropagation();">
-            <i class="icon-edit icon-white"></i>
-          </span>
-    </ng-template>
-  </ngx-datatable-column>
+
 </ngx-datatable>

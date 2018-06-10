@@ -1,3 +1,5 @@
+
+
 export interface BaseResponse {
   error?: string;
   succes: boolean;
@@ -55,4 +57,27 @@ export interface Student extends User {
   level_id: number;
   loyalty: number;
   category_id: number;
+}
+
+export interface Lead {
+    id: number;
+    student_id?: number;
+    name: string;
+    source_id: number;
+    email: string;
+    comment: string;
+    // status
+}
+
+export interface Group {
+    id: number;
+    status: number;
+    level: number;
+    lang_id: number;
+    courses_id: number;
+    email: string;
+    comment: string;
+    date_start: DateDto;
+    date_end: DateDto;
+    teacher_id: number;
 }
