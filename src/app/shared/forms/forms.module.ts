@@ -4,17 +4,23 @@ import { AppCheckboxComponent } from './checkbox/checkbox.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppInputComponent } from './input/input.component';
 import { ButtonComponent } from './button/button.component';
+import { DatepickerComponent } from './datepicker/datepicker.component';
+import { MatInputModule } from '@angular/material';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
+    MatInputModule,
+    MatFormFieldModule
   ],
   declarations: [
     AppCheckboxComponent,
     AppInputComponent,
-    ButtonComponent
+    ButtonComponent,
+    DatepickerComponent
   ],
   exports: [
     AppCheckboxComponent,
@@ -22,6 +28,8 @@ import { ButtonComponent } from './button/button.component';
     ButtonComponent,
     FormsModule,
     ReactiveFormsModule,
+    DatepickerComponent,
+    MatFormFieldModule
   ]
 })
 export class AppFormsModule { }

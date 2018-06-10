@@ -52,6 +52,11 @@
       {{ value | appDate}}
     </ng-template>
   </ngx-datatable-column>
+  <ngx-datatable-column name="Редактировать" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button (click)="$event.stopPropagation(); editStudent(value)" subtype="warning">Редатировать</app-button>
+    </ng-template>
+  </ngx-datatable-column>
 </ngx-datatable>
 
-<app-students-edit></app-students-edit>
+<app-students-edit (save)="onSave()"></app-students-edit>

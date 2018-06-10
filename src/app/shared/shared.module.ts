@@ -9,6 +9,8 @@ import { RouterModule } from '@angular/router';
 import { PipesModule } from './pipes/pipes.module';
 import { FiltersComponent } from './filters/filters.component';
 import { ModalModule } from './modal/modal.module';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select'
 
 @NgModule({
   imports: [
@@ -16,14 +18,16 @@ import { ModalModule } from './modal/modal.module';
     AppFormsModule,
     RouterModule,
     PipesModule,
-    ModalModule
+    ModalModule,
+    MatRadioModule,
+    MatSelectModule
   ],
   declarations: [
     SideBarComponent,
     UserComponent,
     UserPhotoComponent,
     StubComponent,
-    FiltersComponent,
+    FiltersComponent
   ],
   exports: [
     AppFormsModule,
@@ -32,7 +36,10 @@ import { ModalModule } from './modal/modal.module';
     SideBarComponent,
     PipesModule,
     FiltersComponent,
-    ModalModule
+    ModalModule,
+    MatRadioModule,
+    MatSelectModule
   ]
 })
-export class SharedModule { }
+export class SharedModule {
+}

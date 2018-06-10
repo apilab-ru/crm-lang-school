@@ -7,6 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: DashboardComponent,
+    pathMatch: 'full'
   },
   {
     path: 'leads',
@@ -28,9 +29,9 @@ const routes: Routes = [
     path: 'teachers',
     loadChildren: './teachers/teachers.module#TeachersModule',
   },
-  {
-    path: '**',
-    component: StubComponent
+  { path: '*',
+    redirectTo: '',
+    pathMatch: 'full'
   }
 ];
 
