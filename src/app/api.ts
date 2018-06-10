@@ -1,8 +1,7 @@
-
-
 export interface BaseResponse {
   error?: string;
   succes: boolean;
+  id?: number;
 }
 
 export interface AuthSend {
@@ -23,7 +22,7 @@ export enum UserRole {
 }
 
 export interface User {
-  id: number;
+  id?: number;
   name: string;
   email: string;
   photo?: string;
@@ -80,4 +79,8 @@ export interface Group {
     date_start: DateDto;
     date_end: DateDto;
     teacher_id: number;
+}
+export interface Source {
+  id: number;
+  name: string;
 }

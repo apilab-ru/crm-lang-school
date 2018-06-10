@@ -1,5 +1,14 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ModalComponent } from '../../shared/modal/modal.component';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { BaseResponse, Sex, Source, Student } from '../../api';
+import { SourcesService } from '../../core/services/sources.service';
+import { StudentService } from '../student.service';
+import { assignDataToForm } from '../../shared/forms/form-utils';
+import { Observable } from 'rxjs/index';
+import { take, tap } from 'rxjs/internal/operators';
+
+export type EventSave = number | null;
 
 @Component({
   selector: 'app-students-edit',
@@ -8,16 +17,86 @@ import { ModalComponent } from '../../shared/modal/modal.component';
 })
 export class StudentsEditComponent implements OnInit {
 
+  form: FormGroup;
+
+  sources: Source[];
+
+  student: Student = null;
+
+  @Output() save = new EventEmitter<EventSave>();
+
   @ViewChild(ModalComponent) modal: ModalComponent;
 
-  constructor() {
+  constructor(private fb: FormBuilder,
+              private sourceService: SourcesService,
+              private studentService: StudentService) {
+    this.initForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.sourceService
+      .getList()
+      .subscribe(list => this.sources = list);
   }
 
-  open(id?: number): void {
+  init(student?: Student): void {
+    if (student) {
+      this.student = student;
+      assignDataToForm(student, this.form);
+    } else {
+      this.student = null;
+    }
+  }
+
+  initForm(): void {
+    this.form = this.fb.group({
+      name: '',
+      email: '',
+      password: '',
+      phone: '',
+      sex: Sex.male,
+      birthday: null,
+      address: '',
+      source_id: '',
+      lang_id: '',
+      level_id: '',
+      category_id: '',
+      loyalty: 5
+    });
+  }
+
+  open(student?: Student): void {
     this.modal.open();
+    this.form.reset();
+    this.init(student);
+  }
+
+  close(): void {
+    this.modal.close();
+  }
+
+  send(): void {
+    this.addOrUpdate(this.form.value)
+      .pipe(take(1))
+      .subscribe(result => {
+        this.close();
+      }, error => {
+        alert('Ошибка' + error.error);
+      });
+  }
+
+  addOrUpdate(form: Student): Observable<BaseResponse> {
+    if (this.student) {
+      return this.studentService.updateStudent(form, this.student.id)
+        .pipe(
+          tap(result => this.save.emit(null))
+        );
+    } else {
+      return this.studentService.addStudent(form)
+        .pipe(
+          tap(result => this.save.emit(result.id))
+        );
+    }
   }
 
 }

@@ -3,7 +3,6 @@ import { Student } from '../../api';
 import { StudentService } from '../student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
-import { ModalComponent } from '../../shared/modal/modal.component';
 import { StudentsEditComponent } from '../edit/edit.component';
 
 interface TableEvent {
@@ -33,7 +32,7 @@ export class StudentsListComponent implements OnInit {
   get listFromFilter(): Student[] {
     return this.students
       .filter(this.filterByName.bind(this))
-      .filter(this.filterByPhone.bind(this))
+      .filter(this.filterByPhone.bind(this));
   }
 
   filterByName(item: Student): boolean {
@@ -68,5 +67,13 @@ export class StudentsListComponent implements OnInit {
 
   addStudent(): void {
     this.studentEdit.open();
+  }
+
+  editStudent(id: number): void {
+    this.studentEdit.open(this.students.find(it => it.id === id));
+  }
+
+  onSave(): void {
+    this.reload();
   }
 }

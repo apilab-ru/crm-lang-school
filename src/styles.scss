@@ -26,6 +26,16 @@
 @import "~@angular/cdk/a11y-prebuilt.css";
 @import "~@angular/cdk/overlay-prebuilt.css";
 
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+label {
+  font-weight: normal;
+}
+
+.mat-radio-button {
+  margin-right: 20px;
+}
+
 .backdrop-primary {
   background: rgba(60, 141, 188, 0.68);
 }
@@ -39,8 +49,35 @@
 }
 
 .modal-form {
-  min-width: 500px;
-  max-width: calc(100vw - 30px);
+  width: 500px;
+  max-width: calc(100vw - 20px);
+  box-sizing: border-box;
+  padding: 15px 25px 50px;
+
+  .box-body {
+    overflow: auto;
+    max-height: calc(100vh - 250px);
+  }
+
+  .line {
+    display: block;
+  }
+
+  .submit-line {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #f4f4f4;
+
+    .submit {
+      min-width: 200px;
+    }
+  }
+}
+
+.field-name {
+  margin-right: 20px;
 }
 
 app-filters {
