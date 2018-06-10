@@ -1,23 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
 // Bootstrap 3.3.7
-@import './assets/bower_components/bootstrap/dist/css/bootstrap.css';
+@import './bower_components/bootstrap/dist/css/bootstrap.css';
 //  Font Awesome -->
-@import './assets/bower_components/font-awesome/css/font-awesome.min.css';
+@import './bower_components/font-awesome/css/font-awesome.min.css';
 //  Ionicons -->
-@import './assets/bower_components/Ionicons/css/ionicons.min.css';
+@import './bower_components/Ionicons/css/ionicons.min.css';
 //  Theme style -->
 @import 'assets/css/AdminLTE';
 @import 'assets/css/skins/skin-blue';
 //  Morris chart -->
-@import './assets/bower_components/morris.js/morris.css';
-//  jvectormap -->
-@import './assets/bower_components/jvectormap/jquery-jvectormap.css';
+@import './bower_components/morris.js/morris.css';
 //  Date Picker -->
-@import './assets/bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css';
+@import './bower_components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css';
 //  Daterange picker -->
-@import './assets/bower_components/bootstrap-daterangepicker/daterangepicker.css';
-//  bootstrap wysihtml5 - text editor -->
-@import './assets/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css';
+@import './bower_components/bootstrap-daterangepicker/daterangepicker.css';
 
 @import '~@swimlane/ngx-datatable/release/index.css';
 @import '~@swimlane/ngx-datatable/release/themes/material.css';
