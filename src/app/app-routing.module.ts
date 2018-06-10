@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { StubComponent } from './shared/stub/stub.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { LeadsModule } from './leads/leads.module';
 
 const routes: Routes = [
   {

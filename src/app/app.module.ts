@@ -7,6 +7,7 @@ import { AuthComponent } from './shared/auth/auth.component';
 import { SharedModule } from './shared/shared.module';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AppRoutingModule } from './app-routing.module';
+import { environment } from '../environments/environment';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,9 @@ import { AppRoutingModule } from './app-routing.module';
     SharedModule,
     AppRoutingModule
   ],
-  providers: [],
+  providers: [
+    {provide: 'API', useValue: environment.apiUrl},
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

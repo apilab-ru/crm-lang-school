@@ -23,6 +23,8 @@ export class StudentsListComponent implements OnInit {
 
   phone: string;
 
+  loading = false;
+
   @ViewChild(StudentsEditComponent) studentEdit: StudentsEditComponent;
 
   constructor(private studentService: StudentService,

@@ -8,6 +8,8 @@ import { Teacher, UserRole } from '../../api';
 })
 export class TeachersListComponent implements OnInit {
 
+  loading = false;
+
   mock: Teacher[] = [
     {
       id: 1,
@@ -23,12 +25,16 @@ export class TeachersListComponent implements OnInit {
     }
   ];
 
-  constructor() { }
-
-  ngOnInit() {
+  constructor() {
   }
 
   get listFromFilter(): Teacher[] {
     return this.mock;
+  }
+
+  ngOnInit() {
+  }
+
+  onClick(event): void {
   }
 }
