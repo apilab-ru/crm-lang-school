@@ -1,3 +1,54 @@
-<p>
-  list works!
-</p>
+<ngx-datatable
+        class="material"
+        [rows]="listFromFilter"
+        [loadingIndicator]="loading"
+        [columnMode]="'force'"
+        [sortType]="'single'"
+        [headerHeight]="40"
+        [footerHeight]="40"
+        [limit]="10"
+        [rowHeight]="'auto'"
+        (activate)="onClick($event)"
+        [reorderable]="true">
+
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Статус" prop="status"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Уровень" prop="level"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Язык" prop="lang_id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value }}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Курс" prop="courses_id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value }}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Комментарий" prop="comment"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата начала" prop="date_start">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appDate}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата конца" prop="date_end">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appDate}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Педагог" prop="teacher_id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value }}
+    </ng-template>
+  </ngx-datatable-column>
+
+</ngx-datatable>
