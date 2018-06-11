@@ -6,6 +6,7 @@ import { ApiInterceptor } from './api.interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DateService } from './date.service';
 import { SourcesService } from './services/sources.service';
+import { UsersService } from '../users/users.service';
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { SourcesService } from './services/sources.service';
   providers: [
     CookieService,
     DateService,
+    UsersService,
     SourcesService,
     {
       provide: HTTP_INTERCEPTORS,
