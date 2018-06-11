@@ -1,26 +1,38 @@
 <ngx-datatable
-        class="material"
-        [rows]="listFromFilter"
-        [loadingIndicator]="loading"
-        [columnMode]="'force'"
-        [sortType]="'single'"
-        [headerHeight]="40"
-        [footerHeight]="40"
-        [limit]="10"
-        [rowHeight]="'auto'"
-        (activate)="onClick($event)"
-        [reorderable]="true">
+  class="material"
+  [rows]="listFromFilter"
+  [loadingIndicator]="loading"
+  [columnMode]="'force'"
+  [sortType]="'single'"
+  [headerHeight]="40"
+  [footerHeight]="40"
+  [limit]="10"
+  [rowHeight]="'auto'"
+  (activate)="onClick($event)"
+  [reorderable]="true">
 
-    <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
 
-    <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
+  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
 
-    <ngx-datatable-column name="Роль" prop="role">
-        <ng-template let-value="value" ngx-datatable-cell-template>
-            {{ value === 'admin' ? 'Администратор' : 'Менеджер'}}
-        </ng-template>
-    </ngx-datatable-column>
+  <ngx-datatable-column name="Роль" prop="role">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value === 'admin' ? 'Администратор' : 'Менеджер'}}
+    </ng-template>
+  </ngx-datatable-column>
 
-    <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Редактировать" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="pencil" (click)="$event.stopPropagation(); editStudent(value)" subtype="warning"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); deleteStudent(value)" subtype="danger"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
 
 </ngx-datatable>
