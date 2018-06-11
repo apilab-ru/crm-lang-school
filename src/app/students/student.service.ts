@@ -1,19 +1,55 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, Student } from '../api';
-import { Observable } from 'rxjs/index';
+import { BaseResponse, Student, StudentData } from '../api';
+import { forkJoin, Observable } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
-import { take } from 'rxjs/internal/operators';
+import { map, take } from 'rxjs/operators';
+import { SourcesService } from '../core/services/sources.service';
+import { LangsService } from '../core/services/langs.service';
+import { LevelsService } from '../core/services/levels.service';
+import { CategoriesService } from '../core/services/categories.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StudentService {
 
-  constructor(private http: CrmHttpService) {
+  constructor(private http: CrmHttpService,
+              private sourceService: SourcesService,
+              private langService: LangsService,
+              private levelsService: LevelsService,
+              private categoriesService: CategoriesService) {
   }
 
   getList(): Observable<Student[]> {
     return this.http.get<Student[]>('students');
+  }
+
+  getListData(): Observable<StudentData[]> {
+    return forkJoin(
+      this.getList(),
+      this.sourceService.getList(),
+      this.langService.getList(),
+      this.levelsService.getList(),
+      this.categoriesService.getList()
+    ).pipe(
+      map(data => {
+        const [students, sources, langs, levels, categories] = data;
+
+        const list: StudentData[] = [];
+
+        students.forEach((item: Student) => {
+          list.push({
+            ...item,
+            source: sources.find(it => it.id === item.source_id),
+            lang: langs.find(it => it.id === item.lang_id),
+            level: levels.find(it => it.id === item.level_id),
+            category: categories.find(it => it.id === item.category_id)
+          });
+        });
+
+        return list;
+      })
+    );
   }
 
   addStudent(student: Student): Observable<BaseResponse> {

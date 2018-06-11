@@ -33,6 +33,9 @@ export interface User {
 export interface Teacher extends User {
   info: string;
   birthday: DateDto;
+  phone: string;
+  employment_date: DateDto;
+  sex: Sex;
 }
 
 export interface DateDto {
@@ -58,29 +61,52 @@ export interface Student extends User {
   category_id: number;
 }
 
+export interface StudentData extends Student {
+  source: Source;
+  lang?: Lang;
+  level?: Level;
+  category?: Category;
+}
+
 export interface Lead {
-    id: number;
-    student_id?: number;
-    name: string;
-    source_id: number;
-    email: string;
-    comment: string;
-    // status
+  id: number;
+  student_id?: number;
+  name: string;
+  source_id: number;
+  email: string;
+  comment: string;
+  // status
 }
 
 export interface Group {
-    id: number;
-    status: number;
-    level: number;
-    lang_id: number;
-    courses_id: number;
-    email: string;
-    comment: string;
-    date_start: DateDto;
-    date_end: DateDto;
-    teacher_id: number;
+  id: number;
+  status: number;
+  level: number;
+  lang_id: number;
+  courses_id: number;
+  email: string;
+  comment: string;
+  date_start: DateDto;
+  date_end: DateDto;
+  teacher_id: number;
 }
+
 export interface Source {
+  id: number;
+  name: string;
+}
+
+export interface Lang {
+  id: number;
+  name: string;
+}
+
+export interface Level {
+  id: number;
+  name: string;
+}
+
+export interface Category {
   id: number;
   name: string;
 }

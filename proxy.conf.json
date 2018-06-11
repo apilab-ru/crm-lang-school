@@ -1,5 +1,7 @@
 {
-  "http://localhost:4200/api": {
-    "target": "http://apiphp.pm/api"
+  "/api": {
+    "target": "http://192.168.0.111/",
+    "secure": false,
+    "changeOrigin": true
   }
 }

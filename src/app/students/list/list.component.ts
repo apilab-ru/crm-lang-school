@@ -1,12 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Student } from '../../api';
+import { StudentData } from '../../api';
 import { StudentService } from '../student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { StudentsEditComponent } from '../edit/edit.component';
 
 interface TableEvent {
-  row: Student;
+  row: StudentData;
   type: string;
 }
 
@@ -17,7 +17,7 @@ interface TableEvent {
 })
 export class StudentsListComponent implements OnInit {
 
-  students: Student[] = [];
+  students: StudentData[] = [];
 
   name: string;
 
@@ -31,20 +31,20 @@ export class StudentsListComponent implements OnInit {
               private router: Router) {
   }
 
-  get listFromFilter(): Student[] {
+  get listFromFilter(): StudentData[] {
     return this.students
       .filter(this.filterByName.bind(this))
       .filter(this.filterByPhone.bind(this));
   }
 
-  filterByName(item: Student): boolean {
+  filterByName(item: StudentData): boolean {
     if (!this.name) {
       return true;
     }
     return filterByString(item.name, this.name);
   }
 
-  filterByPhone(item: Student): boolean {
+  filterByPhone(item: StudentData): boolean {
     if (!this.phone) {
       return true;
     }
@@ -57,7 +57,7 @@ export class StudentsListComponent implements OnInit {
 
   reload(): void {
     this.studentService
-      .getList()
+      .getListData()
       .subscribe(list => this.students = list);
   }
 

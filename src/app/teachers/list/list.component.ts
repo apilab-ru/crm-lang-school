@@ -16,12 +16,15 @@ export class TeachersListComponent implements OnInit {
       name: 'Василий',
       role: UserRole.teacher,
       email: 'vasay@vasya.ru',
+      phone: '',
       info: 'Василий иванович',
       birthday: {
         year: 1960,
         month: 1,
         day: 14
-      }
+      },
+      employment_date: null,
+      sex: null
     }
   ];
 

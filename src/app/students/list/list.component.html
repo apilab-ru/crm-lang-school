@@ -38,21 +38,27 @@
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Источник" prop="source_id">
+  <ngx-datatable-column name="Источник" prop="source">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value?.name }}
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Язык" prop="lang_id">
+  <ngx-datatable-column name="Язык" prop="lang">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value?.name }}
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Категория" prop="category_id">
+  <ngx-datatable-column name="Уровень" prop="level">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value?.name }}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Категория" prop="category">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value?.name }}
     </ng-template>
   </ngx-datatable-column>
 

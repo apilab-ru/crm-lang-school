@@ -1,12 +1,15 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Sex, Source, Student } from '../../api';
+import { BaseResponse, Category, Lang, Level, Sex, Source, Student } from '../../api';
 import { SourcesService } from '../../core/services/sources.service';
 import { StudentService } from '../student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { Observable } from 'rxjs/index';
 import { take, tap } from 'rxjs/internal/operators';
+import { LangsService } from '../../core/services/langs.service';
+import { CategoriesService } from '../../core/services/categories.service';
+import { LevelsService } from '../../core/services/levels.service';
 
 export type EventSave = number | null;
 
@@ -21,6 +24,12 @@ export class StudentsEditComponent implements OnInit {
 
   sources: Source[];
 
+  langs: Lang[];
+
+  categories: Category[];
+
+  levels: Level[];
+
   student: Student = null;
 
   @Output() save = new EventEmitter<EventSave>();
@@ -29,7 +38,10 @@ export class StudentsEditComponent implements OnInit {
 
   constructor(private fb: FormBuilder,
               private sourceService: SourcesService,
-              private studentService: StudentService) {
+              private studentService: StudentService,
+              private langsService: LangsService,
+              private categoriesService: CategoriesService,
+              private levelsService: LevelsService) {
     this.initForm();
   }
 
@@ -37,6 +49,18 @@ export class StudentsEditComponent implements OnInit {
     this.sourceService
       .getList()
       .subscribe(list => this.sources = list);
+
+    this.langsService
+      .getList()
+      .subscribe(list => this.langs = list);
+
+    this.categoriesService
+      .getList()
+      .subscribe(list => this.categories = list);
+
+    this.levelsService
+      .getList()
+      .subscribe(list => this.levels = list);
   }
 
   init(student?: Student): void {

@@ -21,7 +21,7 @@ export class SourcesService {
       return this.loadList()
         .pipe(
           tap(list => this.list = list),
-          map(list => this.list)
+          map(() => this.list)
         );
     }
   }

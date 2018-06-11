@@ -45,7 +45,7 @@
 
       <mat-form-field class="line">
         <mat-select placeholder="Откуда пришёл" formControlName="source_id">
-          <mat-option [value]="null"> не выбранно </mat-option>
+          <mat-option [value]="null">не выбранно</mat-option>
           <mat-option *ngFor="let source of sources" [value]="source.id">
             {{ source.name }}
           </mat-option>
@@ -54,24 +54,27 @@
 
       <mat-form-field class="line">
         <mat-select placeholder="Язык" formControlName="lang_id">
-          <mat-option *ngFor="let source of sources" [value]="source.id">
-            {{ source.name }}
+          <mat-option [value]="null">не выбранно</mat-option>
+          <mat-option *ngFor="let lang of langs" [value]="lang.id">
+            {{ lang.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field class="line">
         <mat-select placeholder="Уровень" formControlName="level_id">
-          <mat-option *ngFor="let source of sources" [value]="source.id">
-            {{ source.name }}
+          <mat-option [value]="null">не выбранно</mat-option>
+          <mat-option *ngFor="let level of levels" [value]="level.id">
+            {{ level.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field class="line">
         <mat-select placeholder="Категория" formControlName="category_id">
-          <mat-option *ngFor="let source of sources" [value]="source.id">
-            {{ source.name }}
+          <mat-option [value]="null">не выбранно</mat-option>
+          <mat-option *ngFor="let category of categories" [value]="category.id">
+            {{ category.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
