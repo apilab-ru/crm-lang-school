@@ -1,7 +1,7 @@
 <app-modal>
   <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
-      <h3 class="box-title">Добавление ученика</h3>
+      <h3 class="box-title">{{ !student ? 'Добавление' : 'Редактирование' }} ученика</h3>
     </div>
     <div class="box-body">
       <div class="form-group">

@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
-import { User } from '../../api';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { StudentData, User } from '../../api';
 import { UsersService } from '../users.service';
+import { UsersEditComponent } from '../edit/edit.component';
+import { filterByString } from '../../shared/utils/filters-utils';
 
 @Component({
   selector: 'app-list',
@@ -13,20 +15,64 @@ export class UsersListComponent implements OnInit {
 
   users: User[] = [];
 
+  name: string;
+
+  email: string;
+
+  @ViewChild(UsersEditComponent) userEdit: UsersEditComponent;
+
   constructor(private usersService: UsersService) {
   }
 
   ngOnInit(): void {
+    this.reload();
+  }
+
+  reload(): void {
     this.usersService
       .getList()
       .subscribe(list => this.users = list);
+  }
 
+  onSave(): void {
+    this.reload();
   }
 
   get listFromFilter(): User[] {
-    return this.users;
+    return this.users
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByEmail.bind(this));
+  }
+
+  filterByName(item: StudentData): boolean {
+    if (!this.name) {
+      return true;
+    }
+    return filterByString(item.name, this.name);
+  }
+
+  filterByEmail(item: StudentData): boolean {
+    if (!this.email) {
+      return true;
+    }
+    return filterByString(item.email, this.email);
   }
 
   onClick(event): void {
+  }
+
+  add(): void {
+    this.userEdit.open();
+  }
+
+  edit(id: number): void {
+    this.userEdit.open(this.users.find(it => it.id === id));
+  }
+
+  delete(id: number): void {
+    if (confirm('Удалить пользователя?')) {
+      this.usersService.deleteUser(id)
+        .subscribe(result => this.reload());
+    }
   }
 }
