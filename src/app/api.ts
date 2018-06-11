@@ -110,3 +110,8 @@ export interface Category {
   id: number;
   name: string;
 }
+
+export  interface Lang {
+    id: number;
+    name: string;
+}
