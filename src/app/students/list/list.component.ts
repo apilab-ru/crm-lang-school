@@ -78,4 +78,19 @@ export class StudentsListComponent implements OnInit {
   onSave(): void {
     this.reload();
   }
+
+  deleteStudent(id: number): void {
+    if (confirm('Удалить ученика?')) {
+      this.studentService.deleteStudent(id)
+        .subscribe(
+          succes => {
+            alert('Ученик удалён');
+            this.reload();
+          },
+          error => {
+            alert('Ошибка удаления');
+          }
+        );
+    }
+  }
 }

@@ -19,42 +19,58 @@
   [reorderable]="true">
 
   <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+
   <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
+
   <ngx-datatable-column name="Пол" prop="sex">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value === 'male' ? 'Мужской' : 'Женский' }}
     </ng-template>
   </ngx-datatable-column>
+
   <ngx-datatable-column name="Адрес" prop="address"></ngx-datatable-column>
+
   <ngx-datatable-column name="Телефон" prop="phone"></ngx-datatable-column>
+
   <ngx-datatable-column name="Лояльность" prop="loyalty">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value }}
     </ng-template>
   </ngx-datatable-column>
+
   <ngx-datatable-column name="Источник" prop="source_id">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value }}
     </ng-template>
   </ngx-datatable-column>
+
   <ngx-datatable-column name="Язык" prop="lang_id">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value }}
     </ng-template>
   </ngx-datatable-column>
+
   <ngx-datatable-column name="Категория" prop="category_id">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value }}
     </ng-template>
   </ngx-datatable-column>
+
   <ngx-datatable-column name="Дата рождения" prop="birthday">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value | appDate}}
     </ng-template>
   </ngx-datatable-column>
+
   <ngx-datatable-column name="Редактировать" prop="id">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button (click)="$event.stopPropagation(); editStudent(value)" subtype="warning">Редатировать</app-button>
+      <app-button icon="pencil" (click)="$event.stopPropagation(); editStudent(value)" subtype="warning"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); deleteStudent(value)" subtype="danger"></app-button>
     </ng-template>
   </ngx-datatable-column>
 </ngx-datatable>

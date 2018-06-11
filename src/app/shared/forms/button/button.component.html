@@ -1,3 +1,4 @@
 <button [type]="type" class="btn btn-{{ subtype }} btn-block btn-flat">
   <ng-content></ng-content>
+  <span *ngIf="icon" class="fa fa-{{ icon }}"></span>
 </button>
