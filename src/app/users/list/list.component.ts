@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { User, UserRole } from '../../api';
+import { User } from '../../api';
+import { UsersService } from '../users.service';
 
 @Component({
   selector: 'app-list',
@@ -10,35 +11,20 @@ export class UsersListComponent implements OnInit {
 
   loading = false;
 
-  mock: User[] = [
-    {
-      id: 1,
-      name: 'Василий',
-      role: UserRole.admin,
-      email: 'vasay@vasya.ru'
-    },
-    {
-      id: 2,
-      name: 'Елена',
-      role: UserRole.manager,
-      email: 'elena@elena.ru'
-    },
-    {
-      id: 3,
-      name: 'Ирина',
-      role: UserRole.manager,
-      email: 'irina@irina.ru'
-    }
-  ];
+  users: User[] = [];
 
-  constructor() {
+  constructor(private usersService: UsersService) {
+  }
+
+  ngOnInit(): void {
+    this.usersService
+      .getList()
+      .subscribe(list => this.users = list);
+
   }
 
   get listFromFilter(): User[] {
-    return this.mock;
-  }
-
-  ngOnInit() {
+    return this.users;
   }
 
   onClick(event): void {
