@@ -4,6 +4,7 @@ import {GroupsRoutingModule} from './groups-routing.module';
 import {GroupsListComponent} from './list/list.component';
 import {SharedModule} from '../shared/shared.module';
 import {NgxDatatableModule} from '@swimlane/ngx-datatable';
+import { GroupsEditComponent } from './edit/edit.component';
 
 @NgModule({
     imports: [
@@ -12,7 +13,7 @@ import {NgxDatatableModule} from '@swimlane/ngx-datatable';
         NgxDatatableModule,
         SharedModule
     ],
-    declarations: [GroupsListComponent]
+    declarations: [GroupsListComponent, GroupsEditComponent]
 })
 export class GroupsModule {
 }

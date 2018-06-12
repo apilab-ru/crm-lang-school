@@ -12,6 +12,7 @@ import { CategoriesService } from './services/categories.service';
 import { LevelsService } from './services/levels.service';
 import { GroupsService } from '../groups/groups.service';
 import { TeachersService } from '../teachers/teachers.service';
+import { CoursesService } from '../courses/courses.service';
 
 @NgModule({
   imports: [
@@ -29,6 +30,7 @@ import { TeachersService } from '../teachers/teachers.service';
     LevelsService,
     GroupsService,
     TeachersService,
+    CoursesService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ApiInterceptor,

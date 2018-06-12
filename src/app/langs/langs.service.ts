@@ -14,11 +14,11 @@ export class LangsService {
   constructor(private http: CrmHttpService) {
   }
 
-  getList(): Observable<Lang[]> {
+  getFullList(): Observable<Lang[]> {
     if (this.list) {
       return of(this.list);
     } else {
-      return this.loadList()
+      return this.getList()
         .pipe(
           tap(list => this.list = list),
           map(() => this.list)
@@ -26,7 +26,7 @@ export class LangsService {
     }
   }
 
-  loadList(): Observable<Lang[]> {
+  getList(): Observable<Lang[]> {
     return this.http.get<Lang[]>('langs');
   }
 }

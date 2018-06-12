@@ -1,0 +1,69 @@
+<app-modal>
+  <form class="modal-form box box-primary"
+        [formGroup]="form"
+        (submit)="send(); $event.preventDefault()">
+    <div class="box-header with-border">
+      <h3 class="box-title">{{ !student ? 'Добавление' : 'Редактирование' }} группы</h3>
+    </div>
+    <div class="box-body">
+      <div class="form-group">
+        <label>Название</label>
+        <app-input formControlName="name" placeholder="Название"></app-input>
+      </div>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Статус" formControlName="status">
+          <mat-option *ngFor="let status of statuses" [value]="status.key">
+            {{ status.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Уровень" formControlName="level_id">
+          <mat-option *ngFor="let level of levels" [value]="level.id">
+            {{ level.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Язык" formControlName="lang_id">
+          <mat-option *ngFor="let lang of langs" [value]="lang.id">
+            {{ lang.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="form-group">
+        <label class="field-name">Дата начала</label>
+        <app-datepicker formControlName="date_start"></app-datepicker>
+      </div>
+
+      <div class="form-group">
+        <label class="field-name">Дата окончания</label>
+        <app-datepicker formControlName="date_end"></app-datepicker>
+      </div>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Педагог" formControlName="teacher_id">
+          <mat-option *ngFor="let teacher of teachers" [value]="teacher.id">
+            {{ teacher.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Курс" formControlName="course_id">
+          <mat-option *ngFor="let course of courses" [value]="course.id">
+            {{ course.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+    <div class="submit-line">
+      <app-button class="submit"> Сохранить </app-button>
+    </div>
+  </form>
+</app-modal>
