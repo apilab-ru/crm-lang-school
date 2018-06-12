@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostBinding, OnInit } from '@angular/core';
 import { UserService } from './core/user.service';
 import { User } from './api';
+import { SidebarService } from './shared/sidebar/sidebar.service';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +15,10 @@ export class AppComponent implements OnInit {
 
   year: string;
 
-  constructor(private userService: UserService) {
+  @HostBinding('class.sidebar-collapse') isCollapseSidebar = false;
+
+  constructor(private userService: UserService,
+              private sidebarService: SidebarService) {
   }
 
   ngOnInit(): void {
@@ -24,6 +28,14 @@ export class AppComponent implements OnInit {
       });
 
     this.year = new Date().getFullYear().toString();
+
+    this.sidebarService
+      .changes
+      .subscribe(result => this.isCollapseSidebar = !result);
+  }
+
+  toggle(): void {
+    this.sidebarService.toggle();
   }
 
 }

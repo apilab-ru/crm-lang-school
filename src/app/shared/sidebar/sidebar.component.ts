@@ -1,0 +1,30 @@
+import { Component, OnInit } from '@angular/core';
+import { UserService } from '../../core/user.service';
+import { User } from '../../api';
+import { SidebarService } from './sidebar.service';
+import { PhotoSize } from '../user/photo/photo.component';
+
+@Component({
+  selector: 'app-sidebar',
+  templateUrl: './sidebar.component.html',
+  styleUrls: ['./sidebar.component.css']
+})
+export class SideBarComponent implements OnInit {
+
+  user: User;
+
+  constructor(private userService: UserService,
+              private sidebarService: SidebarService) {
+  }
+
+  ngOnInit(): void {
+    this.userService
+      .getUser()
+      .subscribe(user => this.user = user);
+  }
+
+  get size(): PhotoSize {
+    return this.sidebarService.isCollapse ? PhotoSize.sm : PhotoSize.md;
+  }
+
+}
