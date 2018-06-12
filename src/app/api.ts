@@ -97,8 +97,7 @@ export interface GroupData extends Group {
   lang: Lang;
   // TODO
   teacher?: Teacher;
-  // TODO
-  courses?: Course;
+  course?: Course;
 }
 
 export interface Source {

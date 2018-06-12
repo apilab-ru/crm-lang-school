@@ -1,3 +1,10 @@
+<app-filters>
+  <app-input [(ngModel)]="name" class="item" placeholder="Название"></app-input>
+  <app-input [(ngModel)]="teacher" class="item" placeholder="Имя педагога"></app-input>
+
+  <app-button (click)="add()" class="item-right">Добавить</app-button>
+</app-filters>
+
 <ngx-datatable
         class="material"
         [rows]="listFromFilter"
@@ -13,13 +20,13 @@
 
   <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
 
+  <ngx-datatable-column name="Название" prop="name"></ngx-datatable-column>
+
   <ngx-datatable-column name="Статус" prop="status">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      <span [ngSwitch]="value">
-        <ng-container *ngSwitchCase="'other'">Другой</ng-container>
-        <ng-container *ngSwitchCase="'work'">В работе</ng-container>
-        <ng-container *ngSwitchCase="'recruiting'">Набирается</ng-container>
-      </span>
+      <ng-container *ngFor="let status of statuses;">
+        <ng-container *ngIf="status.key === value">{{ status.name }}</ng-container>
+      </ng-container>
     </ng-template>
   </ngx-datatable-column>
 
@@ -60,4 +67,18 @@
     </ng-template>
   </ngx-datatable-column>
 
+  <ngx-datatable-column name="Редактировать" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
 </ngx-datatable>
+
+<app-groups-edit (save)="onSave()"></app-groups-edit>

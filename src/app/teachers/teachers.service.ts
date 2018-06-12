@@ -18,14 +18,14 @@ export class TeachersService {
     if (this.list) {
       return of(this.list);
     } else {
-      return this.getList()
-        .pipe(
-          tap(list => this.list = list)
-        );
+      return this.getList();
     }
   }
 
   getList(): Observable<Teacher[]> {
-    return this.http.get<Teacher[]>('teachers');
+    return this.http.get<Teacher[]>('teachers')
+      .pipe(
+        tap(list => this.list = list)
+      );
   }
 }
