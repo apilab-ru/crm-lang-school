@@ -75,7 +75,9 @@ export class GroupsListComponent implements OnInit {
 
   delete(id: number): void {
     if (confirm('Удалить группу?')) {
-      this.groupsService.delete(id);
+      this.groupsService
+        .delete(id)
+        .subscribe(() => this.reload());
     }
   }
 }
