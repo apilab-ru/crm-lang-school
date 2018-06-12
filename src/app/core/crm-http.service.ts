@@ -14,7 +14,7 @@ export class CrmHttpService {
   delete<T>(url: string): Observable<T> {
     const refinedUrl = this.refineOpenUrl(url);
     return this.wrapRequest(
-      this.httpClient.delete<T>(refinedUrl)
+      this.httpClient.post<T>(refinedUrl + '/delete', null)
     );
   }
 
@@ -33,7 +33,7 @@ export class CrmHttpService {
            body?: object): Observable<T> {
     const refinedUrl = this.refineOpenUrl(url);
     return this.wrapRequest(
-      this.httpClient.patch<T>(refinedUrl, JSON.stringify(body))
+      this.httpClient.post<T>(refinedUrl + '/update', JSON.stringify(body))
     );
   }
 
