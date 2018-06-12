@@ -24,7 +24,7 @@
   <!-- sidebar menu: : style can be found in sidebar.less -->
   <ul class="sidebar-menu" data-widget="tree">
     <li class="header">Навигация</li>
-    <li routerLink="/" routerLinkActive="menu-open">
+    <li routerLink="/" routerLinkActive="menu-open" [routerLinkActiveOptions]="{exact: true}">
       <a href="/" (click)="$event.preventDefault()">
         <i class="fa fa-bar-chart"></i> <span>Dashboard</span>
       </a>
@@ -44,7 +44,7 @@
         <i class="fa fa-paper-plane"></i> <span>Лиды</span>
       </a>
     </li>
-    <li routerLink="/groups/" >
+    <li routerLink="/groups/" routerLinkActive="menu-open" >
       <a href="/groups/" (click)="$event.preventDefault()">
         <i class="fa fa-pencil-square-o"></i> <span>Группы</span>
       </a>

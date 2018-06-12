@@ -13,25 +13,34 @@
 
   <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
 
-  <ngx-datatable-column name="Статус" prop="status"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Уровень" prop="level"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Язык" prop="lang_id">
+  <ngx-datatable-column name="Статус" prop="status">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      <span [ngSwitch]="value">
+        <ng-container *ngSwitchCase="'other'">Другой</ng-container>
+        <ng-container *ngSwitchCase="'work'">В работе</ng-container>
+        <ng-container *ngSwitchCase="'recruiting'">Набирается</ng-container>
+      </span>
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Курс" prop="courses_id">
+
+  <ngx-datatable-column name="Уровень" prop="level">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value?.name }}
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+  <ngx-datatable-column name="Язык" prop="lang">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value?.name }}
+    </ng-template>
+  </ngx-datatable-column>
 
-  <ngx-datatable-column name="Комментарий" prop="comment"></ngx-datatable-column>
+  <ngx-datatable-column name="Курс" prop="course">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value?.name }}
+    </ng-template>
+  </ngx-datatable-column>
 
   <ngx-datatable-column name="Дата начала" prop="date_start">
     <ng-template let-value="value" ngx-datatable-cell-template>
@@ -45,9 +54,9 @@
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Педагог" prop="teacher_id">
+  <ngx-datatable-column name="Педагог" prop="teacher">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      {{ value?.name }}
     </ng-template>
   </ngx-datatable-column>
 

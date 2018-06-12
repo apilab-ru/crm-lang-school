@@ -7,9 +7,11 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DateService } from './date.service';
 import { SourcesService } from './services/sources.service';
 import { UsersService } from '../users/users.service';
-import { LangsService } from './services/langs.service';
+import { LangsService } from '../langs/langs.service';
 import { CategoriesService } from './services/categories.service';
 import { LevelsService } from './services/levels.service';
+import { GroupsService } from '../groups/groups.service';
+import { TeachersService } from '../teachers/teachers.service';
 
 @NgModule({
   imports: [
@@ -25,6 +27,8 @@ import { LevelsService } from './services/levels.service';
     CategoriesService,
     LangsService,
     LevelsService,
+    GroupsService,
+    TeachersService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ApiInterceptor,

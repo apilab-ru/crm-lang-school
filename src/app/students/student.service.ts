@@ -4,7 +4,7 @@ import { forkJoin, Observable } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, take } from 'rxjs/operators';
 import { SourcesService } from '../core/services/sources.service';
-import { LangsService } from '../core/services/langs.service';
+import { LangsService } from '../langs/langs.service';
 import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
 

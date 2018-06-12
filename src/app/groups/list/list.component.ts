@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Group } from '../../api';
+import { GroupData } from '../../api';
+import { GroupsService } from '../groups.service';
+import { tap } from 'rxjs/internal/operators';
 
 @Component({
   selector: 'app-list',
@@ -10,57 +12,24 @@ export class GroupsListComponent implements OnInit {
 
   loading = false;
 
-  mock: Group[] = [
-    {
-      id: 1,
-      status: 0,
-      level: 0,
-      lang_id: 0,
-      courses_id: 0,
-      email: 'vasya@vasya.ru',
-      comment: 'vasya',
-      date_start: {
-        year: 2018,
-        month: 8,
-        day: 16
-      },
-      date_end: {
-        year: 2018,
-        month: 9,
-        day: 16
-      },
-      teacher_id: 1
-    },
-    {
-      id: 2,
-      status: 1,
-      level: 1,
-      lang_id: 1,
-      courses_id: 1,
-      email: 'vasya@vasya.ru',
-      comment: 'vasya',
-      date_start: {
-        year: 2018,
-        month: 8,
-        day: 16
-      },
-      date_end: {
-        year: 2018,
-        month: 9,
-        day: 16
-      },
-      teacher_id: 2
-    }
-  ];
+  groups: GroupData[] = [];
 
-  constructor() {
+  constructor(private groupsService: GroupsService) {
   }
 
-  get listFromFilter(): Group[] {
-    return this.mock;
+  ngOnInit(): void {
+    this.reload();
   }
 
-  ngOnInit() {
+  get listFromFilter(): GroupData[] {
+    return this.groups;
+  }
+
+  reload(): void {
+    this.groupsService
+      .getListData()
+      .pipe(tap(list => console.log('groups', list)))
+      .subscribe(list => this.groups = list);
   }
 
   onClick(event): void {}

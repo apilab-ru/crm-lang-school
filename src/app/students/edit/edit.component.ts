@@ -7,7 +7,7 @@ import { StudentService } from '../student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { Observable } from 'rxjs/index';
 import { take, tap } from 'rxjs/internal/operators';
-import { LangsService } from '../../core/services/langs.service';
+import { LangsService } from '../../langs/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
 

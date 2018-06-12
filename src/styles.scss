@@ -19,6 +19,13 @@
 @import '~@swimlane/ngx-datatable/release/themes/material.css';
 @import '~@swimlane/ngx-datatable/release/assets/icons.css';
 
+datatable-body-cell:first-child {
+  width: 60px !important;
+}
+datatable-header-cell:first-child {
+  width: 60px !important;
+}
+
 @import "~@angular/cdk/a11y-prebuilt.css";
 @import "~@angular/cdk/overlay-prebuilt.css";
 

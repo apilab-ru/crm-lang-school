@@ -80,15 +80,25 @@ export interface Lead {
 
 export interface Group {
   id: number;
+  name: string;
   status: number;
-  level: number;
+  level_id: number;
   lang_id: number;
+  teacher_id: number;
   courses_id: number;
   email: string;
   comment: string;
   date_start: DateDto;
   date_end: DateDto;
-  teacher_id: number;
+}
+
+export interface GroupData extends Group {
+  level: Level;
+  lang: Lang;
+  // TODO
+  teacher?: Teacher;
+  // TODO
+  courses?: Course;
 }
 
 export interface Source {
@@ -111,7 +121,12 @@ export interface Category {
   name: string;
 }
 
-export  interface Lang {
-    id: number;
-    name: string;
+export interface Lang {
+  id: number;
+  name: string;
+}
+
+export interface Course {
+  id: number;
+  name: string;
 }
