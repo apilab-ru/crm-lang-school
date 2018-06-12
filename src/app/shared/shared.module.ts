@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppFormsModule } from './forms/forms.module';
-import { SideBarComponent } from './side-bar/side-bar.component';
+import { SideBarComponent } from './sidebar/sidebar.component';
 import { UserPhotoComponent } from './user/photo/photo.component';
 import { UserComponent } from './user/user.component';
 import { StubComponent } from './stub/stub.component';
