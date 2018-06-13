@@ -86,4 +86,8 @@ export class DateService {
     };
   }
 
+  getDtoNow(): DateDto {
+    return this.getDtoFromDate(new Date());
+  }
+
 }

@@ -1,3 +1,9 @@
+<app-filters>
+  <app-input [(ngModel)]="name" class="item" placeholder="Язык"></app-input>
+
+  <app-button (click)="add()" class="item-right">Добавить</app-button>
+</app-filters>
+
 <ngx-datatable
         class="material"
         [rows]="listFromFilter"
@@ -15,4 +21,18 @@
 
   <ngx-datatable-column name="Язык" prop="name"></ngx-datatable-column>
 
+  <ngx-datatable-column name="Редактировать" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
 </ngx-datatable>
+
+<app-langs-edit (save)="onSave()"></app-langs-edit>

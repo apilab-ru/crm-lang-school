@@ -1,3 +1,9 @@
+<app-filters>
+  <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
+
+  <app-button (click)="add()" class="item-right">Добавить</app-button>
+</app-filters>
+
 <ngx-datatable
         class="material"
         [rows]="listFromFilter"
@@ -15,15 +21,34 @@
 
   <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
 
-  <ngx-datatable-column name="Источник" prop="source_id">
+  <ngx-datatable-column name="Статус" prop="status">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
+      <ng-container *ngFor="let status of statuses;">
+        <ng-container *ngIf="status.key === value">{{ status.name }}</ng-container>
+      </ng-container>
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+  <ngx-datatable-column name="Источник" prop="source">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value.name }}
+    </ng-template>
+  </ngx-datatable-column>
 
   <ngx-datatable-column name="Комментарий" prop="comment"></ngx-datatable-column>
 
+  <ngx-datatable-column name="Редактировать" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
 
 </ngx-datatable>
+
+<app-leads-edit (save)="onSave()"></app-leads-edit>

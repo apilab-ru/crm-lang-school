@@ -4,6 +4,7 @@ import {LangsListComponent} from './list/list.component';
 import {LangsRoutingModule} from './langs-routing.module';
 import {SharedModule} from '../shared/shared.module';
 import {NgxDatatableModule} from '@swimlane/ngx-datatable';
+import { LangsEditComponent } from './edit/edit.component';
 
 @NgModule({
     imports: [
@@ -12,7 +13,7 @@ import {NgxDatatableModule} from '@swimlane/ngx-datatable';
         NgxDatatableModule,
         SharedModule
     ],
-    declarations: [LangsListComponent]
+    declarations: [LangsListComponent, LangsEditComponent]
 })
 export class LangsModule {
 }

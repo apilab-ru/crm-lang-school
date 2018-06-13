@@ -84,6 +84,7 @@ export class GroupsEditComponent implements OnInit {
 
   open(group?: Group): void {
     this.modal.open();
+    this.form.reset();
     this.init(group);
   }
 

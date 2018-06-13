@@ -1,0 +1,18 @@
+<app-modal>
+  <form class="modal-form box box-primary"
+        [formGroup]="form"
+        (submit)="send(); $event.preventDefault()">
+    <div class="box-header with-border">
+      <h3 class="box-title">{{ !lang ? 'Добавление' : 'Редактирование' }} языка</h3>
+    </div>
+    <div class="box-body">
+      <div class="form-group">
+        <label>Язык</label>
+        <app-input formControlName="name" placeholder="Язык"></app-input>
+      </div>
+    </div>
+    <div class="submit-line">
+      <app-button class="submit">Сохранить</app-button>
+    </div>
+  </form>
+</app-modal>

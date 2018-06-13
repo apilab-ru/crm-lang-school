@@ -1,5 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Lang } from '../../api';
+import { LangsService } from '../langs.service';
+import { LangsEditComponent } from '../edit/edit.component';
+
+interface TableEvent {
+  row: Lang;
+  type: string;
+}
 
 @Component({
   selector: 'app-langs-list',
@@ -10,26 +17,45 @@ export class LangsListComponent implements OnInit {
 
   loading = false;
 
-  mock: Lang[] = [
-    {
-      id: 1,
-      name: 'Английский',
-    },
-    {
-      id: 2,
-      name: 'Французский',
-    }
-  ];
+  list: Lang[] = [];
 
-  constructor() {
+  @ViewChild(LangsEditComponent) langsEdit: LangsEditComponent;
+
+  constructor(private langsService: LangsService) {
   }
 
   get listFromFilter(): Lang[] {
-    return this.mock;
+    return this.list;
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.reload();
   }
 
-  onClick(event): void {}
+  reload(): void {
+    this.langsService
+      .getList()
+      .subscribe(list => this.list = list);
+  }
+
+  onClick(event: TableEvent): void {
+  }
+
+  add(): void {
+    this.langsEdit.open();
+  }
+
+  edit(id: number): void {
+    this.langsEdit.open(this.list.find(it => it.id === id));
+  }
+
+  onSave(): void {
+    this.reload();
+  }
+
+  delete(id: number): void {
+    if (confirm('Удалить язык?')) {
+      this.langsService.delete(id).subscribe(() => this.reload());
+    }
+  }
 }

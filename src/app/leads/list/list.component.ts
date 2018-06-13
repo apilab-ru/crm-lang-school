@@ -1,5 +1,8 @@
-import { Component, OnInit } from '@angular/core';
-import { Lead } from '../../api';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { GroupData, Lead, LeadData } from '../../api';
+import { LeadsService, LeadsStatuses } from '../leads.service';
+import { LeadsEditComponent } from '../edit/edit.component';
+import { filterByString, findById } from '../../shared/utils/filters-utils';
 
 @Component({
   selector: 'app-list',
@@ -10,32 +13,66 @@ export class LeadsListComponent implements OnInit {
 
   loading = false;
 
-  mock: Lead[] = [
-    {
-      id: 1,
-      name: 'Максим',
-      source_id: 0,
-      email: 'maks@maks.ru',
-      comment: 'Максим'
-    },
-    {
-      id: 1,
-      name: 'Иван',
-      source_id: 1,
-      email: 'ivan@ivan.ru',
-      comment: 'Иван'
-    }
-  ];
+  list: LeadData[] = [];
 
-  constructor() {
+  name: string;
+
+  statuses = LeadsStatuses;
+
+  @ViewChild(LeadsEditComponent) leadsEdit: LeadsEditComponent;
+
+  constructor(private leadsService: LeadsService) {
   }
 
   get listFromFilter(): Lead[] {
-    return this.mock;
+    return this.list
+      .filter(this.filterByName.bind(this));
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.reload();
   }
 
-  onClick(event): void {}
+  reload(): void {
+    this.leadsService
+      .getListData()
+      .subscribe(list => this.list = list);
+  }
+
+  filterByName(item: GroupData): boolean {
+    if (!this.name) {
+      return true;
+    }
+    return filterByString(item.name, this.name);
+  }
+
+  onSave(): void {
+    this.reload();
+  }
+
+  onClick(event): void {
+  }
+
+  add(): void {
+    this.leadsEdit.open();
+  }
+
+  edit(id: number): void {
+    this.leadsEdit.open(this.list.find(findById(id)));
+  }
+
+  delete(id: number): void {
+    if (confirm('Удалить лида?')) {
+      this.leadsService.delete(id)
+        .subscribe(
+          () => {
+            alert('Удалён');
+            this.reload();
+          },
+          error => {
+            alert('Ошибка удаления');
+          }
+        );
+    }
+  }
 }

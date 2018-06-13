@@ -68,14 +68,28 @@ export interface StudentData extends Student {
   category?: Category;
 }
 
+export enum LeadStatus {
+  new = 'new',
+  work = 'work',
+  cancel = 'cancel',
+  complete = 'complete'
+}
+
 export interface Lead {
   id: number;
-  student_id?: number;
   name: string;
+  date_create: DateDto;
+  date_change: DateDto;
+  student_id?: number;
   source_id: number;
   email: string;
   comment: string;
-  // status
+  status: LeadStatus;
+}
+
+export interface LeadData extends Lead {
+  source: Source;
+  student?: Student;
 }
 
 export interface Group {
@@ -95,7 +109,6 @@ export interface Group {
 export interface GroupData extends Group {
   level: Level;
   lang: Lang;
-  // TODO
   teacher?: Teacher;
   course?: Course;
 }

@@ -1,17 +1,20 @@
 import { Injectable } from '@angular/core';
 import { BaseResponse, Student, StudentData } from '../api';
-import { forkJoin, Observable } from 'rxjs';
+import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, take } from 'rxjs/operators';
 import { SourcesService } from '../core/services/sources.service';
 import { LangsService } from '../langs/langs.service';
 import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
+import { tap } from 'rxjs/internal/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StudentService {
+
+  list: Student[];
 
   constructor(private http: CrmHttpService,
               private sourceService: SourcesService,
@@ -21,7 +24,18 @@ export class StudentService {
   }
 
   getList(): Observable<Student[]> {
-    return this.http.get<Student[]>('students');
+    return this.http.get<Student[]>('students')
+      .pipe(
+        tap(list => this.list = list)
+      );
+  }
+
+  getFullList(): Observable<Student[]> {
+    if (this.list) {
+      return of(this.list);
+    } else {
+      return this.getList();
+    }
   }
 
   getListData(): Observable<StudentData[]> {

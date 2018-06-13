@@ -29,9 +29,6 @@ export class AppInputComponent implements ControlValueAccessor {
 
   private propagateChange = NOOP;
 
-  constructor() {
-  }
-
   get classIcon(): string {
     return `glyphicon-${this.icon}`;
   }
