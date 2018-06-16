@@ -14,6 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { TabComponent } from './tabs/tab/tab.component'
+import { MatTabsModule } from '@angular/material';
 
 @NgModule({
   imports: [

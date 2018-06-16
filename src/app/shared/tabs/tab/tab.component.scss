@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.tab {
+  border-radius: 0;
+  border-top: 3px solid transparent;
+  color: #444;
+  margin-bottom: -2px;
+  padding: 10px 20px;
+  display: block;
+
+  &.disabled {
+    color: #777;
+  }
+
+  &.text-muted {
+    color: #999;
+  }
+
+  &:hover {
+    color: #999;
+  }
+
+  &:not(.active):hover,
+  &:not(.active):focus,
+  &:not(.active):active {
+    border-color: transparent;
+  }
+  &.active {
+    border-top-color: #3c8dbc;
+  }
+
+  &.active,
+  &.active:hover {
+    background-color: #fff;
+    color: #444;
+  }
+  &.active {
+    border-bottom-color: transparent;
+    border-left-color: #f4f4f4;
+    border-right-color: #f4f4f4;
+  }
+}
