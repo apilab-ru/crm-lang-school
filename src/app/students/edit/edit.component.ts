@@ -10,6 +10,7 @@ import { take, tap } from 'rxjs/internal/operators';
 import { LangsService } from '../../langs/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
+import { NoticeService } from '../../shared/notice.service';
 
 export type EventSave = number | null;
 
@@ -41,6 +42,7 @@ export class StudentsEditComponent implements OnInit {
               private studentService: StudentService,
               private langsService: LangsService,
               private categoriesService: CategoriesService,
+              private noticeService: NoticeService,
               private levelsService: LevelsService) {
     this.initForm();
   }
@@ -105,7 +107,7 @@ export class StudentsEditComponent implements OnInit {
       .subscribe(result => {
         this.close();
       }, error => {
-        alert('Ошибка' + error.error);
+        this.noticeService.error(null, 'Ошибка' + error);
       });
   }
 
@@ -113,12 +115,14 @@ export class StudentsEditComponent implements OnInit {
     if (this.student) {
       return this.studentService.updateStudent(form, this.student.id)
         .pipe(
-          tap(result => this.save.emit(null))
+          tap(result => this.save.emit(null)),
+          tap(() => this.noticeService.complete('Ученик сохранён'))
         );
     } else {
       return this.studentService.addStudent(form)
         .pipe(
-          tap(result => this.save.emit(result.id))
+          tap(result => this.save.emit(result.id)),
+          tap(() => this.noticeService.complete('Ученик добавлен'))
         );
     }
   }

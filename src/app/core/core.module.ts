@@ -14,6 +14,7 @@ import { GroupsService } from '../groups/groups.service';
 import { TeachersService } from '../teachers/teachers.service';
 import { CoursesService } from '../courses/courses.service';
 import { SidebarService } from '../shared/sidebar/sidebar.service';
+import { NoticeService } from '../shared/notice.service';
 
 @NgModule({
   imports: [
@@ -33,6 +34,7 @@ import { SidebarService } from '../shared/sidebar/sidebar.service';
     TeachersService,
     CoursesService,
     SidebarService,
+    NoticeService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ApiInterceptor,

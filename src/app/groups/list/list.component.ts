@@ -1,8 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { GroupData } from '../../api';
+import { GroupData, StudentData } from '../../api';
 import { GroupsService, GroupStatuses } from '../groups.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
+import { Router } from '@angular/router';
+
+interface TableEvent {
+  row: GroupData;
+  type: string;
+}
 
 @Component({
   selector: 'app-list',
@@ -23,7 +29,8 @@ export class GroupsListComponent implements OnInit {
 
   @ViewChild(GroupsEditComponent) groupEdit: GroupsEditComponent;
 
-  constructor(private groupsService: GroupsService) {
+  constructor(private groupsService: GroupsService,
+              private router: Router) {
   }
 
   get listFromFilter(): GroupData[] {
@@ -70,7 +77,10 @@ export class GroupsListComponent implements OnInit {
     this.reload();
   }
 
-  onClick(event): void {
+  onClick(event: TableEvent): void {
+    if (event.type === 'click') {
+      this.router.navigate(['groups', event.row.id]);
+    }
   }
 
   edit(id: number): void {

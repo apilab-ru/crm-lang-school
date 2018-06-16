@@ -8,6 +8,7 @@ import { DatepickerComponent } from './datepicker/datepicker.component';
 import { MatInputModule } from '@angular/material';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TextareaComponent } from './textarea/textarea.component';
+import { FaButtonComponent } from './fa-button/fa-button.component';
 
 @NgModule({
   imports: [
@@ -22,7 +23,8 @@ import { TextareaComponent } from './textarea/textarea.component';
     AppInputComponent,
     ButtonComponent,
     DatepickerComponent,
-    TextareaComponent
+    TextareaComponent,
+    FaButtonComponent
   ],
   exports: [
     AppCheckboxComponent,
@@ -32,7 +34,8 @@ import { TextareaComponent } from './textarea/textarea.component';
     ReactiveFormsModule,
     DatepickerComponent,
     MatFormFieldModule,
-    TextareaComponent
+    TextareaComponent,
+    FaButtonComponent
   ]
 })
 export class AppFormsModule { }

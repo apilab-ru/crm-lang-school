@@ -4,6 +4,7 @@ import { StudentService } from '../student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { StudentsEditComponent } from '../edit/edit.component';
+import { NoticeService } from '../../shared/notice.service';
 
 interface TableEvent {
   row: StudentData;
@@ -28,7 +29,8 @@ export class StudentsListComponent implements OnInit {
   @ViewChild(StudentsEditComponent) studentEdit: StudentsEditComponent;
 
   constructor(private studentService: StudentService,
-              private router: Router) {
+              private router: Router,
+              private noticeService: NoticeService) {
   }
 
   ngOnInit(): void {
@@ -90,11 +92,11 @@ export class StudentsListComponent implements OnInit {
       this.studentService.deleteStudent(id)
         .subscribe(
           succes => {
-            alert('Ученик удалён');
+            this.noticeService.complete('Ученик удалён');
             this.reload();
           },
           error => {
-            alert('Ошибка удаления');
+            this.noticeService.error('Ошибка удаления');
           }
         );
     }

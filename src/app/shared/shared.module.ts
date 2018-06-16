@@ -13,8 +13,8 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { TabsComponent } from './tabs/tabs.component';
-import { TabComponent } from './tabs/tab/tab.component'
-import { MatTabsModule } from '@angular/material';
+import { TabComponent } from './tabs/tab/tab.component';
+import { MatSnackBarModule } from '@angular/material';
 
 @NgModule({
   imports: [
@@ -24,7 +24,8 @@ import { MatTabsModule } from '@angular/material';
     PipesModule,
     ModalModule,
     MatRadioModule,
-    MatSelectModule
+    MatSelectModule,
+    MatSnackBarModule
   ],
   declarations: [
     SideBarComponent,
@@ -48,7 +49,8 @@ import { MatTabsModule } from '@angular/material';
     MatSelectModule,
     BreadcrumbsComponent,
     TabsComponent,
-    TabComponent
+    TabComponent,
+    MatSnackBarModule
   ]
 })
 export class SharedModule {
