@@ -80,9 +80,6 @@ body {
 @media (max-width: 767px) {
   .sidebar-open .content-wrapper,
   .sidebar-open .main-footer {
-    -webkit-transform: translate(230px, 0);
-    -ms-transform: translate(230px, 0);
-    -o-transform: translate(230px, 0);
     transform: translate(230px, 0);
   }
 }
@@ -308,6 +305,7 @@ a:focus {
 .content-header {
   position: relative;
   padding: 15px 15px 0 15px;
+  display: flex;
 }
 .content-header > h1 {
   margin: 0;
@@ -320,15 +318,12 @@ a:focus {
   font-weight: 300;
 }
 .content-header > .breadcrumb {
-  float: right;
+  margin-left: auto;
   background: transparent;
   margin-top: 0;
   margin-bottom: 0;
   font-size: 12px;
   padding: 7px 5px;
-  position: absolute;
-  top: 15px;
-  right: 10px;
   border-radius: 2px;
 }
 .content-header > .breadcrumb > li > a {

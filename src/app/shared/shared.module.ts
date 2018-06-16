@@ -11,7 +11,9 @@ import { FiltersComponent } from './filters/filters.component';
 import { ModalModule } from './modal/modal.module';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
-import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component'
+import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
+import { TabsComponent } from './tabs/tabs.component';
+import { TabComponent } from './tabs/tab/tab.component'
 
 @NgModule({
   imports: [
@@ -29,7 +31,9 @@ import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component'
     UserPhotoComponent,
     StubComponent,
     FiltersComponent,
-    BreadcrumbsComponent
+    BreadcrumbsComponent,
+    TabsComponent,
+    TabComponent
   ],
   exports: [
     AppFormsModule,
@@ -41,7 +45,9 @@ import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component'
     ModalModule,
     MatRadioModule,
     MatSelectModule,
-    BreadcrumbsComponent
+    BreadcrumbsComponent,
+    TabsComponent,
+    TabComponent
   ]
 })
 export class SharedModule {

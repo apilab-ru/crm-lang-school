@@ -37,6 +37,10 @@ export class StudentsListComponent implements OnInit {
       .filter(this.filterByPhone.bind(this));
   }
 
+  ngOnInit(): void {
+    this.reload();
+  }
+
   filterByName(item: StudentData): boolean {
     if (!this.name) {
       return true;
@@ -51,14 +55,16 @@ export class StudentsListComponent implements OnInit {
     return filterByString(item.phone, this.phone);
   }
 
-  ngOnInit(): void {
-    this.reload();
-  }
-
   reload(): void {
+    this.loading = true;
     this.studentService
       .getListData()
-      .subscribe(list => this.students = list);
+      .subscribe(list => {
+        this.students = list;
+        this.loading = false;
+      }, error => {
+        this.loading = false;
+      });
   }
 
   onClick(event: TableEvent): void {

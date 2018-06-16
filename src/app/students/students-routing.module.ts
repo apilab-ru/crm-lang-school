@@ -3,6 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { StudentsListComponent } from './list/list.component';
 import { StudentsBrowseComponent } from './browse/browse.component';
 import { RouteData } from '../menu-items';
+import { StudentBalanceComponent } from './browse/balance/balance.component';
+import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
+import { StudentGroupsComponent } from './browse/groups/groups.component';
 
 const routes: Routes = [
   {
@@ -12,7 +15,28 @@ const routes: Routes = [
   {
     path: ':id',
     component: StudentsBrowseComponent,
-    data: new RouteData('Ученик')
+    data: new RouteData('Ученик'),
+    children: [
+      {
+        path: 'balance',
+        component: StudentBalanceComponent,
+        data: new RouteData('Баланс'),
+      },
+      {
+        path: 'attendance',
+        component: StudentAttendanceComponent,
+        data: new RouteData('Посещения'),
+      },
+      {
+        path: 'groups',
+        component: StudentGroupsComponent,
+        data: new RouteData('Группы'),
+      },
+      {
+        path: '',
+        redirectTo: 'attendance'
+      }
+    ]
   }
 ];
 
