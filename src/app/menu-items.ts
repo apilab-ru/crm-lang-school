@@ -1,77 +1,58 @@
+import { Route } from '@angular/router';
+import { DashboardComponent } from './dashboard/dashboard.component';
+
 export class RouteData {
-  icon: string;
-  constructor(public name, public description = null) {
+  constructor(public name: string,
+              public icon: string = null,
+              public description: string = null) {
   }
 }
 
-export class MenuItem extends RouteData {
-
-  options: { exact: boolean };
-
-  constructor(public link: string,
-              public name: string,
-              public icon: string,
-              public loadChildren: string,
-              public description: string = null,
-              public exact: boolean = false) {
-    super(name, description);
-    this.options = { exact };
-  }
+export interface MenuItem extends Route {
+  data: RouteData;
 }
 
 export const MENU_ITEMS: MenuItem[] = [
-  new MenuItem(
-    '',
-    'Статистика',
-    'bar-chart',
-    null,
-    'Графики статистики',
-    true),
 
-  new MenuItem(
-    'users',
-    'Пользователи',
-    'user',
-    './users/users.module#UsersModule',
-    'Администраторы и менеджеры системы'),
-
-  new MenuItem(
-    'students',
-    'Ученики',
-    'group',
-    './students/students.module#StudentsModule'
-    ),
-
-  new MenuItem(
-    'leads',
-    'Лиды',
-    'paper-plane',
-    './leads/leads.module#LeadsModule',
-    'Возможные ученики'),
-
-  new MenuItem(
-    'groups',
-    'Группы',
-    'pencil-square-o',
-    './groups/groups.module#GroupsModule',
-    'Учебные группы'),
-
-  new MenuItem(
-    'courses',
-    'Курсы',
-    'pencil-square-o',
-    './courses/courses.module#CoursesModule',
-    'Доп.занятия для разных языков'),
-
-  new MenuItem(
-    'teachers',
-    'Педагоги',
-    'graduation-cap',
-    './teachers/teachers.module#TeachersModule',),
-
-  new MenuItem(
-    'langs',
-    'Языки',
-    'font',
-    './langs/langs.module#LangsModule'),
+  {
+    path: '',
+    component: DashboardComponent,
+    pathMatch: 'full',
+    data: new RouteData('Статистика', 'bar-chart', 'Графики статистики')
+  },
+  {
+    path: 'users',
+    loadChildren: './users/users.module#UsersModule',
+    data: new RouteData('Пользователи', 'user', 'Администраторы и менеджеры системы')
+  },
+  {
+    path: 'students',
+    loadChildren: './students/students.module#StudentsModule',
+    data: new RouteData('Ученики', 'group')
+  },
+  {
+    path: 'leads',
+    loadChildren: './leads/leads.module#LeadsModule',
+    data: new RouteData('Лиды', 'paper-plane', 'Возможные ученики')
+  },
+  {
+    path: 'groups',
+    loadChildren: './groups/groups.module#GroupsModule',
+    data: new RouteData('Группы',  'pencil-square-o', 'Учебные группы')
+  },
+  {
+    path: 'courses',
+    loadChildren: './courses/courses.module#CoursesModule',
+    data: new RouteData('Курсы',  'pencil-square-o', 'Доп.занятия для разных языков')
+  },
+  {
+    path: 'teachers',
+    loadChildren: './teachers/teachers.module#TeachersModule',
+    data: new RouteData('Педагоги',  'graduation-cap')
+  },
+  {
+    path: 'langs',
+    loadChildren: './langs/langs.module#LangsModule',
+    data: new RouteData('Языки',  'font')
+  }
 ];

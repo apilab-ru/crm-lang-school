@@ -24,24 +24,30 @@ export class UsersListComponent implements OnInit {
   constructor(private usersService: UsersService) {
   }
 
+  get listFromFilter(): User[] {
+    return this.users
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByEmail.bind(this));
+  }
+
   ngOnInit(): void {
     this.reload();
   }
 
   reload(): void {
+    this.loading = true;
     this.usersService
       .getList()
-      .subscribe(list => this.users = list);
+      .subscribe(list => {
+        this.users = list;
+        this.loading = false;
+      }, error => {
+        this.loading = false;
+      });
   }
 
   onSave(): void {
     this.reload();
-  }
-
-  get listFromFilter(): User[] {
-    return this.users
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByEmail.bind(this));
   }
 
   filterByName(item: StudentData): boolean {

@@ -33,9 +33,15 @@ export class LangsListComponent implements OnInit {
   }
 
   reload(): void {
+    this.loading = true;
     this.langsService
       .getList()
-      .subscribe(list => this.list = list);
+      .subscribe(list => {
+        this.list = list;
+        this.loading = false;
+      }, () => {
+        this.loading = false;
+      });
   }
 
   onClick(event: TableEvent): void {

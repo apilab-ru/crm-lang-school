@@ -13,12 +13,12 @@
     <li class="header">Навигация</li>
 
     <li *ngFor="let item of menu"
-        [routerLink]="item.link"
+        [routerLink]="item.path"
         routerLinkActive="menu-open"
-        [routerLinkActiveOptions]="item.options">
-      <a [href]="item.link" (click)="$event.preventDefault()">
-        <i class="fa fa-{{ item.icon }}"></i>
-        <span>{{ item.name }}</span>
+        [routerLinkActiveOptions]="!item.path ? { exact: true } : { exact: false } ">
+      <a [href]="item.path" (click)="$event.preventDefault()">
+        <i class="fa fa-{{ item.data.icon }}"></i>
+        <span>{{ item.data.name }}</span>
       </a>
     </li>
 

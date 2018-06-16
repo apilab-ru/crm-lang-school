@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GroupData } from '../../api';
 import { GroupsService, GroupStatuses } from '../groups.service';
-import { tap } from 'rxjs/internal/operators';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
 
@@ -52,10 +51,15 @@ export class GroupsListComponent implements OnInit {
   }
 
   reload(): void {
+    this.loading = true;
     this.groupsService
       .getListData()
-      .pipe(tap(list => console.log('groups', list)))
-      .subscribe(list => this.groups = list);
+      .subscribe(list => {
+        this.groups = list;
+        this.loading = false;
+      }, () => {
+        this.loading = false;
+      });
   }
 
   add(): void {

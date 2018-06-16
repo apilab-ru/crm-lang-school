@@ -31,14 +31,14 @@ export class StudentsListComponent implements OnInit {
               private router: Router) {
   }
 
+  ngOnInit(): void {
+    this.reload();
+  }
+
   get listFromFilter(): StudentData[] {
     return this.students
       .filter(this.filterByName.bind(this))
       .filter(this.filterByPhone.bind(this));
-  }
-
-  ngOnInit(): void {
-    this.reload();
   }
 
   filterByName(item: StudentData): boolean {
