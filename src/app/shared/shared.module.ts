@@ -10,7 +10,8 @@ import { PipesModule } from './pipes/pipes.module';
 import { FiltersComponent } from './filters/filters.component';
 import { ModalModule } from './modal/modal.module';
 import { MatRadioModule } from '@angular/material/radio';
-import { MatSelectModule } from '@angular/material/select'
+import { MatSelectModule } from '@angular/material/select';
+import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component'
 
 @NgModule({
   imports: [
@@ -27,7 +28,8 @@ import { MatSelectModule } from '@angular/material/select'
     UserComponent,
     UserPhotoComponent,
     StubComponent,
-    FiltersComponent
+    FiltersComponent,
+    BreadcrumbsComponent
   ],
   exports: [
     AppFormsModule,
@@ -38,7 +40,8 @@ import { MatSelectModule } from '@angular/material/select'
     FiltersComponent,
     ModalModule,
     MatRadioModule,
-    MatSelectModule
+    MatSelectModule,
+    BreadcrumbsComponent
   ]
 })
 export class SharedModule {

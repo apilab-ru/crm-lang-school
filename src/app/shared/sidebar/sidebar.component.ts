@@ -3,6 +3,7 @@ import { UserService } from '../../core/user.service';
 import { User } from '../../api';
 import { SidebarService } from './sidebar.service';
 import { PhotoSize } from '../user/photo/photo.component';
+import { MENU_ITEMS, MenuItem } from '../../menu-items';
 
 @Component({
   selector: 'app-sidebar',
@@ -12,6 +13,8 @@ import { PhotoSize } from '../user/photo/photo.component';
 export class SideBarComponent implements OnInit {
 
   user: User;
+
+  list: MenuItem[] = MENU_ITEMS;
 
   constructor(private userService: UserService,
               private sidebarService: SidebarService) {
@@ -25,6 +28,10 @@ export class SideBarComponent implements OnInit {
 
   get size(): PhotoSize {
     return this.sidebarService.isCollapse ? PhotoSize.sm : PhotoSize.md;
+  }
+
+  get menu(): MenuItem[] {
+    return this.list;
   }
 
 }

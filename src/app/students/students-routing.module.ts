@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { StudentsListComponent } from './list/list.component';
 import { StudentsBrowseComponent } from './browse/browse.component';
+import { RouteData } from '../menu-items';
 
 const routes: Routes = [
   {
@@ -10,7 +11,8 @@ const routes: Routes = [
   },
   {
     path: ':id',
-    component: StudentsBrowseComponent
+    component: StudentsBrowseComponent,
+    data: new RouteData('Ученик')
   }
 ];
 

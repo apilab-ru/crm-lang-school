@@ -1,16 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CoursesListComponent } from './list/list.component';
+import { RouteData } from '../menu-items';
 
 const routes: Routes = [
   {
     path: '',
-    component: CoursesListComponent
+    component: CoursesListComponent,
+    data: new RouteData('Список')
   },
-  /*{
-    path: ':id',
-    loadChildren: './browse/student-browse.module#StudentBrowseModule'
-  }*/
 ];
 
 @NgModule({

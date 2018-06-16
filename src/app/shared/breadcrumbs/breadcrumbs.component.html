@@ -1,0 +1,14 @@
+<h1>
+  {{ main?.name }}
+  <ng-container *ngIf="main?.description">
+    <small>{{ main?.description }}</small>
+  </ng-container>
+</h1>
+<ol class="breadcrumb">
+  <li *ngFor="let item of list; last as isLast" [class.active]="isLast">
+    <a *ngIf="!isLast" [href]="item.link" (click)="$event.preventDefault()" [routerLink]="item.link">
+      <i *ngIf="item.icon" class="fa fa-{{ item.icon }}"></i> {{ item.name ? item.name : 'Список' }}
+    </a>
+    <ng-container *ngIf="isLast">{{ item.name ? item.name : 'Список' }}</ng-container>
+  </li>
+</ol>

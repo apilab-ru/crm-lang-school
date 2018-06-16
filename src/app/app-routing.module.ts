@@ -1,47 +1,38 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { MENU_ITEMS, RouteData } from './menu-items';
 import { DashboardComponent } from './dashboard/dashboard.component';
 
-const routes: Routes = [
-  {
-    path: '',
-    component: DashboardComponent,
-    pathMatch: 'full'
-  },
-  {
-    path: 'leads',
-    loadChildren: './leads/leads.module#LeadsModule'
-  },
-  {
-    path: 'users',
-    loadChildren: './users/users.module#UsersModule'
-  },
-  {
-    path: 'students',
-    loadChildren: './students/students.module#StudentsModule'
-  },
-  {
-    path: 'groups',
-    loadChildren: './groups/groups.module#GroupsModule'
-  },
-  {
-    path: 'courses',
-    loadChildren: './courses/courses.module#CoursesModule'
-  },
-  {
-    path: 'teachers',
-    loadChildren: './teachers/teachers.module#TeachersModule'
-  },
-  {
-    path: 'langs',
-    loadChildren: './langs/langs.module#LangsModule'
-  },
-  {
-    path: '*',
-    redirectTo: '',
-    pathMatch: 'full'
+export interface CustomRoute {
+  path: string;
+  data?: RouteData;
+  loadChildren?: string;
+  component?: any;
+  pathMatch?: string;
+}
+
+const menu = MENU_ITEMS;
+
+const routes: Routes = [];
+
+menu.forEach(item => {
+
+  const route: CustomRoute = {
+    path: item.link,
+    data: item
+  };
+
+  if (item.loadChildren) {
+    route.loadChildren = item.loadChildren;
+  } else {
+    route.component = DashboardComponent;
   }
-];
+
+  if (item.exact) {
+    route.pathMatch = 'full';
+  }
+  routes.push(route);
+});
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
