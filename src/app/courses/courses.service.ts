@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Course } from '../api';
-import { Observable, of } from 'rxjs/index';
+import { Course, CourseData } from '../api';
+import { forkJoin, Observable, of } from 'rxjs/index';
 import { CrmHttpService } from '../core/crm-http.service';
-import { tap } from 'rxjs/internal/operators';
+import { map, tap } from 'rxjs/internal/operators';
+import { LangsService } from '../langs/langs.service';
+import { findById } from '../shared/utils/filters-utils';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +13,8 @@ export class CoursesService {
 
   list: Course[] = null;
 
-  constructor(private http: CrmHttpService) {
+  constructor(private http: CrmHttpService,
+              private langsService: LangsService) {
   }
 
   getFullList(): Observable<Course[]> {
@@ -27,5 +30,24 @@ export class CoursesService {
       .pipe(
         tap(list => this.list = list)
       );
+  }
+
+  getListData(): Observable<CourseData[]> {
+    return forkJoin(
+      this.getList(),
+      this.langsService.getFullList()
+    ).pipe(
+      map(data => {
+        const [courses, langs] = data;
+        const list: CourseData[] = [];
+        courses.forEach(item => {
+          list.push({
+            ...item,
+            lang: langs.find(findById(item.lang_id))
+          });
+        });
+        return list;
+      })
+    );
   }
 }

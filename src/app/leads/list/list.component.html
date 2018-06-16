@@ -35,6 +35,18 @@
     </ng-template>
   </ngx-datatable-column>
 
+  <ngx-datatable-column name="Дата создания" prop="date_create">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appDate}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата редактирвоания" prop="date_change">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appDate}}
+    </ng-template>
+  </ngx-datatable-column>
+
   <ngx-datatable-column name="Комментарий" prop="comment"></ngx-datatable-column>
 
   <ngx-datatable-column name="Редактировать" prop="id">

@@ -34,9 +34,15 @@ export class LeadsListComponent implements OnInit {
   }
 
   reload(): void {
+    this.loading = true;
     this.leadsService
       .getListData()
-      .subscribe(list => this.list = list);
+      .subscribe(list => {
+        this.list = list;
+        this.loading = false;
+      }, error => {
+        this.loading = false;
+      });
   }
 
   filterByName(item: GroupData): boolean {

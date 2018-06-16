@@ -141,4 +141,9 @@ export interface Lang {
 export interface Course {
   id: number;
   name: string;
+  lang_id: number;
+}
+
+export interface CourseData extends Course{
+  lang: Lang;
 }

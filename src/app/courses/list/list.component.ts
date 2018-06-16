@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Course } from '../../api';
+import { Course, CourseData } from '../../api';
+import { CoursesService } from '../courses.service';
+import { filterByString } from '../../shared/utils/filters-utils';
 
 @Component({
   selector: 'app-courses-list',
@@ -10,26 +12,51 @@ export class CoursesListComponent implements OnInit {
 
   loading = false;
 
-  mock: Course[] = [
-    {
-      id: 1,
-      name: 'Английский',
-    },
-    {
-      id: 2,
-      name: 'Французский',
-    }
-  ];
+  list: CourseData[] = [];
 
-  constructor() {
-  }
+  name: string;
 
-  get listFromFilter(): Course[] {
-    return this.mock;
+  lang: string;
+
+  constructor(private coursesService: CoursesService) {
   }
 
   ngOnInit() {
+    this.reload();
   }
 
-  onClick(event): void {}
+  get listFromFilter(): Course[] {
+    return this.list
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByLang.bind(this));
+  }
+
+  filterByName(item: CourseData): boolean {
+    if (!this.name) {
+      return true;
+    }
+    return filterByString(item.name, this.name);
+  }
+
+  filterByLang(item: CourseData): boolean {
+    if (!this.lang) {
+      return true;
+    }
+    return item.lang ? filterByString(item.lang.name, this.lang) : false;
+  }
+
+  reload(): void {
+    this.loading = true;
+    this.coursesService
+      .getListData()
+      .subscribe(list => {
+        this.list = list;
+        this.loading = false;
+      }, error => {
+        this.loading = false;
+      });
+  }
+
+  onClick(event): void {
+  }
 }

@@ -1,3 +1,10 @@
+<app-filters>
+  <app-input [(ngModel)]="name" class="item" placeholder="Название"></app-input>
+  <app-input [(ngModel)]="lang" class="item" placeholder="Язык"></app-input>
+
+  <app-button (click)="add()" class="item-right">Добавить</app-button>
+</app-filters>
+
 <ngx-datatable
         class="material"
         [rows]="listFromFilter"
@@ -13,6 +20,12 @@
 
   <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
 
-  <ngx-datatable-column name="Язык" prop="name"></ngx-datatable-column>
+  <ngx-datatable-column name="Язык" prop="lang">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value.name }}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Курс" prop="name"></ngx-datatable-column>
 
 </ngx-datatable>

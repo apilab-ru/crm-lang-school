@@ -49,6 +49,11 @@
         <i class="fa fa-pencil-square-o"></i> <span>Группы</span>
       </a>
     </li>
+    <li routerLink="/courses/" routerLinkActive="menu-open" >
+      <a href="/courses/" (click)="$event.preventDefault()">
+        <i class="fa fa-pencil-square-o"></i> <span>Курсы</span>
+      </a>
+    </li>
     <li routerLink="/teachers/" routerLinkActive="menu-open">
       <a href="/teachers/" (click)="$event.preventDefault()">
         <i class="fa fa-graduation-cap"></i> <span>Педагоги</span>
