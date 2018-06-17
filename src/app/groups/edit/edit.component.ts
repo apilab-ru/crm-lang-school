@@ -10,6 +10,7 @@ import { take, tap } from 'rxjs/internal/operators';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { LangsService } from '../../langs/langs.service';
 import { Observable } from 'rxjs/index';
+import { NoticeService } from '../../shared/notice.service';
 
 type EventSave = number | null;
 
@@ -43,6 +44,7 @@ export class GroupsEditComponent implements OnInit {
               private teachersService: TeachersService,
               private coursesService: CoursesService,
               private langsService: LangsService,
+              private noticeService: NoticeService,
               private groupService: GroupsService) {
     this.initForm();
   }
@@ -108,17 +110,23 @@ export class GroupsEditComponent implements OnInit {
       .subscribe(result => {
         this.close();
       }, error => {
-        alert('Ошибка ' + error.error.error);
+        this.noticeService.error(error);
       });
   }
 
   addOrSave(form: Group): Observable<BaseResponse> {
     if (this.group) {
       return this.groupService.update(form, this.group.id)
-        .pipe(tap(() => this.save.emit()));
+        .pipe(
+          tap(() => this.save.emit()),
+          tap(() => this.noticeService.complete('Группа сохранена'))
+        );
     } else {
       return this.groupService.add(form)
-        .pipe(tap(response => this.save.emit(response.id)));
+        .pipe(
+          tap(response => this.save.emit(response.id)),
+          tap(() => this.noticeService.complete('Группа добавлена'))
+        );
     }
   }
 

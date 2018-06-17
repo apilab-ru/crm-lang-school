@@ -107,7 +107,7 @@ export class StudentsEditComponent implements OnInit {
       .subscribe(result => {
         this.close();
       }, error => {
-        this.noticeService.error(null, 'Ошибка' + error);
+        this.noticeService.error(error);
       });
   }
 

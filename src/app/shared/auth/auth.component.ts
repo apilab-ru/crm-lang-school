@@ -2,6 +2,7 @@ import { Component, HostBinding, OnInit } from '@angular/core';
 import { UserService } from '../../core/user.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { User } from '../../api';
+import { NoticeService } from '../notice.service';
 
 @Component({
   selector: 'app-auth',
@@ -15,6 +16,7 @@ export class AuthComponent implements OnInit {
   user: User = null;
 
   constructor(private userService: UserService,
+              private noticeService: NoticeService,
               private fb: FormBuilder) {
     this.form = this.fb.group({
       login: ['admin@admin.ru', Validators.required],
@@ -37,13 +39,13 @@ export class AuthComponent implements OnInit {
 
   auth(): void {
     if (this.form.invalid) {
-      alert('Заполните обязательные поля!');
+      this.noticeService.error('Заполните обязательные поля!');
     }
     const form = this.form.getRawValue();
     this.userService.auth(form)
       .subscribe(complete => {
       }, response => {
-        alert(response.error.error);
+        this.noticeService.error(response);
       });
   }
 

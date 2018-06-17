@@ -15,14 +15,14 @@ export class NoticeService {
     });
   }
 
-  error(message?: string, code?): void {
+  error(message): void {
 
-    let text;
+    let text = message;
 
-    if (code) {
-      text = code.error.error;
-    } else {
+    if (typeof message === 'string') {
       text = message;
+    } else {
+      text = 'Ошибка' + message.error.error;
     }
 
     this.snackBar.open(text, null, {

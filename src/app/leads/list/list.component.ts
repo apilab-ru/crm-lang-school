@@ -3,6 +3,7 @@ import { GroupData, Lead, LeadData } from '../../api';
 import { LeadsService, LeadsStatuses } from '../leads.service';
 import { LeadsEditComponent } from '../edit/edit.component';
 import { filterByString, findById } from '../../shared/utils/filters-utils';
+import { NoticeService } from '../../shared/notice.service';
 
 @Component({
   selector: 'app-list',
@@ -21,7 +22,8 @@ export class LeadsListComponent implements OnInit {
 
   @ViewChild(LeadsEditComponent) leadsEdit: LeadsEditComponent;
 
-  constructor(private leadsService: LeadsService) {
+  constructor(private leadsService: LeadsService,
+              private noticeService: NoticeService) {
   }
 
   get listFromFilter(): Lead[] {
@@ -42,6 +44,7 @@ export class LeadsListComponent implements OnInit {
         this.loading = false;
       }, error => {
         this.loading = false;
+        this.noticeService.error(error);
       });
   }
 
@@ -72,11 +75,11 @@ export class LeadsListComponent implements OnInit {
       this.leadsService.delete(id)
         .subscribe(
           () => {
-            alert('Удалён');
+            this.noticeService.complete('Удалён');
             this.reload();
           },
           error => {
-            alert('Ошибка удаления');
+            this.noticeService.error('Ошибка удаления');
           }
         );
     }
