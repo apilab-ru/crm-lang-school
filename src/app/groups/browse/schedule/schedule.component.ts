@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
 import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
 import { Observable, Subject } from 'rxjs/index';
-import { addDays, addHours, endOfDay, endOfMonth, isSameDay, isSameMonth, startOfDay, subDays } from 'date-fns';
+
 import { CustomDateFormatter } from './date-formatter.provider';
 import { ScheduleEditLessonComponent } from './edit-lesson/edit-lesson.component';
 import { GroupData, Lesson, TimeDto } from '../../../api';
