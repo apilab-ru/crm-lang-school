@@ -22,7 +22,25 @@ export class NoticeService {
     if (typeof message === 'string') {
       text = message;
     } else {
-      text = 'Ошибка' + message.error.error;
+      if (message.error.error) {
+        text = 'Ошибка' + message.error.error;
+      } else {
+        switch (message.status) {
+          case 404:
+            text = 'Не найдено';
+            break;
+
+          case 401:
+          case 403:
+            text = 'Нет доступа';
+            break;
+
+          default:
+            text = 'Неизвестная ошибка';
+            console.error(message);
+            break;
+        }
+      }
     }
 
     this.snackBar.open(text, null, {

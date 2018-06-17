@@ -40,6 +40,11 @@ export class TimeEditComponent extends MatFieldBase {
     this.stateChanges.next();
   }
 
+  writeValue(value: TimeDto): void {
+    this.lastTime = null;
+    this.updateValue(value);
+  }
+
   updateValue(value: TimeDto): void {
     this.value = value;
     this.propagateChange(value);

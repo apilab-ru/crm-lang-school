@@ -58,6 +58,7 @@
   <mwl-calendar-month-view
     *ngSwitchCase="'month'"
     [viewDate]="viewDate"
+    [refresh]="refresh"
     [events]="events"
     [locale]="locale"
     [weekStartsOn]="weekStartsOn"
@@ -69,6 +70,7 @@
     *ngSwitchCase="'week'"
     [viewDate]="viewDate"
     [events]="events"
+    [refresh]="refresh"
     [locale]="locale"
     [weekStartsOn]="weekStartsOn"
     (eventClicked)="eventClicked($event)"
@@ -78,6 +80,7 @@
   <mwl-calendar-day-view
     *ngSwitchCase="'day'"
     [viewDate]="viewDate"
+    [refresh]="refresh"
     (eventClicked)="eventClicked($event)"
     [events]="events"
     [locale]="locale">
@@ -86,4 +89,6 @@
 
 <app-fa-button (click)="addLesson()" title="Добавить урок"></app-fa-button>
 
-<app-schedule-edit-lesson></app-schedule-edit-lesson>
+<app-schedule-edit-lesson (eventDelete)="onEventDelete($event)"
+                          (eventAdd)="onEventAdd($event)"
+                          (eventUpdate)="onEventUpdate($event)"></app-schedule-edit-lesson>

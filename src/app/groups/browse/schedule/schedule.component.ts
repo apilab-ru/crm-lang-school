@@ -1,19 +1,20 @@
-import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
-import {
-  CalendarDateFormatter,
-  CalendarEvent as CalendarEventBase,
-  CalendarEventAction,
-  DAYS_OF_WEEK
-} from 'angular-calendar';
-import { Subject } from 'rxjs/index';
+import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
+import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
+import { Observable, Subject } from 'rxjs/index';
 import { addDays, addHours, endOfDay, endOfMonth, isSameDay, isSameMonth, startOfDay, subDays } from 'date-fns';
 import { CustomDateFormatter } from './date-formatter.provider';
 import { ScheduleEditLessonComponent } from './edit-lesson/edit-lesson.component';
-import { DateDto, TimeDto } from '../../../api';
+import { GroupData, Lesson, TimeDto } from '../../../api';
 import { DateService } from '../../../core/date.service';
+import { GroupBrowseService } from '../group-browse.service';
+import { ManagedComponent } from '../../../shared/managed-component';
+import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
+import { SpinnerService } from '../../../core/spinner.service';
+import { GroupsService } from '../../groups.service';
+import { findById } from '../../../shared/utils/filters-utils';
 
 interface CalendarEvent extends CalendarEventBase {
-  schedule: ScheduleItem;
+  lesson: Lesson;
 }
 
 interface CalendarClick {
@@ -27,27 +28,11 @@ enum CalendarMode {
 }
 
 const colors: any = {
-  red: {
-    primary: '#ad2121',
-    secondary: '#FAE3E3'
-  },
   blue: {
     primary: '#1e90ff',
     secondary: '#D1E8FF'
-  },
-  yellow: {
-    primary: '#e3bc08',
-    secondary: '#FDF1BA'
   }
 };
-
-export interface ScheduleItem {
-  is_regular: boolean;
-  time_start: TimeDto;
-  time_end: TimeDto;
-  day_week?: number;
-  date?: DateDto;
-}
 
 @Component({
   selector: 'app-schedule',
@@ -61,87 +46,64 @@ export interface ScheduleItem {
     }
   ]
 })
-export class GroupScheduleComponent {
+export class GroupScheduleComponent extends ManagedComponent implements OnInit {
 
   view: CalendarMode = CalendarMode.week;
 
   viewDate: Date = new Date();
 
   events: CalendarEvent[] = [];
-  actions: CalendarEventAction[] = [
-    {
-      label: '<i class="fa fa-fw fa-pencil"></i>',
-      onClick: ({ event }: { event: CalendarEvent }): void => {
-        this.handleEvent('Edited', event);
-      }
-    },
-    {
-      label: '<i class="fa fa-fw fa-times"></i>',
-      onClick: ({ event }: { event: CalendarEvent }): void => {
-        this.events = this.events.filter(iEvent => iEvent !== event);
-        this.handleEvent('Deleted', event);
-      }
-    }
-  ];
-  schedules: ScheduleItem[] = [
-    {
-      day_week: 1,
-      is_regular: true,
-      time_start: {
-        hour: 8,
-        minute: 30
-      },
-      time_end: {
-        hour: 9,
-        minute: 0
-      }
-    },
-    {
-      day_week: 3,
-      is_regular: true,
-      time_start: {
-        hour: 10,
-        minute: 30
-      },
-      time_end: {
-        hour: 11,
-        minute: 0
-      }
-    },
-    {
-      day_week: 7,
-      is_regular: true,
-      time_start: {
-        hour: 8,
-        minute: 30
-      },
-      time_end: {
-        hour: 9,
-        minute: 0
-      }
-    }
-  ];
+
+  lessons: Lesson[] = [];
+
   refresh: Subject<any> = new Subject();
+
   locale = 'ru';
+
   weekStartsOn: number = DAYS_OF_WEEK.MONDAY;
+
   weekendDays: number[] = [DAYS_OF_WEEK.FRIDAY, DAYS_OF_WEEK.SATURDAY];
+
+  group: GroupData;
+
   @ViewChild(ScheduleEditLessonComponent) lessonEdit: ScheduleEditLessonComponent;
 
-  constructor(private dateService: DateService) {
-    this.gen();
+  constructor(private dateService: DateService,
+              private spinner: SpinnerService,
+              private groupService: GroupsService,
+              private groupBrowseService: GroupBrowseService) {
+    super();
+  }
+
+  ngOnInit(): void {
+    this.spinner.show();
+    this.groupBrowseService
+      .getGroup()
+      .pipe(
+        tap(group => this.group = group),
+        mergeMap(group => this.loadLessons(group.id)),
+        takeUntil(this.destroyed)
+      )
+      .subscribe(() => this.spinner.hide(), () => this.spinner.hide());
+  }
+
+  loadLessons(groupId: number): Observable<Lesson[]> {
+    return this.groupService
+      .getLessonsGroup(groupId)
+      .pipe(
+        tap(list => {
+          this.lessons = list;
+          this.gen();
+        })
+      );
   }
 
   addLesson(): void {
     this.lessonEdit.open();
   }
 
-  handleEvent(action: string, event: CalendarEvent): void {
-    /*this.modalData = { event, action };
-    this.modal.open(this.modalContent, { size: 'lg' });*/
-  }
-
-  onAddEvent(schedule: ScheduleItem): void {
-    this.schedules.push(schedule);
+  onAddEvent(lesson: Lesson): void {
+    this.lessons.push(lesson);
     this.gen();
   }
 
@@ -151,25 +113,25 @@ export class GroupScheduleComponent {
 
   gen(): void {
     this.events = [];
-    this.schedules.forEach(it => {
+    this.lessons.forEach(it => {
       this.events.push(... this.genEventsFromSchedule(it));
     });
     this.refresh.next();
   }
 
-  genEventsFromSchedule(schedule: ScheduleItem): CalendarEvent[] {
+  genEventsFromSchedule(lesson: Lesson): CalendarEvent[] {
 
     const list: CalendarEvent[] = [];
 
-    if (!schedule.is_regular) {
+    if (!lesson.is_regular) {
 
-      const dateDto = schedule.date;
+      const dateDto = lesson.date;
       list.push({
-        title: `${this.getStringTime(schedule.time_start)}-${this.getStringTime(schedule.time_end)}`,
-        color: colors.yellow,
-        start: this.dateService.getDateFromDto(dateDto, schedule.time_start),
-        end: this.dateService.getDateFromDto(dateDto, schedule.time_end),
-        schedule
+        title: `${this.getStringTime(lesson.time_start)}-${this.getStringTime(lesson.time_end)}`,
+        color: colors.blue,
+        start: this.dateService.getDateFromDto(dateDto, lesson.time_start),
+        end: this.dateService.getDateFromDto(dateDto, lesson.time_end),
+        lesson: lesson
       });
 
     } else {
@@ -180,14 +142,14 @@ export class GroupScheduleComponent {
 
         date.setDate(date.getDay() + week * 7);
 
-        const dateDto = this.dateService.getDtoFromWeek(schedule.day_week, date);
+        const dateDto = this.dateService.getDtoFromWeek(lesson.day_week, date);
 
         list.push({
-          title: `${this.getStringTime(schedule.time_start)}-${this.getStringTime(schedule.time_end)}`,
-          color: colors.yellow,
-          start: this.dateService.getDateFromDto(dateDto, schedule.time_start),
-          end: this.dateService.getDateFromDto(dateDto, schedule.time_end),
-          schedule
+          title: `${this.getStringTime(lesson.time_start)}-${this.getStringTime(lesson.time_end)}`,
+          color: colors.blue,
+          start: this.dateService.getDateFromDto(dateDto, lesson.time_start),
+          end: this.dateService.getDateFromDto(dateDto, lesson.time_end),
+          lesson: lesson
         });
 
       }
@@ -201,7 +163,40 @@ export class GroupScheduleComponent {
   }
 
   eventClicked(event: CalendarClick): void {
-    this.lessonEdit.open(event.event.schedule);
+    this.lessonEdit.open(event.event.lesson);
+  }
+
+  onEventDelete(id: number): void {
+    const index = this.lessons.findIndex(it => it.id === id);
+    this.lessons.splice(index, 1);
+    this.gen();
+  }
+
+  onEventUpdate(id: number): void {
+    this.loadLesson(id)
+      .subscribe(lesson => {
+        const index = this.lessons.findIndex(findById(id));
+        this.lessons[index] = lesson;
+        this.gen();
+      });
+  }
+
+  onEventAdd(id: number): void {
+    this.loadLesson(id)
+      .subscribe(lesson => {
+        this.lessons.push(lesson);
+        this.gen();
+      });
+  }
+
+  loadLesson(id: number): Observable<Lesson> {
+    this.spinner.show();
+    return this.groupService
+      .getLesson(id)
+      .pipe(tap(
+        () => this.spinner.hide(),
+        () => this.spinner.hide()
+      ));
   }
 
 }

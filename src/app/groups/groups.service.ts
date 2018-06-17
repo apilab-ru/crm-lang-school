@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
-import { forkJoin, Observable } from 'rxjs/index';
-import { BaseResponse, Group, GroupData, Student } from '../api';
-import { map } from 'rxjs/internal/operators';
+import { forkJoin, Observable, of } from 'rxjs/index';
+import { BaseResponse, Group, GroupData, Lesson } from '../api';
+import { delay, map } from 'rxjs/internal/operators';
 import { LevelsService } from '../core/services/levels.service';
 import { LangsService } from '../langs/langs.service';
 import { CoursesService } from '../courses/courses.service';
@@ -65,6 +65,32 @@ export class GroupsService {
     );
   }
 
+  loadGroup(id: number): Observable<Group> {
+    return this.http.get<Group>(`groups/${id}`);
+  }
+
+  loadGroupData(id: number): Observable<GroupData> {
+    return forkJoin(
+      this.loadGroup(id),
+      this.levelsService.getList(),
+      this.langsService.getList(),
+      this.coursesService.getFullList(),
+      this.teachersService.getFullList()
+    ).pipe(
+      map(data => {
+        const [group, levels, langs, courses, teachers] = data;
+        const groupData: GroupData = {
+          ...group,
+          level: levels ? levels.find(it => it.id === group.level_id) : null,
+          lang: langs ? langs.find(it => it.id === group.lang_id) : null,
+          course: courses ? courses.find(it => it.id === group.courses_id) : null,
+          teacher: teachers ? teachers.find(it => it.id === group.teacher_id) : null
+        };
+        return groupData;
+      })
+    );
+  }
+
   add(group: Group): Observable<BaseResponse> {
     return this.http.post<BaseResponse>('groups', group);
   }
@@ -78,5 +104,21 @@ export class GroupsService {
       .pipe(
         take(1)
       );
+  }
+
+  updateLesson(form: Lesson, lessonId: number): Observable<BaseResponse> {
+    return this.http.patch<BaseResponse>(`lessons/${lessonId}`, form);
+  }
+
+  addLesson(form: Lesson, groupId: number): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`lessons/group/${groupId}`, form);
+  }
+
+  getLesson(id: number): Observable<Lesson> {
+    return this.http.get<Lesson>(`lessons/${id}`);
+  }
+
+  getLessonsGroup(groupId: number): Observable<Lesson[]> {
+    return this.http.get<Lesson[]>(`lessons/group/${groupId}`);
   }
 }

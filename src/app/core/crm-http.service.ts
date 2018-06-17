@@ -1,6 +1,8 @@
 import { Inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs/index';
+import { tap } from 'rxjs/internal/operators';
+import { NoticeService } from '../shared/notice.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,14 +10,23 @@ import { Observable } from 'rxjs/index';
 export class CrmHttpService {
 
   constructor(private httpClient: HttpClient,
+              private notice: NoticeService,
+              @Inject('fullRest') private fullRest: string,
               @Inject('API') private api: string) {
   }
 
   delete<T>(url: string): Observable<T> {
     const refinedUrl = this.refineOpenUrl(url);
-    return this.wrapRequest(
-      this.httpClient.post<T>(refinedUrl + '/delete', null)
-    );
+
+    if (this.fullRest) {
+      return this.wrapRequest(
+        this.httpClient.delete<T>(refinedUrl)
+      );
+    } else {
+      return this.wrapRequest(
+        this.httpClient.post<T>(refinedUrl + '/delete', null)
+      );
+    }
   }
 
   get<T>(url: string,
@@ -32,9 +43,16 @@ export class CrmHttpService {
   patch<T>(url: string,
            body?: object): Observable<T> {
     const refinedUrl = this.refineOpenUrl(url);
-    return this.wrapRequest(
-      this.httpClient.post<T>(refinedUrl + '/update', JSON.stringify(body))
-    );
+
+    if (this.fullRest) {
+      return this.wrapRequest(
+        this.httpClient.patch<T>(refinedUrl, JSON.stringify(body))
+      );
+    } else {
+      return this.wrapRequest(
+        this.httpClient.post<T>(refinedUrl + '/update', JSON.stringify(body))
+      );
+    }
   }
 
   post<T>(url: string,
@@ -54,7 +72,11 @@ export class CrmHttpService {
   }
 
   private wrapRequest<T>(result: Observable<T>): Observable<T> {
-    return result;
+    return result.pipe(
+      tap(null, error => {
+        this.notice.error(error);
+      })
+    );
   }
 
   private refineOpenUrl(url: string): string {

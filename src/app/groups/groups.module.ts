@@ -12,6 +12,7 @@ import { GroupAttendanceComponent } from './browse/attendance/attendance.compone
 import { CalendarModule } from 'angular-calendar';
 import { ScheduleEditLessonComponent } from './browse/schedule/edit-lesson/edit-lesson.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { GroupBrowseService } from './browse/group-browse.service';
 
 @NgModule({
   imports: [

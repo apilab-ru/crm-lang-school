@@ -1,6 +1,8 @@
+import { Time } from '@angular/common';
+
 export interface BaseResponse {
   error?: string;
-  succes: boolean;
+  success?: boolean;
   id?: number;
 }
 
@@ -151,4 +153,14 @@ export interface Course {
 
 export interface CourseData extends Course{
   lang: Lang;
+}
+
+export interface Lesson {
+  id?: number;
+  group_id?: number;
+  is_regular: boolean;
+  day_week: number;
+  time_start: TimeDto;
+  time_end: TimeDto;
+  date?: DateDto;
 }
