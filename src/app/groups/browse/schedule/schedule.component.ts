@@ -66,6 +66,8 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
 
   group: GroupData;
 
+  activeDayIsOpen = false;
+
   @ViewChild(ScheduleEditLessonComponent) lessonEdit: ScheduleEditLessonComponent;
 
   constructor(private dateService: DateService,
@@ -197,6 +199,30 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
         () => this.spinner.hide(),
         () => this.spinner.hide()
       ));
+  }
+
+  get isModeMonth(): boolean {
+    return this.view === CalendarMode.month;
+  }
+
+  setModeMonth(): void {
+    this.view = CalendarMode.month;
+  }
+
+  get isModeWeek(): boolean {
+    return this.view === CalendarMode.week;
+  }
+
+  setModeWeek(): void {
+    this.view = CalendarMode.week;
+  }
+
+  get isModeDay(): boolean {
+    return this.view === CalendarMode.day;
+  }
+
+  setModeDay(): void {
+    this.view = CalendarMode.day;
   }
 
 }

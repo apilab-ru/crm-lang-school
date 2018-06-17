@@ -13,46 +13,45 @@ export interface MenuItem extends Route {
 }
 
 export const MENU_ITEMS: MenuItem[] = [
-
   {
     path: '',
     component: DashboardComponent,
     pathMatch: 'full',
-    data: new RouteData('Статистика', 'bar-chart', 'Графики статистики')
+    data: { 'name': 'Статистика', 'icon': 'bar-chart', 'description': 'Графики статистики' }
   },
   {
     path: 'users',
     loadChildren: './users/users.module#UsersModule',
-    data: new RouteData('Пользователи', 'user', 'Администраторы и менеджеры системы')
+    data: { 'name': 'Пользователи', 'icon': 'user', 'description': 'Администраторы и менеджеры системы' }
   },
   {
     path: 'students',
     loadChildren: './students/students.module#StudentsModule',
-    data: new RouteData('Ученики', 'group')
+    data: { 'name': 'Ученики', 'icon': 'group', 'description': null }
   },
   {
     path: 'leads',
     loadChildren: './leads/leads.module#LeadsModule',
-    data: new RouteData('Лиды', 'paper-plane', 'Возможные ученики')
+    data: { 'name': 'Лиды', 'icon': 'paper-plane', 'description': 'Возможные ученики' }
   },
   {
     path: 'groups',
     loadChildren: './groups/groups.module#GroupsModule',
-    data: new RouteData('Группы',  'university', 'Учебные группы')
+    data: { 'name': 'Группы', 'icon': 'university', 'description': 'Учебные группы' }
   },
   {
     path: 'courses',
     loadChildren: './courses/courses.module#CoursesModule',
-    data: new RouteData('Курсы',  'puzzle-piece', 'Доп.занятия для разных языков')
+    data: { 'name': 'Курсы', 'icon': 'puzzle-piece', 'description': 'Доп.занятия для разных языков' }
   },
   {
     path: 'teachers',
     loadChildren: './teachers/teachers.module#TeachersModule',
-    data: new RouteData('Педагоги',  'graduation-cap')
+    data: { 'name': 'Педагоги', 'icon': 'graduation-cap', 'description': null }
   },
   {
     path: 'langs',
     loadChildren: './langs/langs.module#LangsModule',
-    data: new RouteData('Языки',  'font')
+    data: { 'name': 'Языки', 'icon': 'font', 'description': null }
   }
 ];

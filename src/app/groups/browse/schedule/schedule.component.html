@@ -33,20 +33,20 @@
     <div class="btn-group">
       <div
         class="btn btn-primary"
-        (click)="view = 'month'"
-        [class.active]="view === 'month'">
+        (click)="setModeMonth()"
+        [class.active]="isModeMonth">
         Месяц
       </div>
       <div
         class="btn btn-primary"
-        (click)="view = 'week'"
-        [class.active]="view === 'week'">
+        (click)="setModeWeek()"
+        [class.active]="isModeWeek">
         Неделя
       </div>
       <div
         class="btn btn-primary"
-        (click)="view = 'day'"
-        [class.active]="view === 'day'">
+        (click)="setModeDay()"
+        [class.active]="isModeDay">
         День
       </div>
     </div>

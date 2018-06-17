@@ -1,7 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Lang } from '../../api';
+import { Lang, StudentData } from '../../api';
 import { LangsService } from '../langs.service';
 import { LangsEditComponent } from '../edit/edit.component';
+import { filterByString } from '../../shared/utils/filters-utils';
 
 interface TableEvent {
   row: Lang;
@@ -19,17 +20,27 @@ export class LangsListComponent implements OnInit {
 
   list: Lang[] = [];
 
+  name: string;
+
   @ViewChild(LangsEditComponent) langsEdit: LangsEditComponent;
 
   constructor(private langsService: LangsService) {
   }
 
   get listFromFilter(): Lang[] {
-    return this.list;
+    return this.list
+      .filter(this.filterByName.bind(this));
   }
 
   ngOnInit(): void {
     this.reload();
+  }
+
+  filterByName(item: StudentData): boolean {
+    if (!this.name) {
+      return true;
+    }
+    return filterByString(item.name, this.name);
   }
 
   reload(): void {

@@ -7,9 +7,22 @@ import { Component, OnInit } from '@angular/core';
 })
 export class StudentAttendanceComponent implements OnInit {
 
-  constructor() { }
+  name: string;
+
+  loading = false;
+
+  constructor() {
+  }
+
+  get listFromFilter() {
+    return [];
+  }
 
   ngOnInit() {
   }
+
+  onClick(event) {
+  }
+
 
 }
