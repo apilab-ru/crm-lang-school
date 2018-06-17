@@ -68,9 +68,13 @@ label {
   z-index: 1050;
 }
 
-.datatable-body {
-  cursor: pointer;
+.point {
+
+  .datatable-body {
+    cursor: pointer;
+  }
 }
+
 
 .modal-form {
   width: 500px;
