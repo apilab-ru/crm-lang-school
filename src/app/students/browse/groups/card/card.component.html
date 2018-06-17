@@ -1,0 +1,34 @@
+<form class="form" [formGroup]="form">
+  <div class="title" title="Группа" [routerLink]="['/groups', group.id]">{{ group.name }}</div>
+
+  <div class="teacher" title="Педагог">
+    <app-user-photo [user]="group.teacher" size="md"></app-user-photo>
+    <div class="flex-row">
+      <div class="name text">{{ group.teacher.name }}</div>
+      <div class="phone text">{{ group.teacher.email }}</div>
+      <div class="email text">{{ group.teacher.phone }}</div>
+    </div>
+  </div>
+
+  <div class="text-title">
+    Оценка педагогу {{ form.value.rate }}
+  </div>
+  <mat-slider
+    formControlName="rate"
+    class="side-score"
+    [max]="10"
+    [min]="0"
+    [thumbLabel]="true"
+    [tickInterval]="true"
+    [step]="1">
+  </mat-slider>
+
+  <div class="submit">
+    <app-button subtype="danger"
+                (click)="$event.stopPropagation(); deleteGroup(group.id)">
+      Покинуть группу
+    </app-button>
+  </div>
+</form>
+
+

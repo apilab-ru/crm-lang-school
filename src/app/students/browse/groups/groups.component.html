@@ -1,3 +1,6 @@
-<p>
-  groups works!
-</p>
+<div class="list">
+  <app-student-group-card
+    *ngFor="let group of groups"
+    (eventDeleteGroup)="onEventDeleteGroup($event)"
+    [group]="group"></app-student-group-card>
+</div>

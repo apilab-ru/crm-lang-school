@@ -1,8 +1,5 @@
 <app-filters>
-  <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
-  <app-input [(ngModel)]="phone" class="item" placeholder="Телефон"></app-input>
-
-  <app-button (click)="addStudent()" class="item-right">Добавить</app-button>
+  <app-input [(ngModel)]="name" class="item" placeholder="Название группы"></app-input>
 </app-filters>
 
 <ngx-datatable
@@ -20,63 +17,17 @@
 
   <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
 
-  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
+  <ngx-datatable-column name="Группа" prop="name"></ngx-datatable-column>
 
-  <ngx-datatable-column name="Пол" prop="sex">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value === 'male' ? 'Мужской' : 'Женский' }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Адрес" prop="address"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Телефон" prop="phone"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Лояльность" prop="loyalty">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Источник" prop="source">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value?.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Язык" prop="lang">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value?.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Уровень" prop="level">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value?.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Категория" prop="category">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value?.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Дата рождения" prop="birthday">
+  <ngx-datatable-column name="Дата" prop="date">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value | appDate}}
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Редактировать" prop="id">
+  <ngx-datatable-column name="Время" prop="time">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="pencil" (click)="$event.stopPropagation(); editStudent(value)" subtype="warning"></app-button>
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="" prop="id">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="trash" (click)="$event.stopPropagation(); deleteStudent(value)" subtype="danger"></app-button>
+      {{ value | json }}
     </ng-template>
   </ngx-datatable-column>
 </ngx-datatable>

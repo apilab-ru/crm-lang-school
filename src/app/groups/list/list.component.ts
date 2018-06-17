@@ -4,6 +4,7 @@ import { GroupsService, GroupStatuses } from '../groups.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
 import { Router } from '@angular/router';
+import { mergeMap } from 'rxjs/internal/operators';
 
 interface TableEvent {
   row: GroupData;
@@ -60,7 +61,10 @@ export class GroupsListComponent implements OnInit {
   reload(): void {
     this.loading = true;
     this.groupsService
-      .getListData()
+      .getList()
+      .pipe(
+        mergeMap(list => this.groupsService.getListData(list))
+      )
       .subscribe(list => {
         this.groups = list;
         this.loading = false;

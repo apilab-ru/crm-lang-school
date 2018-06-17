@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, Student, StudentData } from '../api';
+import { BaseResponse, Group, GroupData, Student, StudentData } from '../api';
 import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, take } from 'rxjs/operators';
@@ -79,5 +79,35 @@ export class StudentService {
       .pipe(
         take(1)
       );
+  }
+
+  loadStudent(id: number): Observable<Student> {
+    return this.http.get<Student>(`students/${id}`);
+  }
+
+  loadStudentData(id: number): Observable<StudentData> {
+    return forkJoin(
+      this.loadStudent(id),
+      this.sourceService.getList(),
+      this.langService.getList(),
+      this.levelsService.getList(),
+      this.categoriesService.getList()
+    ).pipe(
+      map(data => {
+          const [student, sources, langs, levels, categories] = data;
+          return {
+            ...student,
+            source: sources.find(it => it.id === student.source_id),
+            lang: langs.find(it => it.id === student.lang_id),
+            level: levels.find(it => it.id === student.level_id),
+            category: categories.find(it => it.id === student.category_id)
+          };
+        }
+      )
+    );
+  }
+
+  loadGroups(id: number): Observable<Group[]> {
+    return this.http.get<Group[]>(`students/${id}/groups`);
   }
 }

@@ -1,9 +1,11 @@
 <div class="list">
   <div class="card" *ngFor="let student of students">
-    <app-user-photo [user]="student" size="xl"></app-user-photo>
-    <div class="name text">{{ student.name }}</div>
-    <div class="phone text">{{ student.email }}</div>
-    <div class="email text">{{ student.phone }}</div>
+    <div class="student" [routerLink]="['/students', student.id]">
+      <app-user-photo [user]="student" size="xl"></app-user-photo>
+      <div class="name text">{{ student.name }}</div>
+      <div class="phone text">{{ student.email }}</div>
+      <div class="email text">{{ student.phone }}</div>
+    </div>
     <div class="submit">
       <app-button subtype="danger"
                   (click)="$event.stopPropagation(); deleteStudent(student.id)">

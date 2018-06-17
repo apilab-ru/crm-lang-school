@@ -9,13 +9,16 @@ import { StudentsEditComponent } from './edit/edit.component';
 import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
 import { StudentBalanceComponent } from './browse/balance/balance.component';
 import { StudentGroupsComponent } from './browse/groups/groups.component';
+import { MatSliderModule } from '@angular/material';
+import { StudentGroupCardComponent } from './browse/groups/card/card.component';
 
 @NgModule({
   imports: [
     CommonModule,
     StudentsRoutingModule,
     NgxDatatableModule,
-    SharedModule
+    SharedModule,
+    MatSliderModule
   ],
   declarations: [
     StudentsListComponent,
@@ -23,7 +26,8 @@ import { StudentGroupsComponent } from './browse/groups/groups.component';
     StudentsEditComponent,
     StudentAttendanceComponent,
     StudentBalanceComponent,
-    StudentGroupsComponent
+    StudentGroupsComponent,
+    StudentGroupCardComponent
   ]
 })
 export class StudentsModule {

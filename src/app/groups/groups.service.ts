@@ -40,16 +40,15 @@ export class GroupsService {
     return this.http.get<Group[]>('groups');
   }
 
-  getListData(): Observable<GroupData[]> {
+  getListData(groups: Group[]): Observable<GroupData[]> {
     return forkJoin(
-      this.getList(),
       this.levelsService.getList(),
       this.langsService.getList(),
       this.coursesService.getFullList(),
       this.teachersService.getFullList()
     ).pipe(
       map(data => {
-        const [groups, levels, langs, courses, teachers] = data;
+        const [levels, langs, courses, teachers] = data;
         const list: GroupData[] = [];
         groups.forEach(group => {
           list.push({

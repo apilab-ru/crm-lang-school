@@ -21,6 +21,12 @@
     flex-direction: column;
     min-height: 250px;
 
+    .student {
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+    }
+
     &.add-box {
       justify-content: center;
     }
