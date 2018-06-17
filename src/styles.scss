@@ -17,6 +17,16 @@
 
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
 
+@import "./styles/variables";
+
+.cal-event-title {
+  width: 100%;
+  display: block;
+  text-align: center;
+  color: $primary !important;
+  font-size: 15px;
+}
+
 @import '~@swimlane/ngx-datatable/release/index.css';
 @import '~@swimlane/ngx-datatable/release/themes/material.css';
 @import '~@swimlane/ngx-datatable/release/assets/icons.css';
@@ -30,8 +40,15 @@ datatable-header-cell:first-child {
 
 @import "~@angular/cdk/a11y-prebuilt.css";
 @import "~@angular/cdk/overlay-prebuilt.css";
-
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+[hidden], template {
+  display: none !important;
+}
+
+.mat-progress-spinner circle, .mat-spinner circle {
+  stroke: $primary;
+}
 
 label {
   font-weight: normal;

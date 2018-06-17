@@ -2,6 +2,7 @@ import { Component, HostBinding, OnInit } from '@angular/core';
 import { UserService } from './core/user.service';
 import { User } from './api';
 import { SidebarService } from './shared/sidebar/sidebar.service';
+import { SpinnerService } from './core/spinner.service';
 
 @Component({
   selector: 'app-root',
@@ -17,8 +18,14 @@ export class AppComponent implements OnInit {
 
   @HostBinding('class.sidebar-collapse') isCollapseSidebar = false;
 
+  isShowSpinner: boolean = false;
+
   constructor(private userService: UserService,
-              private sidebarService: SidebarService) {
+              private sidebarService: SidebarService,
+              private spinnerService: SpinnerService) {
+    this.spinnerService
+      .changes
+      .subscribe(show => this.isShowSpinner = show);
   }
 
   ngOnInit(): void {
