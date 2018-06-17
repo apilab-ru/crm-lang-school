@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DateDto } from '../api';
+import { DateDto, TimeDto } from '../api';
 
 @Injectable({
   providedIn: 'root'
@@ -46,13 +46,20 @@ export class DateService {
     return d1.year === d2.year && d1.month === d2.month && d1.day === d2.day;
   }
 
-  getDateFromDto(dateDto: DateDto): Date {
+  getDateFromDto(dateDto: DateDto, time?: TimeDto): Date {
     if (!dateDto) {
       return null;
     }
+
+    const hour = time ? time.hour : 0;
+
+    const minute = time ? time.minute : 0;
+
     return new Date(dateDto.year,
       dateDto.month - 1,
-      dateDto.day);
+      dateDto.day,
+      hour,
+      minute);
   }
 
   dateDtoEq(dateOne: DateDto, dateTwo: DateDto): boolean {
@@ -88,6 +95,54 @@ export class DateService {
 
   getDtoNow(): DateDto {
     return this.getDtoFromDate(new Date());
+  }
+
+  timeToString(time: TimeDto): string {
+    if (!time) {
+      return '';
+    }
+    const minuteStrRequiredLength = 2;
+    const hour = time.hour.toString().padStart(minuteStrRequiredLength, '0');
+    const minute = time.minute.toString().padStart(minuteStrRequiredLength, '0');
+    return `${hour}:${minute}`;
+  }
+
+  stringToTime(time: string): TimeDto {
+    if (!time) {
+      return null;
+    }
+    const [hour, minute] = time.split(':');
+
+    if (!hour || !minute) {
+      return null;
+    }
+
+    return {
+      hour: +hour,
+      minute: +minute,
+    };
+  }
+
+  getDayWeek(date: Date): number {
+    let week = date.getDay();
+    if (week === 0) {
+      week = 7;
+    }
+    return week;
+  }
+
+  getDtoFromWeek(week: number, date?: Date): DateDto {
+    if (!date) {
+      date = new Date();
+    }
+
+    const day = this.getDayWeek(date);
+
+    const diff = week - day;
+
+    date.setDate(date.getDate() + diff);
+
+    return this.getDtoFromDate(date);
   }
 
 }

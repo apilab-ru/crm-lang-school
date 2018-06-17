@@ -6,12 +6,13 @@
         mwlCalendarPreviousView
         [view]="view"
         [(viewDate)]="viewDate"
-        (viewDateChange)="activeDayIsOpen = false">
+        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()">
         Предидущий
       </div>
       <div
         class="btn btn-outline-secondary"
         mwlCalendarToday
+        (viewDateChange)="activeDayIsOpen = true; onViewDateChange()"
         [(viewDate)]="viewDate">
         Сегодня
       </div>
@@ -20,7 +21,7 @@
         mwlCalendarNextView
         [view]="view"
         [(viewDate)]="viewDate"
-        (viewDateChange)="activeDayIsOpen = false">
+        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()">
         Следующий
       </div>
     </div>
@@ -60,6 +61,7 @@
     [events]="events"
     [locale]="locale"
     [weekStartsOn]="weekStartsOn"
+    (eventClicked)="eventClicked($event)"
     (dayClicked)="viewDate = $event.day.date; view = 'day'"
     [weekendDays]="weekendDays">
   </mwl-calendar-month-view>
@@ -69,12 +71,14 @@
     [events]="events"
     [locale]="locale"
     [weekStartsOn]="weekStartsOn"
+    (eventClicked)="eventClicked($event)"
     (dayHeaderClicked)="viewDate = $event.day.date; view = 'day'"
     [weekendDays]="weekendDays">
   </mwl-calendar-week-view>
   <mwl-calendar-day-view
     *ngSwitchCase="'day'"
     [viewDate]="viewDate"
+    (eventClicked)="eventClicked($event)"
     [events]="events"
     [locale]="locale">
   </mwl-calendar-day-view>

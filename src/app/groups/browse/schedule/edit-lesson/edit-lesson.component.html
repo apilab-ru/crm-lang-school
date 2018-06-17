@@ -3,26 +3,39 @@
         [formGroup]="form"
         (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
-      <h3 class="box-title">{{ !student ? 'Добавление' : 'Редактирование' }} занятия</h3>
+      <h3 class="box-title">{{ !schedule ? 'Добавление' : 'Редактирование' }} занятия</h3>
     </div>
     <div class="box-body">
 
-      <mat-form-field class="line">
-        <mat-select placeholder="День недели" formControlName="source_id">
+      <div class="form-group">
+        <mat-slide-toggle formControlName="is_regular">
+          Регулярное
+        </mat-slide-toggle>
+      </div>
+
+      <mat-form-field class="week" [hidden]="!isRegular">
+        <mat-select  placeholder="День недели" formControlName="day_week">
           <mat-option *ngFor="let week of weekDays; let i = index" [value]="i + 1">
             {{ week }}
           </mat-option>
         </mat-select>
       </mat-form-field>
 
-      <div class="form-group">
+      <div class="form-group" [hidden]="isRegular">
         <label class="field-name">Дата</label>
-        <app-datepicker formControlName="birthday"></app-datepicker>
+        <app-datepicker formControlName="date"></app-datepicker>
       </div>
 
-      <div class="form-group">
-        <label>Время</label>
-        <app-input formControlName="address"></app-input>
+      <div class="interval">
+        <mat-form-field class="it">
+          <app-time-edit placeholder="Время начала" formControlName="time_start"></app-time-edit>
+        </mat-form-field>
+
+        <span class="separator">-</span>
+
+        <mat-form-field class="it">
+          <app-time-edit placeholder="Время окончания" formControlName="time_end"></app-time-edit>
+        </mat-form-field>
       </div>
 
     </div>

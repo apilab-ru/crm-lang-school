@@ -1,0 +1,18 @@
+.week {
+  width: 200px;
+  display: block;
+}
+
+.interval {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+
+  .separator {
+    padding: 0 20px;
+  }
+
+  .it {
+    width: 120px;
+  }
+}

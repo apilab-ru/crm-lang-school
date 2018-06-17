@@ -14,7 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { TabComponent } from './tabs/tab/tab.component';
-import { MatSnackBarModule } from '@angular/material';
+import { MatProgressSpinnerModule, MatSnackBarModule } from '@angular/material';
 
 @NgModule({
   imports: [
@@ -25,7 +25,8 @@ import { MatSnackBarModule } from '@angular/material';
     ModalModule,
     MatRadioModule,
     MatSelectModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatProgressSpinnerModule
   ],
   declarations: [
     SideBarComponent,
@@ -50,7 +51,8 @@ import { MatSnackBarModule } from '@angular/material';
     BreadcrumbsComponent,
     TabsComponent,
     TabComponent,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatProgressSpinnerModule
   ]
 })
 export class SharedModule {

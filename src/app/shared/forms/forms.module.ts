@@ -5,10 +5,12 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppInputComponent } from './input/input.component';
 import { ButtonComponent } from './button/button.component';
 import { DatepickerComponent } from './datepicker/datepicker.component';
-import { MatInputModule } from '@angular/material';
+import { MatInputModule, MatSlideToggleModule } from '@angular/material';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TextareaComponent } from './textarea/textarea.component';
 import { FaButtonComponent } from './fa-button/fa-button.component';
+import { TimeEditComponent } from './time-edit/time-edit.component';
+import { TextMaskModule } from 'angular2-text-mask';
 
 @NgModule({
   imports: [
@@ -16,7 +18,9 @@ import { FaButtonComponent } from './fa-button/fa-button.component';
     FormsModule,
     ReactiveFormsModule,
     MatInputModule,
-    MatFormFieldModule
+    MatFormFieldModule,
+    TextMaskModule,
+    MatSlideToggleModule
   ],
   declarations: [
     AppCheckboxComponent,
@@ -24,7 +28,8 @@ import { FaButtonComponent } from './fa-button/fa-button.component';
     ButtonComponent,
     DatepickerComponent,
     TextareaComponent,
-    FaButtonComponent
+    FaButtonComponent,
+    TimeEditComponent
   ],
   exports: [
     AppCheckboxComponent,
@@ -35,7 +40,9 @@ import { FaButtonComponent } from './fa-button/fa-button.component';
     DatepickerComponent,
     MatFormFieldModule,
     TextareaComponent,
-    FaButtonComponent
+    FaButtonComponent,
+    TimeEditComponent,
+    MatSlideToggleModule
   ]
 })
 export class AppFormsModule { }

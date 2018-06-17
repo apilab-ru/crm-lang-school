@@ -112,10 +112,10 @@ export class ModalComponent extends ManagedComponent implements OnInit {
 
   close(): void {
     this.isOpen = false;
-
-    setTimeout(() => {
+    this.dispose();
+    /*setTimeout(() => {
       this.dispose();
-    }, TIME_MODAL_TOGGLE);
+    }, TIME_MODAL_TOGGLE);*/
   }
 
   dispose(): void {

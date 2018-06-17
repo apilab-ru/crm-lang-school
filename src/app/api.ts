@@ -44,6 +44,11 @@ export interface DateDto {
   day: number;
 }
 
+export interface TimeDto {
+  hour: number;
+  minute: number;
+}
+
 export enum Sex {
   male = 'male',
   female = 'female'
