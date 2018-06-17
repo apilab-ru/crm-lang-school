@@ -7,6 +7,7 @@ import { assignDataToForm } from '../../shared/forms/form-utils';
 import { take, tap } from 'rxjs/internal/operators';
 import { Observable } from 'rxjs/index';
 import { LangsService } from '../langs.service';
+import {NoticeService} from '../../shared/notice.service';
 
 @Component({
   selector: 'app-langs-edit',
@@ -24,7 +25,8 @@ export class LangsEditComponent implements OnInit {
   @Output() save = new EventEmitter<EventSave>();
 
   constructor(private fb: FormBuilder,
-              private langsService: LangsService) {
+              private langsService: LangsService,
+              private noticeService: NoticeService) {
     this.initForm();
   }
 
@@ -62,7 +64,7 @@ export class LangsEditComponent implements OnInit {
       .subscribe(result => {
         this.close();
       }, error => {
-        alert('Ошибка' + error.error);
+        this.noticeService.error('Ошибка');
       });
   }
 

@@ -6,6 +6,7 @@ import { ModalComponent } from '../../shared/modal/modal.component';
 import { Observable } from 'rxjs/index';
 import { UsersService } from '../users.service';
 import { take, tap } from 'rxjs/internal/operators';
+import {NoticeService} from '../../shared/notice.service';
 
 export type EventSave = number | null;
 
@@ -25,7 +26,8 @@ export class UsersEditComponent {
   @ViewChild(ModalComponent) modal: ModalComponent;
 
   constructor(private fb: FormBuilder,
-              private usersService: UsersService) {
+              private usersService: UsersService,
+              private noticeService: NoticeService) {
     this.initForm();
   }
 
@@ -66,7 +68,7 @@ export class UsersEditComponent {
       .subscribe(result => {
         this.close();
       }, response => {
-        alert('Ошибка' + response.error.error);
+        this.noticeService.error('Ошибка');
       });
   }
 
