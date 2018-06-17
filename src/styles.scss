@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+@import "./styles/variables";
 // Bootstrap 3.3.7
 @import './bower_components/bootstrap/dist/css/bootstrap.css';
 //  Font Awesome -->
@@ -17,14 +17,16 @@
 
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
 
-@import "./styles/variables";
-
 .cal-event-title {
   width: 100%;
   display: block;
   text-align: center;
   color: $primary !important;
   font-size: 15px;
+}
+
+.cal-header {
+  cursor: pointer;
 }
 
 @import '~@swimlane/ngx-datatable/release/index.css';
