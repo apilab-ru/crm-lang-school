@@ -4,7 +4,7 @@ import {CoursesListComponent} from './list/list.component';
 import {CoursesRoutingModule} from './courses-routing.module';
 import {SharedModule} from '../shared/shared.module';
 import {NgxDatatableModule} from '@swimlane/ngx-datatable';
-import { EditComponent } from './edit/edit.component';
+import {CoursesEditComponent} from './edit/edit.component';
 
 @NgModule({
     imports: [
@@ -13,7 +13,7 @@ import { EditComponent } from './edit/edit.component';
         NgxDatatableModule,
         SharedModule
     ],
-    declarations: [CoursesListComponent, EditComponent]
+    declarations: [CoursesListComponent, CoursesEditComponent]
 })
 export class CoursesModule {
 }

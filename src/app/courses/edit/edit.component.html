@@ -1,0 +1,22 @@
+<app-modal>
+  <form class="modal-form box box-primary"
+        [formGroup]="form"
+        (submit)="send(); $event.preventDefault()">
+    <div class="box-header with-border">
+      <h3 class="box-title">{{ !course ? 'Добавление' : 'Редактирование' }} курса</h3>
+    </div>
+
+    <div class="box-body">
+
+      <div class="form-group">
+        <label>Название</label>
+        <app-input formControlName="name" placeholder="Имя"></app-input>
+      </div>
+    </div>
+
+    <div class="submit-line">
+      <app-button class="submit"> Сохранить </app-button>
+    </div>
+
+  </form>
+</app-modal>
