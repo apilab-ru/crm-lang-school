@@ -10,6 +10,7 @@ import { DateService } from '../../core/date.service';
 import { SourcesService } from '../../core/services/sources.service';
 import { Observable } from 'rxjs/index';
 import { tap } from 'rxjs/internal/operators';
+import {NoticeService} from '../../shared/notice.service';
 
 @Component({
   selector: 'app-leads-edit',
@@ -36,7 +37,8 @@ export class LeadsEditComponent {
               private studentService: StudentService,
               private dateService: DateService,
               private sourcesServices: SourcesService,
-              private leadsService: LeadsService) {
+              private leadsService: LeadsService,
+              private noticeService: NoticeService) {
     this.initForm();
   }
 
@@ -89,7 +91,7 @@ export class LeadsEditComponent {
           this.close();
         },
         error => {
-          alert('Ошибка сохранения' + error.error.error);
+          this.noticeService.error('Ошибка сохранения');
         }
       );
   }
