@@ -1,3 +1,10 @@
+<app-filters>
+  <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
+  <app-input [(ngModel)]="phone" class="item" placeholder="Телефон"></app-input>
+
+  <app-button (click)="add()" class="item-right">Добавить</app-button>
+</app-filters>
+
 <ngx-datatable
         class="material"
         [rows]="listFromFilter"
@@ -30,3 +37,5 @@
   </ngx-datatable-column>
 
 </ngx-datatable>
+
+<app-teachers-edit></app-teachers-edit>
