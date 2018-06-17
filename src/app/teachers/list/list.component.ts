@@ -1,43 +1,63 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Teacher, UserRole } from '../../api';
-import { TeachersService } from '../teachers.service';
-import { wrapListenerWithDirtyLogic } from '@angular/core/src/render3/instructions';
-import { TeachersEditComponent } from '../edit/edit.component';
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {Teacher, UserRole} from '../../api';
+import {TeachersService} from '../teachers.service';
+import {wrapListenerWithDirtyLogic} from '@angular/core/src/render3/instructions';
+import {TeachersEditComponent} from '../edit/edit.component';
+import {config} from 'rxjs';
+
+interface TableEvent {
+    row: Teacher;
+    type: string;
+}
 
 @Component({
-  selector: 'app-list',
-  templateUrl: './list.component.html',
-  styleUrls: ['./list.component.scss']
+    selector: 'app-list',
+    templateUrl: './list.component.html',
+    styleUrls: ['./list.component.scss']
 })
 export class TeachersListComponent implements OnInit {
 
-  loading = false;
+    loading = false;
 
-  list: Teacher[] = [];
+    list: Teacher[] = [];
 
-  @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
+    @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
 
-  constructor(private teachersService: TeachersService) {
-  }
+    constructor(private teachersService: TeachersService) {
+    }
 
-  ngOnInit(): void {
-    this.teachersService
-      .getList()
-      .subscribe(list => this.list = list);
-  }
+    ngOnInit(): void {
+        this.reload();
+    }
 
-  get listFromFilter(): Teacher[] {
-    return this.list;
-  }
+    reload(): void {
+        this.teachersService
+            .getList()
+            .subscribe(list => this.list = list);
+    }
 
-  onClick(event): void {
-  }
+    get listFromFilter(): Teacher[] {
+        return this.list;
+    }
 
-  add(): void {
-    this.teachersEdit.open();
-  }
+    onClick(event: TableEvent): void {
+    }
 
-  edit(): void {
+    add(): void {
+        this.teachersEdit.open();
+    }
 
-  }
+    edit(id: number): void {
+        this.teachersEdit.open(this.list.find(it => it.id === id));
+    }
+
+    onSave(): void {
+        this.reload();
+    }
+
+    delete(id: number): void {
+        if (confirm('Удалить данные педагога?')) {
+            this.teachersService.delete(id).subscribe(() => this.reload());
+        }
+    }
 }

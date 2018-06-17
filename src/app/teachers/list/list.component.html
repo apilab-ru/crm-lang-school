@@ -36,6 +36,18 @@
     </ng-template>
   </ngx-datatable-column>
 
+  <ngx-datatable-column name="Редактировать" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+
 </ngx-datatable>
 
-<app-teachers-edit></app-teachers-edit>
+<app-teachers-edit (save)="onSave()"></app-teachers-edit>
