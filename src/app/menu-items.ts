@@ -38,12 +38,12 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     path: 'groups',
     loadChildren: './groups/groups.module#GroupsModule',
-    data: new RouteData('Группы',  'pencil-square-o', 'Учебные группы')
+    data: new RouteData('Группы',  'university', 'Учебные группы')
   },
   {
     path: 'courses',
     loadChildren: './courses/courses.module#CoursesModule',
-    data: new RouteData('Курсы',  'pencil-square-o', 'Доп.занятия для разных языков')
+    data: new RouteData('Курсы',  'puzzle-piece', 'Доп.занятия для разных языков')
   },
   {
     path: 'teachers',

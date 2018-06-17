@@ -22,15 +22,17 @@
 
   <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
 
-  <ngx-datatable-column name="Роль" prop="role">
+  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Телефон" prop="phone"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата рождения" prop="birthday">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value === 'teacher' ? 'Педагог' : 'Ученик'}}
+      {{ value | appDate}}
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Дата рождения" prop="birthday">
+  <ngx-datatable-column name="Дата трудоустройства" prop="birthday">
     <ng-template let-value="value" ngx-datatable-cell-template>
       {{ value | appDate}}
     </ng-template>

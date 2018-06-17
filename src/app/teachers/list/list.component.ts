@@ -1,63 +1,82 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
-import {Teacher, UserRole} from '../../api';
-import {TeachersService} from '../teachers.service';
-import {wrapListenerWithDirtyLogic} from '@angular/core/src/render3/instructions';
-import {TeachersEditComponent} from '../edit/edit.component';
-import {config} from 'rxjs';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { StudentData, Teacher } from '../../api';
+import { TeachersService } from '../teachers.service';
+import { TeachersEditComponent } from '../edit/edit.component';
+import { filterByString } from '../../shared/utils/filters-utils';
 
 interface TableEvent {
-    row: Teacher;
-    type: string;
+  row: Teacher;
+  type: string;
 }
 
 @Component({
-    selector: 'app-list',
-    templateUrl: './list.component.html',
-    styleUrls: ['./list.component.scss']
+  selector: 'app-list',
+  templateUrl: './list.component.html',
+  styleUrls: ['./list.component.scss']
 })
 export class TeachersListComponent implements OnInit {
 
-    loading = false;
+  loading = false;
 
-    list: Teacher[] = [];
+  name: string;
 
-    @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
+  phone: string;
 
-    constructor(private teachersService: TeachersService) {
+  list: Teacher[] = [];
+
+  @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
+
+  constructor(private teachersService: TeachersService) {
+  }
+
+  get listFromFilter(): Teacher[] {
+    return this.list
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByPhone.bind(this));
+  }
+
+  ngOnInit(): void {
+    this.reload();
+  }
+
+  reload(): void {
+    this.teachersService
+      .getList()
+      .subscribe(list => this.list = list);
+  }
+
+  onClick(event: TableEvent): void {
+  }
+
+  filterByName(item: StudentData): boolean {
+    if (!this.name) {
+      return true;
     }
+    return filterByString(item.name, this.name);
+  }
 
-    ngOnInit(): void {
-        this.reload();
+  filterByPhone(item: StudentData): boolean {
+    if (!this.phone) {
+      return true;
     }
+    return filterByString(item.phone, this.phone);
+  }
 
-    reload(): void {
-        this.teachersService
-            .getList()
-            .subscribe(list => this.list = list);
-    }
+  add(): void {
+    this.teachersEdit.open();
+  }
 
-    get listFromFilter(): Teacher[] {
-        return this.list;
-    }
+  edit(id: number): void {
+    this.teachersEdit.open(this.list.find(it => it.id === id));
+  }
 
-    onClick(event: TableEvent): void {
-    }
+  onSave(): void {
+    this.reload();
+  }
 
-    add(): void {
-        this.teachersEdit.open();
+  delete(id: number): void {
+    if (confirm('Удалить педагога?')) {
+      this.teachersService.delete(id).subscribe(() => this.reload());
     }
-
-    edit(id: number): void {
-        this.teachersEdit.open(this.list.find(it => it.id === id));
-    }
-
-    onSave(): void {
-        this.reload();
-    }
-
-    delete(id: number): void {
-        if (confirm('Удалить данные педагога?')) {
-            this.teachersService.delete(id).subscribe(() => this.reload());
-        }
-    }
+  }
 }

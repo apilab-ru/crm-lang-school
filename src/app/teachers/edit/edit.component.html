@@ -12,10 +12,53 @@
         <label>Имя</label>
         <app-input formControlName="name" placeholder="Имя"></app-input>
       </div>
+
+      <div class="form-group">
+        <label>Телефон</label>
+        <app-input formControlName="phone"></app-input>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <app-input formControlName="email"></app-input>
+      </div>
+
+      <div class="form-group">
+        <label>Пароль</label>
+        <app-input formControlName="password"></app-input>
+      </div>
+
+      <div class="form-group">
+        <label class="field-name">Пол</label>
+        <mat-radio-group formControlName="sex">
+          <mat-radio-button value="male">
+            Мужской
+          </mat-radio-button>
+          <mat-radio-button value="female">
+            Женский
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="form-group">
+        <label class="field-name">День рождения</label>
+        <app-datepicker formControlName="birthday"></app-datepicker>
+      </div>
+
+      <div class="form-group">
+        <label class="field-name">Дата трудоустройства</label>
+        <app-datepicker formControlName="employment_date"></app-datepicker>
+      </div>
+
+      <mat-form-field class="line">
+        <app-textarea formControlName="description" placeholder="Описание"></app-textarea>
+      </mat-form-field>
+
+
     </div>
 
     <div class="submit-line">
-      <app-button class="submit"> Сохранить </app-button>
+      <app-button class="submit"> Сохранить</app-button>
     </div>
 
   </form>

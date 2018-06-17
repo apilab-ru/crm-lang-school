@@ -12,6 +12,14 @@
         <label>Название</label>
         <app-input formControlName="name" placeholder="Имя"></app-input>
       </div>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Язык" formControlName="lang_id">
+          <mat-option *ngFor="let lang of langs" [value]="lang.id">
+            {{ lang.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
 
     <div class="submit-line">

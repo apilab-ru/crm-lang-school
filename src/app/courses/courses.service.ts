@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {BaseResponse, Course, CourseData, Teacher} from '../api';
+import { BaseResponse, Course, CourseData } from '../api';
 import { forkJoin, Observable, of } from 'rxjs/index';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, tap } from 'rxjs/internal/operators';
@@ -51,15 +51,15 @@ export class CoursesService {
     );
   }
 
-    updateTeacher(form: Course, id: number): Observable<BaseResponse> {
-        return this.http.patch<BaseResponse>(`courses/${id}`, form);
-    }
+  update(form: Course, id: number): Observable<BaseResponse> {
+    return this.http.patch<BaseResponse>(`courses/${id}`, form);
+  }
 
-    addTeacher(form: Course): Observable<BaseResponse> {
-        return this.http.post<BaseResponse>(`courses`, form);
-    }
+  add(form: Course): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`courses`, form);
+  }
 
-    delete(id: number): Observable<BaseResponse> {
-        return this.http.delete<BaseResponse>(`courses/${id}`);
-    }
+  delete(id: number): Observable<BaseResponse> {
+    return this.http.delete<BaseResponse>(`courses/${id}`);
+  }
 }
