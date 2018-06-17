@@ -1,3 +1,43 @@
-<p>
-  students works!
-</p>
+<div class="list">
+  <div class="card" *ngFor="let student of students">
+    <app-user-photo [user]="student" size="xl"></app-user-photo>
+    <div class="name text">{{ student.name }}</div>
+    <div class="phone text">{{ student.email }}</div>
+    <div class="email text">{{ student.phone }}</div>
+    <div class="submit">
+      <app-button subtype="danger"
+                  (click)="$event.stopPropagation(); deleteStudent(student.id)">
+        Удалить
+      </app-button>
+    </div>
+  </div>
+
+  <div class="card add-box">
+    <div class="add" (click)="openAddStudent()">+</div>
+  </div>
+</div>
+
+<app-modal #addStudent>
+  <form class="modal-form box box-primary"
+        (submit)="send(); $event.preventDefault()">
+    <div class="box-header with-border">
+      <h3 class="box-title">Добавление ученика</h3>
+    </div>
+    <div class="box-body">
+      <mat-form-field class="line" [hidden]="!studentsAvailable.length">
+        <mat-select placeholder="Ученик" [(ngModel)]="selectedStudent" name="student_id">
+          <mat-option *ngFor="let student of studentsAvailable" [value]="student.id">
+            {{ student.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="message" [hidden]="studentsAvailable.length">
+        Нет доступных учеников
+      </div>
+    </div>
+    <div class="submit-line" [hidden]="!studentsAvailable.length">
+      <app-button class="submit">Добавить</app-button>
+    </div>
+  </form>
+</app-modal>

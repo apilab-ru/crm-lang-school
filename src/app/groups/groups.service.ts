@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
 import { forkJoin, Observable, of } from 'rxjs/index';
-import { BaseResponse, Group, GroupData, Lesson } from '../api';
+import { BaseResponse, Group, GroupData, Lesson, Student } from '../api';
 import { delay, map } from 'rxjs/internal/operators';
 import { LevelsService } from '../core/services/levels.service';
 import { LangsService } from '../langs/langs.service';
@@ -106,6 +106,8 @@ export class GroupsService {
       );
   }
 
+  // Lessons
+
   updateLesson(form: Lesson, lessonId: number): Observable<BaseResponse> {
     return this.http.patch<BaseResponse>(`lessons/${lessonId}`, form);
   }
@@ -120,5 +122,19 @@ export class GroupsService {
 
   getLessonsGroup(groupId: number): Observable<Lesson[]> {
     return this.http.get<Lesson[]>(`lessons/group/${groupId}`);
+  }
+
+  // Students
+
+  getListStudents(groupId: number): Observable<Student[]> {
+    return this.http.get<Student[]>(`groups/${groupId}/students`);
+  }
+
+  addStudent(groupId: number, studentId: number): Observable<Student[]> {
+    return this.http.post<Student[]>(`groups/${groupId}/students/${studentId}`);
+  }
+
+  deleteStudent(groupId: number, studentId: number): Observable<Student[]> {
+    return this.http.delete<Student[]>(`groups/${groupId}/students/${studentId}`);
   }
 }

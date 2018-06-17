@@ -1,5 +1,13 @@
 import { Component, Input, OnInit } from '@angular/core';
 
+export enum ButtonSubtype {
+  primary = 'primary',
+  success = 'success',
+  info = 'info',
+  danger = 'danger',
+  warning = 'warning'
+}
+
 @Component({
   selector: 'app-button',
   templateUrl: './button.component.html',
@@ -9,7 +17,7 @@ export class ButtonComponent implements OnInit {
 
   @Input() type: string = 'submit';
 
-  @Input() subtype: string = 'primary';
+  @Input() subtype: ButtonSubtype = ButtonSubtype.primary;
 
   @Input() icon: string;
 
