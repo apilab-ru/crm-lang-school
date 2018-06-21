@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, Group, GroupData, Student, StudentData } from '../api';
+import { BalanceResponse, BaseResponse, Group, Student, StudentData, Transaction, TransactionType } from '../api';
 import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, take } from 'rxjs/operators';
@@ -8,6 +8,21 @@ import { LangsService } from '../langs/langs.service';
 import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
 import { tap } from 'rxjs/internal/operators';
+
+export const TransactionTypes = [
+  {
+    key: TransactionType.DEPOSIT,
+    name: 'Внесение средств'
+  },
+  {
+    key: TransactionType.PAYMENT,
+    name: 'Оплата'
+  },
+  {
+    key: TransactionType.WITHDRAWAL,
+    name: 'Снятие'
+  }
+];
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +36,10 @@ export class StudentService {
               private langService: LangsService,
               private levelsService: LevelsService,
               private categoriesService: CategoriesService) {
+  }
+
+  get transactionTypes() {
+    return;
   }
 
   getList(): Observable<Student[]> {
@@ -109,5 +128,24 @@ export class StudentService {
 
   loadGroups(id: number): Observable<Group[]> {
     return this.http.get<Group[]>(`students/${id}/groups`);
+  }
+
+  loadTransactions(studentId: number): Observable<Transaction[]> {
+    return this.http.get<Transaction[]>(`transactions/student/${studentId}`);
+  }
+
+  deleteTransaction(id: number): Observable<BaseResponse> {
+    return this.http.delete<BaseResponse>(`transactions/${id}`);
+  }
+
+  loadBalance(id: number): Observable<number> {
+    return this.http.get<BalanceResponse>(`students/${id}/balance`)
+      .pipe(
+        map(response => response.balance)
+      );
+  }
+
+  addTransaction(studentId: number, form): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`transactions/student/${studentId}`, form);
   }
 }

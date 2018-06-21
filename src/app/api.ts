@@ -1,5 +1,3 @@
-import { Time } from '@angular/common';
-
 export interface BaseResponse {
   error?: string;
   success?: boolean;
@@ -163,4 +161,26 @@ export interface Lesson {
   time_start: TimeDto;
   time_end: TimeDto;
   date?: DateDto;
+}
+
+export enum TransactionType {
+  DEPOSIT = 'deposit',
+  PAYMENT = 'payment',
+  WITHDRAWAL = 'withdrawal'
+}
+
+export interface DateTimeDto extends DateDto, TimeDto {
+}
+
+export interface Transaction {
+  id: number;
+  type: TransactionType;
+  entity_id: number;
+  value: number;
+  date_create: DateTimeDto;
+  description: string;
+}
+
+export interface BalanceResponse {
+  balance: number;
 }

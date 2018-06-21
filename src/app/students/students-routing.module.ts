@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { StudentsListComponent } from './list/list.component';
 import { StudentsBrowseComponent } from './browse/browse.component';
 import { RouteData } from '../menu-items';
-import { StudentBalanceComponent } from './browse/balance/balance.component';
+import { StudentTransactionsComponent } from './browse/transactions/transactions.component';
 import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
 import { StudentGroupsComponent } from './browse/groups/groups.component';
 
@@ -18,8 +18,8 @@ const routes: Routes = [
     data: new RouteData('Ученик'),
     children: [
       {
-        path: 'balance',
-        component: StudentBalanceComponent,
+        path: 'transactions',
+        component: StudentTransactionsComponent,
         data: new RouteData('Баланс'),
       },
       {

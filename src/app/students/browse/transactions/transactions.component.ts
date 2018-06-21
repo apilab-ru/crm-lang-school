@@ -1,0 +1,85 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { StudentService, TransactionTypes } from '../../student.service';
+import { StudentData, Transaction, TransactionType } from '../../../api';
+import { StudentBrowseService } from '../student-browse.service';
+import { mergeMap, take, tap } from 'rxjs/internal/operators';
+import { AddTransactionComponent } from './add-transaction/add-transaction.component';
+
+@Component({
+  templateUrl: './transactions.component.html',
+  styleUrls: ['./transactions.component.scss']
+})
+export class StudentTransactionsComponent implements OnInit {
+
+  loading = false;
+
+  transactions: Transaction[] = [];
+
+  student: StudentData;
+
+  balance: number;
+
+  type: TransactionType;
+
+  types = TransactionTypes;
+
+  @ViewChild(AddTransactionComponent) addTransaction: AddTransactionComponent;
+
+  constructor(private studentService: StudentService,
+              private studentBrowseService: StudentBrowseService) {
+  }
+
+  get listFromFilter(): Transaction[] {
+    return this.transactions
+      .filter(this.filterByType.bind(this));
+  }
+
+  filterByType(item: Transaction): boolean {
+    return !this.type ? true : item.type === this.type;
+  }
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  getNameType(type: string): string {
+    return this.types.find(it => it.key === type).name;
+  }
+
+  load(): void {
+    this.loading = true;
+    this.studentBrowseService
+      .getStudent()
+      .pipe(
+        tap(student => this.student = student),
+        mergeMap(student => this.studentService.loadTransactions(student.id)),
+        take(1)
+      )
+      .subscribe(list => this.transactions = list)
+      .add(() => this.loading = false);
+
+    this.studentBrowseService
+      .getStudent()
+      .pipe(
+        mergeMap(student => this.studentService.loadBalance(student.id)),
+        tap(balance => this.balance = balance)
+      ).subscribe();
+  }
+
+  deleteTransaction(id: number): void {
+    if (confirm('Удалить транзакцию?')) {
+      this.studentService
+        .deleteTransaction(id)
+        .subscribe(() => this.load());
+    }
+  }
+
+  onSave(): void {
+    this.load();
+  }
+
+  add(): void {
+    this.addTransaction.open();
+  }
+
+}

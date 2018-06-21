@@ -1,0 +1,58 @@
+<app-filters>
+  <mat-form-field class="item" >
+    <mat-select placeholder="Тип" [(ngModel)]="type">
+      <mat-option [value]="null">Все</mat-option>
+      <mat-option *ngFor="let type of types" [value]="type.key">
+        {{ type.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div class="balance item-right">
+    {{ balance }}руб.
+  </div>
+  <app-button (click)="add()">Добавить</app-button>
+</app-filters>
+
+<ngx-datatable
+  class="material"
+  [rows]="listFromFilter"
+  [loadingIndicator]="loading"
+  [columnMode]="'force'"
+  [sortType]="'single'"
+  [headerHeight]="40"
+  [footerHeight]="40"
+  [limit]="10"
+  [rowHeight]="'auto'"
+  [reorderable]="true">
+
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Тип" prop="type">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ getNameType(value) }}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Значение" prop="value">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value }}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата" prop="date_create">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appDate}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Комментарий" prop="description"></ngx-datatable-column>
+
+  <ngx-datatable-column name="" prop="id">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      <app-button icon="trash" (click)="$event.stopPropagation(); deleteTransaction(value)" subtype="danger"></app-button>
+    </ng-template>
+  </ngx-datatable-column>
+</ngx-datatable>
+
+<app-add-transaction (save)="onSave()"></app-add-transaction>
