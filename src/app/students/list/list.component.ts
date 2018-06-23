@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { StudentsEditComponent } from '../edit/edit.component';
 import { NoticeService } from '../../shared/notice.service';
+import { ConfirmService } from '../../core/services/confirm.service';
+import { filter, mergeMap } from 'rxjs/internal/operators';
 
 interface TableEvent {
   row: StudentData;
@@ -30,17 +32,18 @@ export class StudentsListComponent implements OnInit {
 
   constructor(private studentService: StudentService,
               private router: Router,
-              private noticeService: NoticeService) {
-  }
-
-  ngOnInit(): void {
-    this.reload();
+              private noticeService: NoticeService,
+              private confirmService: ConfirmService) {
   }
 
   get listFromFilter(): StudentData[] {
     return this.students
       .filter(this.filterByName.bind(this))
       .filter(this.filterByPhone.bind(this));
+  }
+
+  ngOnInit(): void {
+    this.reload();
   }
 
   filterByName(item: StudentData): boolean {
@@ -88,17 +91,20 @@ export class StudentsListComponent implements OnInit {
   }
 
   deleteStudent(id: number): void {
-    if (confirm('Удалить ученика?')) {
-      this.studentService.deleteStudent(id)
-        .subscribe(
-          succes => {
-            this.noticeService.complete('Ученик удалён');
-            this.reload();
-          },
-          error => {
-            this.noticeService.error('Ошибка удаления');
-          }
-        );
-    }
+    this.confirmService
+      .confirm('Удалить ученика?')
+      .pipe(
+        filter(accept => accept),
+        mergeMap(() => this.studentService.deleteStudent(id))
+      )
+      .subscribe(
+        succes => {
+          this.noticeService.complete('Ученик удалён');
+          this.reload();
+        },
+        error => {
+          this.noticeService.error('Ошибка удаления');
+        }
+      );
   }
 }

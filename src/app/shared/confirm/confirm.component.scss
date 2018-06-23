@@ -1,0 +1,28 @@
+:host {
+  min-width: 500px;
+  max-width: calc(100% - 50px);
+
+  .message {
+    margin: 5px 0 15px;
+    padding-bottom: 20px;
+    text-align: center;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(204, 204, 204, 0.3);
+  }
+
+  .line {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    .button {
+      width: 150px;
+      text-align: center;
+
+      &:first-of-type {
+        margin-right: 30px;
+      }
+    }
+  }
+}

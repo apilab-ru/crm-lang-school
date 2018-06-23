@@ -16,13 +16,16 @@ import { CoursesService } from '../courses/courses.service';
 import { SidebarService } from '../shared/sidebar/sidebar.service';
 import { NoticeService } from '../shared/notice.service';
 import { SpinnerService } from './spinner.service';
+import { ConfirmService } from './services/confirm.service';
+import { MatDialogModule } from '@angular/material';
+import { ConfirmComponent } from '../shared/confirm/confirm.component';
 
 @NgModule({
   imports: [
     CommonModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    MatDialogModule,
   ],
-  declarations: [],
   providers: [
     CookieService,
     DateService,
@@ -41,7 +44,11 @@ import { SpinnerService } from './spinner.service';
       provide: HTTP_INTERCEPTORS,
       useClass: ApiInterceptor,
       multi: true
-    }
+    },
+    ConfirmService
+  ],
+  exports: [
+    MatDialogModule,
   ]
 })
 export class CoreModule {

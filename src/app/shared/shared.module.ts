@@ -15,6 +15,7 @@ import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { TabComponent } from './tabs/tab/tab.component';
 import { MatProgressSpinnerModule, MatSnackBarModule } from '@angular/material';
+import { ConfirmComponent } from './confirm/confirm.component';
 
 @NgModule({
   imports: [
@@ -28,7 +29,11 @@ import { MatProgressSpinnerModule, MatSnackBarModule } from '@angular/material';
     MatSnackBarModule,
     MatProgressSpinnerModule
   ],
+  entryComponents: [
+    ConfirmComponent
+  ],
   declarations: [
+    ConfirmComponent,
     SideBarComponent,
     UserComponent,
     UserPhotoComponent,
