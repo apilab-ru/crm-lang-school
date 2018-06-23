@@ -79,9 +79,16 @@
         </mat-select>
       </mat-form-field>
 
-      <div class="form-group">
-        <label>Лояльность</label>
-        <app-input type="number" formControlName="loyalty"></app-input>
+      <div class="form-group flex-line">
+        <label class="field-name">Лояльность</label>
+        <mat-slider class="flex"
+                    formControlName="loyalty"
+                    [max]="10"
+                    [min]="0"
+                    [thumbLabel]="true"
+                    [tickInterval]="true"
+                    [step]="1">
+        </mat-slider>
       </div>
     </div>
     <div class="submit-line">

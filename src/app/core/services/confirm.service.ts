@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material';
 import { Observable } from 'rxjs/index';
 import { ConfirmComponent } from '../../shared/confirm/confirm.component';
-import { take } from 'rxjs/internal/operators';
+import { filter, take } from 'rxjs/internal/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -20,6 +20,9 @@ export class ConfirmService {
       }
     });
     return dialogRef.afterClosed()
-      .pipe(take(1));
+      .pipe(
+        take(1),
+        filter(accept => accept)
+      );
   }
 }

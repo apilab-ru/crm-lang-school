@@ -18,7 +18,6 @@ import { NoticeService } from '../shared/notice.service';
 import { SpinnerService } from './spinner.service';
 import { ConfirmService } from './services/confirm.service';
 import { MatDialogModule } from '@angular/material';
-import { ConfirmComponent } from '../shared/confirm/confirm.component';
 
 @NgModule({
   imports: [

@@ -94,7 +94,6 @@ export class StudentsListComponent implements OnInit {
     this.confirmService
       .confirm('Удалить ученика?')
       .pipe(
-        filter(accept => accept),
         mergeMap(() => this.studentService.deleteStudent(id))
       )
       .subscribe(

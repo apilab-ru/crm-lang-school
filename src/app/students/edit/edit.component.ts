@@ -11,6 +11,7 @@ import { LangsService } from '../../langs/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
 import { NoticeService } from '../../shared/notice.service';
+import { SpinnerService } from '../../core/spinner.service';
 
 export type EventSave = number | null;
 
@@ -43,6 +44,7 @@ export class StudentsEditComponent implements OnInit {
               private langsService: LangsService,
               private categoriesService: CategoriesService,
               private noticeService: NoticeService,
+              private spinner: SpinnerService,
               private levelsService: LevelsService) {
     this.initForm();
   }
@@ -71,6 +73,10 @@ export class StudentsEditComponent implements OnInit {
       assignDataToForm(student, this.form);
     } else {
       this.student = null;
+      assignDataToForm({
+        sex: Sex.male,
+        loyalty: 5
+      }, this.form);
     }
   }
 
@@ -102,12 +108,14 @@ export class StudentsEditComponent implements OnInit {
   }
 
   send(): void {
+    this.spinner.show();
     this.addOrUpdate(this.form.value)
       .pipe(take(1))
       .subscribe(result => {
         this.close();
+        this.spinner.hide();
       }, error => {
-        this.noticeService.error(error);
+        this.spinner.hide();
       });
   }
 
