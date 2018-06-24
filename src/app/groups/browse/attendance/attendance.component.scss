@@ -1,3 +1,60 @@
+@import "../../../../styles/variables";
+
 .flex-box {
   display: flex;
+
+  .col {
+    margin-right: 50px;
+  }
+}
+
+.lesson-list {
+  overflow: auto;
+
+  .item {
+    background: #fff;
+    border: 1px solid #bdbdbd;
+    cursor: pointer;
+    font-size: 18px;
+    margin-bottom: 5px;
+    padding: 5px;
+    text-align: center;
+
+    &:hover, &.selected {
+      border-color: $primary;
+    }
+
+    &.selected {
+      border-left: 4px solid $primary;
+    }
+  }
+}
+
+.placeholder {
+  font-size: 16px;
+  padding: 5px;
+  text-align: center;
+}
+
+.students-list {
+
+  .item {
+    padding: 5px;
+    align-items: center;
+    display: flex;
+    margin-bottom: 10px;
+
+    .info {
+      margin: 0 30px 0 15px;
+    }
+
+    .status-box {
+      margin-bottom: -10px;
+    }
+  }
+}
+
+.students-title {
+  margin-top: 0;
+  margin-bottom: 25px;
 }

@@ -1,10 +1,51 @@
 <div class="flex-box">
-  <div class="col">
+  <form class="col" [formGroup]="form">
     <mat-form-field>
-      <app-datepicker placeholder="Дата занятия" [(ngModel)]="date"></app-datepicker>
+      <app-datepicker placeholder="Дата занятия"
+                      formControlName="date"></app-datepicker>
     </mat-form-field>
- </div>
- <div class="col">
 
- </div>
+    <div class="lesson-list">
+      <div class="list">
+        <div class="item"
+             *ngFor="let lesson of lessons"
+             [class.selected]="selected && selected.id === lesson.id"
+             (click)="loadLesson(lesson)">
+          {{ lesson.time_start | appTime }}
+        </div>
+      </div>
+
+      <div *ngIf="!date" class="placeholder">
+        Выберите дату
+      </div>
+
+      <div *ngIf="date && !lessons.length" class="placeholder">
+        Нет занятий в расписании
+      </div>
+    </div>
+  </form>
+  <div class="col" [hidden]="!selected">
+    <h3 class="students-title"> Список посетивших учеников </h3>
+    <div class="students-list">
+      <div class="list">
+        <div class="item" *ngFor="let item of attendances">
+          <app-user-photo size="md" [user]="item"></app-user-photo>
+          <div class="info">
+            <div class="name">{{ item.name }}</div>
+            <div>{{ item.email }}</div>
+          </div>
+          <mat-form-field class="status-box">
+            <mat-select placeholder="Статус"
+                        [(ngModel)]="item.status_id"
+                        (ngModelChange)="updateStatus(item.id, $event)">
+              <mat-option [value]="0">Не посещал</mat-option>
+              <mat-option *ngFor="let status of statuses" [value]="status.id">
+                {{ status.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

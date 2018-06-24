@@ -28,6 +28,8 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
 
   controlType = 'my-date-picker';
 
+  @Input() opened = false;
+
   @HostBinding() id = `mmy-date-picker-${DatepickerComponent.nextId++}`;
 
   protected lastStringDate: moment.Moment = null;
@@ -59,7 +61,7 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
     if (date) {
       const dateDto = {
         year: date.year(),
-        month: date.month(),
+        month: date.month() + 1,
         day: date.date()
       };
       this.value = dateDto;

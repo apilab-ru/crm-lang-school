@@ -1,8 +1,18 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
-import { forkJoin, Observable, of } from 'rxjs/index';
-import { BaseResponse, Group, GroupData, Lesson, Student } from '../api';
-import { delay, map } from 'rxjs/internal/operators';
+import { forkJoin, Observable } from 'rxjs/index';
+import {
+  Attendance,
+  AttendanceDetail,
+  BaseResponse,
+  DateDto,
+  Group,
+  GroupData,
+  Lesson,
+  Student,
+  TimeDto
+} from '../api';
+import { map } from 'rxjs/internal/operators';
 import { LevelsService } from '../core/services/levels.service';
 import { LangsService } from '../langs/langs.service';
 import { CoursesService } from '../courses/courses.service';
@@ -135,5 +145,25 @@ export class GroupsService {
 
   deleteStudent(groupId: number, studentId: number): Observable<Student[]> {
     return this.http.delete<Student[]>(`groups/${groupId}/students/${studentId}`);
+  }
+
+  // attendance
+  loadAttendancesByDate(groupId: number, date: DateDto): Observable<Attendance[]> {
+    return this.http.get<Attendance[]>(`groups/${groupId}/attendances/${date.year}/${date.month}/${date.day}`);
+  }
+
+  // attendance
+  loadAttendancesByDateTime(groupId: number, date: DateDto, time: TimeDto): Observable<AttendanceDetail[]> {
+    return this.http
+      .get<AttendanceDetail[]>(`groups/${groupId}/attendances/${date.year}/${date.month}/${date.day}/${time.hour}/${time.minute}`);
+  }
+
+  updateAttendance(groupId: number, date: DateDto, time: TimeDto, student_id: number, status_id: number): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`groups/${groupId}/attendances`, {
+      date,
+      time,
+      student_id,
+      status_id
+    });
   }
 }

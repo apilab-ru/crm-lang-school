@@ -1,3 +1,5 @@
+import index from '@angular/cli/lib/cli';
+
 export interface BaseResponse {
   error?: string;
   success?: boolean;
@@ -183,4 +185,37 @@ export interface Transaction {
 
 export interface BalanceResponse {
   balance: number;
+}
+
+export interface AttendanceStatus {
+  id: number;
+  name: string;
+  charge: boolean;
+}
+
+export interface AttendanceDetail {
+  id: number;
+  status_id: number;
+  student_id: number;
+}
+
+export interface AttendanceDetailData extends AttendanceDetail {
+  status?: AttendanceStatus;
+}
+
+export interface Attendance {
+  id: number;
+  group_id: number;
+  date: DateDto;
+  time: TimeDto;
+  students?: AttendanceDetailData[];
+}
+
+export interface AttendanceStudent extends Attendance {
+  status_id: number;
+  cost: number;
+}
+
+export interface AttendanceStudentData extends AttendanceStudent {
+  group: Group;
 }

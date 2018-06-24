@@ -23,8 +23,6 @@ import { MatDatepickerModule, MatNativeDateModule } from '@angular/material';
     FormsModule,
     ReactiveFormsModule,
     CalendarModule.forRoot(),
-    /*MatDatepickerModule,
-    MatNativeDateModule*/
   ],
   declarations: [
     GroupsListComponent,

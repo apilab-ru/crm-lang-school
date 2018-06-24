@@ -18,6 +18,7 @@ import { NoticeService } from '../shared/notice.service';
 import { SpinnerService } from './spinner.service';
 import { ConfirmService } from './services/confirm.service';
 import { MatDialogModule } from '@angular/material';
+import { AttendanceService } from './services/attendance.service';
 
 @NgModule({
   imports: [
@@ -44,7 +45,8 @@ import { MatDialogModule } from '@angular/material';
       useClass: ApiInterceptor,
       multi: true
     },
-    ConfirmService
+    ConfirmService,
+    AttendanceService
   ],
   exports: [
     MatDialogModule,

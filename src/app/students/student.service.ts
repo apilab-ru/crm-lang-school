@@ -1,5 +1,15 @@
 import { Injectable } from '@angular/core';
-import { BalanceResponse, BaseResponse, Group, Student, StudentData, Transaction, TransactionType } from '../api';
+import {
+  AttendanceStudent,
+  AttendanceStudentData,
+  BalanceResponse,
+  BaseResponse,
+  Group,
+  Student,
+  StudentData,
+  Transaction,
+  TransactionType
+} from '../api';
 import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, take } from 'rxjs/operators';
@@ -8,6 +18,8 @@ import { LangsService } from '../langs/langs.service';
 import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
 import { tap } from 'rxjs/internal/operators';
+import { GroupsService } from '../groups/groups.service';
+import { findById } from '../shared/utils/filters-utils';
 
 export const TransactionTypes = [
   {
@@ -35,6 +47,7 @@ export class StudentService {
               private sourceService: SourcesService,
               private langService: LangsService,
               private levelsService: LevelsService,
+              private groupService: GroupsService,
               private categoriesService: CategoriesService) {
   }
 
@@ -147,5 +160,28 @@ export class StudentService {
 
   addTransaction(studentId: number, form): Observable<BaseResponse> {
     return this.http.post<BaseResponse>(`transactions/student/${studentId}`, form);
+  }
+
+  getAttendances(studentId: number): Observable<AttendanceStudent[]> {
+    return this.http.get<AttendanceStudent[]>(`students/${studentId}/attendances`);
+  }
+
+  getAttendancesData(studentId: number): Observable<AttendanceStudentData[]> {
+    return forkJoin(
+      this.getAttendances(studentId),
+      this.groupService.getList()
+    ).pipe(
+      map(data => {
+        const [attendances, groups] = data;
+        const list: AttendanceStudentData[] = [];
+        attendances.forEach(item => {
+          list.push({
+            ...item,
+            group: groups.find(findById(item.group_id))
+          });
+        });
+        return list;
+      })
+    );
   }
 }

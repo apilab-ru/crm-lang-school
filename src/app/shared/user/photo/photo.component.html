@@ -1,4 +1,4 @@
 <div *ngIf="user?.photo" class="photo img-circle photo-box" [style.background-image]="photo"></div>
 <div *ngIf="!user?.photo" class="placeholder photo-box">
-  {{ firstLetter }}
+  <div class="p-name">{{ firstLetter }}</div>
 </div>

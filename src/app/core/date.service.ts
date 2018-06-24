@@ -6,6 +6,8 @@ import { DateDto, TimeDto } from '../api';
 })
 export class DateService {
 
+  private readonly minutesInHour = 60;
+
   constructor() {
   }
 
@@ -43,6 +45,9 @@ export class DateService {
   }
 
   isSameDateDto(d1: DateDto, d2: DateDto): boolean {
+    if (!d1 || !d2) {
+      return null;
+    }
     return d1.year === d2.year && d1.month === d2.month && d1.day === d2.day;
   }
 
@@ -131,6 +136,31 @@ export class DateService {
     return week;
   }
 
+  getWeekdayFromDateDto(dateDto: DateDto): number {
+    return this.jsDateDayToDateDtoDay(
+      this.getDateFromDto(dateDto).getDay(),
+    );
+  }
+
+  /**
+   * Js Date days: 0 - воскресенье, .. , 6 - суббота
+   * REST DateDto days: 1 - понедельник, .. , 7 - воскресенье
+   */
+  jsDateDayToDateDtoDay(jsDay: number): number {
+
+    const monday = 1;
+    const tuesday = 2;
+    const wednesday = 3;
+    const thursday = 4;
+    const friday = 5;
+    const saturday = 6;
+    const sunday = 7;
+
+    const dayMapping = [sunday, monday, tuesday, wednesday, thursday, friday, saturday];
+
+    return dayMapping[jsDay];
+  }
+
   getDtoFromWeek(week: number, date?: Date): DateDto {
     if (!date) {
       date = new Date();
@@ -143,6 +173,45 @@ export class DateService {
     date.setDate(date.getDate() + diff);
 
     return this.getDtoFromDate(date);
+  }
+
+  /**
+   *  return 1 если timeBig > TimeDto, если TimeDto > timeBig -1, 0 если эквивалентны
+   *  NULL - если одно из них NULL
+   * */
+  timeDtoCompare(timeBig: TimeDto, timeSmall: TimeDto): number {
+    if (!timeBig && !timeSmall) {
+      return 0;
+    }
+
+    if (!timeBig || !timeSmall) {
+      return null;
+    }
+
+    if (this.isSameTimeDto(timeBig, timeSmall)) {
+      return 0;
+    }
+
+    const minutesBig = this.getMinutesFromTimeDto(timeBig);
+    const minutesSmall = this.getMinutesFromTimeDto(timeSmall);
+
+    return (minutesBig > minutesSmall) ? 1 : -1;
+  }
+
+  isSameTimeDto(t1: TimeDto, t2: TimeDto): boolean {
+    return t1.hour === t2.hour && t1.minute === t2.minute;
+  }
+
+  getMinutesFromTimeDto(timeDto: TimeDto): number {
+    return timeDto.hour * this.minutesInHour + timeDto.minute;
+  }
+
+  getTimeDtoFromMinutes(minutes: number): TimeDto {
+    const hour = Math.floor(minutes / this.minutesInHour);
+    return {
+      hour,
+      minute: minutes - (hour * this.minutesInHour)
+    };
   }
 
 }
