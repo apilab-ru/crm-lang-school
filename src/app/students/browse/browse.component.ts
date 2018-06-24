@@ -5,7 +5,6 @@ import { SpinnerService } from '../../core/spinner.service';
 import { ManagedComponent } from '../../shared/managed-component';
 
 @Component({
-  selector: 'app-students-browse',
   templateUrl: './browse.component.html',
   styleUrls: ['./browse.component.css'],
   providers: [

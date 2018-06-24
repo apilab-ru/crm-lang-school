@@ -5,6 +5,10 @@ import { TeachersListComponent } from './list/list.component';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { SharedModule } from '../shared/shared.module';
 import { TeachersEditComponent } from './edit/edit.component';
+import { TeacherGroupsComponent } from './browse/groups/groups.component';
+import { TeacherScheduleComponent } from './browse/schedule/schedule.component';
+import { TeacherLessonsComponent } from './browse/lessons/lessons.component';
+import { TeacherBrowseComponent } from './browse/browse.component';
 
 @NgModule({
   imports: [
@@ -15,7 +19,11 @@ import { TeachersEditComponent } from './edit/edit.component';
   ],
   declarations: [
     TeachersListComponent,
-    TeachersEditComponent
+    TeachersEditComponent,
+    TeacherGroupsComponent,
+    TeacherScheduleComponent,
+    TeacherLessonsComponent,
+    TeacherBrowseComponent
   ]
 })
 export class TeachersModule {

@@ -1,25 +1,34 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Teacher } from '../../api';
+import { BaseResponse, Category, Course, Lang, TeacherDetail } from '../../api';
 import { EventSave } from '../../students/edit/edit.component';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { take, tap } from 'rxjs/internal/operators';
-import { Observable } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { TeachersService } from '../teachers.service';
 import { NoticeService } from '../../shared/notice.service';
 import { SpinnerService } from '../../core/spinner.service';
+import { LangsService } from '../../langs/langs.service';
+import { CategoriesService } from '../../core/services/categories.service';
+import { CoursesService } from '../../courses/courses.service';
 
 @Component({
   selector: 'app-teachers-edit',
   templateUrl: './edit.component.html',
   styleUrls: ['./edit.component.css']
 })
-export class TeachersEditComponent implements OnInit {
+export class TeachersEditComponent {
 
   form: FormGroup;
 
-  teacher: Teacher = null;
+  teacher: TeacherDetail = null;
+
+  langs: Lang[];
+
+  courses: Course[];
+
+  categories: Category[];
 
   @Output() save = new EventEmitter<EventSave>();
 
@@ -28,11 +37,11 @@ export class TeachersEditComponent implements OnInit {
   constructor(private fb: FormBuilder,
               private teachersService: TeachersService,
               private spinner: SpinnerService,
+              private langsService: LangsService,
+              private categoriesService: CategoriesService,
+              private coursesService: CoursesService,
               private noticeService: NoticeService) {
     this.initForm();
-  }
-
-  ngOnInit() {
   }
 
   initForm(): void {
@@ -44,20 +53,36 @@ export class TeachersEditComponent implements OnInit {
       description: '',
       birthday: '',
       employment_date: '',
-      sex: ''
+      sex: '',
+      courses: null,
+      langs: null,
+      categories: null
     });
   }
 
-  init(teacher?: Teacher): void {
+  init(teacher?: TeacherDetail): void {
     if (teacher) {
       this.teacher = teacher;
       assignDataToForm(teacher, this.form);
     } else {
       this.teacher = null;
     }
+    this.spinner.show();
+    forkJoin(
+      this.langsService.getFullList(),
+      this.categoriesService.getList(),
+      this.coursesService.getFullList()
+    ).subscribe(data => {
+      [
+        this.langs,
+        this.categories,
+        this.courses
+      ] = data;
+      this.spinner.hide();
+    });
   }
 
-  open(teacher?: Teacher): void {
+  open(teacher?: TeacherDetail): void {
     this.modal.open();
     this.form.reset();
     this.init(teacher);
@@ -79,7 +104,7 @@ export class TeachersEditComponent implements OnInit {
       });
   }
 
-  addOrUpdate(form: Teacher): Observable<BaseResponse> {
+  addOrUpdate(form: TeacherDetail): Observable<BaseResponse> {
     if (this.teacher) {
       return this.teachersService.updateTeacher(form, this.teacher.id)
         .pipe(

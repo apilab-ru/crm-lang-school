@@ -1,16 +1,42 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { TeachersListComponent } from './list/list.component';
+import { TeacherBrowseComponent } from './browse/browse.component';
+import { RouteData } from '../menu-items';
+import { TeacherGroupsComponent } from './browse/groups/groups.component';
+import { TeacherLessonsComponent } from './browse/lessons/lessons.component';
+import { TeacherScheduleComponent } from './browse/schedule/schedule.component';
 
 const routes: Routes = [
   {
     path: '',
     component: TeachersListComponent
   },
-  /*{
+  {
     path: ':id',
-    loadChildren: './browse/student-browse.module#StudentBrowseModule'
-  }*/
+    component: TeacherBrowseComponent,
+    children: [
+      {
+        path: 'schedule',
+        component: TeacherScheduleComponent,
+        data: new RouteData('Расписание'),
+      },
+      {
+        path: 'groups',
+        component: TeacherGroupsComponent,
+        data: new RouteData('Группы'),
+      },
+      {
+        path: 'lessons',
+        component: TeacherLessonsComponent,
+        data: new RouteData('Проведённые занятия'),
+      },
+      {
+        path: '',
+        redirectTo: 'schedule'
+      }
+    ]
+  }
 ];
 
 @NgModule({

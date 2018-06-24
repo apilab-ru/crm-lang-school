@@ -52,6 +52,30 @@
         <app-textarea formControlName="description" placeholder="Описание"></app-textarea>
       </mat-form-field>
 
+      <mat-form-field class="line">
+        <mat-select placeholder="Языки" formControlName="langs" multiple>
+          <mat-option *ngFor="let lang of langs" [value]="lang.id">
+            {{ lang.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Категории" formControlName="categories" multiple>
+          <mat-option *ngFor="let category of categories" [value]="category.id">
+            {{ category.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Курсы" formControlName="courses" multiple>
+          <mat-option *ngFor="let course of courses" [value]="course.id">
+            {{ course.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
     </div>
 
     <div class="submit-line">

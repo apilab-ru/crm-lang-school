@@ -219,3 +219,9 @@ export interface AttendanceStudent extends Attendance {
 export interface AttendanceStudentData extends AttendanceStudent {
   group: Group;
 }
+
+export interface TeacherDetail extends Teacher {
+  courses: number[];
+  langs: number[];
+  categories: number[];
+}

@@ -3,6 +3,10 @@ import { StudentData, Teacher } from '../../api';
 import { TeachersService } from '../teachers.service';
 import { TeachersEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';
+import { SpinnerService } from '../../core/spinner.service';
+import { Router } from '@angular/router';
+import { ConfirmService } from '../../core/services/confirm.service';
+import { mergeMap, tap } from 'rxjs/internal/operators';
 
 interface TableEvent {
   row: Teacher;
@@ -26,7 +30,10 @@ export class TeachersListComponent implements OnInit {
 
   @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
 
-  constructor(private teachersService: TeachersService) {
+  constructor(private teachersService: TeachersService,
+              private confirmService: ConfirmService,
+              private router: Router,
+              private spinner: SpinnerService) {
   }
 
   get listFromFilter(): Teacher[] {
@@ -46,6 +53,9 @@ export class TeachersListComponent implements OnInit {
   }
 
   onClick(event: TableEvent): void {
+    if (event.type === 'click') {
+      this.router.navigate(['teachers', event.row.id]);
+    }
   }
 
   filterByName(item: StudentData): boolean {
@@ -67,7 +77,12 @@ export class TeachersListComponent implements OnInit {
   }
 
   edit(id: number): void {
-    this.teachersEdit.open(this.list.find(it => it.id === id));
+    this.spinner.show();
+    this.teachersService
+      .loadTeacher(id)
+      .subscribe(teacher => {
+        this.teachersEdit.open(teacher);
+      });
   }
 
   onSave(): void {
@@ -75,8 +90,13 @@ export class TeachersListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    if (confirm('Удалить педагога?')) {
-      this.teachersService.delete(id).subscribe(() => this.reload());
-    }
+    this.confirmService
+      .confirm('Удалить педагога?', 'Удаление')
+      .pipe(
+        tap(() => this.spinner.show()),
+        mergeMap(() => this.teachersService.delete(id)),
+        tap(() => this.spinner.hide())
+      )
+      .subscribe(() => this.reload());
   }
 }

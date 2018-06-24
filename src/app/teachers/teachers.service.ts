@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, Teacher } from '../api';
+import { BaseResponse, Teacher, TeacherDetail } from '../api';
 import { Observable, of } from 'rxjs/index';
-import { tap } from 'rxjs/internal/operators';
+import { take, tap } from 'rxjs/internal/operators';
 import { CrmHttpService } from '../core/crm-http.service';
 
 @Injectable({
@@ -29,15 +29,24 @@ export class TeachersService {
       );
   }
 
-  updateTeacher(form: Teacher, id: number): Observable<BaseResponse> {
+  loadTeacher(id: number): Observable<TeacherDetail> {
+    return this.http.get<TeacherDetail>(`teachers/${id}`)
+      .pipe(take(1));
+  }
+
+  updateTeacher(form: TeacherDetail, id: number): Observable<BaseResponse> {
     return this.http.patch<BaseResponse>(`teachers/${id}`, form);
   }
 
-  addTeacher(form: Teacher): Observable<BaseResponse> {
+  addTeacher(form: TeacherDetail): Observable<BaseResponse> {
     return this.http.post<BaseResponse>(`teachers`, form);
   }
 
   delete(id: number): Observable<BaseResponse> {
     return this.http.delete<BaseResponse>(`teachers/${id}`);
   }
+
+  /*loadTeacher(id: number): Observable<Teacher> {
+    return of({});
+  }*/
 }
