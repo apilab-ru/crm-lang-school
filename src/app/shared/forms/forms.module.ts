@@ -5,7 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppInputComponent } from './input/input.component';
 import { ButtonComponent } from './button/button.component';
 import { DatepickerComponent } from './datepicker/datepicker.component';
-import { MatInputModule, MatSlideToggleModule } from '@angular/material';
+import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSlideToggleModule } from '@angular/material';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { TextareaComponent } from './textarea/textarea.component';
 import { FaButtonComponent } from './fa-button/fa-button.component';
@@ -20,7 +20,9 @@ import { TextMaskModule } from 'angular2-text-mask';
     MatInputModule,
     MatFormFieldModule,
     TextMaskModule,
-    MatSlideToggleModule
+    MatSlideToggleModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   declarations: [
     AppCheckboxComponent,

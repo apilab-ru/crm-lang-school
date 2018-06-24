@@ -21,10 +21,9 @@
         </mat-select>
       </mat-form-field>
 
-      <div class="form-group" [hidden]="isRegular">
-        <label class="field-name">Дата</label>
-        <app-datepicker formControlName="date"></app-datepicker>
-      </div>
+      <mat-form-field class="line" [hidden]="isRegular">
+        <app-datepicker placeholder="Дата" formControlName="date"></app-datepicker>
+      </mat-form-field>
 
       <div class="interval">
         <mat-form-field class="it">

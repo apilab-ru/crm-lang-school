@@ -1,1 +1,3 @@
-<app-input type="date" [(ngModel)]="stringDate"></app-input>
+<input class="inp-date" matInput [matDatepicker]="picker" [placeholder]="placeholder" [(ngModel)]="stringDate">
+<mat-datepicker-toggle class="icon" matSuffix [for]="picker"></mat-datepicker-toggle>
+<mat-datepicker #picker></mat-datepicker>

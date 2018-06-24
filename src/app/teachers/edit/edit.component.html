@@ -40,20 +40,17 @@
         </mat-radio-group>
       </div>
 
-      <div class="form-group">
-        <label class="field-name">День рождения</label>
-        <app-datepicker formControlName="birthday"></app-datepicker>
-      </div>
+      <mat-form-field class="line">
+        <app-datepicker placeholder="День рождения" formControlName="birthday"></app-datepicker>
+      </mat-form-field>
 
-      <div class="form-group">
-        <label class="field-name">Дата трудоустройства</label>
-        <app-datepicker formControlName="employment_date"></app-datepicker>
-      </div>
+      <mat-form-field class="line">
+        <app-datepicker placeholder="Дата трудоустройства" formControlName="employment_date"></app-datepicker>
+      </mat-form-field>
 
       <mat-form-field class="line">
         <app-textarea formControlName="description" placeholder="Описание"></app-textarea>
       </mat-form-field>
-
 
     </div>
 

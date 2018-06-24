@@ -35,15 +35,13 @@
         </mat-select>
       </mat-form-field>
 
-      <div class="form-group">
-        <label class="field-name">Дата начала</label>
-        <app-datepicker formControlName="date_start"></app-datepicker>
-      </div>
+      <mat-form-field class="line">
+        <app-datepicker placeholder="Дата начала" formControlName="date_start"></app-datepicker>
+      </mat-form-field>
 
-      <div class="form-group">
-        <label class="field-name">Дата окончания</label>
-        <app-datepicker formControlName="date_end"></app-datepicker>
-      </div>
+      <mat-form-field class="line">
+        <app-datepicker placeholder="Дата окончания" formControlName="date_end"></app-datepicker>
+      </mat-form-field>
 
       <mat-form-field class="line">
         <mat-select placeholder="Педагог" formControlName="teacher_id">

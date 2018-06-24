@@ -1,65 +1,71 @@
-import { Component, forwardRef, Input, OnInit } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { Component, ElementRef, HostBinding, Input, Optional, Self } from '@angular/core';
+import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { DateDto } from '../../../api';
 import { DateService } from '../../../core/date.service';
-
-const NOOP = _ => {
-};
-type ChangeValueListener = (value: DateDto) => void;
-type TouchInputListener = () => void;
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatFormFieldControl } from '@angular/material';
+import { MAT_MOMENT_DATE_FORMATS, MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatFieldBase } from '../mat-field-base';
+import { FocusMonitor } from '@angular/cdk/a11y';
+import * as moment from 'moment';
+import { TimeEditComponent } from '../time-edit/time-edit.component';
 
 @Component({
   selector: 'app-datepicker',
   templateUrl: './datepicker.component.html',
   styleUrls: ['./datepicker.component.scss'],
   providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DatepickerComponent), multi: true },
+    { provide: MatFormFieldControl, useExisting: DatepickerComponent },
+    { provide: MAT_DATE_LOCALE, useValue: 'ru' },
+    { provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE] },
+    { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS }
   ]
 })
-export class DatepickerComponent  implements ControlValueAccessor  {
+export class DatepickerComponent extends MatFieldBase implements ControlValueAccessor  {
 
   @Input() placeholder = '';
 
   value: DateDto;
 
-  private lastStringDate = null;
+  controlType = 'my-date-picker';
 
-  private propagateChange = NOOP;
+  @HostBinding() id = `mmy-date-picker-${DatepickerComponent.nextId++}`;
 
-  constructor(private dateService: DateService) { }
+  protected lastStringDate: moment.Moment = null;
+
+  constructor(private dateService: DateService,
+              @Optional() @Self() public ngControl: NgControl,
+              protected fm: FocusMonitor,
+              protected elRef: ElementRef) {
+    super(ngControl, fm, elRef);
+  }
 
   writeValue(value: DateDto): void {
     this.value = value;
+    this.lastStringDate = null;
   }
 
-  registerOnChange(fn: ChangeValueListener): void {
-    this.propagateChange = fn;
-  }
-
-  registerOnTouched(fn: TouchInputListener): void {
-  }
-
-  get stringDate(): string {
-    if (this.lastStringDate) {
-      const date = this.dateService.getDateDtoFromString(this.lastStringDate);
-      if (this.dateService.dateDtoCompare(date, this.value) === 0) {
-        return this.lastStringDate;
-      }
+  get stringDate(): moment.Moment {
+    if (!this.value) {
+      return null;
     }
-    return this.dateService.getStringFromDto(this.value);
+    if (!this.lastStringDate) {
+      this.lastStringDate = moment( this.dateService.getDateFromDto(this.value) );
+    }
+    return this.lastStringDate;
   }
 
-  set stringDate(date: string) {
+  set stringDate(date: moment.Moment) {
+    this.lastStringDate = date;
     if (date) {
-      if (date !== this.lastStringDate) {
-        this.lastStringDate = date;
-        const dateDto = this.dateService.getDateDtoFromString(date);
-        this.value = dateDto;
-        this.updateValue(dateDto);
-      }
+      const dateDto = {
+        year: date.year(),
+        month: date.month(),
+        day: date.date()
+      };
+      this.value = dateDto;
+      this.updateValue(dateDto);
     } else {
       this.value = null;
-      this.lastStringDate = null;
       this.updateValue(null);
     }
   }

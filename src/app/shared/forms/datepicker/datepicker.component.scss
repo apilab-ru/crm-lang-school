@@ -1,4 +1,14 @@
 :host {
   max-width: 200px;
-  display: inline-block;
+  display: flex;
+  align-items: center;
+
+  .inp-date {
+    height: 1.5em;
+  }
+
+  .icon {
+    position: absolute;
+    right: 0px;
+  }
 }

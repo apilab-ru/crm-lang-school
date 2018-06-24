@@ -3,7 +3,7 @@ import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Subject } from 'rxjs/index';
-import { TimeDto } from '../../api';
+import { DateDto, TimeDto } from '../../api';
 
 type ChangeValueListener = (value: string) => void;
 type TouchInputListener = () => void;
@@ -11,7 +11,7 @@ type TouchInputListener = () => void;
 const NOOP = _ => {
 };
 
-export type valueType = string | TimeDto;
+export type valueType = string | TimeDto | DateDto;
 
 export class MatFieldBase implements OnDestroy {
 
