@@ -12,7 +12,7 @@ import { GroupAttendanceComponent } from './browse/attendance/attendance.compone
 import { CalendarModule } from 'angular-calendar';
 import { ScheduleEditLessonComponent } from './browse/schedule/edit-lesson/edit-lesson.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { GroupBrowseService } from './browse/group-browse.service';
+import { MatDatepickerModule, MatNativeDateModule } from '@angular/material';
 
 @NgModule({
   imports: [
@@ -22,7 +22,9 @@ import { GroupBrowseService } from './browse/group-browse.service';
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    CalendarModule.forRoot()
+    CalendarModule.forRoot(),
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   declarations: [
     GroupsListComponent,
