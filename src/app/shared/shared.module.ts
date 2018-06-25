@@ -14,7 +14,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { BreadcrumbsComponent } from './breadcrumbs/breadcrumbs.component';
 import { TabsComponent } from './tabs/tabs.component';
 import { TabComponent } from './tabs/tab/tab.component';
-import { MatProgressSpinnerModule, MatSnackBarModule } from '@angular/material';
+import { MatProgressSpinnerModule, MatSnackBar, MatSnackBarModule } from '@angular/material';
 import { ConfirmComponent } from './confirm/confirm.component';
 
 @NgModule({
@@ -58,6 +58,9 @@ import { ConfirmComponent } from './confirm/confirm.component';
     TabComponent,
     MatSnackBarModule,
     MatProgressSpinnerModule
+  ],
+  providers: [
+    MatSnackBar
   ]
 })
 export class SharedModule {

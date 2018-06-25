@@ -1,3 +1,29 @@
-<p>
-  groups works!
-</p>
+<div class="list">
+
+  <div class="card" *ngFor="let group of groups" [routerLink]="['/groups', group.id]">
+    <div class="title" title="Группа">
+      {{ group.name }}
+    </div>
+
+    <div class="line">
+      <span class="name">Учеников</span>
+      <span class="value">{{ group.students_count }}</span>
+    </div>
+
+    <div class="line">
+      <span class="name">Язык</span>
+      <span class="value">{{ group.lang.name }}</span>
+    </div>
+
+    <div class="line">
+      <span class="name">Уровень</span>
+      <span class="value">{{ group.level.name }}</span>
+    </div>
+
+    <div class="line" *ngIf="group.course">
+      <span class="name">Курс</span>
+      <span class="value">{{ group.course.name }}</span>
+    </div>
+  </div>
+
+</div>

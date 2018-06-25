@@ -65,7 +65,7 @@ export class GroupsService {
             ...group,
             level: levels ? levels.find(it => it.id === group.level_id) : null,
             lang: langs ? langs.find(it => it.id === group.lang_id) : null,
-            course: courses ? courses.find(it => it.id === group.courses_id) : null,
+            course: courses ? courses.find(it => it.id === group.course_id) : null,
             teacher: teachers ? teachers.find(it => it.id === group.teacher_id) : null
           });
         });
@@ -92,7 +92,7 @@ export class GroupsService {
           ...group,
           level: levels ? levels.find(it => it.id === group.level_id) : null,
           lang: langs ? langs.find(it => it.id === group.lang_id) : null,
-          course: courses ? courses.find(it => it.id === group.courses_id) : null,
+          course: courses ? courses.find(it => it.id === group.course_id) : null,
           teacher: teachers ? teachers.find(it => it.id === group.teacher_id) : null
         };
         return groupData;

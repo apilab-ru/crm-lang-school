@@ -106,7 +106,7 @@ export interface Group {
   level_id: number;
   lang_id: number;
   teacher_id: number;
-  courses_id: number;
+  course_id: number;
   email: string;
   comment: string;
   date_start: DateDto;
@@ -224,4 +224,14 @@ export interface TeacherDetail extends Teacher {
   courses: number[];
   langs: number[];
   categories: number[];
+}
+
+export interface GroupDetail extends Group {
+  student_count: number;
+}
+
+export interface GroupDetailData extends GroupDetail {
+  lang: Lang;
+  level: Level;
+  course?: Course;
 }
