@@ -31,7 +31,10 @@ export class SideBarComponent implements OnInit {
   }
 
   get menu(): MenuItem[] {
-    return this.list;
+    return this.list
+      .filter(it => {
+        return this.user && it.roles.find(role => role === this.user.role);
+      });
   }
 
 }

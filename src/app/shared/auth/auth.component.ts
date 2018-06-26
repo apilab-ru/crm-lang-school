@@ -3,6 +3,8 @@ import { UserService } from '../../core/user.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { User } from '../../api';
 import { NoticeService } from '../notice.service';
+import { SpinnerService } from '../../core/spinner.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-auth',
@@ -15,8 +17,12 @@ export class AuthComponent implements OnInit {
 
   user: User = null;
 
+  type = 'admin';
+
   constructor(private userService: UserService,
               private noticeService: NoticeService,
+              private spinner: SpinnerService,
+              private router: Router,
               private fb: FormBuilder) {
     this.form = this.fb.group({
       login: ['admin@admin.ru', Validators.required],
@@ -41,12 +47,36 @@ export class AuthComponent implements OnInit {
     if (this.form.invalid) {
       this.noticeService.error('Заполните обязательные поля!');
     }
-    const form = this.form.getRawValue();
+
+    const form = {
+      ...this.form.getRawValue(),
+      type: this.type
+    };
+
+    this.spinner.show();
+
     this.userService.auth(form)
-      .subscribe(complete => {
-      }, response => {
-        this.noticeService.error(response);
-      });
+      .subscribe(
+        complete => {
+          this.noticeService.complete('Добро пожаловать !');
+          switch (form.type) {
+            case 'admin':
+              this.router.navigate(['/']);
+              break;
+
+            case 'student':
+              this.router.navigate(['/students', this.user.id]);
+              break;
+
+            case 'teacher':
+              this.router.navigate(['/teachers', this.user.id]);
+              break;
+          }
+        },
+        response => {
+          this.noticeService.error('Логин или пароль не верны');
+        })
+      .add(() => this.spinner.hide());
   }
 
 }

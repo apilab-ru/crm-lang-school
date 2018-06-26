@@ -14,6 +14,8 @@
           <small [ngSwitch]="user?.role">
             <ng-template ngSwitchCase="admin">Администратор</ng-template>
             <ng-template ngSwitchCase="simple">Пользователь</ng-template>
+            <ng-template ngSwitchCase="student">Ученик</ng-template>
+            <ng-template ngSwitchCase="teacher">Педагог</ng-template>
           </small>
         </p>
       </li>

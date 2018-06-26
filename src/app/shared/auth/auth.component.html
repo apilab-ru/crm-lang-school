@@ -1,11 +1,24 @@
 <div class="login-box">
   <div class="login-logo">
-    <a routerLink="/"><b>Admin</b>LTE</a>
+    <a routerLink="/"><b>Leon</b> Школа языков</a>
   </div>
   <div class="login-box-body">
-    <p class="login-box-msg">Авторизуйтесь для начала работы</p>
+    <p class="login-box-msg">Выберите тип аккаунта</p>
+
+    <mat-radio-group class="role-select" [(ngModel)]="type">
+      <mat-radio-button class="item" value="admin">
+        Администратор
+      </mat-radio-button>
+      <mat-radio-button class="item" value="student">
+        Ученик
+      </mat-radio-button>
+      <mat-radio-button class="item" value="teacher">
+        Педагог
+      </mat-radio-button>
+    </mat-radio-group>
 
     <form [formGroup]="form" (submit)="auth(); $event.preventDefault()">
+
       <div class="form-group has-feedback">
         <app-input formControlName="login" placeholder="Email" icon="envelope"></app-input>
       </div>
@@ -17,7 +30,7 @@
           <app-checkbox formControlName="remember">Запомнить меня</app-checkbox>
         </div>
         <div class="col-xs-4">
-          <app-button>Войти</app-button>
+          <app-button class="btn-in">Войти</app-button>
         </div>
       </div>
     </form>

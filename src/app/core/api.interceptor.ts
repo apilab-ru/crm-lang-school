@@ -11,11 +11,13 @@ export class ApiInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const auth = this.cookieService.get('auth');
+    const type = this.cookieService.get('type');
 
     const newReq = req.clone({
       url: req.url,
-      setParams: {
-        auth: auth
+      setHeaders: {
+        auth,
+        type
       }
     });
     return next.handle(newReq);

@@ -10,6 +10,7 @@ export interface AuthSend {
   login: string;
   password: string;
   remember?: boolean;
+  type: UserRole;
 }
 
 export interface AuthResponse extends BaseResponse {

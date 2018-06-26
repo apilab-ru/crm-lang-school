@@ -36,13 +36,17 @@ export class UserService {
           this.userSubject.next(user);
           if (form.remember) {
             this.cookieService.set('auth', user.cookie);
+            this.cookieService.set('type', form.type);
           }
-        })
+        }),
+        take(1)
       );
   }
 
   logout(): void {
     this.cookieService.set('auth', null);
+    this.cookieService.set('type', null);
     this.userSubject.next(null);
+    this.http.get('user/logout').subscribe();
   }
 }
