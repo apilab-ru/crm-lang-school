@@ -3,6 +3,7 @@ import { StudentData, User } from '../../api';
 import { UsersService } from '../users.service';
 import { UsersEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 @Component({
   selector: 'app-list',
@@ -21,7 +22,8 @@ export class UsersListComponent implements OnInit {
 
   @ViewChild(UsersEditComponent) userEdit: UsersEditComponent;
 
-  constructor(private usersService: UsersService) {
+  constructor(private usersService: UsersService,
+              private confirmService: ConfirmService) {
   }
 
   get listFromFilter(): User[] {
@@ -76,9 +78,11 @@ export class UsersListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    if (confirm('Удалить пользователя?')) {
-      this.usersService.deleteUser(id)
-        .subscribe(result => this.reload());
-    }
+    this.confirmService
+      .confirm('Удалить пользователя?', 'Удалить')
+      .subscribe(() => {
+        this.usersService.deleteUser(id)
+          .subscribe(result => this.reload());
+      });
   }
 }
