@@ -5,6 +5,12 @@ import { ManagedComponent } from '../../../shared/managed-component';
 import { take, takeUntil } from 'rxjs/internal/operators';
 import { SpinnerService } from '../../../core/spinner.service';
 import { TeachersService } from '../../teachers.service';
+import { Router } from '@angular/router';
+
+interface TableEvent {
+  row: GroupDetailData;
+  type: string;
+}
 
 @Component({
   selector: 'app-groups',
@@ -17,9 +23,11 @@ export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
 
   groups: GroupDetailData[];
 
+  loading = false;
+
   constructor(private browseService: TeacherBrowseService,
               private teachersService: TeachersService,
-              private spinner: SpinnerService) {
+              private router: Router) {
     super();
   }
 
@@ -34,12 +42,18 @@ export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
   }
 
   load(): void {
-    this.spinner.show();
+    this.loading = true;
     this.teachersService
       .getGroupsDetail(this.teacher.id)
       .pipe(take(1))
       .subscribe(list => this.groups = list)
-      .add(() => this.spinner.hide());
+      .add(() => this.loading = false);
+  }
+
+  onClick(event): void {
+    if (event.type === 'click') {
+      this.router.navigate(['groups', event.row.id]);
+    }
   }
 
 }

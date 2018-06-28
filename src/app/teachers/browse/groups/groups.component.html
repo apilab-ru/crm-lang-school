@@ -1,29 +1,38 @@
-<div class="list">
+<ngx-datatable
+  class="material point"
+  [rows]="groups"
+  [loadingIndicator]="loading"
+  [columnMode]="'force'"
+  [sortType]="'single'"
+  [headerHeight]="40"
+  [footerHeight]="40"
+  [limit]="10"
+  [rowHeight]="'auto'"
+  (activate)="onClick($event)"
+  [reorderable]="true">
 
-  <div class="card" *ngFor="let group of groups" [routerLink]="['/groups', group.id]">
-    <div class="title" title="Группа">
-      {{ group.name }}
-    </div>
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
 
-    <div class="line">
-      <span class="name">Учеников</span>
-      <span class="value">{{ group.students_count }}</span>
-    </div>
+  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
 
-    <div class="line">
-      <span class="name">Язык</span>
-      <span class="value">{{ group.lang.name }}</span>
-    </div>
+  <ngx-datatable-column name="Учеников" prop="students_count"></ngx-datatable-column>
 
-    <div class="line">
-      <span class="name">Уровень</span>
-      <span class="value">{{ group.level.name }}</span>
-    </div>
+  <ngx-datatable-column name="Язык" prop="lang">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value.name }}
+    </ng-template>
+  </ngx-datatable-column>
 
-    <div class="line" *ngIf="group.course">
-      <span class="name">Курс</span>
-      <span class="value">{{ group.course.name }}</span>
-    </div>
-  </div>
+  <ngx-datatable-column name="Уровень" prop="level">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value.name }}
+    </ng-template>
+  </ngx-datatable-column>
 
-</div>
+  <ngx-datatable-column name="Курс" prop="course">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value.name }}
+    </ng-template>
+  </ngx-datatable-column>
+
+</ngx-datatable>
