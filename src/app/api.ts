@@ -152,7 +152,7 @@ export interface Course {
   lang_id: number;
 }
 
-export interface CourseData extends Course{
+export interface CourseData extends Course {
   lang: Lang;
 }
 
@@ -164,6 +164,10 @@ export interface Lesson {
   time_start: TimeDto;
   time_end: TimeDto;
   date?: DateDto;
+}
+
+export interface LessonData extends Lesson {
+  group: Group;
 }
 
 export enum TransactionType {
@@ -212,6 +216,10 @@ export interface Attendance {
   students?: AttendanceDetailData[];
 }
 
+export interface AttendanceData extends Attendance {
+  group: Group;
+}
+
 export interface AttendanceStudent extends Attendance {
   status_id: number;
   cost: number;
@@ -236,3 +244,17 @@ export interface GroupDetailData extends GroupDetail {
   level: Level;
   course?: Course;
 }
+
+// CALENDAR
+export enum CalendarMode {
+  month = 'month',
+  week = 'week',
+  day = 'day'
+}
+
+export const colors: any = {
+  blue: {
+    primary: '#1e90ff',
+    secondary: '#D1E8FF'
+  }
+};

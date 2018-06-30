@@ -1,5 +1,15 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, GroupDetail, GroupDetailData, Teacher, TeacherDetail } from '../api';
+import {
+  Attendance,
+  AttendanceData,
+  BaseResponse,
+  GroupDetail,
+  GroupDetailData,
+  Lesson,
+  LessonData,
+  Teacher,
+  TeacherDetail
+} from '../api';
 import { forkJoin, Observable, of } from 'rxjs/index';
 import { map, take, tap } from 'rxjs/internal/operators';
 import { CrmHttpService } from '../core/crm-http.service';
@@ -7,6 +17,7 @@ import { LangsService } from '../langs/langs.service';
 import { CoursesService } from '../courses/courses.service';
 import { LevelsService } from '../core/services/levels.service';
 import { findById } from '../shared/utils/filters-utils';
+import { GroupsService } from '../groups/groups.service';
 
 @Injectable({
   providedIn: 'root'
@@ -79,5 +90,28 @@ export class TeachersService {
         return list;
       })
     );
+  }
+
+  loadLessons(teacherId: number): Observable<LessonData[]> {
+    return forkJoin(
+      this.http.get<Lesson[]>(`lessons/teacher/${teacherId}`),
+      this.getGroups(teacherId)
+    ).pipe(
+      map(data => {
+        const list: LessonData[] = [];
+        const [lessons, groups] = data;
+        lessons.forEach(lesson => {
+          list.push({
+            ...lesson,
+            group: groups.find(gr => gr.id === lesson.group_id)
+          });
+        });
+        return list;
+      })
+    );
+  }
+
+  loadAttendances(teacherId: number): Observable<Attendance[]> {
+    return this.http.get<Attendance[]>(`teachers/${teacherId}/attendances`);
   }
 }

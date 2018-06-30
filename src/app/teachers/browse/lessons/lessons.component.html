@@ -1,3 +1,38 @@
-<p>
-  lessons works!
-</p>
+<app-filters>
+  <app-input [(ngModel)]="group" class="item" placeholder="Название группы"></app-input>
+</app-filters>
+
+<ngx-datatable
+  class="material point"
+  [rows]="listFromFilter"
+  [loadingIndicator]="loading"
+  [columnMode]="'force'"
+  [sortType]="'single'"
+  [headerHeight]="40"
+  [footerHeight]="40"
+  [limit]="10"
+  [rowHeight]="'auto'"
+  (activate)="onClick($event)"
+  [reorderable]="true">
+
+  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+
+  <ngx-datatable-column name="Группа" prop="group">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value.name}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Дата" prop="date" [comparator]="comparatorByDate">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appDate}}
+    </ng-template>
+  </ngx-datatable-column>
+
+  <ngx-datatable-column name="Время" prop="time" [comparator]="comparatorByTime">
+    <ng-template let-value="value" ngx-datatable-cell-template>
+      {{ value | appTime}}
+    </ng-template>
+  </ngx-datatable-column>
+
+</ngx-datatable>

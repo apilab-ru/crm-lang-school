@@ -4,6 +4,7 @@ import { CoursesService } from '../courses.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { CoursesEditComponent } from '../edit/edit.component';
 import { NoticeService } from '../../shared/notice.service';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 interface TableEvent {
   row: Teacher;
@@ -28,7 +29,8 @@ export class CoursesListComponent implements OnInit {
   @ViewChild(CoursesEditComponent) coursesEdit: CoursesEditComponent;
 
   constructor(private coursesService: CoursesService,
-              private notice: NoticeService) {
+              private notice: NoticeService,
+              private confirmService: ConfirmService) {
   }
 
   get listFromFilter(): Course[] {
@@ -83,11 +85,13 @@ export class CoursesListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    if (confirm('Удалить?')) {
-      this.coursesService.delete(id).subscribe(() => {
-        this.reload();
-        this.notice.complete('Курс удалён');
+    this.confirmService
+      .confirm('Удалить?', 'Удалить')
+      .subscribe(() => {
+        this.coursesService.delete(id).subscribe(() => {
+          this.reload();
+          this.notice.complete('Курс удалён');
+        });
       });
-    }
   }
 }

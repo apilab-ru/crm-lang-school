@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Observable, ReplaySubject } from 'rxjs/index';
-import { tap } from 'rxjs/internal/operators';
-import { TeacherDetail } from '../api';
+import { forkJoin, Observable, ReplaySubject } from 'rxjs/index';
+import { map, tap } from 'rxjs/internal/operators';
+import { AttendanceData, TeacherDetail } from '../api';
 import { TeachersService } from './teachers.service';
+import { findById } from '../shared/utils/filters-utils';
+import { GroupsService } from '../groups/groups.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +13,8 @@ export class TeacherBrowseService {
 
   teacher = new ReplaySubject<TeacherDetail>(1);
 
-  constructor(private teachersService: TeachersService) {
+  constructor(private teachersService: TeachersService,
+              private groupsService: GroupsService) {
   }
 
   loadTeacher(id: number): Observable<TeacherDetail> {
@@ -23,6 +26,26 @@ export class TeacherBrowseService {
 
   getTeacher(): Observable<TeacherDetail> {
     return this.teacher.asObservable();
+  }
+
+
+  loadAttendancesData(teacherId: number): Observable<AttendanceData[]> {
+    return forkJoin(
+      this.teachersService.loadAttendances(teacherId),
+      this.groupsService.getList()
+    ).pipe(
+      map(data => {
+        const [attendances, groups] = data;
+        const list: AttendanceData[] = [];
+        attendances.forEach(item => {
+          list.push({
+            ...item,
+            group: groups.find(findById(item.group_id))
+          });
+        });
+        return list;
+      })
+    );
   }
 
 }

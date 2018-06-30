@@ -7,6 +7,7 @@ import { StudentBrowseService } from '../../student-browse.service';
 import { GroupsService } from '../../../../groups/groups.service';
 import { StudentData } from '../../../../api';
 import { SpinnerService } from '../../../../core/spinner.service';
+import { ConfirmService } from '../../../../core/services/confirm.service';
 
 @Component({
   selector: 'app-student-group-card',
@@ -27,7 +28,8 @@ export class StudentGroupCardComponent implements OnInit {
               private studentBrowseService: StudentBrowseService,
               private spinner: SpinnerService,
               private groupService: GroupsService,
-              private notice: NoticeService) {
+              private notice: NoticeService,
+              private confirmService: ConfirmService) {
     this.form = fb.group({
       rate: 0
     });
@@ -51,18 +53,20 @@ export class StudentGroupCardComponent implements OnInit {
   }
 
   deleteGroup(groupId: number): void {
-    if (confirm('Покинуть группу?')) {
-      this.spinner.show();
-      this.groupService
-        .deleteStudent(groupId, this.student.id)
-        .subscribe(() => {
-          this.spinner.hide();
-          this.eventDeleteGroup.emit(groupId);
-          this.notice.complete('Ученик покинул группу');
-        }, () => {
-          this.spinner.hide();
-        });
-    }
+    this.confirmService
+      .confirm('Покинуть группу?')
+      .subscribe(() => {
+        this.spinner.show();
+        this.groupService
+          .deleteStudent(groupId, this.student.id)
+          .subscribe(() => {
+            this.spinner.hide();
+            this.eventDeleteGroup.emit(groupId);
+            this.notice.complete('Ученик покинул группу');
+          }, () => {
+            this.spinner.hide();
+          });
+      });
   }
 
 }

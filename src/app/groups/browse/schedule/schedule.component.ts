@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
 import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
 import { Observable, Subject } from 'rxjs/index';
-
-import { CustomDateFormatter } from './date-formatter.provider';
+import { CustomDateFormatter } from '../../../core/date-formatter.provider';
 import { ScheduleEditLessonComponent } from './edit-lesson/edit-lesson.component';
-import { GroupData, Lesson, TimeDto } from '../../../api';
+import { CalendarMode, colors, GroupData, Lesson, TimeDto } from '../../../api';
 import { DateService } from '../../../core/date.service';
 import { GroupBrowseService } from '../group-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
@@ -20,19 +19,6 @@ interface CalendarEvent extends CalendarEventBase {
 interface CalendarClick {
   event: CalendarEvent;
 }
-
-enum CalendarMode {
-  month = 'month',
-  week = 'week',
-  day = 'day'
-}
-
-const colors: any = {
-  blue: {
-    primary: '#1e90ff',
-    secondary: '#D1E8FF'
-  }
-};
 
 @Component({
   selector: 'app-schedule',
@@ -62,7 +48,7 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
 
   weekStartsOn: number = DAYS_OF_WEEK.MONDAY;
 
-  weekendDays: number[] = [DAYS_OF_WEEK.FRIDAY, DAYS_OF_WEEK.SATURDAY];
+  weekendDays: number[] = [DAYS_OF_WEEK.SATURDAY, DAYS_OF_WEEK.SUNDAY];
 
   group: GroupData;
 
@@ -102,11 +88,6 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
 
   addLesson(): void {
     this.lessonEdit.open();
-  }
-
-  onAddEvent(lesson: Lesson): void {
-    this.lessons.push(lesson);
-    this.gen();
   }
 
   onViewDateChange(): void {

@@ -9,13 +9,15 @@ import { TeacherGroupsComponent } from './browse/groups/groups.component';
 import { TeacherScheduleComponent } from './browse/schedule/schedule.component';
 import { TeacherLessonsComponent } from './browse/lessons/lessons.component';
 import { TeacherBrowseComponent } from './browse/browse.component';
+import { CalendarModule } from 'angular-calendar';
 
 @NgModule({
   imports: [
     CommonModule,
     TeachersRoutingModule,
     NgxDatatableModule,
-    SharedModule
+    SharedModule,
+    CalendarModule.forRoot(),
   ],
   declarations: [
     TeachersListComponent,
@@ -23,7 +25,7 @@ import { TeacherBrowseComponent } from './browse/browse.component';
     TeacherGroupsComponent,
     TeacherScheduleComponent,
     TeacherLessonsComponent,
-    TeacherBrowseComponent
+    TeacherBrowseComponent,
   ]
 })
 export class TeachersModule {
