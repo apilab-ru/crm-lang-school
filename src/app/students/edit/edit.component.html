@@ -2,6 +2,7 @@
   <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !student ? 'Добавление' : 'Редактирование' }} ученика</h3>
+      <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
     <div class="box-body">
       <div class="form-group">

@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/internal/operators';
 import { RouteData } from '../../menu-items';
+import { HeaderService } from './header.service';
 
 interface ActiveRouteData extends RouteData {
   link: string;
@@ -16,7 +17,10 @@ export class BreadcrumbsComponent implements OnInit {
 
   list: ActiveRouteData[];
 
+  headerContent: TemplateRef<{}>;
+
   constructor(private router: Router,
+              private headerService: HeaderService,
               private route: ActivatedRoute) {
   }
 
@@ -30,6 +34,9 @@ export class BreadcrumbsComponent implements OnInit {
         filter(event => event instanceof NavigationEnd)
       )
       .subscribe(() => this.init());
+
+    this.headerService.contentChanges
+      .subscribe(content => this.headerContent = content);
   }
 
   init(): void {

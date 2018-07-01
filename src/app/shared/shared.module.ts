@@ -16,6 +16,9 @@ import { TabsComponent } from './tabs/tabs.component';
 import { TabComponent } from './tabs/tab/tab.component';
 import { MatProgressSpinnerModule, MatSnackBar, MatSnackBarModule } from '@angular/material';
 import { ConfirmComponent } from './confirm/confirm.component';
+import { HeaderComponent } from './header/header.component';
+import { HeaderContentDirective } from './header/header-content.directive';
+import { EntityComponent } from './entity/entity.component';
 
 @NgModule({
   imports: [
@@ -41,7 +44,10 @@ import { ConfirmComponent } from './confirm/confirm.component';
     FiltersComponent,
     BreadcrumbsComponent,
     TabsComponent,
-    TabComponent
+    TabComponent,
+    HeaderComponent,
+    HeaderContentDirective,
+    EntityComponent
   ],
   exports: [
     AppFormsModule,
@@ -57,7 +63,10 @@ import { ConfirmComponent } from './confirm/confirm.component';
     TabsComponent,
     TabComponent,
     MatSnackBarModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    HeaderComponent,
+    HeaderContentDirective,
+    EntityComponent,
   ],
   providers: [
     MatSnackBar

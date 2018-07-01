@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { GroupBrowseService } from './group-browse.service';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ManagedComponent } from '../../shared/managed-component';
-import { filter, takeUntil } from 'rxjs/internal/operators';
 import { SpinnerService } from '../../core/spinner.service';
+import { GroupData } from '../../api';
 
 @Component({
   templateUrl: './browse.component.html',
@@ -13,6 +13,8 @@ import { SpinnerService } from '../../core/spinner.service';
   ]
 })
 export class GroupBrowseComponent extends ManagedComponent implements OnInit {
+
+  group: GroupData;
 
   constructor(private groupBrowseService: GroupBrowseService,
               private spinner: SpinnerService,
@@ -30,7 +32,10 @@ export class GroupBrowseComponent extends ManagedComponent implements OnInit {
     this.spinner.show();
     this.groupBrowseService
       .loadGroup(id)
-      .subscribe(() => this.spinner.hide());
+      .subscribe(group => {
+        this.spinner.hide();
+        this.group = group;
+      });
   }
 
 }

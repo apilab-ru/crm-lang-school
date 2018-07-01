@@ -5,7 +5,6 @@ import { CoreModule } from './core/core.module';
 import { HttpClientModule } from '@angular/common/http';
 import { AuthComponent } from './shared/auth/auth.component';
 import { SharedModule } from './shared/shared.module';
-import { DashboardComponent } from './dashboard/dashboard.component';
 import { AppRoutingModule } from './app-routing.module';
 import { environment } from '../environments/environment';
 import { DatePipe, registerLocaleData } from '@angular/common';
@@ -17,7 +16,6 @@ registerLocaleData(localeRu, 'ru');
   declarations: [
     AppComponent,
     AuthComponent,
-    DashboardComponent,
   ],
   imports: [
     HttpClientModule,

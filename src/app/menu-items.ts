@@ -17,7 +17,7 @@ export interface MenuItem extends Route {
 export const MENU_ITEMS: MenuItem[] = [
   {
     path: '',
-    component: DashboardComponent,
+    loadChildren: './dashboard/dashboard.module#DashboardModule',
     pathMatch: 'full',
     data: { 'name': 'Статистика', 'icon': 'bar-chart', 'description': 'Графики статистики' },
     roles: [UserRole.admin, UserRole.manager]

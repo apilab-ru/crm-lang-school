@@ -1,5 +1,3 @@
-import index from '@angular/cli/lib/cli';
-
 export interface BaseResponse {
   error?: string;
   success?: boolean;
@@ -25,7 +23,7 @@ export enum UserRole {
 }
 
 export interface User {
-  id?: number;
+  id: number;
   name: string;
   email: string;
   photo?: string;
@@ -39,6 +37,7 @@ export interface Teacher extends User {
   phone: string;
   employment_date: DateDto;
   sex: Sex;
+  rate: number;
 }
 
 export interface DateDto {
@@ -119,6 +118,10 @@ export interface GroupData extends Group {
   lang: Lang;
   teacher?: Teacher;
   course?: Course;
+}
+
+export interface GroupDataLoyalty extends GroupData {
+  loyalty: TeacherLoyalty;
 }
 
 export interface Source {
@@ -243,6 +246,18 @@ export interface GroupDetailData extends GroupDetail {
   lang: Lang;
   level: Level;
   course?: Course;
+}
+
+export interface TeacherLoyalty {
+  teacher_id: number;
+  loyalty: number;
+}
+
+export interface Statistic {
+  leads: number;
+  leadsWeek: number;
+  students: number;
+  groups: number;
 }
 
 // CALENDAR

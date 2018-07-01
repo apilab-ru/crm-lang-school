@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { GroupDataRate } from '../groups.component';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { debounceTime } from 'rxjs/internal/operators';
+import { FormBuilder } from '@angular/forms';
 import { NoticeService } from '../../../../shared/notice.service';
 import { StudentBrowseService } from '../../student-browse.service';
 import { GroupsService } from '../../../../groups/groups.service';
-import { StudentData } from '../../../../api';
+import { GroupDataLoyalty, StudentData } from '../../../../api';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { ConfirmService } from '../../../../core/services/confirm.service';
+import { StudentService } from '../../../student.service';
 
 @Component({
   selector: 'app-student-group-card',
@@ -16,39 +15,33 @@ import { ConfirmService } from '../../../../core/services/confirm.service';
 })
 export class StudentGroupCardComponent implements OnInit {
 
-  @Input() group: GroupDataRate;
+  @Input() group: GroupDataLoyalty;
 
   @Output() eventDeleteGroup = new EventEmitter<number>();
-
-  form: FormGroup;
 
   student: StudentData;
 
   constructor(private fb: FormBuilder,
               private studentBrowseService: StudentBrowseService,
+              private studentService: StudentService,
               private spinner: SpinnerService,
               private groupService: GroupsService,
               private notice: NoticeService,
               private confirmService: ConfirmService) {
-    this.form = fb.group({
-      rate: 0
-    });
   }
 
   ngOnInit(): void {
-    this.form.patchValue({
-      rate: this.group.rate
-    });
-
     this.studentBrowseService
       .getStudent()
       .subscribe(student => this.student = student);
+  }
 
-    this.form.valueChanges
-      .pipe(debounceTime(1500))
-      .subscribe(value => {
-        const rate = this.form.value.rate;
-        this.group.rate = rate;
+  updateLoyalty(rate: number): void {
+    this.group.loyalty.loyalty = rate;
+    this.studentService
+      .updateTeacherRate(this.student.id, this.group.teacher_id, rate)
+      .subscribe(() => {
+        this.notice.complete('Оценка педагогу сохранена');
       });
   }
 

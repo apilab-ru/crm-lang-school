@@ -1,14 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { GroupData, StudentData } from '../../../api';
+import { GroupDataLoyalty, StudentData } from '../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { SpinnerService } from '../../../core/spinner.service';
 import { findById } from '../../../shared/utils/filters-utils';
-
-export interface GroupDataRate extends GroupData {
-  rate?: number;
-}
 
 @Component({
   selector: 'app-groups',
@@ -17,7 +13,7 @@ export interface GroupDataRate extends GroupData {
 })
 export class StudentGroupsComponent extends ManagedComponent implements OnInit {
 
-  groups: GroupDataRate[] = [];
+  groups: GroupDataLoyalty[] = [];
 
   student: StudentData;
 
@@ -33,7 +29,7 @@ export class StudentGroupsComponent extends ManagedComponent implements OnInit {
       .pipe(
         takeUntil(this.destroyed),
         tap(student => this.student = student),
-        mergeMap(student => this.studentBrowseService.loadGroups())
+        mergeMap(student => this.studentBrowseService.loadGroups(student.id))
       )
       .subscribe(groups => {
         this.groups = groups;

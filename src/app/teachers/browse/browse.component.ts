@@ -3,6 +3,7 @@ import { ManagedComponent } from '../../shared/managed-component';
 import { TeacherBrowseService } from '../teacher-browse.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TeacherDetail } from '../../api';
 
 @Component({
   templateUrl: './browse.component.html',
@@ -12,6 +13,8 @@ import { ActivatedRoute, Router } from '@angular/router';
   ]
 })
 export class TeacherBrowseComponent extends ManagedComponent implements OnInit {
+
+  teacher: TeacherDetail;
 
   constructor(private teacherBrowseService: TeacherBrowseService,
               private spinner: SpinnerService,
@@ -28,7 +31,12 @@ export class TeacherBrowseComponent extends ManagedComponent implements OnInit {
     this.spinner.show();
     this.teacherBrowseService
       .loadTeacher(id)
-      .subscribe(() => this.spinner.hide());
+      .subscribe(teacher => {
+        this.spinner.hide();
+        this.teacher = teacher;
+      }, er => {
+        this.spinner.hide();
+      });
   }
 
 }

@@ -7,6 +7,7 @@ import {
   Group,
   Student,
   StudentData,
+  TeacherLoyalty,
   Transaction,
   TransactionType
 } from '../api';
@@ -49,10 +50,6 @@ export class StudentService {
               private levelsService: LevelsService,
               private groupService: GroupsService,
               private categoriesService: CategoriesService) {
-  }
-
-  get transactionTypes() {
-    return;
   }
 
   getList(): Observable<Student[]> {
@@ -183,5 +180,16 @@ export class StudentService {
         return list;
       })
     );
+  }
+
+  loadTeachersLoyalty(studentId: number): Observable<TeacherLoyalty[]> {
+    return this.http.get<TeacherLoyalty[]>(`students/${studentId}/loyalty`);
+  }
+
+  updateTeacherRate(studentId: number, teacherId: number, loyalty: number): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`students/${studentId}/loyalty`, {
+      teacher_id: teacherId,
+      loyalty
+    });
   }
 }

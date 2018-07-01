@@ -1,9 +1,14 @@
-<h1>
+<h1 *ngIf="!headerContent">
   {{ main?.name }}
   <ng-container *ngIf="main?.description">
     <small>{{ main?.description }}</small>
   </ng-container>
 </h1>
+
+<div class="header-content" *ngIf="headerContent">
+  <ng-container *ngTemplateOutlet="headerContent"></ng-container>
+</div>
+
 <ol class="breadcrumb">
   <li *ngFor="let item of list; last as isLast" [class.active]="isLast">
     <a *ngIf="!isLast" [href]="item.link" (click)="$event.preventDefault()" [routerLink]="item.link">

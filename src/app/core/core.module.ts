@@ -19,6 +19,7 @@ import { SpinnerService } from './spinner.service';
 import { ConfirmService } from './services/confirm.service';
 import { MatDialogModule } from '@angular/material';
 import { AttendanceService } from './services/attendance.service';
+import { HeaderService } from '../shared/breadcrumbs/header.service';
 
 @NgModule({
   imports: [
@@ -40,6 +41,7 @@ import { AttendanceService } from './services/attendance.service';
     SidebarService,
     NoticeService,
     SpinnerService,
+    HeaderService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ApiInterceptor,

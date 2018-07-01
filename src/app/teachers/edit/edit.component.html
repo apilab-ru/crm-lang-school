@@ -4,6 +4,7 @@
         (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !teacher ? 'Добавление' : 'Редактирование' }} педагога</h3>
+      <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
 
     <div class="box-body">
