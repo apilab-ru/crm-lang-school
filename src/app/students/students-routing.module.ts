@@ -6,11 +6,17 @@ import { RouteData } from '../menu-items';
 import { StudentTransactionsComponent } from './browse/transactions/transactions.component';
 import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
 import { StudentGroupsComponent } from './browse/groups/groups.component';
+import { RoleGuard } from '../core/role.guard';
+import { UserRole } from '../api';
 
 const routes: Routes = [
   {
     path: '',
-    component: StudentsListComponent
+    component: StudentsListComponent,
+    data: {
+      roles: [UserRole.admin, UserRole.manager, UserRole.teacher]
+    },
+    canActivate: [RoleGuard]
   },
   {
     path: ':id',

@@ -2,7 +2,7 @@
   <app-input [(ngModel)]="name" class="item" placeholder="Название"></app-input>
   <app-input [(ngModel)]="lang" class="item" placeholder="Язык"></app-input>
 
-  <app-button (click)="add()" class="item-right">Добавить</app-button>
+  <app-button [appRole]="['admin', 'manager']" (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
 <ngx-datatable
@@ -30,13 +30,13 @@
 
   <ngx-datatable-column name="Редактировать" prop="id">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
+      <app-button [appRole]="['admin', 'manager']" icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
     </ng-template>
   </ngx-datatable-column>
 
-  <ngx-datatable-column name="" prop="id">
+  <ngx-datatable-column name="" prop="id" [appRole]="['admin', 'manager']">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
+      <app-button [appRole]="['admin', 'manager']" icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
     </ng-template>
   </ngx-datatable-column>
 

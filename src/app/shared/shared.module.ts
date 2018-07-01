@@ -19,6 +19,7 @@ import { ConfirmComponent } from './confirm/confirm.component';
 import { HeaderComponent } from './header/header.component';
 import { HeaderContentDirective } from './header/header-content.directive';
 import { EntityComponent } from './entity/entity.component';
+import { RoleDirective } from './role.directive';
 
 @NgModule({
   imports: [
@@ -30,7 +31,7 @@ import { EntityComponent } from './entity/entity.component';
     MatRadioModule,
     MatSelectModule,
     MatSnackBarModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
   ],
   entryComponents: [
     ConfirmComponent
@@ -47,7 +48,8 @@ import { EntityComponent } from './entity/entity.component';
     TabComponent,
     HeaderComponent,
     HeaderContentDirective,
-    EntityComponent
+    EntityComponent,
+    RoleDirective,
   ],
   exports: [
     AppFormsModule,
@@ -67,6 +69,7 @@ import { EntityComponent } from './entity/entity.component';
     HeaderComponent,
     HeaderContentDirective,
     EntityComponent,
+    RoleDirective,
   ],
   providers: [
     MatSnackBar

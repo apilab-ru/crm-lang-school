@@ -103,4 +103,8 @@ app-filters {
   }
 }
 
+.hidden-access {
+  display: none !important;
+}
+
 @import "./styles/modal";

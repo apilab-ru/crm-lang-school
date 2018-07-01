@@ -38,7 +38,7 @@ export class RoleDirective extends ManagedComponent implements OnInit {
   }
 
   checkAccess(user: User): boolean {
-    return !!this.roles.find(role => role === user.role);
+    return user ? !!this.roles.find(role => role === user.role) : false;
   }
 
   toggleElement(show: boolean): void {

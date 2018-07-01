@@ -25,8 +25,8 @@ export class AuthComponent implements OnInit {
               private router: Router,
               private fb: FormBuilder) {
     this.form = this.fb.group({
-      login: ['admin@admin.ru', Validators.required],
-      password: ['admin', Validators.required],
+      login: ['', Validators.required], // admin@admin.ru
+      password: ['', Validators.required], // admin
       remember: true
     });
   }

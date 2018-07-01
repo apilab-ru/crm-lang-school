@@ -21,7 +21,7 @@ export class UserService {
       .pipe(
         take(1),
         tap(user => this.userSubject.next(user)),
-        tap(user => console.log('user', user))
+        // tap(user => console.log('user', user))
       );
   }
 

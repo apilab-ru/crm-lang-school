@@ -11,7 +11,7 @@
   <div class="balance item-right">
     {{ balance }}руб.
   </div>
-  <app-button (click)="add()">Добавить</app-button>
+  <app-button (click)="add()" [appRole]="['manager', 'admin']">Добавить</app-button>
 </app-filters>
 
 <ngx-datatable

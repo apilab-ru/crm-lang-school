@@ -9,6 +9,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { environment } from '../environments/environment';
 import { DatePipe, registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
+import { RoleDirective } from './shared/role.directive';
 
 registerLocaleData(localeRu, 'ru');
 

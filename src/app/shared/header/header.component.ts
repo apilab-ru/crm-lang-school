@@ -16,7 +16,6 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     setTimeout(() => {
-      console.log('up', this.content);
       this.headerService.updateContent(this.content);
     });
   }

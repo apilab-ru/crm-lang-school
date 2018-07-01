@@ -22,5 +22,21 @@
       </a>
     </li>
 
+    <li [routerLink]="['/students', user.id]"
+        *ngIf="user?.role === 'student'"
+        routerLinkActive="menu-open">
+      <a>
+        <span>Кабинет</span>
+      </a>
+    </li>
+
+    <!--li [routerLink]="['/teachers', user.id]"
+        *ngIf="user?.role === 'teacher'"
+        routerLinkActive="menu-open">
+      <a>
+        <span>Кабинет</span>
+      </a>
+    </li-->
+
   </ul>
 </section>

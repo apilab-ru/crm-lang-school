@@ -20,6 +20,7 @@ import { ConfirmService } from './services/confirm.service';
 import { MatDialogModule } from '@angular/material';
 import { AttendanceService } from './services/attendance.service';
 import { HeaderService } from '../shared/breadcrumbs/header.service';
+import { RoleGuard } from './role.guard';
 
 @NgModule({
   imports: [
@@ -41,6 +42,7 @@ import { HeaderService } from '../shared/breadcrumbs/header.service';
     SidebarService,
     NoticeService,
     SpinnerService,
+    RoleGuard,
     HeaderService,
     {
       provide: HTTP_INTERCEPTORS,

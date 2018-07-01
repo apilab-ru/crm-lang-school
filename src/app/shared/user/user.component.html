@@ -21,6 +21,16 @@
       </li>
       <li class="user-footer">
         <div class="pull-left">
+          <a class="btn btn-default btn-flat"
+             [routerLink]="['/students', user.id]"
+             *ngIf="user?.role === 'student'">
+            Кабинет
+          </a>
+          <a class="btn btn-default btn-flat"
+             [routerLink]="['/teachers', user.id]"
+             *ngIf="user?.role === 'teacher'">
+            Кабинет
+          </a>
         </div>
         <div class="pull-right">
           <a (click)="logout()" class="btn btn-default btn-flat">Выйти</a>
