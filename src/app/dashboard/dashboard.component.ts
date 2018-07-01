@@ -139,6 +139,8 @@ export class DashboardComponent implements AfterViewInit {
 
   lines: LineData[];
 
+  loading = false;
+
   constructor(private statisticService: StatisticService,
               private fb: FormBuilder,
               private dateService: DateService,
@@ -165,12 +167,14 @@ export class DashboardComponent implements AfterViewInit {
 
   load(): void {
     this.spinner.show();
+    this.loading = true;
     this.statisticService.loadStatistic(
       this.form.value.from,
       this.form.value.to,
       this.form.value.mode
     ).subscribe(data => {
       this.spinner.hide();
+      this.loading = false;
       this.gen(data);
     });
   }
