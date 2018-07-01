@@ -75,6 +75,18 @@ label {
   }
 }
 
+.center {
+
+  .datatable-body-cell-label {
+    text-align: center;
+  }
+
+  .datatable-header-cell-template-wrap {
+    text-align: center;
+  }
+
+}
+
 .field-name {
   margin-right: 20px;
 }

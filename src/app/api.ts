@@ -260,6 +260,14 @@ export interface Statistic {
   groups: number;
 }
 
+export interface LeadStatistic {
+  keys: DateDto[];
+  complete: number[];
+  work: number[];
+  new: number[];
+  cancel: number[];
+}
+
 // CALENDAR
 export enum CalendarMode {
   month = 'month',

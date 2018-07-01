@@ -1,10 +1,33 @@
 import { Injectable } from '@angular/core';
 import { DateDto, TimeDto } from '../api';
 
+export enum TimeUnit {
+  YEAR,
+  MONTH,
+  DAY,
+  HOUR,
+  MINUTE
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class DateService {
+
+  months = [
+    'Январь',
+    'Февраль',
+    'Март',
+    'Апрель',
+    'Май',
+    'Июнь',
+    'Июль',
+    'Август',
+    'Сентябрь',
+    'Октябрь',
+    'Ноябрь',
+    'Декабрь',
+  ];
 
   private readonly minutesInHour = 60;
 
@@ -73,11 +96,26 @@ export class DateService {
       && dateOne.day === dateTwo.day);
   }
 
-  getStringFromDto(date: DateDto): string {
+  getStringFromDto(date: DateDto, padStr: boolean = false): string {
     if (!date || !date.day || !date.month || !date.year) {
       return null;
     }
-    return `${date.day}.${date.month}.${date.year}`;
+
+    let day = date.day.toString();
+    let month = date.month.toString();
+    if (padStr) {
+      day = day.padStart(2, '0');
+      month = month.padStart(2, '0');
+    }
+
+    return `${day}.${month}.${date.year}`;
+  }
+
+  getIsoDate(date: DateDto): string {
+    if (!date || !date.day || !date.month || !date.year) {
+      return null;
+    }
+    return `${date.year}-${date.month}-${date.day}`;
   }
 
   getPadString(num: string | number, length: number = 2, template: string = '0'): string {
@@ -212,6 +250,33 @@ export class DateService {
       hour,
       minute: minutes - (hour * this.minutesInHour)
     };
+  }
+
+  add(date: DateDto, amount: number, component: TimeUnit): DateDto {
+    const jsDate = this.getDateFromDto(date);
+    switch (component) {
+      case TimeUnit.YEAR:
+        jsDate.setFullYear(jsDate.getFullYear() + amount);
+        break;
+
+      case TimeUnit.MONTH:
+        jsDate.setMonth(jsDate.getMonth() + amount);
+        break;
+
+      case TimeUnit.DAY:
+        jsDate.setDate(jsDate.getDate() + amount);
+        break;
+
+      case TimeUnit.HOUR:
+        jsDate.setHours(jsDate.getHours() + amount);
+        break;
+
+      case TimeUnit.MINUTE:
+        jsDate.setMinutes(jsDate.getMinutes() + amount);
+        break;
+    }
+
+    return this.getDtoFromDate(jsDate);
   }
 
 }
