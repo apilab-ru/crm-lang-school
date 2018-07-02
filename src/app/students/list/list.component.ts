@@ -69,6 +69,7 @@ export class StudentsListComponent implements OnInit {
         this.loading = false;
       }, error => {
         this.loading = false;
+        console.error(error);
       });
   }
 

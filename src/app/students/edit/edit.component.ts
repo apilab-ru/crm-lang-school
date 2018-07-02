@@ -12,6 +12,7 @@ import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
 import { NoticeService } from '../../shared/notice.service';
 import { SpinnerService } from '../../core/spinner.service';
+import { findById } from '../../shared/utils/filters-utils';
 
 export type EventSave = number | null;
 
@@ -89,11 +90,15 @@ export class StudentsEditComponent implements OnInit {
       sex: Sex.male,
       birthday: null,
       address: '',
-      source_id: '',
+      sources: '',
       lang_id: '',
       level_id: '',
       category_id: '',
-      loyalty: 5
+      loyalty: 5,
+      parent_name: '',
+      parent_phone: '',
+      school: '',
+      passport: ''
     });
   }
 
@@ -133,6 +138,21 @@ export class StudentsEditComponent implements OnInit {
           tap(() => this.noticeService.complete('Ученик добавлен'))
         );
     }
+  }
+
+  get isCatSchool(): boolean {
+    const cat = this.categories.find(findById(this.form.value.category_id));
+    return cat ? cat.age === 17 : false;
+  }
+
+  get isPreschooler(): boolean {
+    const cat = this.categories.find(findById(this.form.value.category_id));
+    return cat ? cat.age === 7 : false;
+  }
+
+  get isAdult(): boolean {
+    const cat = this.categories.find(findById(this.form.value.category_id));
+    return cat ? cat.age === 18 : false;
   }
 
 }

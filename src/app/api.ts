@@ -61,15 +61,19 @@ export interface Student extends User {
   sex: Sex;
   birthday: DateDto;
   address: string;
-  source_id: number;
+  sources: number[];
   lang_id: number;
   level_id: number;
   loyalty: number;
   category_id: number;
+  parent_name: string;
+  parent_phone: string;
+  school: string;
+  passport: string;
 }
 
 export interface StudentData extends Student {
-  source: Source;
+  source: Source[];
   lang?: Lang;
   level?: Level;
   category?: Category;
@@ -88,14 +92,14 @@ export interface Lead {
   date_create: DateDto;
   date_change: DateDto;
   student_id?: number;
-  source_id: number;
+  sources: number[];
   email: string;
   comment: string;
   status: LeadStatus;
 }
 
 export interface LeadData extends Lead {
-  source: Source;
+  source: Source[];
   student?: Student;
 }
 
@@ -142,6 +146,7 @@ export interface Level {
 export interface Category {
   id: number;
   name: string;
+  age: number;
 }
 
 export interface Lang {

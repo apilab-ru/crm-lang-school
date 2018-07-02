@@ -26,7 +26,7 @@
       </mat-form-field>
 
       <mat-form-field class="line">
-        <mat-select placeholder="Источник" formControlName="source_id">
+        <mat-select placeholder="Источник" formControlName="sources" [multiple]="true">
           <mat-option *ngFor="let source of sources" [value]="source.id">
             {{ source.name }}
           </mat-option>

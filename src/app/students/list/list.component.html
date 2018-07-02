@@ -40,7 +40,9 @@
 
   <ngx-datatable-column name="Источник" prop="source">
     <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value?.name }}
+      <span class="source" *ngFor="let it of value">
+        {{ it.name }}
+      </span>
     </ng-template>
   </ngx-datatable-column>
 

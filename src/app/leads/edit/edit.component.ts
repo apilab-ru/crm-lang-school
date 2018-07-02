@@ -10,7 +10,7 @@ import { DateService } from '../../core/date.service';
 import { SourcesService } from '../../core/services/sources.service';
 import { Observable } from 'rxjs/index';
 import { tap } from 'rxjs/internal/operators';
-import {NoticeService} from '../../shared/notice.service';
+import { NoticeService } from '../../shared/notice.service';
 
 @Component({
   selector: 'app-leads-edit',
@@ -46,7 +46,7 @@ export class LeadsEditComponent {
     this.form = this.fb.group({
       name: '',
       date_create: null,
-      source_id: null,
+      sources: null,
       student_id: null,
       status: LeadStatus.new,
       comment: ''

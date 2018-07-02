@@ -4,6 +4,7 @@ import { forkJoin, Observable, of } from 'rxjs/index';
 import { map, tap } from 'rxjs/internal/operators';
 import { CrmHttpService } from '../core/crm-http.service';
 import { SourcesService } from '../core/services/sources.service';
+import { filterByIds } from '../shared/utils/filters-utils';
 
 export const LeadsStatuses = [
   {
@@ -61,7 +62,7 @@ export class LeadsService {
         leads.forEach(item => {
           list.push({
             ...item,
-            source: sources.find(it => it.id === item.source_id)
+            source: sources.filter(filterByIds(item.sources))
           });
         });
         return list;

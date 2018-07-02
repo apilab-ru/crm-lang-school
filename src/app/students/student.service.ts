@@ -20,7 +20,7 @@ import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
 import { tap } from 'rxjs/internal/operators';
 import { GroupsService } from '../groups/groups.service';
-import { findById } from '../shared/utils/filters-utils';
+import { findById, filterByIds } from '../shared/utils/filters-utils';
 
 export const TransactionTypes = [
   {
@@ -83,12 +83,14 @@ export class StudentService {
         students.forEach((item: Student) => {
           list.push({
             ...item,
-            source: sources.find(it => it.id === item.source_id),
+            source: sources.filter(filterByIds(item.sources)),
             lang: langs.find(it => it.id === item.lang_id),
             level: levels.find(it => it.id === item.level_id),
             category: categories.find(it => it.id === item.category_id)
           });
         });
+
+        console.log('list', list);
 
         return list;
       })
@@ -126,7 +128,7 @@ export class StudentService {
           const [student, sources, langs, levels, categories] = data;
           return {
             ...student,
-            source: sources.find(it => it.id === student.source_id),
+            source: sources.filter(filterByIds(student.sources)),
             lang: langs.find(it => it.id === student.lang_id),
             level: levels.find(it => it.id === student.level_id),
             category: categories.find(it => it.id === student.category_id)

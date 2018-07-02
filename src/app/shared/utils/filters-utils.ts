@@ -7,6 +7,12 @@ export function filterByString(input, search): boolean {
   return itemName.indexOf(filterName) > -1;
 }
 
-export function findById(id) {
+export function findById(id: number) {
   return (item) => item.id === id;
+}
+
+export function filterByIds(ids?: number[]) {
+  return (item) => {
+    return ids ? !!ids.find(it => it === item.id) : false;
+  };
 }
