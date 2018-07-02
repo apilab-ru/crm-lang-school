@@ -4,6 +4,7 @@ import { StudentData, Transaction, TransactionType } from '../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, take, tap } from 'rxjs/internal/operators';
 import { AddTransactionComponent } from './add-transaction/add-transaction.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 @Component({
   templateUrl: './transactions.component.html',
@@ -26,6 +27,7 @@ export class StudentTransactionsComponent implements OnInit {
   @ViewChild(AddTransactionComponent) addTransaction: AddTransactionComponent;
 
   constructor(private studentService: StudentService,
+              private confirmService: ConfirmService,
               private studentBrowseService: StudentBrowseService) {
   }
 
@@ -67,11 +69,10 @@ export class StudentTransactionsComponent implements OnInit {
   }
 
   deleteTransaction(id: number): void {
-    if (confirm('Удалить транзакцию?')) {
-      this.studentService
-        .deleteTransaction(id)
-        .subscribe(() => this.load());
-    }
+    this.confirmService
+      .confirm('Удалить транзакцию?')
+      .pipe(mergeMap(() => this.studentService.deleteTransaction(id)))
+      .subscribe(() => this.load());
   }
 
   onSave(): void {

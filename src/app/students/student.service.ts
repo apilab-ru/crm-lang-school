@@ -89,9 +89,6 @@ export class StudentService {
             category: categories.find(it => it.id === item.category_id)
           });
         });
-
-        console.log('list', list);
-
         return list;
       })
     );

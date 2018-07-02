@@ -7,6 +7,7 @@ import { GroupsService } from '../../groups.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { StudentService } from '../../../students/student.service';
 import { ModalComponent } from '../../../shared/modal/modal.component';
+import { ConfirmService } from '../../../core/services/confirm.service';
 
 @Component({
   selector: 'app-students',
@@ -28,6 +29,7 @@ export class GroupStudentsComponent implements OnInit {
   constructor(private groupBrowseService: GroupBrowseService,
               private spinner: SpinnerService,
               private studentService: StudentService,
+              private confirmService: ConfirmService,
               private groupService: GroupsService) {
   }
 
@@ -69,14 +71,15 @@ export class GroupStudentsComponent implements OnInit {
   }
 
   deleteStudent(id: number): void {
-    if (confirm('Удалить ученика из списка группы?')) {
-      this.spinner.show();
-      this.groupService
-        .deleteStudent(this.group.id, id)
-        .pipe(mergeMap(() => this.loadListStudents()))
-        .subscribe();
-
-    }
+    this.confirmService
+      .confirm('Удалить ученика из списка группы?')
+      .subscribe(() => {
+        this.spinner.show();
+        this.groupService
+          .deleteStudent(this.group.id, id)
+          .pipe(mergeMap(() => this.loadListStudents()))
+          .subscribe();
+      });
   }
 
   openAddStudent(): void {

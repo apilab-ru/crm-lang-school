@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { GroupData, StudentData } from '../../api';
+import { GroupData } from '../../api';
 import { GroupsService, GroupStatuses } from '../groups.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
 import { Router } from '@angular/router';
 import { mergeMap } from 'rxjs/internal/operators';
+import { ConfirmService } from '../../core/services/confirm.service';
 
 interface TableEvent {
   row: GroupData;
@@ -31,6 +32,7 @@ export class GroupsListComponent implements OnInit {
   @ViewChild(GroupsEditComponent) groupEdit: GroupsEditComponent;
 
   constructor(private groupsService: GroupsService,
+              private confirmService: ConfirmService,
               private router: Router) {
   }
 
@@ -92,10 +94,9 @@ export class GroupsListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    if (confirm('Удалить группу?')) {
-      this.groupsService
-        .delete(id)
-        .subscribe(() => this.reload());
-    }
+    this.confirmService
+      .confirm('Удалить группу?')
+      .pipe(mergeMap(() => this.groupsService.delete(id)))
+      .subscribe(() => this.reload());
   }
 }
