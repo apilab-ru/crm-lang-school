@@ -17,7 +17,7 @@ import { AddTransactionComponent } from './browse/transactions/add-transaction/a
     CommonModule,
     StudentsRoutingModule,
     SharedModule,
-    MatSliderModule
+    MatSliderModule,
   ],
   declarations: [
     StudentsListComponent,
