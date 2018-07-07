@@ -5,53 +5,59 @@
   <app-button (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
-<ngx-datatable
-        class="material point"
-        [rows]="listFromFilter"
-        [loadingIndicator]="loading"
-        [columnMode]="'force'"
-        [sortType]="'single'"
-        [headerHeight]="40"
-        [footerHeight]="40"
-        [limit]="10"
-        [rowHeight]="'auto'"
-        (activate)="onClick($event)"
-        [reorderable]="true">
+<grid [list]="listFromFilter" [loading]="loading" class="grid">
+  <grid-header>
+    <grid-cell class="cell-name" sortFiled="name">Имя</grid-cell>
+    <grid-cell class="cell-rang" sortFiled="rate" title="Рейтинг">Рейтинг</grid-cell>
+    <grid-cell class="cell-phone" sortFiled="phone">Телефон</grid-cell>
+    <grid-cell class="cell-email" sortFiled="email">Email</grid-cell>
+    <grid-cell class="cell-date" sortFiled="birthday" [sortFunction]="dateSort">
+      Дата рождения
+    </grid-cell>
+    <grid-cell class="cell-date" sortFiled="employment_date" [sortFunction]="dateSort">
+      Дата трудоустройства
+    </grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+  </grid-header>
 
-  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Рейтинг" prop="rate"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Email" prop="email"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Телефон" prop="phone"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Дата рождения" prop="birthday">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value | appDate}}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Дата трудоустройства" prop="employment_date">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value | appDate}}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Редактировать" prop="id">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="" prop="id">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
-    </ng-template>
-  </ngx-datatable-column>
-
-</ngx-datatable>
+  <grid-row *gridIterator="let item of listFromFilter"
+            [point]="true"
+            title="Открыть"
+            (click)="openTeacher(item.id)">
+    <grid-cell class="cell-name">
+      {{ item.name }}
+    </grid-cell>
+    <grid-cell class="cell-rang">
+      {{ item.rate }}
+    </grid-cell>
+    <grid-cell class="cell-phone">
+      {{ item.phone }}
+    </grid-cell>
+    <grid-cell class="cell-email">
+      {{ item.email }}
+    </grid-cell>
+    <grid-cell class="cell-date">
+      {{ item.birthday | appDate}}
+    </grid-cell>
+    <grid-cell class="cell-date">
+      {{ item.employment_date | appDate}}
+    </grid-cell>
+    <grid-cell [control]="true">
+      <app-button icon="pencil"
+                  title="Редактировать"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); edit(item.id)"
+                  subtype="warning"></app-button>
+    </grid-cell>
+    <grid-cell [control]="true">
+      <app-button icon="trash"
+                  title="Удалить"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); delete(item.id)"
+                  subtype="danger"></app-button>
+    </grid-cell>
+  </grid-row>
+</grid>
 
 <app-teachers-edit (save)="onSave()"></app-teachers-edit>

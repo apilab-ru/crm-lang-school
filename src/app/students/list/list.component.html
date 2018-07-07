@@ -9,7 +9,7 @@
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name"> Name </grid-cell>
+    <grid-cell class="cell-name" sortFiled="name"> Имя </grid-cell>
     <grid-cell class="cell-sex" sortFiled="sex"> Пол </grid-cell>
     <grid-cell class="cell-address" sortFiled="address"> Адресс </grid-cell>
     <grid-cell sortFiled="phone"> Телефон </grid-cell>
@@ -61,11 +61,13 @@
     </grid-cell>
     <grid-cell title="Редактировать" [control]="true">
       <app-button icon="pencil"
+                  [appRole]="['admin', 'manager']"
                   (click)="$event.stopPropagation(); editStudent(item.id)"
                   subtype="warning"></app-button>
     </grid-cell>
     <grid-cell title="Удалить" [control]="true">
       <app-button icon="trash"
+                  [appRole]="['admin', 'manager']"
                   (click)="$event.stopPropagation(); deleteStudent(item.id)"
                   subtype="danger"></app-button>
     </grid-cell>

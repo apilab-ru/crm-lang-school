@@ -17,4 +17,8 @@ export class CustomDateFormatter extends CalendarDateFormatter {
 
     return `${dayStart} - ${dayEnd}`;
   }
+
+  public dayViewHour({ date, locale }: DateFormatterParams): string {
+    return new DatePipe(locale).transform(date, 'HH:mm', locale);
+  }
 }

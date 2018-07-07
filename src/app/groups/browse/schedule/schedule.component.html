@@ -78,6 +78,8 @@
     [weekendDays]="weekendDays">
   </mwl-calendar-week-view>
   <mwl-calendar-day-view
+    [dayStartHour]="8"
+    [dayEndHour]="22"
     *ngSwitchCase="'day'"
     [viewDate]="viewDate"
     [refresh]="refresh"

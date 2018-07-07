@@ -6,11 +6,6 @@
   margin: 1px;
 }
 
-.grid {
-  margin-top: 20px;
-  display: block;
-}
-
 .cell-sex {
   flex: none;
   width: 20px;
