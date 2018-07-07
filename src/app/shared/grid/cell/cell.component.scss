@@ -1,0 +1,51 @@
+@import '../font/style.css';
+
+:host {
+  flex: 1;
+  margin-right: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &.head {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    .sort {
+      display: none;
+      font-size: 16px;
+    }
+
+    .data {
+      padding-right: 15px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &.sort-active {
+      .sort {
+        display: block;
+      }
+    }
+
+    &:hover {
+
+      .sort {
+        display: block;
+        color: #0b3e6f;
+      }
+    }
+
+  }
+
+  &.control {
+    flex: none;
+    width: 50px;
+  }
+}

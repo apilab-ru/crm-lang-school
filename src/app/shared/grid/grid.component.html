@@ -1,0 +1,23 @@
+<div class="grid">
+  <ng-content></ng-content>
+
+  <ng-content select="grid-header"></ng-content>
+
+  <div class="grid-data" [hidden]="loading">
+    <!--ng-content select="app-grid-placeholder" *ngIf="!hasData"></ng-content-->
+    <div class="placeholder" *ngIf="!hasData">
+      Нет данных для отображения
+    </div>
+
+    <ng-template *ngIf="hasData"
+                 ngFor
+                 [ngForOf]="data"
+                 [ngForTrackBy]="trackBy"
+                 [ngForTemplate]="rowTemplate"></ng-template>
+
+    <grid-pagination *ngIf="hasData"></grid-pagination>
+  </div>
+  <div class="spinner-box" [hidden]="!loading">
+    <mat-spinner></mat-spinner>
+  </div>
+</div>

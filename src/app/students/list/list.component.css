@@ -5,3 +5,32 @@
   line-height: 1em;
   margin: 1px;
 }
+
+.grid {
+  margin-top: 20px;
+  display: block;
+}
+
+.cell-sex {
+  flex: none;
+  width: 20px;
+}
+
+.cell-rang {
+  width: 30px;
+  flex: none;
+  text-align: center;
+}
+
+.cell-date {
+  width: 80px;
+  flex: none;
+}
+
+.cell-name {
+  flex: 2;
+}
+
+.cell-address {
+  flex: 2.5;
+}

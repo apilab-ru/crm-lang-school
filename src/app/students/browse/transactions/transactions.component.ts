@@ -1,10 +1,12 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { StudentService, TransactionTypes } from '../../student.service';
-import { StudentData, Transaction, TransactionType } from '../../../api';
+import { DateDto, StudentData, Transaction, TransactionType } from '../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, take, tap } from 'rxjs/internal/operators';
 import { AddTransactionComponent } from './add-transaction/add-transaction.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
+import { DateService } from '../../../core/date.service';
+import { SortFunction } from '../../../shared/grid/utils';
 
 @Component({
   templateUrl: './transactions.component.html',
@@ -28,6 +30,7 @@ export class StudentTransactionsComponent implements OnInit {
 
   constructor(private studentService: StudentService,
               private confirmService: ConfirmService,
+              private dateService: DateService,
               private studentBrowseService: StudentBrowseService) {
   }
 
@@ -81,6 +84,12 @@ export class StudentTransactionsComponent implements OnInit {
 
   add(): void {
     this.addTransaction.open();
+  }
+
+  get dateSort(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
   }
 
 }

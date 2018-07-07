@@ -3,4 +3,8 @@
     *ngFor="let group of groups"
     (eventDeleteGroup)="onEventDeleteGroup($event)"
     [group]="group"></app-student-group-card>
+
+  <div class="placeholder" *ngIf="groups && !groups.length">
+    Ученик не посещяет группы
+  </div>
 </div>

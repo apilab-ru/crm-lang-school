@@ -1,12 +1,15 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { StudentData } from '../../api';
+import { Category, DateDto, StudentData } from '../../api';
 import { StudentService } from '../student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { StudentsEditComponent } from '../edit/edit.component';
 import { NoticeService } from '../../shared/notice.service';
 import { ConfirmService } from '../../core/services/confirm.service';
-import { filter, mergeMap } from 'rxjs/internal/operators';
+import { mergeMap } from 'rxjs/internal/operators';
+import { SortFunction } from '../../shared/grid/utils';
+import { DateService } from '../../core/date.service';
+import { sortString } from '../../shared/sort.utils';
 
 interface TableEvent {
   row: StudentData;
@@ -26,13 +29,14 @@ export class StudentsListComponent implements OnInit {
 
   phone: string;
 
-  loading = false;
+  loading = true;
 
   @ViewChild(StudentsEditComponent) studentEdit: StudentsEditComponent;
 
   constructor(private studentService: StudentService,
               private router: Router,
               private noticeService: NoticeService,
+              private dateService: DateService,
               private confirmService: ConfirmService) {
   }
 
@@ -78,6 +82,10 @@ export class StudentsListComponent implements OnInit {
     }
   }
 
+  openStudent(id: number): void {
+    this.router.navigate(['students', id]);
+  }
+
   addStudent(): void {
     this.studentEdit.open();
   }
@@ -105,5 +113,17 @@ export class StudentsListComponent implements OnInit {
           this.noticeService.error('Ошибка удаления');
         }
       );
+  }
+
+  get dateSort(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
+  get categorySort(): SortFunction {
+    return (a: Category, b: Category) => {
+      return sortString(a ? a.name : null, b ? b.name : null);
+    };
   }
 }
