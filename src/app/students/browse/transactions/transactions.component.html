@@ -14,45 +14,32 @@
   <app-button (click)="add()" [appRole]="['manager', 'admin']">Добавить</app-button>
 </app-filters>
 
-<ngx-datatable
-  class="material"
-  [rows]="listFromFilter"
-  [loadingIndicator]="loading"
-  [columnMode]="'force'"
-  [sortType]="'single'"
-  [headerHeight]="40"
-  [footerHeight]="40"
-  [limit]="10"
-  [rowHeight]="'auto'"
-  [reorderable]="true">
+<grid [list]="listFromFilter" [loading]="loading" class="grid">
+  <grid-header>
+    <grid-cell sortFiled="type"> Тип </grid-cell>
+    <grid-cell sortFiled="value"> Значение </grid-cell>
+    <grid-cell sortFiled="date_create" [sortFunction]="dateSort"> Дата </grid-cell>
+    <grid-cell sortFiled="description"> Комментарий </grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+  </grid-header>
 
-  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Тип" prop="type">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ getNameType(value) }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Значение" prop="value">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Дата" prop="date_create">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value | appDate}}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Комментарий" prop="description"></ngx-datatable-column>
-
-  <ngx-datatable-column name="" prop="id">
-    <ng-template let-value="value" ngx-datatable-cell-template>
+  <grid-row *gridIterator="let item of listFromFilter">
+    <grid-cell>
+      {{ getNameType(item.type) }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.value }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.date_create | appDate }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.description }}
+    </grid-cell>
+    <grid-cell [control]="true">
       <app-button icon="trash" (click)="$event.stopPropagation(); deleteTransaction(value)" subtype="danger"></app-button>
-    </ng-template>
-  </ngx-datatable-column>
-</ngx-datatable>
+    </grid-cell>
+  </grid-row>
+</grid>
 
 <app-add-transaction (save)="onSave()"></app-add-transaction>

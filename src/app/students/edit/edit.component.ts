@@ -141,16 +141,25 @@ export class StudentsEditComponent implements OnInit {
   }
 
   get isCatSchool(): boolean {
+    if (!this.categories) {
+      return false;
+    }
     const cat = this.categories.find(findById(this.form.value.category_id));
     return cat ? cat.age === 17 : false;
   }
 
   get isPreschooler(): boolean {
+    if (!this.categories) {
+      return false;
+    }
     const cat = this.categories.find(findById(this.form.value.category_id));
     return cat ? cat.age === 7 : false;
   }
 
   get isAdult(): boolean {
+    if (!this.categories) {
+      return false;
+    }
     const cat = this.categories.find(findById(this.form.value.category_id));
     return cat ? cat.age === 18 : false;
   }

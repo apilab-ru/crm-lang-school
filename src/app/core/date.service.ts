@@ -45,7 +45,6 @@ export class DateService {
 
   /**
    *  return 1 если dateBig > dateSmall, если dateSmall > dateBig -1, 0 если эквивалентны
-   *  NULL - если одно из них NULL
    * */
   dateDtoCompare(dateBig: DateDto, dateSmall: DateDto): number {
     if (!dateBig && !dateSmall) {
@@ -53,7 +52,7 @@ export class DateService {
     }
 
     if (!dateBig || !dateSmall) {
-      return null;
+      return dateBig ? 1 : -1;
     }
 
     if (this.isSameDateDto(dateBig, dateSmall)) {

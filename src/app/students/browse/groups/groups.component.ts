@@ -13,7 +13,7 @@ import { findById } from '../../../shared/utils/filters-utils';
 })
 export class StudentGroupsComponent extends ManagedComponent implements OnInit {
 
-  groups: GroupDataLoyalty[] = [];
+  groups: GroupDataLoyalty[];
 
   student: StudentData;
 

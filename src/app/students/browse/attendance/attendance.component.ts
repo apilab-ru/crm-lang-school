@@ -1,11 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { AttendanceStatus, AttendanceStudent, AttendanceStudentData, StudentData } from '../../../api';
+import {
+  AttendanceStatus, AttendanceStudent, AttendanceStudentData, DateDto, StudentData,
+  TimeDto
+} from '../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, take, tap } from 'rxjs/internal/operators';
 import { Observable } from 'rxjs/index';
 import { StudentService } from '../../student.service';
 import { filterByString } from '../../../shared/utils/filters-utils';
 import { AttendanceService } from '../../../core/services/attendance.service';
+import { SortFunction } from '../../../shared/grid/utils';
+import { DateService } from '../../../core/date.service';
 
 @Component({
   selector: 'app-attendance',
@@ -26,6 +31,7 @@ export class StudentAttendanceComponent implements OnInit {
 
   constructor(private studentBrowseService: StudentBrowseService,
               private attendanceService: AttendanceService,
+              private dateService: DateService,
               private studentService: StudentService) {
   }
 
@@ -68,6 +74,18 @@ export class StudentAttendanceComponent implements OnInit {
 
   getStatusName(status: number): string {
     return (this.statuses) ? this.statuses.find(it => it.id === status).name : null;
+  }
+
+  get dateSort(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
+  get timeSort(): SortFunction {
+    return (a: TimeDto, b: TimeDto) => {
+      return this.dateService.timeDtoCompare(a, b);
+    };
   }
 
 }

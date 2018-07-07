@@ -3,6 +3,8 @@ import { Lang, StudentData } from '../../api';
 import { LangsService } from '../langs.service';
 import { LangsEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';
+import { ConfirmService } from '../../core/services/confirm.service';
+import { mergeMap } from 'rxjs/internal/operators';
 
 interface TableEvent {
   row: Lang;
@@ -24,7 +26,8 @@ export class LangsListComponent implements OnInit {
 
   @ViewChild(LangsEditComponent) langsEdit: LangsEditComponent;
 
-  constructor(private langsService: LangsService) {
+  constructor(private langsService: LangsService,
+              private confirmService: ConfirmService) {
   }
 
   get listFromFilter(): Lang[] {
@@ -71,8 +74,9 @@ export class LangsListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    if (confirm('Удалить язык?')) {
-      this.langsService.delete(id).subscribe(() => this.reload());
-    }
+    this.confirmService
+      .confirm('Удалить язык?')
+      .pipe(mergeMap(() => this.langsService.delete(id)))
+      .subscribe(() => this.reload());
   }
 }

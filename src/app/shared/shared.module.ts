@@ -20,6 +20,8 @@ import { HeaderComponent } from './header/header.component';
 import { HeaderContentDirective } from './header/header-content.directive';
 import { EntityComponent } from './entity/entity.component';
 import { RoleDirective } from './role.directive';
+import { GridComponent } from './grid/grid.component';
+import { GridModule } from './grid/grid.module';
 
 @NgModule({
   imports: [
@@ -32,6 +34,7 @@ import { RoleDirective } from './role.directive';
     MatSelectModule,
     MatSnackBarModule,
     MatProgressSpinnerModule,
+    GridModule,
   ],
   entryComponents: [
     ConfirmComponent
@@ -70,6 +73,7 @@ import { RoleDirective } from './role.directive';
     HeaderContentDirective,
     EntityComponent,
     RoleDirective,
+    GridModule,
   ],
   providers: [
     MatSnackBar

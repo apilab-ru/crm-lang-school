@@ -4,6 +4,8 @@ import { LeadsService, LeadsStatuses } from '../leads.service';
 import { LeadsEditComponent } from '../edit/edit.component';
 import { filterByString, findById } from '../../shared/utils/filters-utils';
 import { NoticeService } from '../../shared/notice.service';
+import { ConfirmService } from '../../core/services/confirm.service';
+import { mergeMap } from 'rxjs/internal/operators';
 
 @Component({
   selector: 'app-list',
@@ -23,6 +25,7 @@ export class LeadsListComponent implements OnInit {
   @ViewChild(LeadsEditComponent) leadsEdit: LeadsEditComponent;
 
   constructor(private leadsService: LeadsService,
+              private confirmService: ConfirmService,
               private noticeService: NoticeService) {
   }
 
@@ -71,17 +74,13 @@ export class LeadsListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    if (confirm('Удалить лида?')) {
-      this.leadsService.delete(id)
-        .subscribe(
-          () => {
-            this.noticeService.complete('Удалён');
-            this.reload();
-          },
-          error => {
-            this.noticeService.error('Ошибка удаления');
-          }
-        );
-    }
+    this.confirmService
+      .confirm('Удалить лида?')
+      .pipe(mergeMap(() => this.leadsService.delete(id)))
+      .subscribe(
+        () => {
+          this.noticeService.complete('Удалён');
+          this.reload();
+        });
   }
 }
