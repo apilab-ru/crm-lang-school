@@ -3,6 +3,7 @@ import { UserService } from './core/user.service';
 import { User } from './api';
 import { SidebarService } from './shared/sidebar/sidebar.service';
 import { SpinnerService } from './core/spinner.service';
+import { NoticeService } from './shared/notice.service';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,10 @@ export class AppComponent implements OnInit {
   year: string;
 
   @HostBinding('class.sidebar-collapse') isCollapseSidebar = false;
+
+  @HostBinding('class.sidebar-open') get isOpenSidebar(): boolean {
+    return !this.isCollapseSidebar;
+  }
 
   isShowSpinner: boolean = false;
 

@@ -139,7 +139,7 @@ export class DashboardComponent implements AfterViewInit {
 
   lines: LineData[];
 
-  loading = false;
+  loading = true;
 
   constructor(private statisticService: StatisticService,
               private fb: FormBuilder,
