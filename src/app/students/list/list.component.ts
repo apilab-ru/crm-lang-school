@@ -11,11 +11,6 @@ import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
 import { sortString } from '../../shared/sort.utils';
 
-interface TableEvent {
-  row: StudentData;
-  type: string;
-}
-
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
@@ -74,12 +69,6 @@ export class StudentsListComponent implements OnInit {
       }, error => {
         this.loading = false;
       });
-  }
-
-  onClick(event: TableEvent): void {
-    if (event.type === 'click') {
-      this.router.navigate(['students', event.row.id]);
-    }
   }
 
   openStudent(id: number): void {
