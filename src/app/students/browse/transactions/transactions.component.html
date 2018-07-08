@@ -37,7 +37,7 @@
       {{ item.description }}
     </grid-cell>
     <grid-cell [control]="true">
-      <app-button icon="trash" (click)="$event.stopPropagation(); deleteTransaction(value)" subtype="danger"></app-button>
+      <app-button [appRole]="['admin', 'manager']" icon="trash" (click)="$event.stopPropagation(); deleteTransaction(value)" subtype="danger"></app-button>
     </grid-cell>
   </grid-row>
 </grid>

@@ -44,6 +44,11 @@
     display: flex;
     margin-bottom: 10px;
 
+    .photo, .info {
+      cursor: pointer;
+      outline: none;
+    }
+
     .info {
       margin: 0 30px 0 15px;
       flex: 1;

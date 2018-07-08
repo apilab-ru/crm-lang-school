@@ -29,8 +29,8 @@
     <div class="students-list">
       <div class="list">
         <div class="item" *ngFor="let item of attendances">
-          <app-user-photo size="md" [user]="item"></app-user-photo>
-          <div class="info">
+          <app-user-photo class="photo" size="md" [user]="item" [routerLink]="['/students', item.id]"></app-user-photo>
+          <div class="info" [routerLink]="['/students', item.id]">
             <div class="name">{{ item.name }}</div>
             <div>{{ item.email }}</div>
           </div>

@@ -11,7 +11,7 @@
     <grid-cell sortFiled="time" [sortFunction]="timeSort">Время</grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter">
+  <grid-row *gridIterator="let item of listFromFilter" [point]="true" [routerLink]="['/groups', item.group.id]">
     <grid-cell class="cell-group">
       {{ item.group.name }}
     </grid-cell>
