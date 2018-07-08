@@ -23,7 +23,7 @@ export class NoticeService {
       text = message;
     } else {
       if (message.error.error) {
-        text = 'Ошибка' + message.error.error;
+        text = this.parseError(message.error.error);
       } else {
         switch (message.status) {
           case 404:
@@ -46,5 +46,14 @@ export class NoticeService {
     this.snackBar.open(text, null, {
       duration: 2000
     });
+  }
+
+  parseError(message: string) {
+    const find = message.match(/Column '([a-z_]*)' cannot be null/);
+    if (find && find[1]) {
+      return `Поле ${find[1]} обязательно к заполнению!`;
+    } else {
+      return 'Ошибка ' + message;
+    }
   }
 }
