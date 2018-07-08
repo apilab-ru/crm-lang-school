@@ -52,8 +52,13 @@ export class NoticeService {
     const find = message.match(/Column '([a-z_]*)' cannot be null/);
     if (find && find[1]) {
       return `Поле ${find[1]} обязательно к заполнению!`;
-    } else {
-      return 'Ошибка ' + message;
     }
+
+    const findDuplicate = message.match(/Duplicate entry '(.*)' for key '([a-z_]*)'/);
+    if (findDuplicate && findDuplicate[1]) {
+      return `Значение '${findDuplicate[1]}' поля '${findDuplicate[2]}' уже есть в базе данных`;
+    }
+
+    return 'Ошибка ' + message;
   }
 }
