@@ -115,6 +115,7 @@ export interface Group {
   comment: string;
   date_start: DateDto;
   date_end: DateDto;
+  cost: number;
 }
 
 export interface GroupData extends Group {

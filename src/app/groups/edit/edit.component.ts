@@ -81,7 +81,7 @@ export class GroupsEditComponent implements OnInit {
       date_end: null,
       teacher_id: null,
       course_id: null,
-      price: null
+      cost: null
     });
   }
 
