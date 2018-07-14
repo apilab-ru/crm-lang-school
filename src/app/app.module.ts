@@ -10,6 +10,7 @@ import { environment } from '../environments/environment';
 import { DatePipe, registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
 import { RoleDirective } from './shared/role.directive';
+import { DocsComponent } from './docs/docs.component';
 
 registerLocaleData(localeRu, 'ru');
 
@@ -17,6 +18,7 @@ registerLocaleData(localeRu, 'ru');
   declarations: [
     AppComponent,
     AuthComponent,
+    DocsComponent,
   ],
   imports: [
     HttpClientModule,
