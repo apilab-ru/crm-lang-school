@@ -25,6 +25,7 @@ export class TextareaComponent
 
   set value(value: string) {
     this._value = value;
+    this.propagateChange(value);
     this.stateChanges.next();
   }
 

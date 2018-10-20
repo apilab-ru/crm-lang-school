@@ -137,6 +137,7 @@ export interface Source {
 export interface Lang {
   id: number;
   name: string;
+  color: string;
 }
 
 export interface Level {

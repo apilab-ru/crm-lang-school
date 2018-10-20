@@ -12,9 +12,8 @@ import {NoticeService} from '../../shared/notice.service';
 @Component({
   selector: 'app-langs-edit',
   templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
 })
-export class LangsEditComponent implements OnInit {
+export class LangsEditComponent {
 
   form: FormGroup;
 
@@ -30,12 +29,10 @@ export class LangsEditComponent implements OnInit {
     this.initForm();
   }
 
-  ngOnInit() {
-  }
-
   initForm(): void {
     this.form = this.fb.group({
-      name: ''
+      name: '',
+      color: ''
     });
   }
 
