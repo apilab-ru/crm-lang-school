@@ -1,0 +1,13 @@
+.cell-teacher {
+  flex: 2;
+
+  .teacher-box {
+    overflow: hidden;
+    white-space: pre-wrap;
+  }
+}
+
+.cell-date {
+  flex: none;
+  width: 100px;
+}

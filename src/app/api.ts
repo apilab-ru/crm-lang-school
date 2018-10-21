@@ -22,9 +22,12 @@ export enum UserRole {
   student = 'student'
 }
 
-export interface User {
-  id: number;
+export interface Entity {
   name: string;
+}
+
+export interface User extends Entity {
+  id: number;
   email: string;
   photo?: string;
   role: UserRole;
@@ -116,6 +119,7 @@ export interface Group {
   date_start: DateDto;
   date_end: DateDto;
   cost: number;
+  note: string;
 }
 
 export interface GroupData extends Group {

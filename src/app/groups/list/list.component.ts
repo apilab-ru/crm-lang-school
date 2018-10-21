@@ -1,21 +1,19 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { GroupData } from '../../api';
+import { DateDto, Entity, GroupData } from '../../api';
 import { GroupsService, GroupStatuses } from '../groups.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
 import { Router } from '@angular/router';
 import { mergeMap } from 'rxjs/internal/operators';
 import { ConfirmService } from '../../core/services/confirm.service';
-
-interface TableEvent {
-  row: GroupData;
-  type: string;
-}
+import { SortFunction } from '../../shared/grid/utils';
+import { DateService } from '../../core/date.service';
+import { compareString } from '../../shared/sort.utils';
 
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.css']
+  styleUrls: ['./list.component.scss']
 })
 export class GroupsListComponent implements OnInit {
 
@@ -31,15 +29,30 @@ export class GroupsListComponent implements OnInit {
 
   @ViewChild(GroupsEditComponent) groupEdit: GroupsEditComponent;
 
-  constructor(private groupsService: GroupsService,
-              private confirmService: ConfirmService,
-              private router: Router) {
+  constructor(
+    private groupsService: GroupsService,
+    private confirmService: ConfirmService,
+    private router: Router,
+    private dateService: DateService,
+  ) {
   }
 
   get listFromFilter(): GroupData[] {
     return this.groups
       .filter(this.filterByName.bind(this))
       .filter(this.filterByTeacher.bind(this));
+  }
+
+  get dateSort(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
+  get sortByName(): SortFunction {
+    return (a: Entity, b: Entity) => {
+      return compareString(a.name, b.name);
+    };
   }
 
   ngOnInit(): void {
@@ -83,10 +96,8 @@ export class GroupsListComponent implements OnInit {
     this.reload();
   }
 
-  onClick(event: TableEvent): void {
-    if (event.type === 'click') {
-      this.router.navigate(['groups', event.row.id]);
-    }
+  openGroup(id: number): void {
+    this.router.navigate(['groups', id]);
   }
 
   edit(id: number): void {

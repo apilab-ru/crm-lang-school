@@ -1,4 +1,4 @@
-export function sortString(a: string, b: string): number {
+export function compareString(a: string, b: string): number {
   if (!a && !b) {
     return 0;
   }
@@ -7,5 +7,5 @@ export function sortString(a: string, b: string): number {
     return a ? 1 : -1;
   }
 
-  return a.toLowerCase() > b.toLowerCase() ? 1 : -1;
+  return a.toLowerCase().localeCompare(b.toLowerCase());
 }

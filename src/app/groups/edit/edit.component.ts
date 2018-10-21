@@ -9,7 +9,7 @@ import { CoursesService } from '../../courses/courses.service';
 import { take, tap } from 'rxjs/internal/operators';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { LangsService } from '../../langs/langs.service';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { NoticeService } from '../../shared/notice.service';
 
 type EventSave = number | null;
@@ -17,7 +17,6 @@ type EventSave = number | null;
 @Component({
   selector: 'app-groups-edit',
   templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
 })
 export class GroupsEditComponent implements OnInit {
 
@@ -81,7 +80,8 @@ export class GroupsEditComponent implements OnInit {
       date_end: null,
       teacher_id: null,
       course_id: null,
-      cost: null
+      cost: null,
+      note: null,
     });
   }
 

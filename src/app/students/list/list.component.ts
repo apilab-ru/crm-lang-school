@@ -9,7 +9,7 @@ import { ConfirmService } from '../../core/services/confirm.service';
 import { mergeMap } from 'rxjs/internal/operators';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
-import { sortString } from '../../shared/sort.utils';
+import { compareString } from '../../shared/sort.utils';
 
 @Component({
   selector: 'app-list',
@@ -112,7 +112,7 @@ export class StudentsListComponent implements OnInit {
 
   get categorySort(): SortFunction {
     return (a: Category, b: Category) => {
-      return sortString(a ? a.name : null, b ? b.name : null);
+      return compareString(a ? a.name : null, b ? b.name : null);
     };
   }
 }

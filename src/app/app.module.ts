@@ -21,11 +21,11 @@ registerLocaleData(localeRu, 'ru');
     DocsComponent,
   ],
   imports: [
-    HttpClientModule,
+    AppRoutingModule,
     BrowserModule,
     CoreModule,
+    HttpClientModule,
     SharedModule,
-    AppRoutingModule
   ],
   providers: [
     {provide: 'API', useValue: environment.apiUrl},
