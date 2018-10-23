@@ -1,3 +1,5 @@
+import { Entity } from '../api';
+
 export function compareString(a: string, b: string): number {
   if (!a && !b) {
     return 0;
@@ -8,4 +10,8 @@ export function compareString(a: string, b: string): number {
   }
 
   return a.toLowerCase().localeCompare(b.toLowerCase());
+}
+
+export function sortByName(a: Entity, b: Entity): number {
+  return compareString(a.name, b.name);
 }

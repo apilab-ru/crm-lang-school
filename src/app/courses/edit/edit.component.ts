@@ -44,7 +44,8 @@ export class CoursesEditComponent implements OnInit {
   initForm(): void {
     this.form = this.fb.group({
       name: '',
-      lang_id: ''
+      lang_id: '',
+      lessons: ''
     });
   }
 

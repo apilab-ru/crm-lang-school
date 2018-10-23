@@ -8,7 +8,7 @@ import { mergeMap } from 'rxjs/internal/operators';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
-import { compareString } from '../../shared/sort.utils';
+import { sortByName } from '../../shared/sort.utils';
 
 @Component({
   selector: 'app-list',
@@ -26,6 +26,8 @@ export class GroupsListComponent implements OnInit {
   teacher: string;
 
   statuses = GroupStatuses;
+
+  sortByName = sortByName;
 
   @ViewChild(GroupsEditComponent) groupEdit: GroupsEditComponent;
 
@@ -46,12 +48,6 @@ export class GroupsListComponent implements OnInit {
   get dateSort(): SortFunction {
     return (a: DateDto, b: DateDto) => {
       return this.dateService.dateDtoCompare(a, b);
-    };
-  }
-
-  get sortByName(): SortFunction {
-    return (a: Entity, b: Entity) => {
-      return compareString(a.name, b.name);
     };
   }
 

@@ -3,7 +3,7 @@ import { FormBuilder } from '@angular/forms';
 import { NoticeService } from '../../../../shared/notice.service';
 import { StudentBrowseService } from '../../student-browse.service';
 import { GroupsService } from '../../../../groups/groups.service';
-import { GroupDataLoyalty, StudentData } from '../../../../api';
+import { GroupStudent, StudentData } from '../../../../api';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { ConfirmService } from '../../../../core/services/confirm.service';
 import { StudentService } from '../../../student.service';
@@ -15,7 +15,7 @@ import { StudentService } from '../../../student.service';
 })
 export class StudentGroupCardComponent implements OnInit {
 
-  @Input() group: GroupDataLoyalty;
+  @Input() group: GroupStudent;
 
   @Output() eventDeleteGroup = new EventEmitter<number>();
 
@@ -60,6 +60,10 @@ export class StudentGroupCardComponent implements OnInit {
             this.spinner.hide();
           });
       });
+  }
+
+  getWidthProgress(group: GroupStudent): string {
+    return group.course && (group.attendee_count / group.course.lessons * 100 + '%');
   }
 
 }

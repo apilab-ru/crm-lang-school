@@ -73,6 +73,7 @@ export interface Student extends User {
   parent_phone: string;
   school: string;
   passport: string;
+  contract_number: string;
 }
 
 export interface StudentData extends Student {
@@ -127,10 +128,12 @@ export interface GroupData extends Group {
   lang: Lang;
   teacher?: Teacher;
   course?: Course;
+  attendee_count?: number;
 }
 
-export interface GroupDataLoyalty extends GroupData {
+export interface GroupStudent extends GroupData {
   loyalty: TeacherLoyalty;
+  attendee_count?: number;
 }
 
 export interface Source {
@@ -164,6 +167,7 @@ export interface Course {
   id: number;
   name: string;
   lang_id: number;
+  lessons: number;
 }
 
 export interface CourseData extends Course {

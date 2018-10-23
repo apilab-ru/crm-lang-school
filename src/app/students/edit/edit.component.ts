@@ -98,7 +98,8 @@ export class StudentsEditComponent implements OnInit {
       parent_name: '',
       parent_phone: '',
       school: '',
-      passport: ''
+      passport: '',
+      contract_number: ''
     });
   }
 

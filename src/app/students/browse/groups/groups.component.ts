@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { GroupDataLoyalty, StudentData } from '../../../api';
+import { GroupStudent, StudentData } from '../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
 import { ManagedComponent } from '../../../shared/managed-component';
@@ -13,7 +13,7 @@ import { findById } from '../../../shared/utils/filters-utils';
 })
 export class StudentGroupsComponent extends ManagedComponent implements OnInit {
 
-  groups: GroupDataLoyalty[];
+  groups: GroupStudent[];
 
   student: StudentData;
 

@@ -4,7 +4,7 @@ import {
   AttendanceStudentData,
   BalanceResponse,
   BaseResponse,
-  Group,
+  Group, GroupStudent,
   Student,
   StudentData,
   TeacherLoyalty,
@@ -135,8 +135,8 @@ export class StudentService {
     );
   }
 
-  loadGroups(id: number): Observable<Group[]> {
-    return this.http.get<Group[]>(`students/${id}/groups`);
+  loadGroups(id: number): Observable<GroupStudent[]> {
+    return this.http.get<GroupStudent[]>(`students/${id}/groups`);
   }
 
   loadTransactions(studentId: number): Observable<Transaction[]> {

@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Course, CourseData, Teacher } from '../../api';
+import { Course, CourseData, Entity, Teacher } from '../../api';
 import { CoursesService } from '../courses.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { CoursesEditComponent } from '../edit/edit.component';
 import { NoticeService } from '../../shared/notice.service';
 import { ConfirmService } from '../../core/services/confirm.service';
+import { sortByName } from '../../shared/sort.utils';
 
 interface TableEvent {
   row: Teacher;
@@ -14,7 +15,6 @@ interface TableEvent {
 @Component({
   selector: 'app-courses-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.css']
 })
 export class CoursesListComponent implements OnInit {
 
@@ -25,6 +25,8 @@ export class CoursesListComponent implements OnInit {
   name: string;
 
   lang: string;
+
+  sortByName = sortByName;
 
   @ViewChild(CoursesEditComponent) coursesEdit: CoursesEditComponent;
 
