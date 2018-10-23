@@ -4,7 +4,7 @@ import {
   AttendanceStudentData,
   BalanceResponse,
   BaseResponse,
-  Group, GroupStudent,
+  GroupStudent,
   Student,
   StudentData,
   TeacherLoyalty,

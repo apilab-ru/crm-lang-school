@@ -7,10 +7,8 @@ import { AuthComponent } from './shared/auth/auth.component';
 import { SharedModule } from './shared/shared.module';
 import { AppRoutingModule } from './app-routing.module';
 import { environment } from '../environments/environment';
-import { DatePipe, registerLocaleData } from '@angular/common';
+import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
-import { RoleDirective } from './shared/role.directive';
-import { DocsComponent } from './docs/docs.component';
 
 registerLocaleData(localeRu, 'ru');
 
@@ -18,14 +16,13 @@ registerLocaleData(localeRu, 'ru');
   declarations: [
     AppComponent,
     AuthComponent,
-    DocsComponent,
   ],
   imports: [
-    AppRoutingModule,
+    HttpClientModule,
     BrowserModule,
     CoreModule,
-    HttpClientModule,
     SharedModule,
+    AppRoutingModule
   ],
   providers: [
     {provide: 'API', useValue: environment.apiUrl},

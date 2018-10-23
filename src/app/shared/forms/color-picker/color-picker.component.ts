@@ -1,4 +1,4 @@
-import { Component, HostBinding, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostBinding, OnDestroy } from '@angular/core';
 import { MatFieldBase } from '../mat-field-base';
 import { ControlValueAccessor } from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material';

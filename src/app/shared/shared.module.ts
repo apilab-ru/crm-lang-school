@@ -21,6 +21,7 @@ import { HeaderContentDirective } from './header/header-content.directive';
 import { EntityComponent } from './entity/entity.component';
 import { RoleDirective } from './role.directive';
 import { GridModule } from './grid/grid.module';
+import { DocsComponent } from '../docs/docs.component';
 
 @NgModule({
   imports: [
@@ -41,6 +42,7 @@ import { GridModule } from './grid/grid.module';
   declarations: [
     BreadcrumbsComponent,
     ConfirmComponent,
+    DocsComponent,
     EntityComponent,
     FiltersComponent,
     HeaderComponent,
@@ -56,6 +58,7 @@ import { GridModule } from './grid/grid.module';
   exports: [
     AppFormsModule,
     BreadcrumbsComponent,
+    DocsComponent,
     EntityComponent,
     FiltersComponent,
     GridModule,
