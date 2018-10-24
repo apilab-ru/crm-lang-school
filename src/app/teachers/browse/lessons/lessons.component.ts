@@ -7,6 +7,7 @@ import { Observable } from 'rxjs/index';
 import { DateService } from '../../../core/date.service';
 import { filterByString } from '../../../shared/utils/filters-utils';
 import { Router } from '@angular/router';
+import { SortFunction } from '../../../shared/grid/utils';
 
 interface TableEvent {
   row: AttendanceData;
@@ -50,19 +51,23 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
       .filter(this.filterByGroup.bind(this))
   }
 
+  get compareByTime(): SortFunction {
+    return (a, b) => {
+      return this.dateService.timeDtoCompare(a, b);
+    };
+  }
+
+  get compareByDate(): SortFunction {
+    return (a, b) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
   filterByGroup(lesson: AttendanceData): boolean {
     if (!this.group) {
       return true;
     }
     return filterByString(lesson.group.name, this.group);
-  }
-
-  comparatorByDate = (a, b) => {
-    return this.dateService.dateDtoCompare(a, b);
-  }
-
-  comparatorByTime = (a, b) => {
-    return this.dateService.timeDtoCompare(a, b);
   }
 
   load(): Observable<AttendanceData[]> {

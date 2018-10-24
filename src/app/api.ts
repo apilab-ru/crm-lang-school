@@ -261,6 +261,7 @@ export interface GroupDetailData extends GroupDetail {
   lang: Lang;
   level: Level;
   course?: Course;
+  students_count?: number;
 }
 
 export interface TeacherLoyalty {

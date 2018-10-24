@@ -1,38 +1,38 @@
-<ngx-datatable
-  class="material point"
-  [rows]="groups"
-  [loadingIndicator]="loading"
-  [columnMode]="'force'"
-  [sortType]="'single'"
-  [headerHeight]="40"
-  [footerHeight]="40"
-  [limit]="10"
-  [rowHeight]="'auto'"
-  (activate)="onClick($event)"
-  [reorderable]="true">
+<grid [list]="groups" [loading]="loading" class="grid">
+  <grid-header>
+    <grid-cell class="cell-name" sortFiled="name">
+      Имя
+    </grid-cell>
+    <grid-cell sortFiled="students_count">
+      Учеников
+    </grid-cell>
+    <grid-cell sortFiled="lang" [sortFunction]="sortByName">
+      Язык
+    </grid-cell>
+    <grid-cell sortFiled="level" [sortFunction]="sortByName">
+      Уровень
+    </grid-cell>
+    <grid-cell sortFiled="course" [sortFunction]="sortByName">
+      Курс
+    </grid-cell>
+  </grid-header>
 
-  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+  <grid-row *gridIterator="let item of groups" (click)="onClick(item)">
+    <grid-cell class="cell-name">
+      {{ item.name }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.students_count }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.lang.name }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.level.name }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.course.name }}
+    </grid-cell>
 
-  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Учеников" prop="students_count"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Язык" prop="lang">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Уровень" prop="level">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-  <ngx-datatable-column name="Курс" prop="course">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value.name }}
-    </ng-template>
-  </ngx-datatable-column>
-
-</ngx-datatable>
+  </grid-row>
+</grid>

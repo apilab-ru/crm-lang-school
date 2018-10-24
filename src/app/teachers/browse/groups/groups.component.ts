@@ -3,14 +3,9 @@ import { TeacherBrowseService } from '../../teacher-browse.service';
 import { GroupDetailData, TeacherDetail } from '../../../api';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { take, takeUntil } from 'rxjs/internal/operators';
-import { SpinnerService } from '../../../core/spinner.service';
 import { TeachersService } from '../../teachers.service';
 import { Router } from '@angular/router';
-
-interface TableEvent {
-  row: GroupDetailData;
-  type: string;
-}
+import { sortByName } from '../../../shared/sort.utils';
 
 @Component({
   selector: 'app-groups',
@@ -24,6 +19,8 @@ export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
   groups: GroupDetailData[];
 
   loading = false;
+
+  sortByName = sortByName;
 
   constructor(private browseService: TeacherBrowseService,
               private teachersService: TeachersService,
