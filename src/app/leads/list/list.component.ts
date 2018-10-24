@@ -1,11 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { GroupData, Lead, LeadData } from '../../api';
+import { DateDto, GroupData, Lead, LeadData } from '../../api';
 import { LeadsService, LeadsStatuses } from '../leads.service';
 import { LeadsEditComponent } from '../edit/edit.component';
 import { filterByString, findById } from '../../shared/utils/filters-utils';
 import { NoticeService } from '../../shared/notice.service';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { mergeMap } from 'rxjs/internal/operators';
+import { DateService } from '../../core/date.service';
+import { SortFunction } from '../../shared/grid/utils';
 
 @Component({
   selector: 'app-list',
@@ -24,14 +26,23 @@ export class LeadsListComponent implements OnInit {
 
   @ViewChild(LeadsEditComponent) leadsEdit: LeadsEditComponent;
 
-  constructor(private leadsService: LeadsService,
-              private confirmService: ConfirmService,
-              private noticeService: NoticeService) {
+  constructor(
+    private confirmService: ConfirmService,
+    private noticeService: NoticeService,
+    private dateService: DateService,
+    private leadsService: LeadsService,
+  ) {
   }
 
   get listFromFilter(): Lead[] {
     return this.list
       .filter(this.filterByName.bind(this));
+  }
+
+  get dateCompare(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
   }
 
   ngOnInit(): void {
