@@ -15,6 +15,9 @@
     <grid-cell>
       Источник
     </grid-cell>
+    <grid-cell>
+      Телефон
+    </grid-cell>
     <grid-cell sortFiled="date_create" [sortFunction]="dateCompare">
       Дата создания
     </grid-cell>
@@ -43,6 +46,10 @@
       <span class="source" *ngFor="let it of item.source">
         {{ it.name }}
       </span>
+    </grid-cell>
+
+    <grid-cell>
+      {{ item.phone }}
     </grid-cell>
 
     <grid-cell>

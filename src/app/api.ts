@@ -100,6 +100,7 @@ export interface Lead {
   email: string;
   comment: string;
   status: LeadStatus;
+  phone: string;
 }
 
 export interface LeadData extends Lead {
