@@ -8,7 +8,7 @@ import {
   Student,
   StudentCourse,
   StudentCourseData,
-  StudentData,
+  StudentData, StudentForm,
   TeacherLoyalty,
   Transaction,
   TransactionType
@@ -98,7 +98,7 @@ export class StudentService {
     );
   }
 
-  addStudent(student: Student): Observable<BaseResponse> {
+  addStudent(student: StudentForm): Observable<BaseResponse> {
     return this.http.post<BaseResponse>('students', student);
   }
 

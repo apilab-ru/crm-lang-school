@@ -1,6 +1,8 @@
 <app-filters>
   <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
 
+  <app-checkbox [(ngModel)]="onlyActual">Только актуальные</app-checkbox>
+
   <app-button (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
@@ -15,7 +17,7 @@
     <grid-cell>
       Источник
     </grid-cell>
-    <grid-cell>
+    <grid-cell sortFiled="phone">
       Телефон
     </grid-cell>
     <grid-cell sortFiled="date_create" [sortFunction]="dateCompare">
@@ -27,6 +29,7 @@
     <grid-cell sortFiled="comment">
       Комментарий
     </grid-cell>
+    <grid-cell [control]="true"></grid-cell>
     <grid-cell [control]="true"></grid-cell>
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
@@ -64,6 +67,14 @@
       {{ item.comment }}
     </grid-cell>
 
+    <grid-cell title="Создать ученика" [control]="true">
+      <app-button icon="plus"
+                  *ngIf="!item.student_id"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); createStudent(item)"
+                  subtype="primary"></app-button>
+    </grid-cell>
+
     <grid-cell title="Редактировать" [control]="true">
       <app-button icon="pencil"
                   [appRole]="['admin', 'manager']"
@@ -80,3 +91,5 @@
 </grid>
 
 <app-leads-edit (save)="onSave()"></app-leads-edit>
+
+<app-students-edit [addGroups]="true" (save)="reload()"></app-students-edit>

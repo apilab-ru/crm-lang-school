@@ -1,18 +1,32 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Category, Lang, Level, Sex, Source, Student } from '../../api';
+import {
+  BaseResponse,
+  Category,
+  Group,
+  Lang,
+  Lead,
+  Level,
+  Sex,
+  Source,
+  Student,
+  StudentForm,
+  UserRole
+} from '../../api';
 import { SourcesService } from '../../core/services/sources.service';
 import { StudentService } from '../student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
-import { Observable } from 'rxjs/index';
-import { take, tap } from 'rxjs/internal/operators';
+import { Observable, of } from 'rxjs/index';
+import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
 import { LangsService } from '../../langs/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
 import { NoticeService } from '../../shared/notice.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { findById } from '../../shared/utils/filters-utils';
+import { GroupsService } from '../../groups/groups.service';
+import { LeadsService } from '../../leads/leads.service';
 
 export type EventSave = number | null;
 
@@ -23,31 +37,65 @@ export type EventSave = number | null;
 })
 export class StudentsEditComponent implements OnInit {
 
+  categories: Category[];
+
   form: FormGroup;
 
-  sources: Source[];
+  groups: Group[];
 
   langs: Lang[];
 
-  categories: Category[];
-
   levels: Level[];
+
+  sources: Source[];
 
   student: Student = null;
 
+  lead: Lead;
+
   @Output() save = new EventEmitter<EventSave>();
+
+  @Input() addGroups = false;
 
   @ViewChild(ModalComponent) modal: ModalComponent;
 
-  constructor(private fb: FormBuilder,
-              private sourceService: SourcesService,
-              private studentService: StudentService,
-              private langsService: LangsService,
-              private categoriesService: CategoriesService,
-              private noticeService: NoticeService,
-              private spinner: SpinnerService,
-              private levelsService: LevelsService) {
+  constructor(
+    private categoriesService: CategoriesService,
+    private fb: FormBuilder,
+    private groupsService: GroupsService,
+    private langsService: LangsService,
+    private levelsService: LevelsService,
+    private noticeService: NoticeService,
+    private sourceService: SourcesService,
+    private spinner: SpinnerService,
+    private studentService: StudentService,
+    private leadsService: LeadsService
+  ) {
     this.initForm();
+  }
+
+  get isCatSchool(): boolean {
+    if (!this.categories) {
+      return false;
+    }
+    const cat = this.categories.find(findById(this.form.value.category_id));
+    return cat ? cat.age === 17 : false;
+  }
+
+  get isPreschooler(): boolean {
+    if (!this.categories) {
+      return false;
+    }
+    const cat = this.categories.find(findById(this.form.value.category_id));
+    return cat ? cat.age === 7 : false;
+  }
+
+  get isAdult(): boolean {
+    if (!this.categories) {
+      return false;
+    }
+    const cat = this.categories.find(findById(this.form.value.category_id));
+    return cat ? cat.age === 18 : false;
   }
 
   ngOnInit(): void {
@@ -83,23 +131,24 @@ export class StudentsEditComponent implements OnInit {
 
   initForm(): void {
     this.form = this.fb.group({
-      name: '',
-      email: '',
-      password: '',
-      phone: '',
-      sex: Sex.male,
-      birthday: null,
       address: '',
-      sources: '',
+      birthday: null,
+      category_id: '',
+      contract_number: '',
+      email: '',
+      groups: null,
       lang_id: '',
       level_id: '',
-      category_id: '',
       loyalty: 5,
+      name: '',
       parent_name: '',
       parent_phone: '',
-      school: '',
       passport: '',
-      contract_number: ''
+      password: '',
+      phone: '',
+      school: '',
+      sex: Sex.male,
+      sources: ''
     });
   }
 
@@ -107,6 +156,37 @@ export class StudentsEditComponent implements OnInit {
     this.modal.open();
     this.form.reset();
     this.init(student);
+
+    if (this.addGroups) {
+      this.groupsService
+        .getList()
+        .subscribe(groups => this.groups = groups);
+    }
+  }
+
+  openFromLead(lead: Lead): void {
+    this.lead = lead;
+
+    this.open({
+      id: null,
+      name: lead.name,
+      phone: lead.phone,
+      sex: null,
+      birthday: null,
+      address: null,
+      sources: null,
+      lang_id: null,
+      level_id: null,
+      loyalty: 5,
+      category_id: null,
+      parent_name: null,
+      parent_phone: null,
+      school: null,
+      passport: null,
+      contract_number: null,
+      email: null,
+      role: UserRole.student
+    });
   }
 
   close(): void {
@@ -125,8 +205,8 @@ export class StudentsEditComponent implements OnInit {
       });
   }
 
-  addOrUpdate(form: Student): Observable<BaseResponse> {
-    if (this.student) {
+  addOrUpdate(form: StudentForm): Observable<BaseResponse> {
+    if (this.student && this.student.id) {
       return this.studentService.updateStudent(form, this.student.id)
         .pipe(
           tap(result => this.save.emit(null)),
@@ -135,34 +215,33 @@ export class StudentsEditComponent implements OnInit {
     } else {
       return this.studentService.addStudent(form)
         .pipe(
+          mergeMap(result => this.postAddProcessing(result)),
           tap(result => this.save.emit(result.id)),
           tap(() => this.noticeService.complete('Ученик добавлен'))
         );
     }
   }
 
-  get isCatSchool(): boolean {
-    if (!this.categories) {
-      return false;
+  private postAddProcessing(result: BaseResponse): Observable<BaseResponse> {
+    if (this.lead) {
+      return this.leadsService
+        .update({
+          comment: this.lead.comment,
+          date_change: this.lead.date_change,
+          date_create: this.lead.date_create,
+          email: this.lead.email,
+          id: this.lead.id,
+          name: this.lead.name,
+          phone: this.lead.phone,
+          sources: this.lead.sources,
+          status: this.lead.status,
+          student_id: result.id,
+        }, this.lead.id)
+        .pipe(
+          map(() => result)
+        );
     }
-    const cat = this.categories.find(findById(this.form.value.category_id));
-    return cat ? cat.age === 17 : false;
-  }
-
-  get isPreschooler(): boolean {
-    if (!this.categories) {
-      return false;
-    }
-    const cat = this.categories.find(findById(this.form.value.category_id));
-    return cat ? cat.age === 7 : false;
-  }
-
-  get isAdult(): boolean {
-    if (!this.categories) {
-      return false;
-    }
-    const cat = this.categories.find(findById(this.form.value.category_id));
-    return cat ? cat.age === 18 : false;
+    return of(result);
   }
 
 }

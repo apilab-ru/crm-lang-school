@@ -2,6 +2,17 @@
   <app-input [(ngModel)]="name" class="item" placeholder="Название"></app-input>
   <app-input [(ngModel)]="teacher" class="item" placeholder="Имя педагога"></app-input>
 
+  <mat-form-field class="item status">
+    <mat-select placeholder="Статус" [(ngModel)]="status">
+      <mat-option value="active">
+        Активные
+      </mat-option>
+      <mat-option value="archive">
+        Архивные
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
   <app-button [appRole]="['admin', 'manager']" (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
@@ -45,9 +56,7 @@
     </grid-cell>
 
     <grid-cell>
-      <ng-container *ngFor="let status of statuses;">
-        <ng-container *ngIf="status.key === item.status">{{ status.name }}</ng-container>
-      </ng-container>
+      {{ item.statusDto.name }}
     </grid-cell>
 
     <grid-cell>
@@ -82,10 +91,16 @@
                   (click)="$event.stopPropagation(); edit(item.id)"
                   subtype="warning"></app-button>
     </grid-cell>
-    <grid-cell title="Удалить" [control]="true">
+    <grid-cell title="Восстановить" [control]="true" *ngIf="isStatusArchive">
+      <app-button icon="history"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); restore(item.id)"
+                  subtype="primary"></app-button>
+    </grid-cell>
+    <grid-cell title="Архивировать" [control]="true" *ngIf="!isStatusArchive">
       <app-button icon="trash"
                   [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); delete(item.id)"
+                  (click)="$event.stopPropagation(); archive(item.id)"
                   subtype="danger"></app-button>
     </grid-cell>
   </grid-row>

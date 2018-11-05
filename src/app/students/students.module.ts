@@ -9,17 +9,18 @@ import { StudentCoursesComponent } from './browse/courses/courses.component';
 import { StudentGroupCardComponent } from './browse/groups/card/card.component';
 import { StudentGroupsComponent } from './browse/groups/groups.component';
 import { StudentsBrowseComponent } from './browse/browse.component';
-import { StudentsEditComponent } from './edit/edit.component';
 import { StudentsListComponent } from './list/list.component';
 import { StudentsRoutingModule } from './students-routing.module';
 import { StudentTransactionsComponent } from './browse/transactions/transactions.component';
+import { StudentEditModule } from './edit/edit.module';
 
 @NgModule({
   imports: [
     CommonModule,
-    StudentsRoutingModule,
-    SharedModule,
     MatSliderModule,
+    SharedModule,
+    StudentEditModule,
+    StudentsRoutingModule,
   ],
   declarations: [
     AddTransactionComponent,
@@ -29,7 +30,6 @@ import { StudentTransactionsComponent } from './browse/transactions/transactions
     StudentGroupCardComponent,
     StudentGroupsComponent,
     StudentsBrowseComponent,
-    StudentsEditComponent,
     StudentsListComponent,
     StudentTransactionsComponent,
   ]

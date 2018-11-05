@@ -18,21 +18,7 @@ import { LangsService } from '../langs/langs.service';
 import { CoursesService } from '../courses/courses.service';
 import { TeachersService } from '../teachers/teachers.service';
 import { take } from 'rxjs/operators';
-
-export const GroupStatuses = [
-  {
-    key: 'other',
-    name: 'Другое'
-  },
-  {
-    key: 'work',
-    name: 'В работе'
-  },
-  {
-    key: 'recruiting',
-    name: 'Набирается'
-  }
-];
+import { GroupStatusEnum, GroupStatuses } from './group.statuses';
 
 @Injectable({
   providedIn: 'root'
@@ -47,7 +33,17 @@ export class GroupsService {
   }
 
   getList(): Observable<Group[]> {
-    return this.http.get<Group[]>('groups');
+    return this.http.get<Group[]>('groups')
+      .pipe(
+        map(list => {
+          return list.map(item => {
+            return {
+              ...item,
+              statusDto: GroupStatuses.find(status => status.key === item.status)
+            };
+          });
+        })
+      );
   }
 
   getListData(groups: Group[]): Observable<GroupData[]> {
@@ -165,5 +161,9 @@ export class GroupsService {
       student_id,
       status_id
     });
+  }
+
+  updateStatus(groupId: number, status: GroupStatusEnum): Observable<BaseResponse> {
+    return this.http.patch<BaseResponse>(`groups/${groupId}/status/${status}`);
   }
 }

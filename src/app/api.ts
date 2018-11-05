@@ -1,3 +1,5 @@
+import { GroupStatusDto, GroupStatusEnum } from './groups/group.statuses';
+
 export interface BaseResponse {
   error?: string;
   success?: boolean;
@@ -76,6 +78,10 @@ export interface Student extends User {
   contract_number: string;
 }
 
+export interface StudentForm extends Student {
+  groups?: number[];
+}
+
 export interface StudentData extends Student {
   source: Source[];
   lang?: Lang;
@@ -108,10 +114,16 @@ export interface LeadData extends Lead {
   student?: Student;
 }
 
+export enum EntityStatus {
+  active = 'active',
+  archive = 'archive'
+}
+
 export interface Group {
   id: number;
   name: string;
-  status: number;
+  status: GroupStatusEnum;
+  statusDto: GroupStatusDto;
   level_id: number;
   lang_id: number;
   teacher_id: number;

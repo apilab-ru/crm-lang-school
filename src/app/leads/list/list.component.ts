@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { DateDto, GroupData, Lead, LeadData } from '../../api';
+import { DateDto, GroupData, Lead, LeadData, UserRole } from '../../api';
 import { LeadsService, LeadsStatuses } from '../leads.service';
 import { LeadsEditComponent } from '../edit/edit.component';
 import { filterByString, findById } from '../../shared/utils/filters-utils';
@@ -8,6 +8,7 @@ import { ConfirmService } from '../../core/services/confirm.service';
 import { mergeMap } from 'rxjs/internal/operators';
 import { DateService } from '../../core/date.service';
 import { SortFunction } from '../../shared/grid/utils';
+import { StudentsEditComponent } from '../../students/edit/edit.component';
 
 @Component({
   selector: 'app-list',
@@ -22,9 +23,13 @@ export class LeadsListComponent implements OnInit {
 
   name: string;
 
+  onlyActual = true;
+
   statuses = LeadsStatuses;
 
   @ViewChild(LeadsEditComponent) leadsEdit: LeadsEditComponent;
+
+  @ViewChild(StudentsEditComponent) studentEdit: StudentsEditComponent;
 
   constructor(
     private confirmService: ConfirmService,
@@ -36,7 +41,8 @@ export class LeadsListComponent implements OnInit {
 
   get listFromFilter(): Lead[] {
     return this.list
-      .filter(this.filterByName.bind(this));
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByActual.bind(this));
   }
 
   get dateCompare(): SortFunction {
@@ -62,18 +68,22 @@ export class LeadsListComponent implements OnInit {
       });
   }
 
-  filterByName(item: GroupData): boolean {
+  filterByName(item: LeadData): boolean {
     if (!this.name) {
       return true;
     }
     return filterByString(item.name, this.name);
   }
 
-  onSave(): void {
-    this.reload();
+  filterByActual(item: LeadData): boolean {
+    if (!this.onlyActual) {
+      return true;
+    }
+    return !item.student_id;
   }
 
-  onClick(event): void {
+  onSave(): void {
+    this.reload();
   }
 
   add(): void {
@@ -93,5 +103,9 @@ export class LeadsListComponent implements OnInit {
           this.noticeService.complete('Удалён');
           this.reload();
         });
+  }
+
+  createStudent(lead: LeadData): void {
+    this.studentEdit.openFromLead(lead);
   }
 }

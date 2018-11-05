@@ -4,12 +4,14 @@ import { LeadsListComponent } from './list/list.component';
 import { LeadsRoutingModule } from './leads-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { LeadsEditComponent } from './edit/edit.component';
+import { StudentEditModule } from '../students/edit/edit.module';
 
 @NgModule({
   imports: [
     CommonModule,
     LeadsRoutingModule,
-    SharedModule
+    SharedModule,
+    StudentEditModule,
   ],
   declarations: [LeadsListComponent, LeadsEditComponent]
 })
