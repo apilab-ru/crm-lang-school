@@ -298,3 +298,12 @@ export const colors: any = {
     secondary: '#D1E8FF'
   }
 };
+
+export interface StudentCourse {
+  student_id: number;
+  course_id: number;
+}
+
+export interface StudentCourseData extends StudentCourse {
+  course: CourseData;
+}

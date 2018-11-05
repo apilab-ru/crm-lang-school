@@ -1,16 +1,18 @@
-import { NgModule } from '@angular/core';
+import { AddTransactionComponent } from './browse/transactions/add-transaction/add-transaction.component';
 import { CommonModule } from '@angular/common';
-import { StudentsListComponent } from './list/list.component';
-import { StudentsRoutingModule } from './students-routing.module';
+import { MatSliderModule } from '@angular/material';
+import { NgModule } from '@angular/core';
 import { SharedModule } from '../shared/shared.module';
+import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
+import { StudentCourseEditComponent } from './browse/courses/edit/edit.component';
+import { StudentCoursesComponent } from './browse/courses/courses.component';
+import { StudentGroupCardComponent } from './browse/groups/card/card.component';
+import { StudentGroupsComponent } from './browse/groups/groups.component';
 import { StudentsBrowseComponent } from './browse/browse.component';
 import { StudentsEditComponent } from './edit/edit.component';
-import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
+import { StudentsListComponent } from './list/list.component';
+import { StudentsRoutingModule } from './students-routing.module';
 import { StudentTransactionsComponent } from './browse/transactions/transactions.component';
-import { StudentGroupsComponent } from './browse/groups/groups.component';
-import { MatSliderModule } from '@angular/material';
-import { StudentGroupCardComponent } from './browse/groups/card/card.component';
-import { AddTransactionComponent } from './browse/transactions/add-transaction/add-transaction.component';
 
 @NgModule({
   imports: [
@@ -20,14 +22,16 @@ import { AddTransactionComponent } from './browse/transactions/add-transaction/a
     MatSliderModule,
   ],
   declarations: [
-    StudentsListComponent,
+    AddTransactionComponent,
+    StudentAttendanceComponent,
+    StudentCourseEditComponent,
+    StudentCoursesComponent,
+    StudentGroupCardComponent,
+    StudentGroupsComponent,
     StudentsBrowseComponent,
     StudentsEditComponent,
-    StudentAttendanceComponent,
+    StudentsListComponent,
     StudentTransactionsComponent,
-    StudentGroupsComponent,
-    StudentGroupCardComponent,
-    AddTransactionComponent
   ]
 })
 export class StudentsModule {

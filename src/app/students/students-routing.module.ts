@@ -8,6 +8,7 @@ import { StudentAttendanceComponent } from './browse/attendance/attendance.compo
 import { StudentGroupsComponent } from './browse/groups/groups.component';
 import { RoleGuard } from '../core/role.guard';
 import { UserRole } from '../api';
+import { StudentCoursesComponent } from './browse/courses/courses.component';
 
 const routes: Routes = [
   {
@@ -32,6 +33,11 @@ const routes: Routes = [
         path: 'attendance',
         component: StudentAttendanceComponent,
         data: new RouteData('Посещения'),
+      },
+      {
+        path: 'courses',
+        component: StudentCoursesComponent,
+        data: new RouteData('Курсы'),
       },
       {
         path: 'groups',

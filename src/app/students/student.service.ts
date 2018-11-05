@@ -6,6 +6,8 @@ import {
   BaseResponse,
   GroupStudent,
   Student,
+  StudentCourse,
+  StudentCourseData,
   StudentData,
   TeacherLoyalty,
   Transaction,
@@ -20,7 +22,8 @@ import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
 import { tap } from 'rxjs/internal/operators';
 import { GroupsService } from '../groups/groups.service';
-import { findById, filterByIds } from '../shared/utils/filters-utils';
+import { filterByIds, findById } from '../shared/utils/filters-utils';
+import { CoursesService } from '../courses/courses.service';
 
 export const TransactionTypes = [
   {
@@ -46,6 +49,7 @@ export class StudentService {
 
   constructor(private http: CrmHttpService,
               private sourceService: SourcesService,
+              private courseService: CoursesService,
               private langService: LangsService,
               private levelsService: LevelsService,
               private groupService: GroupsService,
@@ -190,5 +194,34 @@ export class StudentService {
       teacher_id: teacherId,
       loyalty
     });
+  }
+
+  loadStudentCourses(studentId: number): Observable<StudentCourse[]> {
+    return this.http.get<StudentCourse[]>(`students/${studentId}/courses`);
+  }
+
+  getCourses(studentId: number): Observable<StudentCourseData[]> {
+    return forkJoin(
+      this.courseService.getListData(),
+      this.loadStudentCourses(studentId)
+    ).pipe(
+      map(data => {
+        const [courses, studentCourses] = data;
+        return studentCourses.map(studentCourse => {
+          return {
+            ...studentCourse,
+            course: courses.find(c => c.id === studentCourse.course_id)
+          };
+        });
+      })
+    );
+  }
+
+  addCourse(studentId: number, courseId: number): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`students/${studentId}/courses/${courseId}`);
+  }
+
+  deleteCourse(studentId: number, courseId: number): Observable<BaseResponse> {
+    return this.http.delete<BaseResponse>(`students/${studentId}/courses/${courseId}`);
   }
 }

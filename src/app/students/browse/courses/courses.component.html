@@ -1,0 +1,28 @@
+<h3 class="title">Список возможных курсов для продолжения обучения</h3>
+
+<div class="list">
+  <div class="card" *ngFor="let item of list">
+    <div class="text-title">Курс: {{ item.course.name }}</div>
+    <div class="text-title">Язык: {{ item.course.lang.name }}</div>
+    <div class="color" [style.background]="item.course.lang.color"></div>
+    <app-button subtype="danger"
+                class="delete-button"
+                [appRole]="['admin', 'manager']"
+                (click)="deleteCourse(item.course_id)">
+      Удалить
+    </app-button>
+  </div>
+
+  <div class="card add" (click)="addCourse()" [appRole]="['admin', 'manager']">
+    <div class="text-title">Добавить курс</div>
+    <div class="add">+</div>
+  </div>
+
+  <div class="placeholder" *ngIf="list && !list.length">
+    Нет подходящих для продолжения курсов
+  </div>
+</div>
+
+<app-student-course-edit [studentCourses]="list"
+                         [studentId]="student?.id"
+                         (studentCourseAdd)="onStudentCourseAdd()"></app-student-course-edit>
