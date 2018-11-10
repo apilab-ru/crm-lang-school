@@ -8,7 +8,7 @@ import {
   Student,
   StudentCourse,
   StudentCourseData,
-  StudentData, StudentForm,
+  StudentData, StudentForm, StudentManualsResponse,
   TeacherLoyalty,
   Transaction,
   TransactionType
@@ -223,5 +223,9 @@ export class StudentService {
 
   deleteCourse(studentId: number, courseId: number): Observable<BaseResponse> {
     return this.http.delete<BaseResponse>(`students/${studentId}/courses/${courseId}`);
+  }
+
+  loadManuals(studentId: number): Observable<StudentManualsResponse> {
+    return this.http.get<StudentManualsResponse>(`students/${studentId}/manuals`);
   }
 }

@@ -9,6 +9,7 @@ import { StudentGroupsComponent } from './browse/groups/groups.component';
 import { RoleGuard } from '../core/role.guard';
 import { UserRole } from '../api';
 import { StudentCoursesComponent } from './browse/courses/courses.component';
+import { StudentBrowseManualsComponent } from './browse/manuals/manuals.component';
 
 const routes: Routes = [
   {
@@ -43,6 +44,11 @@ const routes: Routes = [
         path: 'groups',
         component: StudentGroupsComponent,
         data: new RouteData('Группы'),
+      },
+      {
+        path: 'manuals',
+        component: StudentBrowseManualsComponent,
+        data: new RouteData('Полезные материалы'),
       },
       {
         path: '',

@@ -102,7 +102,7 @@ export const MENU_ITEMS: MenuItem[] = [
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
   },
-  {
+  /*{
     path: 'docs',
     component: DocsComponent,
     data: {
@@ -111,5 +111,5 @@ export const MENU_ITEMS: MenuItem[] = [
       'description': null,
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     },
-  }
+  }*/
 ];

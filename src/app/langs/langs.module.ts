@@ -11,7 +11,10 @@ import { LangsEditComponent } from './edit/edit.component';
     LangsRoutingModule,
     SharedModule
   ],
-  declarations: [LangsListComponent, LangsEditComponent]
+  declarations: [
+    LangsListComponent,
+    LangsEditComponent
+  ]
 })
 export class LangsModule {
 }

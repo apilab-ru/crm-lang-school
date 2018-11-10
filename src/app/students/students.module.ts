@@ -13,6 +13,7 @@ import { StudentsListComponent } from './list/list.component';
 import { StudentsRoutingModule } from './students-routing.module';
 import { StudentTransactionsComponent } from './browse/transactions/transactions.component';
 import { StudentEditModule } from './edit/edit.module';
+import { StudentBrowseManualsComponent } from './browse/manuals/manuals.component';
 
 @NgModule({
   imports: [
@@ -32,6 +33,7 @@ import { StudentEditModule } from './edit/edit.module';
     StudentsBrowseComponent,
     StudentsListComponent,
     StudentTransactionsComponent,
+    StudentBrowseManualsComponent,
   ]
 })
 export class StudentsModule {

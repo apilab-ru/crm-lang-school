@@ -6,11 +6,7 @@ import { CoursesEditComponent } from '../edit/edit.component';
 import { NoticeService } from '../../shared/notice.service';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { sortByName } from '../../shared/sort.utils';
-
-interface TableEvent {
-  row: Teacher;
-  type: string;
-}
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-courses-list',
@@ -30,9 +26,12 @@ export class CoursesListComponent implements OnInit {
 
   @ViewChild(CoursesEditComponent) coursesEdit: CoursesEditComponent;
 
-  constructor(private coursesService: CoursesService,
-              private notice: NoticeService,
-              private confirmService: ConfirmService) {
+  constructor(
+    private confirmService: ConfirmService,
+    private coursesService: CoursesService,
+    private notice: NoticeService,
+    private router: Router,
+  ) {
   }
 
   get listFromFilter(): Course[] {
@@ -71,7 +70,8 @@ export class CoursesListComponent implements OnInit {
       });
   }
 
-  onClick(event: TableEvent): void {
+  openCourse(id: number): void {
+    this.router.navigate(['courses', id]);
   }
 
   add(): void {

@@ -20,9 +20,12 @@
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter">
+  <grid-row *gridIterator="let item of listFromFilter"
+            [point]="true"
+            title="Открыть"
+            (click)="openCourse(item.id)">
     <grid-cell class="cell-name">
-      {{ item.lang.name }}
+      {{ item.lang?.name }}
     </grid-cell>
 
     <grid-cell class="cell-name">

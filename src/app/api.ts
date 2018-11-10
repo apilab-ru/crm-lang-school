@@ -319,3 +319,13 @@ export interface StudentCourse {
 export interface StudentCourseData extends StudentCourse {
   course: CourseData;
 }
+
+export interface Link {
+  id: number;
+  name: string;
+  link: string;
+}
+
+export interface StudentManualsResponse {
+  links: Link[];
+}
