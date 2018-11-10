@@ -1,0 +1,6 @@
+<div class="links">
+  <h3> Поелзные ссылки и видео </h3>
+  <a class="link" *ngFor="let link of links" [href]="link.link" target="_blank">
+    {{ link.name }}
+  </a>
+</div>

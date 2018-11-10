@@ -1,0 +1,50 @@
+.link-list {
+  &:after {
+    content: "";
+    clear: both;
+  }
+
+  .link {
+    margin-bottom: 10px;
+    padding-right: 20px;
+    position: relative;
+
+    .link-remove {
+      cursor: pointer;
+      padding: 5px;
+      position: absolute;
+      right: -5px;
+      top: 3px;
+    }
+
+    .line {
+      align-items: center;
+      display: flex;
+
+      .name {
+        width: 80px;
+      }
+
+      .value {
+        flex: 1;
+      }
+    }
+  }
+
+  .add-btn {
+    float: right;
+  }
+}
+
+.submit-line {
+  margin-top: 70px;
+  padding-top: 20px;
+  border-top: 1px solid #ccc;
+}
+
+.links-box {
+  max-width: 800px;
+  width: 100%;
+  display: table;
+  margin: 0 auto;
+}
