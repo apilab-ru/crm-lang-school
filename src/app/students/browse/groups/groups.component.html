@@ -2,9 +2,13 @@
   <app-student-group-card
     *ngFor="let group of groups"
     (eventDeleteGroup)="onEventDeleteGroup($event)"
+    (eventCreateContract)="onCreateContract(group)"
+    (eventCreateCertificate)="onCreateCertificate(group)"
     [group]="group"></app-student-group-card>
 
   <div class="placeholder" *ngIf="groups && !groups.length">
-    Ученик не посещяет группы
+    Ученик не посещает группы
   </div>
 </div>
+
+<app-student-contract></app-student-contract>

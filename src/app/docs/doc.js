@@ -1,15 +1,6 @@
 'use strict';
 
 export function addHTML(jsPdf, html2canvas, element, callback) {
-  /*if (typeof x !== 'number') {
-    options = x;
-    callback = y;
-  }
-  if (typeof options === 'function') {
-    callback = options;
-    options = null;
-  }
-  options = null;*/
   var I = jsPdf.internal,
     K = I.scaleFactor,
     W = I.pageSize.width,
@@ -30,8 +21,6 @@ export function addHTML(jsPdf, html2canvas, element, callback) {
       var format = 'JPEG';
       if (options.format)
         format = options.format;
-
-      console.log('obj', obj.height, H);
 
       if (obj.height > H) {
         var crop = function () {

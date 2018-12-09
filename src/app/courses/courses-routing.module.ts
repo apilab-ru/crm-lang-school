@@ -4,7 +4,6 @@ import { CoursesListComponent } from './list/list.component';
 import { RouteData } from '../menu-items';
 import { CoursesBrowseComponent } from './browse/browse.component';
 import { CoursesBrowseLinksComponent } from './browse/links/links.component';
-import { CoursesBrowseFilesComponent } from './browse/files/files.component';
 
 const routes: Routes = [
   {
@@ -21,11 +20,6 @@ const routes: Routes = [
         path: 'links',
         component: CoursesBrowseLinksComponent,
         data: new RouteData('Ссылки'),
-      },
-      {
-        path: 'files',
-        component: CoursesBrowseFilesComponent,
-        data: new RouteData('Файлы'),
       },
       {
         path: '',

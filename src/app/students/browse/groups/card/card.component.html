@@ -30,7 +30,23 @@
     <div class="title">Прогресс {{ group.attendee_count }} / {{ group.course?.lessons }}</div>
   </div>
 
-  <div class="submit">
+  <div class="line">
+    <app-button class="print-btn"
+                icon="print"
+                subtype="info"
+                (click)="$event.stopPropagation(); createContract()">
+      Договор
+    </app-button>
+
+    <app-button class="print-btn"
+                icon="print"
+                subtype="info"
+                (click)="$event.stopPropagation(); createCertificate()">
+      Сертификат
+    </app-button>
+  </div>
+
+  <div>
     <app-button subtype="danger"
                 (click)="$event.stopPropagation(); deleteGroup(group.id)">
       Покинуть группу

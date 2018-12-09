@@ -1,6 +1,30 @@
-<div class="links">
-  <h3> Поелзные ссылки и видео </h3>
-  <a class="link" *ngFor="let link of links" [href]="link.link" target="_blank">
-    {{ link.name }}
-  </a>
+<div class="manuals">
+
+  <ng-container *ngIf="links.length">
+    <h3>Полезные ссылки и видео</h3>
+    <a class="link" *ngFor="let link of links" [href]="link.link" target="_blank">
+      {{ link.name }}
+    </a>
+  </ng-container>
+
+  <ng-container *ngIf="linksStudent.length && !isEditable">
+    <h3>Персональные ссылки</h3>
+    <a class="link" *ngFor="let link of linksStudent" [href]="link.link" target="_blank">
+      {{ link.name }}
+    </a>
+  </ng-container>
+
+  <div class="links-box">
+    <h3>Персональные ссылки</h3>
+    <app-links [(ngModel)]="linksStudent"></app-links>
+
+    <div class="submit-line">
+      <app-button (click)="saveLinksStudent()" class="submit">Сохранить персональные ссылки</app-button>
+    </div>
+  </div>
+
+  <div class="placeholder" *ngIf="isShowPlaceholder">
+    Нет данных для отображения
+  </div>
+
 </div>

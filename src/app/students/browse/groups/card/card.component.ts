@@ -19,6 +19,10 @@ export class StudentGroupCardComponent implements OnInit {
 
   @Output() eventDeleteGroup = new EventEmitter<number>();
 
+  @Output() eventCreateContract = new EventEmitter<void>();
+
+  @Output() eventCreateCertificate = new EventEmitter<void>();
+
   student: StudentData;
 
   constructor(private fb: FormBuilder,
@@ -64,6 +68,14 @@ export class StudentGroupCardComponent implements OnInit {
 
   getWidthProgress(group: GroupStudent): string {
     return group.course && (group.attendee_count / group.course.lessons * 100 + '%');
+  }
+
+  createContract(): void {
+    this.eventCreateContract.emit();
+  }
+
+  createCertificate(): void {
+    this.eventCreateCertificate.emit();
   }
 
 }

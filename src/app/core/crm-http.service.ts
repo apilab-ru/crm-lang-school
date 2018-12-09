@@ -9,14 +9,17 @@ import { NoticeService } from '../shared/notice.service';
 })
 export class CrmHttpService {
 
-  constructor(private httpClient: HttpClient,
-              private notice: NoticeService,
-              @Inject('fullRest') private fullRest: string,
-              @Inject('API') private api: string) {
+  constructor(
+    private httpClient: HttpClient,
+    private notice: NoticeService,
+    @Inject('fullRest') private fullRest: string,
+    @Inject('API') private api: string,
+    @Inject('apiDomen') private apiDomen: string
+  ) {
   }
 
   delete<T>(url: string): Observable<T> {
-    const refinedUrl = this.refineOpenUrl(url);
+    const refinedUrl = this.helperLink(url);
 
     if (this.fullRest) {
       return this.wrapRequest(
@@ -31,7 +34,7 @@ export class CrmHttpService {
 
   get<T>(url: string,
          params?: { [param: string]: string | string[]; }): Observable<T> {
-    const refinedUrl = this.refineOpenUrl(url);
+    const refinedUrl = this.helperLink(url);
 
     const result = !params
       ? this.httpClient.get<T>(refinedUrl)
@@ -42,7 +45,7 @@ export class CrmHttpService {
 
   patch<T>(url: string,
            body?: object): Observable<T> {
-    const refinedUrl = this.refineOpenUrl(url);
+    const refinedUrl = this.helperLink(url);
 
     if (this.fullRest) {
       return this.wrapRequest(
@@ -57,7 +60,7 @@ export class CrmHttpService {
 
   post<T>(url: string,
           body?: object): Observable<T> {
-    const refinedUrl = this.refineOpenUrl(url);
+    const refinedUrl = this.helperLink(url);
     return this.wrapRequest(
       this.httpClient.post<T>(refinedUrl, JSON.stringify(body))
     );
@@ -65,10 +68,15 @@ export class CrmHttpService {
 
   put<T>(url: string,
          body?: object): Observable<T> {
-    const refinedUrl = this.refineOpenUrl(url);
+    const refinedUrl = this.helperLink(url);
     return this.wrapRequest(
       this.httpClient.put<T>(refinedUrl, JSON.stringify(body))
     );
+  }
+
+  helperLink(url: string, full = false): string {
+    return (full && this.apiDomen ? ('//' + this.apiDomen) : '')
+      + this.api + url;
   }
 
   private wrapRequest<T>(result: Observable<T>): Observable<T> {
@@ -77,9 +85,5 @@ export class CrmHttpService {
         this.notice.error(error);
       })
     );
-  }
-
-  private refineOpenUrl(url: string): string {
-    return this.api + url;
   }
 }

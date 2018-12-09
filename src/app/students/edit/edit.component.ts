@@ -195,7 +195,13 @@ export class StudentsEditComponent implements OnInit {
 
   send(): void {
     this.spinner.show();
-    this.addOrUpdate(this.form.value)
+
+    const form = this.form.getRawValue();
+    if (!this.lead) {
+      delete form.groups;
+    }
+
+    this.addOrUpdate(form)
       .pipe(take(1))
       .subscribe(result => {
         this.close();

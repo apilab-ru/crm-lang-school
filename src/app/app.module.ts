@@ -15,7 +15,7 @@ registerLocaleData(localeRu, 'ru');
 @NgModule({
   declarations: [
     AppComponent,
-    AuthComponent,
+    AuthComponent
   ],
   imports: [
     HttpClientModule,
@@ -25,9 +25,11 @@ registerLocaleData(localeRu, 'ru');
     AppRoutingModule
   ],
   providers: [
-    {provide: 'API', useValue: environment.apiUrl},
-    {provide: 'fullRest', useValue: environment.fullRest},
+    { provide: 'API', useValue: environment.apiUrl },
+    { provide: 'apiDomen', useValue: environment.apiDomen },
+    { provide: 'fullRest', useValue: environment.fullRest }
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

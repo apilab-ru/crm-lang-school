@@ -22,7 +22,6 @@ export class DocsComponent implements OnInit {
     const doc = new jsPDF();
     doc.addHtml = addHTML.addHTML;
     doc.addHtml(doc, html2canvas, this.dock.nativeElement, () => {
-      console.log('complete');
       doc.save('a5.pdf');
     })
       .then();

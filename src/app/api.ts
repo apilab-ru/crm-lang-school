@@ -328,4 +328,5 @@ export interface Link {
 
 export interface StudentManualsResponse {
   links: Link[];
+  linksStudent: Link[];
 }

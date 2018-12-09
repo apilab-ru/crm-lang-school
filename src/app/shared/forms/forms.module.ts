@@ -16,6 +16,7 @@ import { TimeEditComponent } from './time-edit/time-edit.component';
 import { TextMaskModule } from 'angular2-text-mask';
 import { ColorPickerComponent } from './color-picker/color-picker.component';
 import { ColorPickerModule } from 'ngx-color-picker';
+import { LinksComponent } from './links/links.component';
 
 @NgModule({
   imports: [
@@ -38,6 +39,7 @@ import { ColorPickerModule } from 'ngx-color-picker';
     ColorPickerComponent,
     DatepickerComponent,
     FaButtonComponent,
+    LinksComponent,
     TextareaComponent,
     TimeEditComponent,
   ],
@@ -49,6 +51,7 @@ import { ColorPickerModule } from 'ngx-color-picker';
     DatepickerComponent,
     FaButtonComponent,
     FormsModule,
+    LinksComponent,
     MatFormFieldModule,
     MatRadioModule,
     MatSlideToggleModule,

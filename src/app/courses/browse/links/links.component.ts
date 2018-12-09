@@ -8,7 +8,6 @@ import { map } from 'rxjs/internal/operators';
 import { NoticeService } from '../../../shared/notice.service';
 
 @Component({
-  selector: 'app-links',
   templateUrl: './links.component.html',
   styleUrls: ['./links.component.scss']
 })
@@ -34,18 +33,6 @@ export class CoursesBrowseLinksComponent implements OnInit {
         this.init();
       });
 
-  }
-
-  addLink(): void {
-    this.links.push({
-      id: null,
-      name: '',
-      link: ''
-    });
-  }
-
-  removeLink(index: number): void {
-    this.links.splice(index, 1);
   }
 
   saveLinks(): void {

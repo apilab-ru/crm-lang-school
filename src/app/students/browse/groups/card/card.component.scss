@@ -11,7 +11,7 @@
   flex-direction: column;
   margin-bottom: 20px;
   margin-right: 30px;
-  min-height: 300px;
+  min-height: 360px;
   min-width: 330px;
   padding: 20px;
   position: relative;
@@ -48,8 +48,19 @@
     text-overflow: ellipsis;
   }
 
-  .submit {
-    margin-top: auto;
+  .line {
+    margin: auto 0 20px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    .print-btn {
+      flex: 1;
+
+      &:first-of-type {
+        margin-right: 20px;
+      }
+    }
   }
 
   .add {

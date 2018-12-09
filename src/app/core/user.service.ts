@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from './crm-http.service';
-import { Observable, ReplaySubject } from 'rxjs/index';
+import { Observable, ReplaySubject } from 'rxjs';
 import { AuthSend, User } from '../api';
 import { take, tap } from 'rxjs/internal/operators';
 import { CookieService } from 'ngx-cookie-service';
@@ -21,7 +21,6 @@ export class UserService {
       .pipe(
         take(1),
         tap(user => this.userSubject.next(user)),
-        // tap(user => console.log('user', user))
       );
   }
 

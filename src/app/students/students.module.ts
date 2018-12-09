@@ -14,6 +14,7 @@ import { StudentsRoutingModule } from './students-routing.module';
 import { StudentTransactionsComponent } from './browse/transactions/transactions.component';
 import { StudentEditModule } from './edit/edit.module';
 import { StudentBrowseManualsComponent } from './browse/manuals/manuals.component';
+import { StudentContractComponent } from './browse/groups/contract/contract.component';
 
 @NgModule({
   imports: [
@@ -26,6 +27,8 @@ import { StudentBrowseManualsComponent } from './browse/manuals/manuals.componen
   declarations: [
     AddTransactionComponent,
     StudentAttendanceComponent,
+    StudentBrowseManualsComponent,
+    StudentContractComponent,
     StudentCourseEditComponent,
     StudentCoursesComponent,
     StudentGroupCardComponent,
@@ -33,7 +36,6 @@ import { StudentBrowseManualsComponent } from './browse/manuals/manuals.componen
     StudentsBrowseComponent,
     StudentsListComponent,
     StudentTransactionsComponent,
-    StudentBrowseManualsComponent,
   ]
 })
 export class StudentsModule {

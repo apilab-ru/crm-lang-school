@@ -4,7 +4,7 @@ import {
   AttendanceStudentData,
   BalanceResponse,
   BaseResponse,
-  GroupStudent,
+  GroupStudent, Link,
   Student,
   StudentCourse,
   StudentCourseData,
@@ -227,5 +227,15 @@ export class StudentService {
 
   loadManuals(studentId: number): Observable<StudentManualsResponse> {
     return this.http.get<StudentManualsResponse>(`students/${studentId}/manuals`);
+  }
+
+  updateStudentLinks(studentId: number, links: Link[]): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`links/student/${studentId}`, {
+      links
+    });
+  }
+
+  getLinkDocument(studentId: number, groupId: number): string {
+    return this.http.helperLink(`docs/student-contract/${studentId}/${groupId}`, false);
   }
 }
