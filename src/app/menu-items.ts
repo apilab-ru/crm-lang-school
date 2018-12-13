@@ -1,7 +1,6 @@
 import { Route } from '@angular/router';
 import { UserRole } from './api';
 import { RoleGuard } from './core/role.guard';
-import { DocsComponent } from './docs/docs.component';
 
 export class RouteData {
 
@@ -102,14 +101,4 @@ export const MENU_ITEMS: MenuItem[] = [
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
   },
-  /*{
-    path: 'docs',
-    component: DocsComponent,
-    data: {
-      'name': 'Документы',
-      'icon': 'font',
-      'description': null,
-      roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
-    },
-  }*/
 ];

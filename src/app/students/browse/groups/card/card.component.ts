@@ -21,8 +21,6 @@ export class StudentGroupCardComponent implements OnInit {
 
   @Output() eventCreateContract = new EventEmitter<void>();
 
-  @Output() eventCreateCertificate = new EventEmitter<void>();
-
   student: StudentData;
 
   constructor(private fb: FormBuilder,
@@ -72,10 +70,6 @@ export class StudentGroupCardComponent implements OnInit {
 
   createContract(): void {
     this.eventCreateContract.emit();
-  }
-
-  createCertificate(): void {
-    this.eventCreateCertificate.emit();
   }
 
 }

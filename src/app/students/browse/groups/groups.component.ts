@@ -51,8 +51,4 @@ export class StudentGroupsComponent extends ManagedComponent implements OnInit {
     this.contract.open(this.student, group);
   }
 
-  onCreateCertificate(group: GroupStudent): void {
-
-  }
-
 }

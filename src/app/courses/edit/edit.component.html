@@ -26,6 +26,19 @@
         <label>Кол-во занятий</label>
         <app-input type="number" formControlName="lessons" placeholder="Занятий"></app-input>
       </div>
+
+      <div class="form-group">
+        <label>Стоимсоть курса</label>
+        <app-input type="number" formControlName="total_price" placeholder="Цена"></app-input>
+      </div>
+
+      <div class="comment" title="Пример: интенсивного обучения разговорному немецкому языку по курсу для Учеников с
+        начальным уровнем владения немецким языком">
+        Обучение проводится по авторской программе Исполнителя Leon ...
+      </div>
+      <mat-form-field class="line">
+        <app-textarea formControlName="description" placeholder="Описание в договоре"></app-textarea>
+      </mat-form-field>
     </div>
 
     <div class="submit-line">

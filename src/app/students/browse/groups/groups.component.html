@@ -3,7 +3,6 @@
     *ngFor="let group of groups"
     (eventDeleteGroup)="onEventDeleteGroup($event)"
     (eventCreateContract)="onCreateContract(group)"
-    (eventCreateCertificate)="onCreateCertificate(group)"
     [group]="group"></app-student-group-card>
 
   <div class="placeholder" *ngIf="groups && !groups.length">

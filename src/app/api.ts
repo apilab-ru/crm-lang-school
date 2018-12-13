@@ -134,6 +134,8 @@ export interface Group {
   date_end: DateDto;
   cost: number;
   note: string;
+  type_visit: string;
+  address: string;
 }
 
 export interface GroupData extends Group {
@@ -157,6 +159,7 @@ export interface Source {
 export interface Lang {
   id: number;
   name: string;
+  name_dative: string;
   color: string;
 }
 
@@ -181,6 +184,8 @@ export interface Course {
   name: string;
   lang_id: number;
   lessons: number;
+  description: string;
+  total_price: number;
 }
 
 export interface CourseData extends Course {
@@ -330,3 +335,14 @@ export interface StudentManualsResponse {
   links: Link[];
   linksStudent: Link[];
 }
+
+export const GROUP_TYPE_VISIT = [
+  {
+    key: 'daytime',
+    name: 'Дневная'
+  },
+  {
+    key: 'evening',
+    name: 'Вечерняя'
+  }
+];

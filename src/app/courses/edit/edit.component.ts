@@ -49,7 +49,9 @@ export class CoursesEditComponent implements OnInit {
     this.form = this.fb.group({
       name: '',
       lang_id: '',
-      lessons: ''
+      lessons: '',
+      total_price: '',
+      description: ''
     });
   }
 
