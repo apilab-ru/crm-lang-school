@@ -7,16 +7,15 @@ import { AuthComponent } from './shared/auth/auth.component';
 import { SharedModule } from './shared/shared.module';
 import { AppRoutingModule } from './app-routing.module';
 import { environment } from '../environments/environment';
-import { DatePipe, registerLocaleData } from '@angular/common';
+import { registerLocaleData } from '@angular/common';
 import localeRu from '@angular/common/locales/ru';
-import { RoleDirective } from './shared/role.directive';
 
 registerLocaleData(localeRu, 'ru');
 
 @NgModule({
   declarations: [
     AppComponent,
-    AuthComponent,
+    AuthComponent
   ],
   imports: [
     HttpClientModule,
@@ -26,9 +25,11 @@ registerLocaleData(localeRu, 'ru');
     AppRoutingModule
   ],
   providers: [
-    {provide: 'API', useValue: environment.apiUrl},
-    {provide: 'fullRest', useValue: environment.fullRest},
+    { provide: 'API', useValue: environment.apiUrl },
+    { provide: 'apiDomen', useValue: environment.apiDomen },
+    { provide: 'fullRest', useValue: environment.fullRest }
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

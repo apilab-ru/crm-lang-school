@@ -1,23 +1,23 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ModalComponent } from '../../shared/modal/modal.component';
-import { GroupsService, GroupStatuses } from '../groups.service';
-import { BaseResponse, Course, Group, Lang, Level, Teacher } from '../../api';
+import { GroupsService } from '../groups.service';
+import { BaseResponse, Course, Group, GROUP_TYPE_VISIT, Lang, Level, Teacher } from '../../api';
 import { LevelsService } from '../../core/services/levels.service';
 import { TeachersService } from '../../teachers/teachers.service';
 import { CoursesService } from '../../courses/courses.service';
 import { take, tap } from 'rxjs/internal/operators';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { LangsService } from '../../langs/langs.service';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { NoticeService } from '../../shared/notice.service';
+import { GroupStatuses } from '../group.statuses';
 
 type EventSave = number | null;
 
 @Component({
   selector: 'app-groups-edit',
   templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
 })
 export class GroupsEditComponent implements OnInit {
 
@@ -36,6 +36,8 @@ export class GroupsEditComponent implements OnInit {
   group: Group = null;
 
   form: FormGroup;
+
+  typeVisitList = GROUP_TYPE_VISIT;
 
   @Output() save = new EventEmitter<EventSave>();
 
@@ -81,7 +83,10 @@ export class GroupsEditComponent implements OnInit {
       date_end: null,
       teacher_id: null,
       course_id: null,
-      cost: null
+      cost: null,
+      note: null,
+      address: null,
+      type_visit: null,
     });
   }
 

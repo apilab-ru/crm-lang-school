@@ -23,10 +23,6 @@
   cursor: pointer;
 }
 
-@import '~@swimlane/ngx-datatable/release/index.css';
-@import '~@swimlane/ngx-datatable/release/themes/material.css';
-@import '~@swimlane/ngx-datatable/release/assets/icons.css';
-
 datatable-body-cell:first-child {
   width: 60px !important;
 }

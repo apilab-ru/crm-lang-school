@@ -1,7 +1,7 @@
 <app-modal>
   <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
-      <h3 class="box-title">{{ !student ? 'Добавление' : 'Редактирование' }} ученика</h3>
+      <h3 class="box-title">{{ !student?.id ? 'Добавление' : 'Редактирование' }} ученика</h3>
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
     <div class="box-body">
@@ -109,6 +109,19 @@
         <label>Паспорт</label>
         <app-input formControlName="passport"></app-input>
       </div>
+
+      <div class="form-group">
+        <label>Номер договора</label>
+        <app-input formControlName="contract_number"></app-input>
+      </div>
+
+      <mat-form-field class="line" *ngIf="addGroups">
+        <mat-select placeholder="Группы" formControlName="groups" [multiple]="true">
+          <mat-option *ngFor="let group of groups" [value]="group.id">
+            {{ group.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
     <div class="submit-line">
       <app-button class="submit"> Сохранить </app-button>

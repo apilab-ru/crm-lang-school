@@ -21,9 +21,9 @@ export class AppInputComponent implements ControlValueAccessor {
 
   error: string;
 
-  @Input() type: string = 'text';
+  @Input() type = 'text';
 
-  @Input() placeholder: string = '';
+  @Input() placeholder = '';
 
   @Input() icon: string = null;
 

@@ -1,4 +1,4 @@
-import { sortString } from '../sort.utils';
+import { compareString } from '../sort.utils';
 
 export type SortFunction = (a, b) => number;
 
@@ -6,7 +6,7 @@ type SortItem = string | number;
 
 export function baseSort(a: SortItem, b: SortItem): number {
   if (typeof a === 'string' || typeof b === 'string') {
-    return sortString(a as string, b as string);
+    return compareString(a as string, b as string);
   } else {
     if (!a && !b) {
       return 0;

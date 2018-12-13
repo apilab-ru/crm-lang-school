@@ -1,0 +1,10 @@
+<app-header>
+  <div *appHeaderContent class="head">
+    Курс: {{ course?.name }}.
+    <ng-container *ngIf="course?.lang">Язык: {{ course.lang.name }}</ng-container>
+  </div>
+</app-header>
+<app-tabs>
+  <app-tab link="links">Полезные ссылки</app-tab>
+</app-tabs>
+<router-outlet></router-outlet>

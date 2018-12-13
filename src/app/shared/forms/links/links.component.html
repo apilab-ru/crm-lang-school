@@ -1,0 +1,22 @@
+<div class="link-list">
+  <div class="link" *ngFor="let link of links;let i = index">
+    <div class="line">
+      <div class="name">Название</div>
+      <app-input [(ngModel)]="link.name"
+                 (ngModelChange)="update()"
+                 [ngModelOptions]="{standalone: true}" class="value"
+                 placeholder="Название"></app-input>
+    </div>
+    <div class="line">
+      <div class="name">Ссылка</div>
+      <app-input [(ngModel)]="link.link"
+                 (ngModelChange)="update()"
+                 [ngModelOptions]="{standalone: true}"
+                 class="value"
+                 placeholder="Ссылка"></app-input>
+    </div>
+    <i (click)="removeLink(i)" class="fa fa-trash link-remove"></i>
+  </div>
+
+  <app-button class="add-btn" type="button" (click)="addLink()" icon="plus">Добавить ссылку</app-button>
+</div>

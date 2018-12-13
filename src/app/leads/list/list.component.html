@@ -1,68 +1,95 @@
 <app-filters>
   <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
 
+  <app-checkbox [(ngModel)]="onlyActual">Только актуальные</app-checkbox>
+
   <app-button (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
-<ngx-datatable
-        class="material"
-        [rows]="listFromFilter"
-        [loadingIndicator]="loading"
-        [columnMode]="'force'"
-        [sortType]="'single'"
-        [headerHeight]="40"
-        [footerHeight]="40"
-        [limit]="10"
-        [rowHeight]="'auto'"
-        (activate)="onClick($event)"
-        [reorderable]="true">
+<grid [list]="listFromFilter" [loading]="loading" class="grid">
+  <grid-header>
+    <grid-cell class="cell-name" sortFiled="name">
+      Имя
+    </grid-cell>
+    <grid-cell sortFiled="status">
+      Статус
+    </grid-cell>
+    <grid-cell>
+      Источник
+    </grid-cell>
+    <grid-cell sortFiled="phone">
+      Телефон
+    </grid-cell>
+    <grid-cell sortFiled="date_create" [sortFunction]="dateCompare">
+      Дата создания
+    </grid-cell>
+    <grid-cell sortFiled="date_change" [sortFunction]="dateCompare">
+      Дата редактирвоания
+    </grid-cell>
+    <grid-cell sortFiled="comment">
+      Комментарий
+    </grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+  </grid-header>
 
-  <ngx-datatable-column name="ID" prop="id"></ngx-datatable-column>
+  <grid-row *gridIterator="let item of listFromFilter">
+    <grid-cell class="cell-name">
+      {{ item.name }}
+    </grid-cell>
 
-  <ngx-datatable-column name="Имя" prop="name"></ngx-datatable-column>
-
-  <ngx-datatable-column name="Статус" prop="status">
-    <ng-template let-value="value" ngx-datatable-cell-template>
+    <grid-cell>
       <ng-container *ngFor="let status of statuses;">
-        <ng-container *ngIf="status.key === value">{{ status.name }}</ng-container>
+        <ng-container *ngIf="status.key === item.status">{{ status.name }}</ng-container>
       </ng-container>
-    </ng-template>
-  </ngx-datatable-column>
+    </grid-cell>
 
-  <ngx-datatable-column name="Источник" prop="source">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <span class="source" *ngFor="let it of value">
+    <grid-cell>
+      <span class="source" *ngFor="let it of item.source">
         {{ it.name }}
       </span>
-    </ng-template>
-  </ngx-datatable-column>
+    </grid-cell>
 
-  <ngx-datatable-column name="Дата создания" prop="date_create">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value | appDate}}
-    </ng-template>
-  </ngx-datatable-column>
+    <grid-cell>
+      {{ item.phone }}
+    </grid-cell>
 
-  <ngx-datatable-column name="Дата редактирвоания" prop="date_change">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      {{ value | appDate}}
-    </ng-template>
-  </ngx-datatable-column>
+    <grid-cell>
+      {{ item.date_create | appDate }}
+    </grid-cell>
 
-  <ngx-datatable-column name="Комментарий" prop="comment"></ngx-datatable-column>
+    <grid-cell>
+      {{ item.date_change | appDate }}
+    </grid-cell>
 
-  <ngx-datatable-column name="Редактировать" prop="id">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="pencil" (click)="$event.stopPropagation(); edit(value)" subtype="warning"></app-button>
-    </ng-template>
-  </ngx-datatable-column>
+    <grid-cell>
+      {{ item.comment }}
+    </grid-cell>
 
-  <ngx-datatable-column name="" prop="id">
-    <ng-template let-value="value" ngx-datatable-cell-template>
-      <app-button icon="trash" (click)="$event.stopPropagation(); delete(value)" subtype="danger"></app-button>
-    </ng-template>
-  </ngx-datatable-column>
+    <grid-cell title="Создать ученика" [control]="true">
+      <app-button icon="plus"
+                  *ngIf="!item.student_id"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); createStudent(item)"
+                  subtype="primary"></app-button>
+    </grid-cell>
 
-</ngx-datatable>
+    <grid-cell title="Редактировать" [control]="true">
+      <app-button icon="pencil"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); edit(item.id)"
+                  subtype="warning"></app-button>
+    </grid-cell>
+    <grid-cell title="Удалить" [control]="true">
+      <app-button icon="trash"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); delete(item.id)"
+                  subtype="danger"></app-button>
+    </grid-cell>
+  </grid-row>
+</grid>
 
 <app-leads-edit (save)="onSave()"></app-leads-edit>
+
+<app-students-edit [addGroups]="true" (save)="reload()"></app-students-edit>

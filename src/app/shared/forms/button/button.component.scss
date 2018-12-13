@@ -1,3 +1,20 @@
 :host {
   display: inline-block;
+
+  .btn {
+    align-items: center;
+    display: flex;
+    min-height: 34px;
+    justify-content: center;
+
+    .title {
+      &:empty {
+        display: none;
+      }
+
+      &.icon {
+        margin-left: 10px;
+      }
+    }
+  }
 }

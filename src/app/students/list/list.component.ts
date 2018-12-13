@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Category, DateDto, StudentData } from '../../api';
+import { Category, DateDto, Sex, StudentData } from '../../api';
 import { StudentService } from '../student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
@@ -9,7 +9,8 @@ import { ConfirmService } from '../../core/services/confirm.service';
 import { mergeMap } from 'rxjs/internal/operators';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
-import { sortString } from '../../shared/sort.utils';
+import { compareString } from '../../shared/sort.utils';
+import { CategoriesService } from '../../core/services/categories.service';
 
 @Component({
   selector: 'app-list',
@@ -26,23 +27,38 @@ export class StudentsListComponent implements OnInit {
 
   loading = true;
 
+  categories: Category[];
+
+  sex: Sex;
+
+  category: number;
+
   @ViewChild(StudentsEditComponent) studentEdit: StudentsEditComponent;
 
-  constructor(private studentService: StudentService,
-              private router: Router,
-              private noticeService: NoticeService,
-              private dateService: DateService,
-              private confirmService: ConfirmService) {
+  constructor(
+    private studentService: StudentService,
+    private router: Router,
+    private noticeService: NoticeService,
+    private dateService: DateService,
+    private confirmService: ConfirmService,
+    private categoriesService: CategoriesService,
+  ) {
   }
 
   get listFromFilter(): StudentData[] {
     return this.students
       .filter(this.filterByName.bind(this))
+      .filter(this.filterBySex.bind(this))
+      .filter(this.filterByCategory.bind(this))
       .filter(this.filterByPhone.bind(this));
   }
 
   ngOnInit(): void {
     this.reload();
+
+    this.categoriesService
+      .getList()
+      .subscribe(list => this.categories = list);
   }
 
   filterByName(item: StudentData): boolean {
@@ -57,6 +73,20 @@ export class StudentsListComponent implements OnInit {
       return true;
     }
     return filterByString(item.phone, this.phone);
+  }
+
+  filterBySex(item: StudentData): boolean {
+    if (!this.sex) {
+      return true;
+    }
+    return item.sex === this.sex;
+  }
+
+  filterByCategory(item: StudentData): boolean {
+    if (!this.category) {
+      return true;
+    }
+    return item.category_id === this.category;
   }
 
   reload(): void {
@@ -112,7 +142,7 @@ export class StudentsListComponent implements OnInit {
 
   get categorySort(): SortFunction {
     return (a: Category, b: Category) => {
-      return sortString(a ? a.name : null, b ? b.name : null);
+      return compareString(a ? a.name : null, b ? b.name : null);
     };
   }
 }

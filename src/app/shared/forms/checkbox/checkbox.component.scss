@@ -9,6 +9,7 @@ label {
   cursor: pointer;
   display: inline-flex;
   position: relative;
+  margin-bottom: 0;
 
   [type="checkbox"] {
     opacity: 0;

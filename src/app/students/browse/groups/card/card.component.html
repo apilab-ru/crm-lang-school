@@ -25,7 +25,22 @@
     [step]="1">
   </mat-slider>
 
-  <div class="submit">
+  <div class="progress-box">
+    <div class="state" [style.width]="getWidthProgress(group)"></div>
+    <div class="title">Прогресс {{ group.attendee_count }} / {{ group.course?.lessons }}</div>
+  </div>
+
+  <div class="line">
+    <app-button class="print-btn"
+                icon="print"
+                subtype="info"
+                (click)="$event.stopPropagation(); createContract()">
+      Договор
+    </app-button>
+
+  </div>
+
+  <div>
     <app-button subtype="danger"
                 (click)="$event.stopPropagation(); deleteGroup(group.id)">
       Покинуть группу

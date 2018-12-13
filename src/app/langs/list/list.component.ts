@@ -6,15 +6,9 @@ import { filterByString } from '../../shared/utils/filters-utils';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { mergeMap } from 'rxjs/internal/operators';
 
-interface TableEvent {
-  row: Lang;
-  type: string;
-}
-
 @Component({
   selector: 'app-langs-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.css']
 })
 export class LangsListComponent implements OnInit {
 
@@ -56,9 +50,6 @@ export class LangsListComponent implements OnInit {
       }, () => {
         this.loading = false;
       });
-  }
-
-  onClick(event: TableEvent): void {
   }
 
   add(): void {

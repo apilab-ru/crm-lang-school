@@ -5,6 +5,7 @@ import { SpinnerService } from '../core/spinner.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { DateService, TimeUnit } from '../core/date.service';
 import { LeadsStatuses } from '../leads/leads.service';
+import { SortFunction } from '../shared/grid/utils';
 
 interface ChartLine {
   data: number[];
@@ -13,6 +14,7 @@ interface ChartLine {
 
 interface LineData {
   date: string;
+  dateDto: DateDto;
   new: number;
   work: number;
   cancel: number;
@@ -153,6 +155,12 @@ export class DashboardComponent implements AfterViewInit {
     this.load();
   }
 
+  get dateCompare(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
   loadStatistic(): void {
     this.spinner.show();
     this.statisticService
@@ -192,6 +200,7 @@ export class DashboardComponent implements AfterViewInit {
   }
 
   gen(data: LeadStatistic): void {
+
     this.lineChartData = [
       { data: data.new, label: 'Новый' },
       { data: data.work, label: 'В работе' },
@@ -213,6 +222,7 @@ export class DashboardComponent implements AfterViewInit {
     data.keys.forEach((date, i) => {
       this.lines.push({
         date: this.getMark(date),
+        dateDto: date,
         new: data.new[i],
         work: data.work[i],
         complete: data.complete[i],

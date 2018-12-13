@@ -1,11 +1,26 @@
 <app-header>
-  <div *appHeaderContent>
+  <div *appHeaderContent class="head">
     <app-entity [entity]="student"></app-entity>
+
+    <div class="info" [appRole]="['admin', 'manager']">
+      Лояльность: {{ student?.loyalty }}
+      <div class="indicator" [style.background]="loyaltyColor"></div>
+    </div>
+
+    <div *ngIf="student?.phone" class="info">
+      Телефон: {{ student?.phone }}
+    </div>
+
+    <div *ngIf="student?.contract_number" class="info" [appRole]="['admin', 'manager']">
+      Договор № {{ student?.contract_number }}
+    </div>
   </div>
 </app-header>
 <app-tabs>
   <app-tab link="attendance">Посещения</app-tab>
   <app-tab link="groups">Группы</app-tab>
+  <app-tab link="courses">Курсы</app-tab>
   <app-tab link="transactions">Баланс</app-tab>
+  <app-tab link="manuals">Полезные материалы</app-tab>
 </app-tabs>
 <router-outlet></router-outlet>

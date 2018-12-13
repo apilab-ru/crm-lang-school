@@ -2,12 +2,30 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CoursesListComponent } from './list/list.component';
 import { RouteData } from '../menu-items';
+import { CoursesBrowseComponent } from './browse/browse.component';
+import { CoursesBrowseLinksComponent } from './browse/links/links.component';
 
 const routes: Routes = [
   {
     path: '',
     component: CoursesListComponent,
-    data: new RouteData('Список')
+    data: new RouteData('Список'),
+  },
+  {
+    path: ':id',
+    component: CoursesBrowseComponent,
+    data: new RouteData('Курс'),
+    children: [
+      {
+        path: 'links',
+        component: CoursesBrowseLinksComponent,
+        data: new RouteData('Ссылки'),
+      },
+      {
+        path: '',
+        redirectTo: 'links'
+      }
+    ]
   },
 ];
 

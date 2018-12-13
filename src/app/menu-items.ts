@@ -99,6 +99,6 @@ export const MENU_ITEMS: MenuItem[] = [
       'icon': 'font',
       'description': null,
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
-    },
-  }
+    }
+  },
 ];

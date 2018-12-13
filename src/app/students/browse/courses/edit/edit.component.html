@@ -1,0 +1,23 @@
+<app-modal>
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
+    <div class="box-header with-border">
+      <h3 class="box-title">Добавление курса</h3>
+      <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
+    </div>
+    <div class="box-body">
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Курс" formControlName="course">
+          <mat-option *ngFor="let course of availableCourses" [value]="course.id">
+            {{ course.lang.name }} / {{ course.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+
+    <div class="submit-line">
+      <app-button class="submit">Добавить</app-button>
+    </div>
+  </form>
+</app-modal>

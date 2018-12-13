@@ -2,18 +2,19 @@ import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/cor
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Course, Lang } from '../../api';
-import { take, tap } from 'rxjs/internal/operators';
+import { BaseResponse, Course, Lang, Link } from '../../api';
+import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
 import { CoursesService } from '../../courses/courses.service';
 import { Observable } from 'rxjs';
 import { NoticeService } from '../../shared/notice.service';
 import { EventSave } from '../../students/edit/edit.component';
 import { LangsService } from '../../langs/langs.service';
+import { SpinnerService } from '../../core/spinner.service';
 
 @Component({
   selector: 'app-courses-edit',
   templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
+  styleUrls: ['./edit.component.scss']
 })
 export class CoursesEditComponent implements OnInit {
 
@@ -27,10 +28,13 @@ export class CoursesEditComponent implements OnInit {
 
   @ViewChild(ModalComponent) modal: ModalComponent;
 
-  constructor(private fb: FormBuilder,
-              private coursesService: CoursesService,
-              private langsService: LangsService,
-              private noticeService: NoticeService) {
+  constructor(
+    private coursesService: CoursesService,
+    private fb: FormBuilder,
+    private langsService: LangsService,
+    private noticeService: NoticeService,
+    private spinner: SpinnerService,
+  ) {
     this.initForm();
   }
 
@@ -44,7 +48,10 @@ export class CoursesEditComponent implements OnInit {
   initForm(): void {
     this.form = this.fb.group({
       name: '',
-      lang_id: ''
+      lang_id: '',
+      lessons: '',
+      total_price: '',
+      description: ''
     });
   }
 
@@ -69,8 +76,7 @@ export class CoursesEditComponent implements OnInit {
 
   send(): void {
     this.addOrUpdate(this.form.value)
-      .pipe(take(1))
-      .subscribe(result => {
+      .subscribe(() => {
         this.close();
       }, error => {
         this.noticeService.error(error);
@@ -92,6 +98,5 @@ export class CoursesEditComponent implements OnInit {
         );
     }
   }
-
 }
 

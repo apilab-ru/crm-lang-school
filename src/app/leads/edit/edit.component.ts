@@ -44,12 +44,13 @@ export class LeadsEditComponent {
 
   initForm(): void {
     this.form = this.fb.group({
-      name: '',
+      comment: '',
       date_create: null,
+      name: '',
+      phone: null,
       sources: null,
-      student_id: null,
       status: LeadStatus.new,
-      comment: ''
+      student_id: null,
     });
   }
 

@@ -13,17 +13,12 @@ export enum ButtonSubtype {
   templateUrl: './button.component.html',
   styleUrls: ['./button.component.scss']
 })
-export class ButtonComponent implements OnInit {
+export class ButtonComponent {
 
   @Input() type: string = 'submit';
 
   @Input() subtype: ButtonSubtype = ButtonSubtype.primary;
 
   @Input() icon: string;
-
-  constructor() { }
-
-  ngOnInit() {
-  }
 
 }

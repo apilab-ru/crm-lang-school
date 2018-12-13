@@ -1,3 +1,5 @@
+import { GroupStatusDto, GroupStatusEnum } from './groups/group.statuses';
+
 export interface BaseResponse {
   error?: string;
   success?: boolean;
@@ -22,9 +24,12 @@ export enum UserRole {
   student = 'student'
 }
 
-export interface User {
-  id: number;
+export interface Entity {
   name: string;
+}
+
+export interface User extends Entity {
+  id: number;
   email: string;
   photo?: string;
   role: UserRole;
@@ -70,6 +75,11 @@ export interface Student extends User {
   parent_phone: string;
   school: string;
   passport: string;
+  contract_number: string;
+}
+
+export interface StudentForm extends Student {
+  groups?: number[];
 }
 
 export interface StudentData extends Student {
@@ -96,6 +106,7 @@ export interface Lead {
   email: string;
   comment: string;
   status: LeadStatus;
+  phone: string;
 }
 
 export interface LeadData extends Lead {
@@ -103,10 +114,16 @@ export interface LeadData extends Lead {
   student?: Student;
 }
 
+export enum EntityStatus {
+  active = 'active',
+  archive = 'archive'
+}
+
 export interface Group {
   id: number;
   name: string;
-  status: number;
+  status: GroupStatusEnum;
+  statusDto: GroupStatusDto;
   level_id: number;
   lang_id: number;
   teacher_id: number;
@@ -116,6 +133,9 @@ export interface Group {
   date_start: DateDto;
   date_end: DateDto;
   cost: number;
+  note: string;
+  type_visit: string;
+  address: string;
 }
 
 export interface GroupData extends Group {
@@ -123,10 +143,12 @@ export interface GroupData extends Group {
   lang: Lang;
   teacher?: Teacher;
   course?: Course;
+  attendee_count?: number;
 }
 
-export interface GroupDataLoyalty extends GroupData {
+export interface GroupStudent extends GroupData {
   loyalty: TeacherLoyalty;
+  attendee_count?: number;
 }
 
 export interface Source {
@@ -137,6 +159,8 @@ export interface Source {
 export interface Lang {
   id: number;
   name: string;
+  name_dative: string;
+  color: string;
 }
 
 export interface Level {
@@ -159,6 +183,9 @@ export interface Course {
   id: number;
   name: string;
   lang_id: number;
+  lessons: number;
+  description: string;
+  total_price: number;
 }
 
 export interface CourseData extends Course {
@@ -252,6 +279,7 @@ export interface GroupDetailData extends GroupDetail {
   lang: Lang;
   level: Level;
   course?: Course;
+  students_count?: number;
 }
 
 export interface TeacherLoyalty {
@@ -287,3 +315,34 @@ export const colors: any = {
     secondary: '#D1E8FF'
   }
 };
+
+export interface StudentCourse {
+  student_id: number;
+  course_id: number;
+}
+
+export interface StudentCourseData extends StudentCourse {
+  course: CourseData;
+}
+
+export interface Link {
+  id: number;
+  name: string;
+  link: string;
+}
+
+export interface StudentManualsResponse {
+  links: Link[];
+  linksStudent: Link[];
+}
+
+export const GROUP_TYPE_VISIT = [
+  {
+    key: 'daytime',
+    name: 'Дневная'
+  },
+  {
+    key: 'evening',
+    name: 'Вечерняя'
+  }
+];

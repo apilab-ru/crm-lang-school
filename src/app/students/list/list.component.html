@@ -2,6 +2,27 @@
   <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
   <app-input [(ngModel)]="phone" class="item" placeholder="Телефон"></app-input>
 
+  <mat-form-field class="item">
+    <mat-select placeholder="Тип" [(ngModel)]="category">
+      <mat-option [value]="null">не выбранно</mat-option>
+      <mat-option *ngFor="let category of categories" [value]="category.id">
+        {{ category.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="item">
+    <mat-select placeholder="Пол" [(ngModel)]="sex">
+      <mat-option [value]="null">не выбранно</mat-option>
+      <mat-option value="male">
+        Мужской
+      </mat-option>
+      <mat-option value="female">
+        Женский
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
   <app-button (click)="addStudent()" class="item-right">Добавить</app-button>
 </app-filters>
 

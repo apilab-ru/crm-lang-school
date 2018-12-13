@@ -1,20 +1,19 @@
-import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Lang, Student } from '../../api';
+import { BaseResponse, Lang } from '../../api';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { EventSave } from '../../students/edit/edit.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { take, tap } from 'rxjs/internal/operators';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { LangsService } from '../langs.service';
-import {NoticeService} from '../../shared/notice.service';
+import { NoticeService } from '../../shared/notice.service';
 
 @Component({
   selector: 'app-langs-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
+  templateUrl: './edit.component.html'
 })
-export class LangsEditComponent implements OnInit {
+export class LangsEditComponent {
 
   form: FormGroup;
 
@@ -30,12 +29,11 @@ export class LangsEditComponent implements OnInit {
     this.initForm();
   }
 
-  ngOnInit() {
-  }
-
   initForm(): void {
     this.form = this.fb.group({
-      name: ''
+      name: '',
+      name_dative: '',
+      color: ''
     });
   }
 

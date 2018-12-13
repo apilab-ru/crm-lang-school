@@ -81,37 +81,53 @@
 </div>
 <div class="row">
   <div class="col-md-9">
-      <canvas baseChart
-              [datasets]="lineChartData"
-              [labels]="lineChartLabels"
-              [options]="lineChartOptions"
-              [colors]="lineChartColors"
-              [legend]="lineChartLegend"
-              [chartType]="lineChartType"></canvas>
+    <canvas baseChart
+            [datasets]="lineChartData"
+            [labels]="lineChartLabels"
+            [options]="lineChartOptions"
+            [colors]="lineChartColors"
+            [legend]="lineChartLegend"
+            [chartType]="lineChartType"></canvas>
   </div>
   <div class="col-md-3">
-    <ngx-datatable
-      class="material center"
-      [rows]="listFromFilter"
-      [loadingIndicator]="loading"
-      [columnMode]="'force'"
-      [sortType]="'single'"
-      [headerHeight]="40"
-      [footerHeight]="40"
-      [limit]="10"
-      [rowHeight]="'auto'"
-      [reorderable]="true">
 
-      <ngx-datatable-column name="Дата" prop="date"></ngx-datatable-column>
+    <grid [list]="listFromFilter" [loading]="loading" class="grid">
+      <grid-header class="table-head-line">
+        <grid-cell class="head-cell cell-date cell" sortFiled="dateDto" [sortFunction]="dateCompare">
+          Дата
+        </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-new cell" sortFiled="new">
+          Новых
+        </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-work cell" sortFiled="work">
+          В работе
+        </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-complete cell" sortFiled="complete">
+          Завершённые
+        </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-cancel cell" sortFiled="cancel">
+          Отменёные
+        </grid-cell>
 
-      <ngx-datatable-column name="Новых" prop="new"></ngx-datatable-column>
+      </grid-header>
 
-      <ngx-datatable-column name="В работе" prop="work"></ngx-datatable-column>
-
-      <ngx-datatable-column name="Завершённые" prop="complete"></ngx-datatable-column>
-
-      <ngx-datatable-column name="Отменёные" prop="cancel"></ngx-datatable-column>
-
-    </ngx-datatable>
+      <grid-row *gridIterator="let item of listFromFilter" class="table-line">
+        <grid-cell class="cell-date cell" [title]="item.date">
+          {{ item.date }}
+        </grid-cell>
+        <grid-cell class="cell-stat cell-new cell">
+          {{ item.new }}
+        </grid-cell>
+        <grid-cell class="cell-stat cell-work cell">
+          {{ item.work }}
+        </grid-cell>
+        <grid-cell class="cell-stat cell-complete cell">
+          {{ item.complete }}
+        </grid-cell>
+        <grid-cell class="cell-stat cell-cancel cell">
+          {{ item.cancel }}
+        </grid-cell>
+      </grid-row>
+    </grid>
   </div>
 </div>

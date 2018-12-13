@@ -1,0 +1,26 @@
+.calendar-header {
+  align-items: center;
+  display: flex;
+  margin-bottom: 20px;
+
+  .note {
+    background: rgba(255, 255, 255, 0.7);
+    flex: 1;
+    font-size: 16px;
+    padding: 5px 10px;
+    text-align: center;
+  }
+
+  .control:first-of-type {
+    padding-right: 50px;
+  }
+
+  .cur-date {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 600;
+    padding-left: 50px;
+    padding-right: 50px;
+    text-align: center;
+  }
+}

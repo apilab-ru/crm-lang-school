@@ -14,42 +14,50 @@ import { TextareaComponent } from './textarea/textarea.component';
 import { FaButtonComponent } from './fa-button/fa-button.component';
 import { TimeEditComponent } from './time-edit/time-edit.component';
 import { TextMaskModule } from 'angular2-text-mask';
+import { ColorPickerComponent } from './color-picker/color-picker.component';
+import { ColorPickerModule } from 'ngx-color-picker';
+import { LinksComponent } from './links/links.component';
 
 @NgModule({
   imports: [
     CommonModule,
+    ColorPickerModule,
     FormsModule,
-    ReactiveFormsModule,
-    MatInputModule,
-    MatFormFieldModule,
-    TextMaskModule,
-    MatSlideToggleModule,
     MatDatepickerModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatNativeDateModule,
-    MatRadioModule
+    MatRadioModule,
+    MatSlideToggleModule,
+    ReactiveFormsModule,
+    TextMaskModule,
   ],
   declarations: [
     AppCheckboxComponent,
     AppInputComponent,
     ButtonComponent,
+    ColorPickerComponent,
     DatepickerComponent,
-    TextareaComponent,
     FaButtonComponent,
-    TimeEditComponent
+    LinksComponent,
+    TextareaComponent,
+    TimeEditComponent,
   ],
   exports: [
     AppCheckboxComponent,
     AppInputComponent,
     ButtonComponent,
-    FormsModule,
-    ReactiveFormsModule,
+    ColorPickerComponent,
     DatepickerComponent,
-    MatFormFieldModule,
-    TextareaComponent,
     FaButtonComponent,
-    TimeEditComponent,
+    FormsModule,
+    LinksComponent,
+    MatFormFieldModule,
+    MatRadioModule,
     MatSlideToggleModule,
-    MatRadioModule
+    ReactiveFormsModule,
+    TextareaComponent,
+    TimeEditComponent,
   ]
 })
 export class AppFormsModule { }

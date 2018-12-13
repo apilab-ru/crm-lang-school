@@ -8,6 +8,8 @@ import { StudentAttendanceComponent } from './browse/attendance/attendance.compo
 import { StudentGroupsComponent } from './browse/groups/groups.component';
 import { RoleGuard } from '../core/role.guard';
 import { UserRole } from '../api';
+import { StudentCoursesComponent } from './browse/courses/courses.component';
+import { StudentBrowseManualsComponent } from './browse/manuals/manuals.component';
 
 const routes: Routes = [
   {
@@ -34,9 +36,19 @@ const routes: Routes = [
         data: new RouteData('Посещения'),
       },
       {
+        path: 'courses',
+        component: StudentCoursesComponent,
+        data: new RouteData('Курсы'),
+      },
+      {
         path: 'groups',
         component: StudentGroupsComponent,
         data: new RouteData('Группы'),
+      },
+      {
+        path: 'manuals',
+        component: StudentBrowseManualsComponent,
+        data: new RouteData('Полезные материалы'),
       },
       {
         path: '',

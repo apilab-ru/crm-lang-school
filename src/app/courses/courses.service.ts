@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, Course, CourseData } from '../api';
+import { BaseResponse, Course, CourseData, Link } from '../api';
 import { forkJoin, Observable, of } from 'rxjs/index';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, tap } from 'rxjs/internal/operators';
@@ -13,8 +13,10 @@ export class CoursesService {
 
   list: Course[] = null;
 
-  constructor(private http: CrmHttpService,
-              private langsService: LangsService) {
+  constructor(
+    private http: CrmHttpService,
+    private langsService: LangsService,
+  ) {
   }
 
   getFullList(): Observable<Course[]> {
@@ -51,6 +53,25 @@ export class CoursesService {
     );
   }
 
+  load(id: number): Observable<Course> {
+    return this.http.get<Course>(`courses/${id}`);
+  }
+
+  loadData(id: number): Observable<CourseData> {
+    return forkJoin(
+      this.langsService.getFullList(),
+      this.load(id)
+    ).pipe(
+      map(data => {
+        const [langs, course] = data;
+        return {
+          ...course,
+          lang: langs.find(findById(course.lang_id))
+        };
+      })
+    );
+  }
+
   update(form: Course, id: number): Observable<BaseResponse> {
     return this.http.patch<BaseResponse>(`courses/${id}`, form);
   }
@@ -61,5 +82,15 @@ export class CoursesService {
 
   delete(id: number): Observable<BaseResponse> {
     return this.http.delete<BaseResponse>(`courses/${id}`);
+  }
+
+  loadLinksForCourse(courseId: number): Observable<Link[]> {
+    return this.http.get<Link[]>(`links/course/${courseId}`);
+  }
+
+  saveLinksForCourse(courseId: number, links: Link[]): Observable<BaseResponse> {
+    return this.http.post<BaseResponse>(`links/course/${courseId}`, {
+      links: links
+    });
   }
 }

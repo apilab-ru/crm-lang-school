@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { forkJoin, Observable, ReplaySubject } from 'rxjs/index';
-import { map, mergeMap, tap } from 'rxjs/internal/operators';
-import { GroupDataLoyalty, StudentData } from '../../api';
+import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
+import { GroupStudent, StudentData, StudentManualsResponse } from '../../api';
 import { StudentService } from '../student.service';
 import { GroupsService } from '../../groups/groups.service';
 
@@ -27,7 +27,7 @@ export class StudentBrowseService {
     return this.student.asObservable();
   }
 
-  loadGroups(studentId: number): Observable<GroupDataLoyalty[]> {
+  loadGroups(studentId: number): Observable<GroupStudent[]> {
     return this.studentService.loadGroups(studentId)
       .pipe(
         mergeMap(groups => forkJoin(
@@ -35,7 +35,7 @@ export class StudentBrowseService {
           this.studentService.loadTeachersLoyalty(studentId)
         )),
         map(data => {
-          const list: GroupDataLoyalty[] = [];
+          const list: GroupStudent[] = [];
           const [groups, scores] = data;
           groups.forEach(group => {
             list.push({
@@ -45,6 +45,14 @@ export class StudentBrowseService {
           });
           return list;
         })
+      );
+  }
+
+  getManuals(): Observable<StudentManualsResponse> {
+    return this.getStudent()
+      .pipe(
+        take(1),
+        mergeMap(student => this.studentService.loadManuals(student.id))
       );
   }
 }

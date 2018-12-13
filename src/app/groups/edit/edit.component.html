@@ -65,6 +65,23 @@
         <app-input formControlName="cost" placeholder="Цена"></app-input>
       </div>
 
+      <mat-form-field class="line">
+        <mat-select placeholder="Тип посещений" formControlName="type_visit">
+          <mat-option *ngFor="let item of typeVisitList" [value]="item.key">
+            {{ item.name }} группа
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="form-group">
+        <label>Адрес</label>
+        <app-input formControlName="address" placeholder="Адрес"></app-input>
+      </div>
+
+      <mat-form-field class="line">
+        <app-textarea formControlName="note" placeholder="Заметка"></app-textarea>
+      </mat-form-field>
+
     </div>
     <div class="submit-line">
       <app-button class="submit"> Сохранить </app-button>

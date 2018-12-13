@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
-import { GroupDataLoyalty, StudentData } from '../../../api';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { GroupStudent, StudentData } from '../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { SpinnerService } from '../../../core/spinner.service';
 import { findById } from '../../../shared/utils/filters-utils';
+import { StudentContractComponent } from './contract/contract.component';
 
 @Component({
   selector: 'app-groups',
@@ -13,9 +14,11 @@ import { findById } from '../../../shared/utils/filters-utils';
 })
 export class StudentGroupsComponent extends ManagedComponent implements OnInit {
 
-  groups: GroupDataLoyalty[];
+  groups: GroupStudent[];
 
   student: StudentData;
+
+  @ViewChild(StudentContractComponent) private contract: StudentContractComponent;
 
   constructor(private studentBrowseService: StudentBrowseService,
               private spinner: SpinnerService) {
@@ -42,6 +45,10 @@ export class StudentGroupsComponent extends ManagedComponent implements OnInit {
   onEventDeleteGroup(id: number): void {
     const index = this.groups.findIndex(findById(id));
     this.groups.splice(index, 1);
+  }
+
+  onCreateContract(group: GroupStudent): void {
+    this.contract.open(this.student, group);
   }
 
 }

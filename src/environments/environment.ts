@@ -5,7 +5,8 @@
 export const environment = {
   production: false,
   apiUrl: '/api/',
-  fullRest: true
+  fullRest: true,
+  apiDomen: 'apiphp.pm'
 };
 
 /*

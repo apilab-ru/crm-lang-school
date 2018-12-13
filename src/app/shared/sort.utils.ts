@@ -1,4 +1,6 @@
-export function sortString(a: string, b: string): number {
+import { Entity } from '../api';
+
+export function compareString(a: string, b: string): number {
   if (!a && !b) {
     return 0;
   }
@@ -7,5 +9,9 @@ export function sortString(a: string, b: string): number {
     return a ? 1 : -1;
   }
 
-  return a.toLowerCase() > b.toLowerCase() ? 1 : -1;
+  return a.toLowerCase().localeCompare(b.toLowerCase());
+}
+
+export function sortByName(a: Entity, b: Entity): number {
+  return compareString(a.name, b.name);
 }

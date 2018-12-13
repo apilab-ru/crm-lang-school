@@ -1,5 +1,5 @@
-<div class="row text-center">
-  <div class="col-md-4">
+<div class="calendar-header">
+  <div class="control">
     <div class="btn-group">
       <div
         class="btn btn-primary"
@@ -26,10 +26,16 @@
       </div>
     </div>
   </div>
-  <div class="col-md-4">
-    <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'ru' }}</h3>
+
+  <div class="note">
+    {{ group?.note }}
   </div>
-  <div class="col-md-4">
+
+  <div class="cur-date">
+    {{ viewDate | calendarDate:(view + 'ViewTitle'):'ru' }}
+  </div>
+
+  <div class="control">
     <div class="btn-group">
       <div
         class="btn btn-primary"
@@ -52,7 +58,6 @@
     </div>
   </div>
 </div>
-<br>
 
 <div [ngSwitch]="view">
   <mwl-calendar-month-view
