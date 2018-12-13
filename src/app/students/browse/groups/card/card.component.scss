@@ -51,16 +51,8 @@
   .line {
     margin: auto 0 20px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     width: 100%;
-
-    .print-btn {
-      flex: 1;
-
-      &:first-of-type {
-        margin-right: 20px;
-      }
-    }
   }
 
   .add {
