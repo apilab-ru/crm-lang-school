@@ -32,6 +32,7 @@
 
   <div class="line">
     <app-button icon="print"
+                [appRole]="['admin', 'manager']"
                 subtype="info"
                 (click)="$event.stopPropagation(); createContract()">
       Договор

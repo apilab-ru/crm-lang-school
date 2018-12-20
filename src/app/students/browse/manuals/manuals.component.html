@@ -14,7 +14,7 @@
     </a>
   </ng-container>
 
-  <div class="links-box">
+  <div class="links-box" *ngIf="isEditable">
     <h3>Персональные ссылки</h3>
     <app-links [(ngModel)]="linksStudent"></app-links>
 
