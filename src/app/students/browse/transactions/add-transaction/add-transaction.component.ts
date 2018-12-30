@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { StudentService, TransactionTypes } from '../../../student.service';
-import { StudentData, TransactionType } from '../../../../api';
+import { StudentService } from '../../../student.service';
+import { StudentData, TRANSACTION_TYPES, TransactionType } from '../../../../../api';
 import { StudentBrowseService } from '../../student-browse.service';
 import { ModalComponent } from '../../../../shared/modal/modal.component';
 import { SpinnerService } from '../../../../core/spinner.service';
@@ -17,13 +17,13 @@ export class AddTransactionComponent implements OnInit {
 
   form: FormGroup;
 
-  types = TransactionTypes;
-
   student: StudentData;
 
   @Output() save = new EventEmitter();
 
-  @ViewChild(ModalComponent) modal: ModalComponent;
+  readonly types = TRANSACTION_TYPES;
+
+  @ViewChild(ModalComponent) private readonly modal: ModalComponent;
 
   constructor(private studentBrowseService: StudentBrowseService,
               private studentService: StudentService,

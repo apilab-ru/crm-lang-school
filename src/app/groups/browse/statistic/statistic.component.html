@@ -1,0 +1,29 @@
+<grid [list]="listFromFilter" [loading]="loading" class="grid">
+  <grid-header>
+    <grid-cell class="cell-name" sortFiled="student" [sortFunction]="sortByName">
+      ФИО
+    </grid-cell>
+    <grid-cell sortFiled="visited_lesson">
+      Посещения за месяц
+    </grid-cell>
+    <grid-cell sortFiled="rating">
+      Оценка за месяц
+    </grid-cell>
+  </grid-header>
+
+  <grid-row *gridIterator="let item of listFromFilter"
+            [style.background]="item.lang?.color"
+            [point]="true"
+            title="Открыть"
+            (click)="openStudent(item)">
+    <grid-cell class="cell-name">
+      {{ item.student.name }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.visited_lesson }} / {{ item.total_lesson }}
+    </grid-cell>
+    <grid-cell>
+      {{ item.rating }}
+    </grid-cell>
+  </grid-row>
+</grid>

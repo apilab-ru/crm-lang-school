@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { DateDto, GroupData, Lead, LeadData, UserRole } from '../../api';
+import { DateDto, GroupData, Lead, LeadData, UserRole } from '../../../api';
 import { LeadsService, LeadsStatuses } from '../leads.service';
 import { LeadsEditComponent } from '../edit/edit.component';
 import { filterByString, findById } from '../../shared/utils/filters-utils';

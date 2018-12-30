@@ -3,7 +3,7 @@ import { FormBuilder } from '@angular/forms';
 import { NoticeService } from '../../../../shared/notice.service';
 import { StudentBrowseService } from '../../student-browse.service';
 import { GroupsService } from '../../../../groups/groups.service';
-import { GroupStudent, StudentData } from '../../../../api';
+import { GroupStudent, StudentData, StudentType } from '../../../../../api';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { ConfirmService } from '../../../../core/services/confirm.service';
 import { StudentService } from '../../../student.service';
@@ -36,6 +36,10 @@ export class StudentGroupCardComponent implements OnInit {
     this.studentBrowseService
       .getStudent()
       .subscribe(student => this.student = student);
+  }
+
+  get isSimple(): boolean {
+    return this.student && this.student.type === StudentType.simple;
   }
 
   updateLoyalty(rate: number): void {

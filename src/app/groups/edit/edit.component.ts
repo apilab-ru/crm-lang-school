@@ -2,7 +2,7 @@ import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/cor
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { GroupsService } from '../groups.service';
-import { BaseResponse, Course, Group, GROUP_TYPE_VISIT, Lang, Level, Teacher } from '../../api';
+import { BaseResponse, Course, Group, GROUP_TYPE_VISIT, Lang, Level, Teacher } from '../../../api';
 import { LevelsService } from '../../core/services/levels.service';
 import { TeachersService } from '../../teachers/teachers.service';
 import { CoursesService } from '../../courses/courses.service';

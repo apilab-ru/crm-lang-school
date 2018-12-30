@@ -52,14 +52,11 @@ export class DocPrint {
         const w = dim.w || Math.min(W, obj.width / K) - x;
         const format = options['format'] ? options['format'] : 'JPEG';
 
-        console.log('canvas', obj);
-
         if (obj.height > H) {
           const crop = function () {
             let cy = 0;
             while (1) {
               const canvas = document.createElement('canvas');
-              console.log('width', obj.width, W * K);
               canvas.width = Math.min(W * K, obj.width);
               canvas.height = Math.min(H * K, obj.height - cy);
               const ctx = canvas.getContext('2d');

@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { GroupStudent, StudentData } from '../../../api';
+import { GroupStudent, StudentData } from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
 import { ManagedComponent } from '../../../shared/managed-component';

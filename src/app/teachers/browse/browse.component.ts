@@ -3,7 +3,7 @@ import { ManagedComponent } from '../../shared/managed-component';
 import { TeacherBrowseService } from '../teacher-browse.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TeacherDetail } from '../../api';
+import { TeacherDetail } from '../../../api';
 
 @Component({
   templateUrl: './browse.component.html',

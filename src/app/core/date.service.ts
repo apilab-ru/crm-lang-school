@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DateDto, TimeDto } from '../api';
+import { DateDto, TimeDto } from '../../api';
 
 export enum TimeUnit {
   YEAR,

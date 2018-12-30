@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GroupBrowseService } from '../group-browse.service';
-import { GroupData, Student } from '../../../api';
+import { GroupData, Student } from '../../../../api';
 import { mergeMap, tap } from 'rxjs/internal/operators';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { GroupsService } from '../../groups.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { StudentService } from '../../../students/student.service';

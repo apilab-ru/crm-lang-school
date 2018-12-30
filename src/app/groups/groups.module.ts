@@ -11,6 +11,8 @@ import { GroupAttendanceComponent } from './browse/attendance/attendance.compone
 import { CalendarModule } from 'angular-calendar';
 import { ScheduleEditLessonComponent } from './browse/schedule/edit-lesson/edit-lesson.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { GroupStatisticComponent } from './browse/statistic/statistic.component';
+import { ItemComponent } from './browse/attendance/item/item.component';
 
 @NgModule({
   imports: [
@@ -28,7 +30,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     GroupStudentsComponent,
     GroupScheduleComponent,
     GroupAttendanceComponent,
-    ScheduleEditLessonComponent
+    ScheduleEditLessonComponent,
+    GroupStatisticComponent,
+    ItemComponent
   ]
 })
 export class GroupsModule {

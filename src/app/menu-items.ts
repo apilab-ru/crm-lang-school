@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { UserRole } from './api';
+import { UserRole } from '../api';
 import { RoleGuard } from './core/role.guard';
 
 export class RouteData {
@@ -14,6 +14,8 @@ export class RouteData {
 
 export interface MenuItem extends Route {
   data: RouteData;
+  isHidden?: boolean;
+  hideForRoles?: UserRole[];
 }
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -22,9 +24,9 @@ export const MENU_ITEMS: MenuItem[] = [
     loadChildren: './dashboard/dashboard.module#DashboardModule',
     pathMatch: 'full',
     data: {
-      'name': 'Статистика',
-      'icon': 'bar-chart',
-      'description': 'Графики статистики',
+      name: 'Статистика',
+      icon: 'bar-chart',
+      description: 'Графики статистики',
       roles: [UserRole.admin, UserRole.manager]
     },
     canActivate: [RoleGuard]
@@ -33,51 +35,65 @@ export const MENU_ITEMS: MenuItem[] = [
     path: 'users',
     loadChildren: './users/users.module#UsersModule',
     data: {
-      'name': 'Пользователи',
-      'icon': 'user',
-      'description': 'Администраторы и менеджеры системы',
-      roles: [UserRole.admin]
+      name: 'Пользователи',
+      icon: 'user',
+      description: 'Администраторы и менеджеры системы',
+      roles: [UserRole.admin, UserRole.manager]
+    },
+    canActivate: [RoleGuard]
+  },
+  {
+    path: 'users/corporate',
+    isHidden: true,
+    loadChildren: './corporate/corporate.module#CorporateUserModule',
+    data: {
+      name: 'Личный кабинет',
+      icon: 'user',
+      description: 'Личный кабинет',
+      roles: [UserRole.corporate, UserRole.admin, UserRole.manager]
     },
     canActivate: [RoleGuard]
   },
   {
     path: 'students',
     loadChildren: './students/students.module#StudentsModule',
+    hideForRoles: [UserRole.corporate],
     data: {
-      'name': 'Ученики',
-      'icon': 'group',
-      'description': null,
-      roles: [UserRole.admin, UserRole.manager]
+      name: 'Ученики',
+      icon: 'group',
+      description: null,
+      roles: [UserRole.admin, UserRole.manager, UserRole.corporate],
     }
   },
   {
     path: 'leads',
     loadChildren: './leads/leads.module#LeadsModule',
     data: {
-      'name': 'Лиды',
-      'icon': 'paper-plane',
-      'description': 'Возможные ученики',
+      name: 'Лиды',
+      icon: 'paper-plane',
+      description: 'Возможные ученики',
       roles: [UserRole.admin, UserRole.manager]
     },
     canActivate: [RoleGuard]
   },
   {
     path: 'groups',
+    hideForRoles: [UserRole.corporate],
     loadChildren: './groups/groups.module#GroupsModule',
     data: {
-      'name': 'Группы',
-      'icon': 'university',
-      'description': 'Учебные группы',
-      roles: [UserRole.admin, UserRole.manager, UserRole.teacher]
+      name: 'Группы',
+      icon: 'university',
+      description: 'Учебные группы',
+      roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.corporate]
     }
   },
   {
     path: 'courses',
     loadChildren: './courses/courses.module#CoursesModule',
     data: {
-      'name': 'Курсы',
-      'icon': 'puzzle-piece',
-      'description': 'Доп.занятия для разных языков',
+      name: 'Курсы',
+      icon: 'puzzle-piece',
+      description: 'Доп.занятия для разных языков',
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
   },
@@ -85,9 +101,9 @@ export const MENU_ITEMS: MenuItem[] = [
     path: 'teachers',
     loadChildren: './teachers/teachers.module#TeachersModule',
     data: {
-      'name': 'Педагоги',
-      'icon': 'graduation-cap',
-      'description': null,
+      name: 'Педагоги',
+      icon: 'graduation-cap',
+      description: null,
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher]
     }
   },
@@ -95,9 +111,9 @@ export const MENU_ITEMS: MenuItem[] = [
     path: 'langs',
     loadChildren: './langs/langs.module#LangsModule',
     data: {
-      'name': 'Языки',
-      'icon': 'font',
-      'description': null,
+      name: 'Языки',
+      icon: 'font',
+      description: null,
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
   },

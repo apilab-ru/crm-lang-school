@@ -1,0 +1,43 @@
+@import "~src/styles/variables";
+
+:host {
+  align-items: center;
+  display: block;
+  margin-bottom: 12px;
+  padding: 5px;
+
+  .flex-line {
+    display: flex;
+    align-items: center;
+
+    .photo, .info {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .info {
+      flex: 1;
+      margin: 0 30px 0 15px;
+    }
+
+    .status-box {
+      margin-bottom: -10px;
+    }
+
+    .rating {
+      margin-left: 20px;
+      width: 72px;
+    }
+
+    .homework-status {
+      width: 100px;
+      margin-left: 20px;
+    }
+
+  }
+
+  .comment {
+    display: block;
+    margin-top: 5px;
+  }
+}

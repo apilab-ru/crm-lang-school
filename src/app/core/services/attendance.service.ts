@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../crm-http.service';
-import { AttendanceStatus } from '../../api';
+import { AttendanceStatus } from '../../../api';
 import { Observable, ReplaySubject } from 'rxjs/index';
 import { take } from 'rxjs/internal/operators';
 

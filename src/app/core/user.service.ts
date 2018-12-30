@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from './crm-http.service';
 import { Observable, ReplaySubject } from 'rxjs';
-import { AuthSend, User } from '../api';
+import { AuthSend, UserClient } from '../../api';
 import { take, tap } from 'rxjs/internal/operators';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -10,28 +10,28 @@ import { CookieService } from 'ngx-cookie-service';
 })
 export class UserService {
 
-  userSubject = new ReplaySubject<User>(1);
+  userSubject = new ReplaySubject<UserClient>(1);
 
   constructor(private http: CrmHttpService,
               private cookieService: CookieService) {
   }
 
-  loadUser(): Observable<User> {
-    return this.http.get<User>('user')
+  loadUser(): Observable<UserClient> {
+    return this.http.get<UserClient>('user')
       .pipe(
         take(1),
-        tap(user => this.userSubject.next(user)),
+        tap(user => this.userSubject.next(user))
       );
   }
 
-  getUser(): Observable<User> {
+  getUser(): Observable<UserClient> {
     return this.userSubject.asObservable();
   }
 
-  auth(form: AuthSend): Observable<User> {
-    return this.http.post<User>('auth', form)
+  auth(form: AuthSend): Observable<UserClient> {
+    return this.http.post<UserClient>('auth', form)
       .pipe(
-        tap((user: User) => {
+        tap((user: UserClient) => {
           this.userSubject.next(user);
           if (form.remember) {
             this.cookieService.set('auth', user.cookie);

@@ -3,7 +3,7 @@ import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK
 import { Observable, Subject } from 'rxjs/index';
 import { CustomDateFormatter } from '../../../core/date-formatter.provider';
 import { ScheduleEditLessonComponent } from './edit-lesson/edit-lesson.component';
-import { CalendarMode, colors, GroupData, Lesson, TimeDto } from '../../../api';
+import { CalendarMode, colors, GroupData, Lesson, TimeDto } from '../../../../api';
 import { DateService } from '../../../core/date.service';
 import { GroupBrowseService } from '../group-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';

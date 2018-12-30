@@ -1,4 +1,4 @@
-import { Entity } from '../api';
+import { Entity } from '../../api';
 
 export function compareString(a: string, b: string): number {
   if (!a && !b) {

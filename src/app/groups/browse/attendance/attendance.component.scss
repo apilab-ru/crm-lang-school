@@ -36,31 +36,17 @@
   text-align: center;
 }
 
-.students-list {
-
-  .item {
-    padding: 5px;
-    align-items: center;
-    display: flex;
-    margin-bottom: 10px;
-
-    .photo, .info {
-      cursor: pointer;
-      outline: none;
-    }
-
-    .info {
-      margin: 0 30px 0 15px;
-      flex: 1;
-    }
-
-    .status-box {
-      margin-bottom: -10px;
-    }
-  }
-}
-
 .students-title {
   margin-top: 0;
   margin-bottom: 25px;
+}
+
+.comment-box {
+  margin-top: 20px;
+
+  .comment {
+    background: #fff;
+    display: block;
+    padding: 10px;
+  }
 }

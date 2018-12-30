@@ -1,22 +1,23 @@
 import { Component, OnInit } from '@angular/core';
-import { AttendanceStatus, DateDto, GroupData, Lesson, Student } from '../../../api';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import {
+  AttendanceForm,
+  AttendanceStatus,
+  DateDto,
+  GroupData,
+  Lesson,
+  LessonAttendanceResponse,
+  Student,
+  StudentAttendance
+} from '../../../../api';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ManagedComponent } from '../../../shared/managed-component';
-import { map, mergeMap, take, takeUntil, tap } from 'rxjs/internal/operators';
+import { debounceTime, filter, map, mergeMap, take, takeUntil, tap } from 'rxjs/internal/operators';
 import { GroupsService } from '../../groups.service';
 import { GroupBrowseService } from '../group-browse.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { DateService } from '../../../core/date.service';
 import { AttendanceService } from '../../../core/services/attendance.service';
 import { NoticeService } from '../../../shared/notice.service';
-
-interface AttendanceForm {
-  date: DateDto;
-}
-
-interface StudentAttendance extends Student{
-  status_id: number;
-}
 
 @Component({
   selector: 'app-attendance',
@@ -37,7 +38,13 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
 
   attendances: StudentAttendance[];
 
-  students: Student[];
+  homeWorkControl = new FormControl();
+
+  private lessonAttendance: LessonAttendanceResponse;
+
+  private students: Student[];
+
+  private readonly debounceTime = 1500;
 
   constructor(private fb: FormBuilder,
               private groupBrowseService: GroupBrowseService,
@@ -48,6 +55,10 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
               private groupsService: GroupsService) {
     super();
     this.initForm();
+  }
+
+  get date(): DateDto {
+    return this.form.value.date;
   }
 
   ngOnInit(): void {
@@ -82,10 +93,17 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       .subscribe((res: AttendanceForm) => {
         this.loadLessons(res.date);
       });
-  }
 
-  get date(): DateDto {
-    return this.form.value.date;
+    this.homeWorkControl
+      .valueChanges
+      .pipe(
+        debounceTime(this.debounceTime),
+        takeUntil(this.destroyed),
+        filter(homeWork => homeWork !== this.lessonAttendance.home_work)
+      ).subscribe(homeWork => {
+      this.lessonAttendance.home_work = homeWork;
+      this.updateLessonAttendee();
+    });
   }
 
   loadLessons(date: DateDto): void {
@@ -102,7 +120,6 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
         ))
       )
       .subscribe(list => {
-        console.log('list', list);
         this.lessons = list.sort((a, b) => this.dateService.timeDtoCompare(a.time_start, b.time_start));
       })
       .add(() => this.spinner.hide());
@@ -112,31 +129,50 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
     this.selected = lesson;
     this.spinner.show();
     this.groupsService
-      .loadAttendancesByDateTime(this.group.id, this.date, lesson.time_start)
+      .loadAttendanceByDateTime(this.group.id, this.date, lesson.time_start)
       .pipe(take(1))
-      .subscribe(list => {
+      .subscribe(lessonAttendee => {
         this.attendances = [];
+        this.lessonAttendance = lessonAttendee;
+        this.homeWorkControl.patchValue(lessonAttendee.home_work);
         this.students.forEach(item => {
-          const status = list.find(it => it.student_id === item.id);
+          let attendee = lessonAttendee.list.find(it => it.student_id === item.id);
+          if (!attendee) {
+            attendee = {
+              id: null,
+              status_id: null,
+              student_id: item.id,
+              comment: null,
+              rating: null,
+              homework_status: null
+            };
+          }
           this.attendances.push({
-            ...item,
-            status_id: status ? status.status_id : null
+            student: item,
+            attendee: attendee,
+            dateTime: {
+              ...this.date,
+              ...lesson.time_start
+            }
           });
         });
       })
       .add(() => this.spinner.hide());
   }
 
-  updateStatus(studentId, statusId): void {
-    this.groupsService.updateAttendance(
-      this.group.id,
-      this.date,
-      this.selected.time_start,
-      studentId,
-      statusId
-    ).subscribe(result => {
-      this.notice.complete('Статус посещения ученика изменён');
-    });
+  updateLessonAttendee(): void {
+    const attendee = {
+      id: this.lessonAttendance.id,
+      group_id: this.group.id,
+      home_work: this.lessonAttendance.home_work,
+      date: this.date,
+      time: this.selected.time_start
+    };
+    this.groupsService
+      .updateLessonAttendance(attendee)
+      .subscribe(() => {
+        this.notice.complete('Домашнее задание сохранено');
+      });
   }
 
 }

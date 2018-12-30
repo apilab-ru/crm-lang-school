@@ -1,12 +1,12 @@
 import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
-import { BaseResponse, User } from '../../api';
+import { BaseResponse, EMPLOYEE_ROLE_LIST, User, UserClient, UserRole } from '../../../api';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { ModalComponent } from '../../shared/modal/modal.component';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { UsersService } from '../users.service';
 import { take, tap } from 'rxjs/internal/operators';
-import {NoticeService} from '../../shared/notice.service';
+import { NoticeService } from '../../shared/notice.service';
 
 export type EventSave = number | null;
 
@@ -23,12 +23,22 @@ export class UsersEditComponent {
 
   @Output() save = new EventEmitter<EventSave>();
 
-  @ViewChild(ModalComponent) modal: ModalComponent;
+  readonly roleList = EMPLOYEE_ROLE_LIST;
+
+  @ViewChild(ModalComponent) private modal: ModalComponent;
 
   constructor(private fb: FormBuilder,
               private usersService: UsersService,
               private noticeService: NoticeService) {
     this.initForm();
+  }
+
+  get type(): UserRole {
+    return this.form && this.form.get('role').value as UserRole;
+  }
+
+  get isCorporate(): boolean {
+    return this.type && this.type === UserRole.corporate;
   }
 
   init(user?: User): void {
@@ -46,6 +56,7 @@ export class UsersEditComponent {
   initForm(): void {
     this.form = this.fb.group({
       name: '',
+      company: '',
       email: '',
       role: '',
       password: ''
@@ -72,7 +83,7 @@ export class UsersEditComponent {
       });
   }
 
-  addOrUpdate(form: User): Observable<BaseResponse> {
+  addOrUpdate(form: UserClient): Observable<BaseResponse> {
     if (this.user) {
       return this.usersService.updateUser(form, this.user.id)
         .pipe(

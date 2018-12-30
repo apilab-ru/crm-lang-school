@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../core/user.service';
-import { User } from '../../api';
+import { RoleDto, User, USER_ROLE_LIST, UserRole } from '../../../api';
 
 @Component({
   selector: 'app-user',
@@ -11,6 +11,8 @@ export class UserComponent implements OnInit {
 
   user: User;
 
+  userRoleList = USER_ROLE_LIST;
+
   constructor(private userService: UserService) {
   }
 
@@ -18,6 +20,22 @@ export class UserComponent implements OnInit {
     this.userService
       .getUser()
       .subscribe(user => this.user = user);
+  }
+
+  get isCorporate(): boolean {
+    return this.user && this.user.role === UserRole.corporate;
+  }
+
+  get isStudent(): boolean {
+    return this.user && this.user.role === UserRole.student;
+  }
+
+  get isTeacher(): boolean {
+    return this.user && this.user.role === UserRole.teacher;
+  }
+
+  get role(): RoleDto {
+    return this.user && this.userRoleList.find(role => role.key === this.user.role);
   }
 
   logout(): void {

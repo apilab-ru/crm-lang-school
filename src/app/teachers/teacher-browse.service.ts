@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { forkJoin, Observable, ReplaySubject } from 'rxjs/index';
 import { map, tap } from 'rxjs/internal/operators';
-import { AttendanceData, TeacherDetail } from '../api';
+import { AttendanceData, TeacherDetail } from '../../api';
 import { TeachersService } from './teachers.service';
 import { findById } from '../shared/utils/filters-utils';
 import { GroupsService } from '../groups/groups.service';

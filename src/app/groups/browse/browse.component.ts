@@ -3,7 +3,7 @@ import { GroupBrowseService } from './group-browse.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ManagedComponent } from '../../shared/managed-component';
 import { SpinnerService } from '../../core/spinner.service';
-import { GroupData } from '../../api';
+import { GroupData } from '../../../api';
 
 @Component({
   templateUrl: './browse.component.html',

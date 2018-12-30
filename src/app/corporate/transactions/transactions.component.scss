@@ -1,0 +1,27 @@
+@import "~src/styles/variables";
+
+.transaction-type {
+
+  &.positive {
+    color: $positive;
+
+    &:before {
+      content: "+";
+    }
+  }
+
+  &.negative {
+    color: $negative;
+
+    &:before {
+      content: "-";
+    }
+  }
+
+}
+
+.filters {
+  .btn-add-transaction {
+    margin-left: auto;
+  }
+}

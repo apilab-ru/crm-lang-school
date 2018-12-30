@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CoursesBrowseService } from '../browse.service';
 import { ActivatedRoute } from '@angular/router';
 import { SpinnerService } from '../../core/spinner.service';
-import { CourseData } from '../../api';
+import { CourseData } from '../../../api';
 
 @Component({
   selector: 'app-browse',

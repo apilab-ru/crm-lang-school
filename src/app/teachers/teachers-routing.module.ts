@@ -6,7 +6,7 @@ import { RouteData } from '../menu-items';
 import { TeacherGroupsComponent } from './browse/groups/groups.component';
 import { TeacherLessonsComponent } from './browse/lessons/lessons.component';
 import { TeacherScheduleComponent } from './browse/schedule/schedule.component';
-import { UserRole } from '../api';
+import { UserRole } from '../../api';
 import { RoleGuard } from '../core/role.guard';
 
 const routes: Routes = [

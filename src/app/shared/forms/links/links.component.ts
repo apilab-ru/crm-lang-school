@@ -1,5 +1,5 @@
 import { Component, forwardRef } from '@angular/core';
-import { Link } from '../../../api';
+import { Link } from '../../../../api';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 const NOOP = _ => {

@@ -1,0 +1,17 @@
+<app-header>
+  <div *appHeaderContent class="head">
+    <div class="title">
+      Компания: "{{ user?.company }}"
+    </div>
+    <div class="balance">
+      Баланс: {{ balance }}
+    </div>
+  </div>
+</app-header>
+
+<app-tabs>
+  <app-tab link="groups">Группы</app-tab>
+  <app-tab link="transactions">Финансы</app-tab>
+</app-tabs>
+
+<router-outlet></router-outlet>

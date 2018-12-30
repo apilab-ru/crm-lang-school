@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { BaseResponse, CourseData, Link } from '../../../api';
+import { BaseResponse, CourseData, Link } from '../../../../api';
 import { CoursesBrowseService } from '../../browse.service';
 import { CoursesService } from '../../courses.service';
 import { SpinnerService } from '../../../core/spinner.service';

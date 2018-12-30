@@ -1,17 +1,18 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
-import { forkJoin, Observable } from 'rxjs/index';
+import { forkJoin, Observable } from 'rxjs';
 import {
   Attendance,
   AttendanceDetail,
   BaseResponse,
   DateDto,
+  DateTimeDto,
   Group,
-  GroupData,
-  Lesson,
+  GroupData, GroupStudentDataStatistic, GroupStudentStatistic,
+  Lesson, LessonAttendance, LessonAttendanceResponse,
   Student,
   TimeDto
-} from '../api';
+} from '../../api';
 import { map } from 'rxjs/internal/operators';
 import { LevelsService } from '../core/services/levels.service';
 import { LangsService } from '../langs/langs.service';
@@ -19,21 +20,24 @@ import { CoursesService } from '../courses/courses.service';
 import { TeachersService } from '../teachers/teachers.service';
 import { take } from 'rxjs/operators';
 import { GroupStatusEnum, GroupStatuses } from './group.statuses';
+import { StudentService } from '../students/student.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GroupsService {
 
-  constructor(private http: CrmHttpService,
-              private levelsService: LevelsService,
-              private langsService: LangsService,
-              private coursesService: CoursesService,
-              private teachersService: TeachersService) {
+  constructor(
+    private http: CrmHttpService,
+    private levelsService: LevelsService,
+    private langsService: LangsService,
+    private coursesService: CoursesService,
+    private teachersService: TeachersService,
+  ) {
   }
 
-  getList(): Observable<Group[]> {
-    return this.http.get<Group[]>('groups')
+  getList(params = null): Observable<Group[]> {
+    return this.http.get<Group[]>('groups', params)
       .pipe(
         map(list => {
           return list.map(item => {
@@ -149,21 +153,27 @@ export class GroupsService {
   }
 
   // attendance
-  loadAttendancesByDateTime(groupId: number, date: DateDto, time: TimeDto): Observable<AttendanceDetail[]> {
+  loadAttendanceByDateTime(groupId: number, date: DateDto, time: TimeDto): Observable<LessonAttendanceResponse> {
     return this.http
-      .get<AttendanceDetail[]>(`groups/${groupId}/attendances/${date.year}/${date.month}/${date.day}/${time.hour}/${time.minute}`);
+      .get<LessonAttendanceResponse>(`groups/${groupId}/attendances/${date.year}/${date.month}/${date.day}/${time.hour}/${time.minute}`);
   }
 
-  updateAttendance(groupId: number, date: DateDto, time: TimeDto, student_id: number, status_id: number): Observable<BaseResponse> {
+  updateStudentAttendance(groupId: number, dateTime: DateTimeDto, attendanceDetail: AttendanceDetail): Observable<BaseResponse> {
     return this.http.post<BaseResponse>(`groups/${groupId}/attendances`, {
-      date,
-      time,
-      student_id,
-      status_id
+      attendance: attendanceDetail,
+      dateTime: dateTime,
     });
+  }
+
+  updateLessonAttendance(attendance: LessonAttendance): Observable<BaseResponse> {
+    return this.http.post(`attendances`, attendance);
   }
 
   updateStatus(groupId: number, status: GroupStatusEnum): Observable<BaseResponse> {
     return this.http.patch<BaseResponse>(`groups/${groupId}/status/${status}`);
+  }
+
+  getStudentsStatistic(groupId: number): Observable<GroupStudentStatistic[]> {
+    return this.http.get<GroupStudentStatistic[]>(`groups/${groupId}/statistic`);
   }
 }

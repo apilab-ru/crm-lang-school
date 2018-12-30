@@ -11,6 +11,11 @@
     margin-right: 0;
   }
 
+  .data {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   &.head {
     cursor: pointer;
     display: flex;

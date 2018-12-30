@@ -3,17 +3,11 @@
     <a routerLink="/"><b>Leon</b> Школа языков</a>
   </div>
   <div class="login-box-body">
-    <p class="login-box-msg">Выберите тип аккаунта</p>
+    <p class="login-box-msg">Тип аккаунта</p>
 
     <mat-radio-group class="role-select" [(ngModel)]="type">
-      <mat-radio-button class="item" value="admin">
-        Администратор
-      </mat-radio-button>
-      <mat-radio-button class="item" value="student">
-        Ученик
-      </mat-radio-button>
-      <mat-radio-button class="item" value="teacher">
-        Педагог
+      <mat-radio-button *ngFor="let type of typeList" class="item" [value]="type.key">
+        {{ type.name }}
       </mat-radio-button>
     </mat-radio-group>
 

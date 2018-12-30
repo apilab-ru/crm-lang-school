@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../core/user.service';
-import { User } from '../../api';
+import { User } from '../../../api';
 import { SidebarService } from './sidebar.service';
 import { PhotoSize } from '../user/photo/photo.component';
 import { MENU_ITEMS, MenuItem } from '../../menu-items';
+import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-sidebar',
@@ -16,8 +17,10 @@ export class SideBarComponent implements OnInit {
 
   list: MenuItem[] = MENU_ITEMS;
 
-  constructor(private userService: UserService,
-              private sidebarService: SidebarService) {
+  constructor(
+    private userService: UserService,
+    private sidebarService: SidebarService
+  ) {
   }
 
   ngOnInit(): void {
@@ -35,6 +38,16 @@ export class SideBarComponent implements OnInit {
       .filter(it => {
         return this.user && it.data.roles.find(role => role === this.user.role);
       });
+  }
+
+  checkHiddenItem(item: MenuItem): boolean {
+    if (item.isHidden) {
+      return true;
+    }
+    if (item.hideForRoles) {
+      return item.hideForRoles.indexOf(this.user.role) !== -1;
+    }
+    return false;
   }
 
 }

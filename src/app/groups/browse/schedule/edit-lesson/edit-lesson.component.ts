@@ -5,7 +5,7 @@ import { assignDataToForm } from '../../../../shared/forms/form-utils';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { GroupsService } from '../../../groups.service';
 import { Observable } from 'rxjs/index';
-import { BaseResponse, GroupData, Lesson } from '../../../../api';
+import { BaseResponse, GroupData, Lesson } from '../../../../../api';
 import { GroupBrowseService } from '../../group-browse.service';
 import { takeUntil, tap } from 'rxjs/internal/operators';
 import { ManagedComponent } from '../../../../shared/managed-component';

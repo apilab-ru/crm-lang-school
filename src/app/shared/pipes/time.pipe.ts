@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { DateService } from '../../core/date.service';
-import { TimeDto } from '../../api';
+import { TimeDto } from '../../../api';
 
 @Pipe({
   name: 'appTime'

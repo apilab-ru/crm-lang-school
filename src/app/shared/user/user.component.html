@@ -8,27 +8,26 @@
     <ul class="dropdown-menu">
       <li class="user-header">
         <app-user-photo class="user-photo" size="xl" [user]="user"></app-user-photo>
-
         <p>
           {{ user?.name }} - {{ user?.email }}
-          <small [ngSwitch]="user?.role">
-            <ng-template ngSwitchCase="admin">Администратор</ng-template>
-            <ng-template ngSwitchCase="simple">Пользователь</ng-template>
-            <ng-template ngSwitchCase="student">Ученик</ng-template>
-            <ng-template ngSwitchCase="teacher">Педагог</ng-template>
-          </small>
+          <small>{{ role?.name }}</small>
         </p>
       </li>
       <li class="user-footer">
         <div class="pull-left">
           <a class="btn btn-default btn-flat"
              [routerLink]="['/students', user.id]"
-             *ngIf="user?.role === 'student'">
+             *ngIf="isStudent">
             Кабинет
           </a>
           <a class="btn btn-default btn-flat"
              [routerLink]="['/teachers', user.id]"
-             *ngIf="user?.role === 'teacher'">
+             *ngIf="isTeacher">
+            Кабинет
+          </a>
+          <a class="btn btn-default btn-flat"
+             [routerLink]="['/users/corporate', user.id]"
+             *ngIf="isCorporate">
             Кабинет
           </a>
         </div>

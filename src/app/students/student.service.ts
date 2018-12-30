@@ -12,7 +12,7 @@ import {
   TeacherLoyalty,
   Transaction,
   TransactionType
-} from '../api';
+} from '../../api';
 import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, take } from 'rxjs/operators';
@@ -24,21 +24,6 @@ import { tap } from 'rxjs/internal/operators';
 import { GroupsService } from '../groups/groups.service';
 import { filterByIds, findById } from '../shared/utils/filters-utils';
 import { CoursesService } from '../courses/courses.service';
-
-export const TransactionTypes = [
-  {
-    key: TransactionType.DEPOSIT,
-    name: 'Внесение средств'
-  },
-  {
-    key: TransactionType.PAYMENT,
-    name: 'Оплата'
-  },
-  {
-    key: TransactionType.WITHDRAWAL,
-    name: 'Снятие'
-  }
-];
 
 @Injectable({
   providedIn: 'root'

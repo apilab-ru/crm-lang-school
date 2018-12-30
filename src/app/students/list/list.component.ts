@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Category, DateDto, Sex, StudentData } from '../../api';
+import { Category, DateDto, Sex, STUDENT_TYPE_LIST, StudentData, StudentType } from '../../../api';
 import { StudentService } from '../student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
@@ -29,11 +29,15 @@ export class StudentsListComponent implements OnInit {
 
   categories: Category[];
 
+  type: StudentType;
+
   sex: Sex;
 
   category: number;
 
-  @ViewChild(StudentsEditComponent) studentEdit: StudentsEditComponent;
+  readonly typeList = STUDENT_TYPE_LIST;
+
+  @ViewChild(StudentsEditComponent) private studentEdit: StudentsEditComponent;
 
   constructor(
     private studentService: StudentService,
@@ -41,7 +45,7 @@ export class StudentsListComponent implements OnInit {
     private noticeService: NoticeService,
     private dateService: DateService,
     private confirmService: ConfirmService,
-    private categoriesService: CategoriesService,
+    private categoriesService: CategoriesService
   ) {
   }
 
@@ -50,7 +54,20 @@ export class StudentsListComponent implements OnInit {
       .filter(this.filterByName.bind(this))
       .filter(this.filterBySex.bind(this))
       .filter(this.filterByCategory.bind(this))
+      .filter(this.filterByType.bind(this))
       .filter(this.filterByPhone.bind(this));
+  }
+
+  get dateSort(): SortFunction {
+    return (a: DateDto, b: DateDto) => {
+      return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
+  get categorySort(): SortFunction {
+    return (a: Category, b: Category) => {
+      return compareString(a ? a.name : null, b ? b.name : null);
+    };
   }
 
   ngOnInit(): void {
@@ -89,6 +106,13 @@ export class StudentsListComponent implements OnInit {
     return item.category_id === this.category;
   }
 
+  filterByType(item: StudentData): boolean {
+    if (!this.type) {
+      return true;
+    }
+    return item.type === this.type;
+  }
+
   reload(): void {
     this.loading = true;
     this.studentService
@@ -124,7 +148,7 @@ export class StudentsListComponent implements OnInit {
         mergeMap(() => this.studentService.deleteStudent(id))
       )
       .subscribe(
-        succes => {
+        success => {
           this.noticeService.complete('Ученик удалён');
           this.reload();
         },
@@ -132,17 +156,5 @@ export class StudentsListComponent implements OnInit {
           this.noticeService.error('Ошибка удаления');
         }
       );
-  }
-
-  get dateSort(): SortFunction {
-    return (a: DateDto, b: DateDto) => {
-      return this.dateService.dateDtoCompare(a, b);
-    };
-  }
-
-  get categorySort(): SortFunction {
-    return (a: Category, b: Category) => {
-      return compareString(a ? a.name : null, b ? b.name : null);
-    };
   }
 }

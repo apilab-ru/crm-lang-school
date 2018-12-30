@@ -7,7 +7,7 @@ import { StudentTransactionsComponent } from './browse/transactions/transactions
 import { StudentAttendanceComponent } from './browse/attendance/attendance.component';
 import { StudentGroupsComponent } from './browse/groups/groups.component';
 import { RoleGuard } from '../core/role.guard';
-import { UserRole } from '../api';
+import { UserRole } from '../../api';
 import { StudentCoursesComponent } from './browse/courses/courses.component';
 import { StudentBrowseManualsComponent } from './browse/manuals/manuals.component';
 

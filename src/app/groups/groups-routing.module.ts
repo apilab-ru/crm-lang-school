@@ -6,6 +6,7 @@ import { GroupAttendanceComponent } from './browse/attendance/attendance.compone
 import { GroupScheduleComponent } from './browse/schedule/schedule.component';
 import { GroupStudentsComponent } from './browse/students/students.component';
 import { RouteData } from '../menu-items';
+import { GroupStatisticComponent } from './browse/statistic/statistic.component';
 
 
 const routes: Routes = [
@@ -22,6 +23,11 @@ const routes: Routes = [
         path: 'attendance',
         component: GroupAttendanceComponent,
         data: new RouteData('Посещения')
+      },
+      {
+        path: 'statistic',
+        component: GroupStatisticComponent,
+        data: new RouteData('Статистика')
       },
       {
         path: 'schedule',

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Lang } from '../../api';
+import { BaseResponse, Lang } from '../../../api';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { EventSave } from '../../students/edit/edit.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';

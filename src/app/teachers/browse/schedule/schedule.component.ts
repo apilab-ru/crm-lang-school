@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CustomDateFormatter } from '../../../core/date-formatter.provider';
 import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
 import { ManagedComponent } from '../../../shared/managed-component';
-import { CalendarMode, colors, LessonData, TeacherDetail, TimeDto } from '../../../api';
+import { CalendarMode, colors, LessonData, TeacherDetail, TimeDto } from '../../../../api';
 import { Subject } from 'rxjs/index';
 import { SpinnerService } from '../../../core/spinner.service';
 import { DateService } from '../../../core/date.service';

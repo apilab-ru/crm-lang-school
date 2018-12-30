@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Course, CourseData, Teacher } from '../../api';
+import { Course, CourseData, Teacher } from '../../../api';
 import { CoursesService } from '../courses.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { CoursesEditComponent } from '../edit/edit.component';

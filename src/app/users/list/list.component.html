@@ -20,13 +20,16 @@
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter" [style.background]="item.color">
+  <grid-row *gridIterator="let item of listFromFilter"
+            [point]="isOpenedUser(item)"
+            [title]="isOpenedUser(item) ? 'Открыть': ''"
+            (click)="openUser(item)">
     <grid-cell class="cell-name">
       {{ item.name }}
     </grid-cell>
 
     <grid-cell>
-      {{ item.role === 'admin' ? 'Администратор' : 'Менеджер'}}
+      {{ getRole(item.role)?.name }}
     </grid-cell>
 
     <grid-cell>

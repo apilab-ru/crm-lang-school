@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BaseResponse, Course, CourseData, Link } from '../api';
+import { BaseResponse, Course, CourseData, Link } from '../../api';
 import { forkJoin, Observable, of } from 'rxjs/index';
 import { CrmHttpService } from '../core/crm-http.service';
 import { map, tap } from 'rxjs/internal/operators';

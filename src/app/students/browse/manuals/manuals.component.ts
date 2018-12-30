@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Link, User, UserRole } from '../../../api';
+import { Link, User, UserRole } from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { UserService } from '../../../core/user.service';

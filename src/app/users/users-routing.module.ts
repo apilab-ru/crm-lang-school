@@ -7,10 +7,6 @@ const routes: Routes = [
     path: '',
     component: UsersListComponent
   },
-  /*{
-    path: ':id',
-    loadChildren: './browse/student-browse.module#StudentBrowseModule'
-  }*/
 ];
 
 @NgModule({

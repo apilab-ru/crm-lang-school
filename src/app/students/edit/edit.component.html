@@ -78,6 +78,14 @@
         </mat-select>
       </mat-form-field>
 
+      <mat-form-field class="line">
+        <mat-select placeholder="Тип" formControlName="type">
+          <mat-option *ngFor="let type of typeList" [value]="type.key">
+            {{ type.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
       <div class="form-group flex-line">
         <label class="field-name">Лояльность</label>
         <mat-slider class="flex"
@@ -119,6 +127,14 @@
         <mat-select placeholder="Группы" formControlName="groups" [multiple]="true">
           <mat-option *ngFor="let group of groups" [value]="group.id">
             {{ group.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="line" [hidden]="!isCorporate">
+        <mat-select placeholder="Корпоративный менеджер" formControlName="corporate_manager">
+          <mat-option *ngFor="let user of corporateUserList" [value]="user.id">
+            {{ user.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>

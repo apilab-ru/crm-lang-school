@@ -1,5 +1,5 @@
 import { AfterViewInit, Component } from '@angular/core';
-import { DateDto, LeadStatistic, Statistic } from '../api';
+import { DateDto, LeadStatistic, Statistic } from '../../api';
 import { StatisticService } from './statistic.service';
 import { SpinnerService } from '../core/spinner.service';
 import { FormBuilder, FormGroup } from '@angular/forms';

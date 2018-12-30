@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Lang, StudentData } from '../../api';
+import { Lang, StudentData } from '../../../api';
 import { LangsService } from '../langs.service';
 import { LangsEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';

@@ -9,7 +9,7 @@ import {
   LessonData,
   Teacher,
   TeacherDetail
-} from '../api';
+} from '../../api';
 import { forkJoin, Observable, of } from 'rxjs/index';
 import { map, take, tap } from 'rxjs/internal/operators';
 import { CrmHttpService } from '../core/crm-http.service';

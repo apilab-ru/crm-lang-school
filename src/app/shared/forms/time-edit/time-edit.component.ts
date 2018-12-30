@@ -1,6 +1,6 @@
 import { Component, ElementRef, HostBinding, Optional, Self } from '@angular/core';
 import { MatFieldBase } from '../mat-field-base';
-import { TimeDto } from '../../../api';
+import { TimeDto } from '../../../../api';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
 import { DateService } from '../../../core/date.service';

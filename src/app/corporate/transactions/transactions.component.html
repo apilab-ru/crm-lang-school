@@ -1,0 +1,59 @@
+<app-filters class="filters">
+  <mat-form-field class="item">
+    <mat-select placeholder="Тип" [(ngModel)]="type">
+      <mat-option [value]="null">Все</mat-option>
+      <mat-option *ngFor="let type of types" [value]="type.key">
+        {{ type.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <app-button class="btn-add-transaction" (click)="add()" [appRole]="['manager', 'admin']">
+    Добавить
+  </app-button>
+</app-filters>
+
+<grid [list]="listFromFilter" [loading]="loading" class="grid">
+  <grid-header>
+    <grid-cell class="cell-name" sortFiled="name">
+      Тип
+    </grid-cell>
+    <grid-cell>
+      Значение
+    </grid-cell>
+    <grid-cell>
+      Дата
+    </grid-cell>
+    <grid-cell>
+      Комментарий
+    </grid-cell>
+  </grid-header>
+
+  <grid-row *gridIterator="let item of listFromFilter"
+            [point]="false">
+    <grid-cell class="cell-name">
+      {{ getType(item)?.name }}
+    </grid-cell>
+
+    <grid-cell>
+      <span class="transaction-type {{ getType(item)?.direction }}">
+        {{ item.value }}
+      </span>
+    </grid-cell>
+
+    <grid-cell>
+      {{ item.date_create | appDate }}
+    </grid-cell>
+
+    <grid-cell>
+      <ng-container *ngIf="item.student">
+        Оплата за ученика <a [routerLink]="getLinkStudent(item.student)">{{ item.student.name }}</a>
+      </ng-container>
+      <ng-container *ngIf="!item.student">
+        {{ item.description }}
+      </ng-container>
+    </grid-cell>
+  </grid-row>
+</grid>
+
+<app-corporate-transactions-add (save)="refresh()"></app-corporate-transactions-add>

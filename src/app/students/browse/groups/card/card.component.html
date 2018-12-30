@@ -2,19 +2,19 @@
   <div class="title" title="Группа" [routerLink]="['/groups', group.id]">{{ group.name }}</div>
 
   <div class="teacher" title="Педагог">
-    <app-user-photo [user]="group.teacher" size="md"></app-user-photo>
+    <app-user-photo [user]="group?.teacher" size="md"></app-user-photo>
     <div class="flex-row">
-      <div class="name text">{{ group.teacher.name }}</div>
-      <div class="phone text">{{ group.teacher.email }}</div>
-      <div class="email text">{{ group.teacher.phone }}</div>
+      <div class="name text">{{ group?.teacher?.name }}</div>
+      <div class="phone text">{{ group?.teacher?.email }}</div>
+      <div class="email text">{{ group?.teacher?.phone }}</div>
     </div>
   </div>
 
   <div class="text-title">
-    Оценка педагогу {{ group.loyalty.loyalty }}
+    Оценка педагогу {{ group?.loyalty?.loyalty }}
   </div>
   <mat-slider
-    [ngModel]="group.loyalty.loyalty"
+    [ngModel]="group?.loyalty?.loyalty"
     (ngModelChange)="updateLoyalty($event)"
     name="rate"
     class="side-score"
@@ -32,6 +32,7 @@
 
   <div class="line">
     <app-button icon="print"
+                *ngIf="isSimple"
                 [appRole]="['admin', 'manager']"
                 subtype="info"
                 (click)="$event.stopPropagation(); createContract()">

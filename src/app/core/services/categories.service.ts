@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../crm-http.service';
-import { Category } from '../../api';
+import { Category } from '../../../api';
 import { map, tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs/index';
 

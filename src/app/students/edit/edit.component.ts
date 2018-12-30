@@ -11,13 +11,16 @@ import {
   Sex,
   Source,
   Student,
+  STUDENT_TYPE_LIST,
   StudentForm,
+  StudentType,
+  User,
   UserRole
-} from '../../api';
+} from '../../../api';
 import { SourcesService } from '../../core/services/sources.service';
 import { StudentService } from '../student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
-import { Observable, of } from 'rxjs/index';
+import { Observable, of } from 'rxjs';
 import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
 import { LangsService } from '../../langs/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
@@ -27,6 +30,7 @@ import { SpinnerService } from '../../core/spinner.service';
 import { findById } from '../../shared/utils/filters-utils';
 import { GroupsService } from '../../groups/groups.service';
 import { LeadsService } from '../../leads/leads.service';
+import { UsersService } from '../../users/users.service';
 
 export type EventSave = number | null;
 
@@ -53,23 +57,30 @@ export class StudentsEditComponent implements OnInit {
 
   lead: Lead;
 
+  userList: User[];
+
+  corporateUserList: User[];
+
   @Output() save = new EventEmitter<EventSave>();
 
   @Input() addGroups = false;
 
-  @ViewChild(ModalComponent) modal: ModalComponent;
+  readonly typeList = STUDENT_TYPE_LIST;
+
+  @ViewChild(ModalComponent) private modal: ModalComponent;
 
   constructor(
     private categoriesService: CategoriesService,
     private fb: FormBuilder,
     private groupsService: GroupsService,
     private langsService: LangsService,
+    private leadsService: LeadsService,
     private levelsService: LevelsService,
     private noticeService: NoticeService,
     private sourceService: SourcesService,
     private spinner: SpinnerService,
     private studentService: StudentService,
-    private leadsService: LeadsService
+    private usersService: UsersService
   ) {
     this.initForm();
   }
@@ -98,6 +109,10 @@ export class StudentsEditComponent implements OnInit {
     return cat ? cat.age === 18 : false;
   }
 
+  get isCorporate(): boolean {
+    return this.form && this.form.get('type').value === StudentType.corporate;
+  }
+
   ngOnInit(): void {
     this.sourceService
       .getList()
@@ -114,6 +129,13 @@ export class StudentsEditComponent implements OnInit {
     this.levelsService
       .getList()
       .subscribe(list => this.levels = list);
+
+    this.usersService
+      .getList()
+      .subscribe(list => {
+        this.userList = list;
+        this.corporateUserList = list.filter(user => user.role === UserRole.corporate);
+      });
   }
 
   init(student?: Student): void {
@@ -124,6 +146,7 @@ export class StudentsEditComponent implements OnInit {
       this.student = null;
       assignDataToForm({
         sex: Sex.male,
+        type: StudentType.simple,
         loyalty: 5
       }, this.form);
     }
@@ -147,8 +170,10 @@ export class StudentsEditComponent implements OnInit {
       password: '',
       phone: '',
       school: '',
-      sex: Sex.male,
-      sources: ''
+      sex: null,
+      sources: '',
+      type: null,
+      corporate_manager: null
     });
   }
 
@@ -170,6 +195,7 @@ export class StudentsEditComponent implements OnInit {
     this.open({
       id: null,
       name: lead.name,
+      type: StudentType.simple,
       phone: lead.phone,
       sex: null,
       birthday: null,
@@ -185,7 +211,8 @@ export class StudentsEditComponent implements OnInit {
       passport: null,
       contract_number: null,
       email: null,
-      role: UserRole.student
+      role: UserRole.student,
+      corporate_manager: null
     });
   }
 
@@ -241,7 +268,7 @@ export class StudentsEditComponent implements OnInit {
           phone: this.lead.phone,
           sources: this.lead.sources,
           status: this.lead.status,
-          student_id: result.id,
+          student_id: result.id
         }, this.lead.id)
         .pipe(
           map(() => result)

@@ -13,6 +13,7 @@
     <li class="header">Навигация</li>
 
     <li *ngFor="let item of menu"
+        [hidden]="checkHiddenItem(item)"
         [routerLink]="item.path"
         routerLinkActive="menu-open"
         [routerLinkActiveOptions]="!item.path ? { exact: true } : { exact: false } ">
@@ -24,6 +25,14 @@
 
     <li [routerLink]="['/students', user.id]"
         *ngIf="user?.role === 'student'"
+        routerLinkActive="menu-open">
+      <a>
+        <span>Кабинет</span>
+      </a>
+    </li>
+
+    <li [routerLink]="['/users/corporate', user.id]"
+        *ngIf="user?.role === 'corporate'"
         routerLinkActive="menu-open">
       <a>
         <span>Кабинет</span>

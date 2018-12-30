@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TeacherBrowseService } from '../../teacher-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
-import { AttendanceData, TeacherDetail } from '../../../api';
+import { AttendanceData, TeacherDetail } from '../../../../api';
 import { Observable } from 'rxjs/index';
 import { DateService } from '../../../core/date.service';
 import { filterByString } from '../../../shared/utils/filters-utils';

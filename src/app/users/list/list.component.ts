@@ -1,9 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { StudentData, User } from '../../api';
+import { EMPLOYEE_ROLE_LIST, RoleDto, StudentData, User, UserClient, UserRole } from '../../../api';
 import { UsersService } from '../users.service';
 import { UsersEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { ConfirmService } from '../../core/services/confirm.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-list',
@@ -14,16 +15,21 @@ export class UsersListComponent implements OnInit {
 
   loading = false;
 
-  users: User[] = [];
+  users: UserClient[] = [];
 
   name: string;
 
   email: string;
 
+  readonly roleList = EMPLOYEE_ROLE_LIST;
+
   @ViewChild(UsersEditComponent) userEdit: UsersEditComponent;
 
-  constructor(private usersService: UsersService,
-              private confirmService: ConfirmService) {
+  constructor(
+    private usersService: UsersService,
+    private confirmService: ConfirmService,
+    private router: Router,
+  ) {
   }
 
   get listFromFilter(): User[] {
@@ -34,6 +40,20 @@ export class UsersListComponent implements OnInit {
 
   ngOnInit(): void {
     this.reload();
+  }
+
+  getRole(key: UserRole): RoleDto {
+    return this.roleList.find(role => role.key === key);
+  }
+
+  isOpenedUser(user: User): boolean {
+    return user.role === UserRole.corporate;
+  }
+
+  openUser(user: User): void {
+    if (user.role === UserRole.corporate) {
+      this.router.navigate(['users', 'corporate', user.id]);
+    }
   }
 
   reload(): void {

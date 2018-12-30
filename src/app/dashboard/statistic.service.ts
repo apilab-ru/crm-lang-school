@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
 import { Observable } from 'rxjs/index';
-import { DateDto, LeadStatistic, Statistic } from '../api';
+import { DateDto, LeadStatistic, Statistic } from '../../api';
 import { DateService } from '../core/date.service';
 
 @Injectable({

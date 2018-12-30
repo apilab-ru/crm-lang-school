@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { DateDto } from '../../api';
+import { DateDto } from '../../../api';
 
 @Pipe({
   name: 'appDate'

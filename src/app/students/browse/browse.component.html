@@ -20,7 +20,7 @@
   <app-tab link="attendance">Посещения</app-tab>
   <app-tab link="groups">Группы</app-tab>
   <app-tab link="courses">Курсы</app-tab>
-  <app-tab link="transactions">Баланс</app-tab>
+  <app-tab [hidden]="isCorporate" link="transactions">Баланс</app-tab>
   <app-tab link="manuals">Полезные материалы</app-tab>
 </app-tabs>
 <router-outlet></router-outlet>

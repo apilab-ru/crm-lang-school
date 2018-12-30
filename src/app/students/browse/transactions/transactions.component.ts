@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { StudentService, TransactionTypes } from '../../student.service';
-import { DateDto, StudentData, Transaction, TransactionType } from '../../../api';
+import { StudentService } from '../../student.service';
+import { DateDto, StudentData, Transaction, TRANSACTION_TYPES, TransactionType } from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, take, tap } from 'rxjs/internal/operators';
 import { AddTransactionComponent } from './add-transaction/add-transaction.component';
@@ -24,7 +24,7 @@ export class StudentTransactionsComponent implements OnInit {
 
   type: TransactionType;
 
-  types = TransactionTypes;
+  types = TRANSACTION_TYPES;
 
   @ViewChild(AddTransactionComponent) addTransaction: AddTransactionComponent;
 
@@ -34,6 +34,10 @@ export class StudentTransactionsComponent implements OnInit {
               private studentBrowseService: StudentBrowseService) {
   }
 
+  ngOnInit(): void {
+    this.load();
+  }
+
   get listFromFilter(): Transaction[] {
     return this.transactions
       .filter(this.filterByType.bind(this));
@@ -41,10 +45,6 @@ export class StudentTransactionsComponent implements OnInit {
 
   filterByType(item: Transaction): boolean {
     return !this.type ? true : item.type === this.type;
-  }
-
-  ngOnInit(): void {
-    this.load();
   }
 
   getNameType(type: string): string {

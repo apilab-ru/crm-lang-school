@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { GroupData, Student, Teacher } from '../../api';
+import { GroupData, Student, Teacher } from '../../../api';
 
 export interface Entity extends GroupData, Student, Teacher {
 }

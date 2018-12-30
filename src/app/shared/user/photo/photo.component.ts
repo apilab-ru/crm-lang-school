@@ -1,5 +1,5 @@
 import { Component, Host, HostBinding, Input, OnInit } from '@angular/core';
-import { User } from '../../../api';
+import { User } from '../../../../api';
 
 export enum PhotoSize {
   sm = 'sm', // 25
