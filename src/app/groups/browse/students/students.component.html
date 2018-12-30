@@ -8,6 +8,7 @@
     </div>
     <div class="submit">
       <app-button subtype="danger"
+                  [appRole]="['admin', 'manager', 'teacher']"
                   (click)="$event.stopPropagation(); deleteStudent(student.id)">
         Удалить
       </app-button>
