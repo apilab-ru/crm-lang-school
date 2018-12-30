@@ -4,7 +4,7 @@
   </div>
 </app-header>
 <app-tabs>
-  <app-tab link="attendance">Посещения</app-tab>
+  <app-tab link="attendance" [appRole]="['admin', 'manager', 'student', 'teacher']">Посещения</app-tab>
   <app-tab link="statistic">Статистика</app-tab>
   <app-tab link="schedule">Расписание</app-tab>
   <app-tab link="students">Участники</app-tab>

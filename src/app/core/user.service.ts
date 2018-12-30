@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from './crm-http.service';
 import { Observable, ReplaySubject } from 'rxjs';
-import { AuthSend, UserClient } from '../../api';
+import { AuthSend, UserClient, UserRole } from '../../api';
 import { take, tap } from 'rxjs/internal/operators';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -12,6 +12,8 @@ export class UserService {
 
   userSubject = new ReplaySubject<UserClient>(1);
 
+  currentRole: UserRole;
+
   constructor(private http: CrmHttpService,
               private cookieService: CookieService) {
   }
@@ -20,7 +22,10 @@ export class UserService {
     return this.http.get<UserClient>('user')
       .pipe(
         take(1),
-        tap(user => this.userSubject.next(user))
+        tap(user => {
+          this.userSubject.next(user);
+          this.currentRole = user.role;
+        })
       );
   }
 

@@ -3,7 +3,7 @@ import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK
 import { Observable, Subject } from 'rxjs/index';
 import { CustomDateFormatter } from '../../../core/date-formatter.provider';
 import { ScheduleEditLessonComponent } from './edit-lesson/edit-lesson.component';
-import { CalendarMode, colors, GroupData, Lesson, TimeDto } from '../../../../api';
+import { CalendarMode, colors, GroupData, Lesson, TimeDto, UserRole } from '../../../../api';
 import { DateService } from '../../../core/date.service';
 import { GroupBrowseService } from '../group-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
@@ -11,6 +11,7 @@ import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
 import { SpinnerService } from '../../../core/spinner.service';
 import { GroupsService } from '../../groups.service';
 import { findById } from '../../../shared/utils/filters-utils';
+import { UserService } from '../../../core/user.service';
 
 interface CalendarEvent extends CalendarEventBase {
   lesson: Lesson;
@@ -56,11 +57,26 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
 
   @ViewChild(ScheduleEditLessonComponent) lessonEdit: ScheduleEditLessonComponent;
 
-  constructor(private dateService: DateService,
-              private spinner: SpinnerService,
-              private groupService: GroupsService,
-              private groupBrowseService: GroupBrowseService) {
+  constructor(
+    private dateService: DateService,
+    private spinner: SpinnerService,
+    private groupService: GroupsService,
+    private groupBrowseService: GroupBrowseService,
+    private userService: UserService
+  ) {
     super();
+  }
+
+  get isModeMonth(): boolean {
+    return this.view === CalendarMode.month;
+  }
+
+  get isModeWeek(): boolean {
+    return this.view === CalendarMode.week;
+  }
+
+  get isModeDay(): boolean {
+    return this.view === CalendarMode.day;
   }
 
   ngOnInit(): void {
@@ -146,7 +162,9 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
   }
 
   eventClicked(event: CalendarClick): void {
-    this.lessonEdit.open(event.event.lesson);
+    if (this.userService.currentRole !== UserRole.corporate) {
+      this.lessonEdit.open(event.event.lesson);
+    }
   }
 
   onEventDelete(id: number): void {
@@ -182,24 +200,12 @@ export class GroupScheduleComponent extends ManagedComponent implements OnInit {
       ));
   }
 
-  get isModeMonth(): boolean {
-    return this.view === CalendarMode.month;
-  }
-
   setModeMonth(): void {
     this.view = CalendarMode.month;
   }
 
-  get isModeWeek(): boolean {
-    return this.view === CalendarMode.week;
-  }
-
   setModeWeek(): void {
     this.view = CalendarMode.week;
-  }
-
-  get isModeDay(): boolean {
-    return this.view === CalendarMode.day;
   }
 
   setModeDay(): void {

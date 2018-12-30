@@ -94,7 +94,9 @@
   </mwl-calendar-day-view>
 </div>
 
-<app-fa-button (click)="addLesson()" title="Добавить урок"></app-fa-button>
+<app-fa-button [appRole]="['admin', 'manager', 'teacher']"
+               (click)="addLesson()"
+               title="Добавить урок"></app-fa-button>
 
 <app-schedule-edit-lesson (eventDelete)="onEventDelete($event)"
                           (eventAdd)="onEventAdd($event)"
