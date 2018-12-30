@@ -17,7 +17,7 @@
             title="Открыть"
             (click)="openStudent(item)">
     <grid-cell class="cell-name">
-      {{ item.student.name }}
+      {{ item.student?.name }}
     </grid-cell>
     <grid-cell>
       {{ item.visited_lesson }} / {{ item.total_lesson }}
