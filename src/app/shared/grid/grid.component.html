@@ -15,7 +15,7 @@
                  [ngForTrackBy]="trackBy"
                  [ngForTemplate]="rowTemplate"></ng-template>
 
-    <grid-pagination *ngIf="hasData"></grid-pagination>
+    <grid-pagination [isShowTotal]="isShowTotal" *ngIf="hasData"></grid-pagination>
   </div>
   <div class="spinner-box" [hidden]="!loading">
     <mat-spinner></mat-spinner>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
 import { Observable } from 'rxjs/index';
-import { DateDto, LeadStatistic, Statistic } from '../../api';
+import { DateDto, LeadStatistic, ResponseLeadStatistic, Statistic } from '../../api';
 import { DateService } from '../core/date.service';
 
 @Injectable({
@@ -17,9 +17,9 @@ export class StatisticService {
     return this.http.get<Statistic>('statistic');
   }
 
-  loadStatistic(dateFrom: DateDto, dateTo: DateDto, mode): Observable<LeadStatistic> {
+  loadStatistic(dateFrom: DateDto, dateTo: DateDto, mode): Observable<ResponseLeadStatistic> {
     const from = this.dateService.getIsoDate(dateFrom);
     const to = this.dateService.getIsoDate(dateTo);
-    return this.http.get<LeadStatistic>(`leads/statistic/${from}/${to}/${mode}`);
+    return this.http.get<ResponseLeadStatistic>(`leads/statistic/${from}/${to}/${mode}`);
   }
 }

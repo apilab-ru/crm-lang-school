@@ -1,56 +1,12 @@
 import { AfterViewInit, Component } from '@angular/core';
-import { DateDto, LeadStatistic, Statistic } from '../../api';
+import { DateDto, LeadStatistic, Statistic, StatisticLeadTotal } from '../../api';
 import { StatisticService } from './statistic.service';
 import { SpinnerService } from '../core/spinner.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { DateService, TimeUnit } from '../core/date.service';
 import { LeadsStatuses } from '../leads/leads.service';
 import { SortFunction } from '../shared/grid/utils';
-
-interface ChartLine {
-  data: number[];
-  label: string;
-}
-
-interface LineData {
-  date: string;
-  dateDto: DateDto;
-  new: number;
-  work: number;
-  cancel: number;
-  complete: number;
-}
-
-const ColorSchema = {
-  new: {
-    primary: '#0288D1',
-    secondary: '#B3E5FC',
-    opacity: 'rgba(2, 136, 209, 0.2)',
-    background: '#fff',
-    border: '#01579B'
-  },
-  work: {
-    primary: '#2E7D32',
-    secondary: '#A5D6A7',
-    opacity: 'rgba(46, 125, 50, 0.2)',
-    background: '#fff',
-    border: '#1B5E20'
-  },
-  cancel: {
-    primary: '#EF5350',
-    secondary: '#FFCDD2',
-    opacity: 'rgba(239, 83, 80, 0.2)',
-    background: '#fff',
-    border: '#B71C1C'
-  },
-  complete: {
-    primary: '#FFFF00',
-    secondary: '#FFF59D',
-    opacity: 'rgba(255, 255, 0, 0.2)',
-    background: '#fff',
-    border: '#FFD600'
-  }
-}
+import { ChartLine, ColorSchema, LineData } from '../../api/api-dashboard';
 
 @Component({
   selector: 'app-dashboard',
@@ -143,6 +99,8 @@ export class DashboardComponent implements AfterViewInit {
 
   loading = true;
 
+  statisticLeadTotal: StatisticLeadTotal;
+
   constructor(private statisticService: StatisticService,
               private fb: FormBuilder,
               private dateService: DateService,
@@ -183,7 +141,8 @@ export class DashboardComponent implements AfterViewInit {
     ).subscribe(data => {
       this.spinner.hide();
       this.loading = false;
-      this.gen(data);
+      this.statisticLeadTotal = data.totalStatistic;
+      this.gen(data.list);
     });
   }
 
@@ -248,7 +207,39 @@ export class DashboardComponent implements AfterViewInit {
   }
 
   get listFromFilter(): LineData[] {
-    return this.lines;
+    if (!this.lines) {
+      return null;
+    }
+    return [
+      ...this.lines,
+      this.totalFromFilter
+    ];
+  }
+
+  get totalFromFilter(): LineData {
+    const list = this.lines;
+
+    const total: LineData = {
+      date: 'Всего',
+      dateDto: null,
+      new: 0,
+      work: 0,
+      cancel: 0,
+      complete: 0
+    };
+
+    if (!list) {
+      return total;
+    }
+
+    list.forEach(item => {
+      total.new += item.new;
+      total.work += item.work;
+      total.cancel += item.cancel;
+      total.complete += item.complete;
+    });
+
+    return total;
   }
 
 }

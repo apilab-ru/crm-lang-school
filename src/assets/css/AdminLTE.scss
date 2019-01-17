@@ -517,47 +517,10 @@ a:focus {
   border-color: transparent;
 }
 
-.user-panel {
-  display: flex;
-  overflow: hidden;
-  padding: 10px;
-  position: relative;
-  width: 100%;
-}
-
-.user-panel > .image > img {
-  height: auto;
-  max-width: 45px;
-  width: 100%;
-}
-
-.user-panel > .info {
-  line-height: 1;
-  padding: 5px 5px 5px 15px;
-}
-
 .sidebar-collapse {
   .user-panel {
     justify-content: center;
   }
-}
-
-.user-panel > .info > p {
-  font-weight: 600;
-  margin-bottom: 9px;
-}
-
-.user-panel > .info > a {
-  font-size: 11px;
-  margin-top: 3px;
-  padding-right: 5px;
-  text-decoration: none;
-}
-
-.user-panel > .info > a > .fa,
-.user-panel > .info > a > .ion,
-.user-panel > .info > a > .glyphicon {
-  margin-right: 3px;
 }
 
 .sidebar-menu {

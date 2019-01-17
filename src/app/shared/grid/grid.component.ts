@@ -18,6 +18,8 @@ export class GridComponent<T> implements OnInit {
 
   @Input() loading = false;
 
+  @Input() isShowTotal = true;
+
   @ContentChild(GridIteratorDirective) private gridIterator: GridIteratorDirective<T>;
 
   constructor(private itemsService: ItemsService<T>) {
@@ -25,6 +27,10 @@ export class GridComponent<T> implements OnInit {
 
   @Input() set list(list: T[]) {
     this.itemsService.list = list;
+  }
+
+  @Input() set limit(limit: number) {
+    this.itemsService.limit = limit;
   }
 
   get hasData(): boolean {

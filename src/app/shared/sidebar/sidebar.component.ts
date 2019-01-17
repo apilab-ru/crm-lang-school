@@ -4,12 +4,11 @@ import { User } from '../../../api';
 import { SidebarService } from './sidebar.service';
 import { PhotoSize } from '../user/photo/photo.component';
 import { MENU_ITEMS, MenuItem } from '../../menu-items';
-import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.css']
+  styleUrls: ['./sidebar.component.scss']
 })
 export class SideBarComponent implements OnInit {
 
@@ -23,12 +22,6 @@ export class SideBarComponent implements OnInit {
   ) {
   }
 
-  ngOnInit(): void {
-    this.userService
-      .getUser()
-      .subscribe(user => this.user = user);
-  }
-
   get size(): PhotoSize {
     return this.sidebarService.isCollapse ? PhotoSize.sm : PhotoSize.md;
   }
@@ -38,6 +31,12 @@ export class SideBarComponent implements OnInit {
       .filter(it => {
         return this.user && it.data.roles.find(role => role === this.user.role);
       });
+  }
+
+  ngOnInit(): void {
+    this.userService
+      .getUser()
+      .subscribe(user => this.user = user);
   }
 
   checkHiddenItem(item: MenuItem): boolean {

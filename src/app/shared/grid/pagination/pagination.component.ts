@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ItemsService, PaginationItem } from '../items.service';
 
 @Component({
@@ -7,6 +7,8 @@ import { ItemsService, PaginationItem } from '../items.service';
   styleUrls: ['./pagination.component.scss']
 })
 export class PaginationComponent<T> {
+
+  @Input() isShowTotal = true;
 
   constructor(private itemsService: ItemsService<T>) { }
 

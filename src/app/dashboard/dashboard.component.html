@@ -6,7 +6,7 @@
     <div class="small-box bg-aqua">
       <div class="inner">
         <h3>{{ statistic?.leads }}</h3>
-        <p>Лидов</p>
+        <p>Лидов всего</p>
       </div>
       <div class="icon">
         <i class="fa fa-paper-plane"></i>
@@ -91,7 +91,31 @@
   </div>
   <div class="col-md-3">
 
-    <grid [list]="listFromFilter" [loading]="loading" class="grid">
+    <div class="small-box bg-maroon">
+      <div class="inner">
+        <div class="stat-count" *ngIf="statisticLeadTotal?.new">
+          Новые <b>{{ statisticLeadTotal?.new }}</b>
+        </div>
+        <div class="stat-count" *ngIf="statisticLeadTotal?.complete">
+          Завершённые <b>{{ statisticLeadTotal?.complete }}</b>
+        </div>
+        <div class="stat-count" *ngIf="statisticLeadTotal?.work">
+          В работе <b>{{ statisticLeadTotal?.work }}</b>
+        </div>
+        <div class="stat-count" *ngIf="statisticLeadTotal?.cancel">
+          Отменёные <b>{{ statisticLeadTotal?.cancel }}</b>
+        </div>
+        <div class="stat-count" *ngIf="statisticLeadTotal?.total">
+          Всего <b>{{ statisticLeadTotal?.total }}</b>
+        </div>
+      </div>
+      <div class="icon">
+        <i class="fa  fa-paw"></i>
+      </div>
+      <a routerLink="/leads" class="small-box-footer">Список лидов <i class="fa fa-arrow-circle-right"></i></a>
+    </div>
+
+    <grid [list]="listFromFilter" [loading]="loading" class="grid" [limit]="100">
       <grid-header class="table-head-line">
         <grid-cell class="head-cell cell-date cell" sortFiled="dateDto" [sortFunction]="dateCompare">
           Дата
