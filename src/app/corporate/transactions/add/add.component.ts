@@ -5,7 +5,7 @@ import { ModalComponent } from '../../../shared/modal/modal.component';
 import { StudentBrowseService } from '../../../students/browse/student-browse.service';
 import { NoticeService } from '../../../shared/notice.service';
 import { SpinnerService } from '../../../core/spinner.service';
-import { CorporateUserService } from '../../corporate-user.service';
+import { CorporateUserService } from '../../../core/services/corporate-user.service';
 
 @Component({
   selector: 'app-corporate-transactions-add',

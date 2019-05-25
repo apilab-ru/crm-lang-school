@@ -1,9 +1,9 @@
-<app-filters>
-  <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
-  <app-input [(ngModel)]="phone" class="item" placeholder="Телефон"></app-input>
+<app-filters [formGroup]="form">
+  <app-input formControlName="name" class="item" placeholder="Имя"></app-input>
+  <app-input formControlName="phone" class="item" placeholder="Телефон"></app-input>
 
   <mat-form-field class="item">
-    <mat-select placeholder="Категория" [(ngModel)]="category">
+    <mat-select placeholder="Категория" formControlName="category">
       <mat-option [value]="null">не выбранно</mat-option>
       <mat-option *ngFor="let category of categories" [value]="category.id">
         {{ category.name }}
@@ -12,7 +12,7 @@
   </mat-form-field>
 
   <mat-form-field class="item">
-    <mat-select placeholder="Пол" [(ngModel)]="sex">
+    <mat-select placeholder="Пол" formControlName="sex">
       <mat-option [value]="null">не выбранно</mat-option>
       <mat-option value="male">
         Мужской
@@ -24,7 +24,7 @@
   </mat-form-field>
 
   <mat-form-field class="item">
-    <mat-select placeholder="Тип" [(ngModel)]="type">
+    <mat-select placeholder="Тип" formControlName="type">
       <mat-option [value]="null">Все</mat-option>
       <mat-option *ngFor="let type of typeList" [value]="type.key">
         {{ type.name }}
@@ -37,18 +37,18 @@
 
 <app-students-edit (save)="onSave()"></app-students-edit>
 
-<grid [list]="listFromFilter" [loading]="loading" class="grid">
+<grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name"> Имя </grid-cell>
-    <grid-cell class="cell-sex" sortFiled="sex"> Пол </grid-cell>
-    <grid-cell class="cell-address" sortFiled="address"> Адресс </grid-cell>
-    <grid-cell sortFiled="phone"> Телефон </grid-cell>
-    <grid-cell class="cell-rang" sortFiled="loyalty" title="Лояльность">Лояльность</grid-cell>
+    <grid-cell class="cell-name" sortField="name"> Имя </grid-cell>
+    <grid-cell class="cell-sex" sortField="sex"> Пол </grid-cell>
+    <grid-cell class="cell-address" sortField="address"> Адрес </grid-cell>
+    <grid-cell sortField="phone"> Телефон </grid-cell>
+    <grid-cell class="cell-rang" sortField="loyalty" title="Лояльность">Лояльность</grid-cell>
     <grid-cell> Источник </grid-cell>
     <grid-cell> Язык </grid-cell>
     <grid-cell> Уровень </grid-cell>
-    <grid-cell sortFiled="category" [sortFunction]="categorySort"> Категория </grid-cell>
-    <grid-cell class="cell-date" sortFiled="birthday" [sortFunction]="dateSort"> Дата рождения </grid-cell>
+    <grid-cell sortField="category" [sortFunction]="categorySort"> Категория </grid-cell>
+    <grid-cell class="cell-date" sortField="birthday" [sortFunction]="dateSort"> Дата рождения </grid-cell>
     <grid-cell [control]="true"></grid-cell>
     <grid-cell [control]="true"></grid-cell>
   </grid-header>

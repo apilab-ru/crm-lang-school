@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AttendanceDetail, AttendanceStatus, Group, HOMEWORK_STATUS_LIST, StudentAttendance } from '../../../../../api';
-import { GroupsService } from '../../../groups.service';
+import { GroupsService } from '../../../../core/services/groups.service';
 import { NoticeService } from '../../../../shared/notice.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ManagedComponent } from '../../../../shared/managed-component';

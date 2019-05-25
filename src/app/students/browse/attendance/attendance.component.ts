@@ -13,7 +13,7 @@ import {
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, take, tap } from 'rxjs/internal/operators';
 import { Observable } from 'rxjs';
-import { StudentService } from '../../student.service';
+import { StudentService } from '../../../core/services/student.service';
 import { filterByString } from '../../../shared/utils/filters-utils';
 import { AttendanceService } from '../../../core/services/attendance.service';
 import { SortFunction } from '../../../shared/grid/utils';

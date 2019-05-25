@@ -117,4 +117,24 @@ export const MENU_ITEMS: MenuItem[] = [
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
   },
+  {
+    path: 'sources',
+    loadChildren: './sources/sources.module#SourcesModule',
+    data: {
+      name: 'Источники',
+      icon: 'feed',
+      description: null,
+      roles: [UserRole.admin]
+    }
+  },
+  {
+    path: 'statuses',
+    loadChildren: './statuses/statuses.module#StatusesModule',
+    data: {
+      name: 'Статусы',
+      icon: 'black-tie',
+      description: null,
+      roles: [UserRole.admin]
+    }
+  }
 ];

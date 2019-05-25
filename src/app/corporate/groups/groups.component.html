@@ -1,6 +1,6 @@
-<grid [list]="listFromFilter" [loading]="loading" class="grid">
+<grid [list]="list" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
+    <grid-cell class="cell-name" sortField="name">
       Группа
     </grid-cell>
     <grid-cell>
@@ -11,7 +11,7 @@
     </grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter"
+  <grid-row *gridIterator="let item of list"
             [style.background]="item.lang?.color"
             [point]="true"
             title="Открыть"

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs/index';
 import { tap } from 'rxjs/internal/operators';
 import { NoticeService } from '../shared/notice.service';
@@ -32,15 +32,26 @@ export class CrmHttpService {
     }
   }
 
-  get<T>(url: string,
-         params?: { [param: string]: string | string[]; }): Observable<T> {
+  get<T>(url: string, params?: any): Observable<T> {
     const refinedUrl = this.helperLink(url);
 
     const result = !params
       ? this.httpClient.get<T>(refinedUrl)
-      : this.httpClient.get<T>(refinedUrl, { params: params });
+      : this.httpClient.get<T>(refinedUrl, { params: this.paramsToQuery(params) });
 
     return this.wrapRequest(result);
+  }
+
+  paramsToQuery(params: any): HttpParams | {
+    [param: string]: string | string[];
+  } {
+    const res = {};
+    for (const key in params) {
+      if (params[key]) {
+        res[key] = typeof params[key] === 'object' ? JSON.stringify(params[key]) : params[key];
+      }
+    }
+    return res;
   }
 
   patch<T>(url: string,

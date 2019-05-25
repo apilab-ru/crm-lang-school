@@ -2,13 +2,13 @@ import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/cor
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Course, Lang, Link } from '../../../api';
-import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
-import { CoursesService } from '../../courses/courses.service';
+import { BaseResponse, Course, Lang } from '../../../api';
+import { take, tap } from 'rxjs/internal/operators';
+import { CoursesService } from '../../core/services/courses.service';
 import { Observable } from 'rxjs';
 import { NoticeService } from '../../shared/notice.service';
 import { EventSave } from '../../students/edit/edit.component';
-import { LangsService } from '../../langs/langs.service';
+import { LangsService } from '../../core/services/langs.service';
 import { SpinnerService } from '../../core/spinner.service';
 
 @Component({

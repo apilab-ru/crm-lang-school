@@ -1,0 +1,37 @@
+<app-modal>
+  <form class="modal-form box box-primary"
+        [formGroup]="form"
+        (ngSubmit)="send();">
+    <div class="box-header with-border">
+      <h3 class="box-title">{{ !status ? 'Добавление' : 'Редактирование' }} статуса</h3>
+      <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
+    </div>
+
+    <div class="box-body">
+
+      <div class="form-group">
+        <label>Название</label>
+        <app-input formControlName="name" placeholder="Имя"></app-input>
+      </div>
+
+      <!--div class="form-group">
+        <label>Ключ</label>
+        <app-input formControlName="key" placeholder="Ключ"></app-input>
+      </div-->
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Родитель" formControlName="parent">
+          <mat-option *ngFor="let item of statusList" [value]="item.id">
+            {{ item.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+
+    <div class="submit-line">
+      <app-button class="submit">Сохранить</app-button>
+    </div>
+
+  </form>
+</app-modal>

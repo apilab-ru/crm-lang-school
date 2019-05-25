@@ -1,14 +1,14 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ModalComponent } from '../../shared/modal/modal.component';
-import { GroupsService } from '../groups.service';
+import { GroupsService } from '../../core/services/groups.service';
 import { BaseResponse, Course, Group, GROUP_TYPE_VISIT, Lang, Level, Teacher } from '../../../api';
 import { LevelsService } from '../../core/services/levels.service';
 import { TeachersService } from '../../teachers/teachers.service';
-import { CoursesService } from '../../courses/courses.service';
+import { CoursesService } from '../../core/services/courses.service';
 import { take, tap } from 'rxjs/internal/operators';
 import { assignDataToForm } from '../../shared/forms/form-utils';
-import { LangsService } from '../../langs/langs.service';
+import { LangsService } from '../../core/services/langs.service';
 import { Observable } from 'rxjs';
 import { NoticeService } from '../../shared/notice.service';
 import { GroupStatuses } from '../group.statuses';

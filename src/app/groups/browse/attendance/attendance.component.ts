@@ -12,7 +12,7 @@ import {
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { debounceTime, filter, map, mergeMap, take, takeUntil, tap } from 'rxjs/internal/operators';
-import { GroupsService } from '../../groups.service';
+import { GroupsService } from '../../../core/services/groups.service';
 import { GroupBrowseService } from '../group-browse.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { DateService } from '../../../core/date.service';

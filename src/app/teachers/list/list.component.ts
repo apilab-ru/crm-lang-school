@@ -9,45 +9,82 @@ import { ConfirmService } from '../../core/services/confirm.service';
 import { mergeMap, tap } from 'rxjs/internal/operators';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { FilterQueryService } from '../../core/services/filter-query.service';
+import { GridComponent } from '../../shared/grid/grid.component';
+import { GridState } from '../../shared/grid/interfaces';
+
+interface Filter {
+  name: string;
+  phone: string;
+}
 
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.scss']
+  styleUrls: ['./list.component.scss'],
+  providers: [
+    FilterQueryService
+  ]
 })
 export class TeachersListComponent implements OnInit {
 
   loading = false;
 
-  name: string;
-
-  phone: string;
-
+  form: FormGroup;
+  state: GridState;
   list: Teacher[] = [];
+  listFromFilter: Teacher[];
 
-  @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
+  private readonly filterBase = {
+    name: '',
+    phone: ''
+  };
 
-  constructor(private teachersService: TeachersService,
-              private confirmService: ConfirmService,
-              private router: Router,
-              private dateService: DateService,
-              private spinner: SpinnerService) {
+  @ViewChild(TeachersEditComponent) private teachersEdit: TeachersEditComponent;
+  @ViewChild(GridComponent) private grid: GridComponent<Teacher>;
+
+  constructor(
+    private teachersService: TeachersService,
+    private confirmService: ConfirmService,
+    private router: Router,
+    private dateService: DateService,
+    private spinner: SpinnerService,
+    private fb: FormBuilder,
+    private filterQueryService: FilterQueryService<Filter>,
+  ) {
+    this.form = this.fb.group(this.filterBase);
   }
 
-  get listFromFilter(): Teacher[] {
+  get formValues(): Filter {
+    return this.form.getRawValue();
+  }
+
+  ngOnInit(): void {
+    this.reload();
+
+    this.filterQueryService
+      .connect(this.form, this.filterBase, this.grid)
+      .dataChanges
+      .subscribe(res => {
+        this.state = res.state;
+        this.listFromFilter = this.getListFromFilter();
+      });
+  }
+
+  getListFromFilter(): Teacher[] {
     return this.list
       .filter(this.filterByName.bind(this))
       .filter(this.filterByPhone.bind(this));
   }
 
-  ngOnInit(): void {
-    this.reload();
-  }
-
   reload(): void {
     this.teachersService
       .getList()
-      .subscribe(list => this.list = list);
+      .subscribe(list => {
+        this.list = list;
+        this.listFromFilter = this.getListFromFilter();
+      });
   }
 
   openTeacher(id: number): void {
@@ -55,17 +92,17 @@ export class TeachersListComponent implements OnInit {
   }
 
   filterByName(item: StudentData): boolean {
-    if (!this.name) {
+    if (!this.formValues.name) {
       return true;
     }
-    return filterByString(item.name, this.name);
+    return filterByString(item.name, this.formValues.name);
   }
 
   filterByPhone(item: StudentData): boolean {
-    if (!this.phone) {
+    if (!this.formValues.phone) {
       return true;
     }
-    return filterByString(item.phone, this.phone);
+    return filterByString(item.phone, this.formValues.phone);
   }
 
   add(): void {

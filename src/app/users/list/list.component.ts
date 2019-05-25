@@ -5,41 +5,69 @@ import { UsersEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { FilterQueryService } from '../../core/services/filter-query.service';
+import { GridComponent } from '../../shared/grid/grid.component';
+import { GridState } from '../../shared/grid/interfaces';
+
+interface Filter {
+  name: string;
+  email: string;
+}
 
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.scss']
+  styleUrls: ['./list.component.scss'],
+  providers: [
+    FilterQueryService
+  ]
 })
 export class UsersListComponent implements OnInit {
 
   loading = false;
 
   users: UserClient[] = [];
+  listFromFilter: UserClient[];
 
-  name: string;
+  form: FormGroup;
+  state: GridState;
 
-  email: string;
-
+  readonly baseForm = {
+    name: '',
+    email: ''
+  };
   readonly roleList = EMPLOYEE_ROLE_LIST;
 
-  @ViewChild(UsersEditComponent) userEdit: UsersEditComponent;
+  @ViewChild(UsersEditComponent) private userEdit: UsersEditComponent;
+  @ViewChild(GridComponent) private grid: GridComponent<UserClient>;
 
   constructor(
     private usersService: UsersService,
     private confirmService: ConfirmService,
     private router: Router,
+    private fb: FormBuilder,
+    private filterQueryService: FilterQueryService<Filter>,
   ) {
+    this.form = this.fb.group(this.baseForm);
   }
 
-  get listFromFilter(): User[] {
-    return this.users
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByEmail.bind(this));
+  get formValue(): Filter {
+    return this.form.getRawValue() as Filter;
   }
 
   ngOnInit(): void {
     this.reload();
+
+    this.filterQueryService
+      .connect(this.form, this.baseForm, this.grid);
+
+    this.filterQueryService
+      .dataChanges
+      .subscribe(res => {
+        this.state = res.state;
+        this.listFromFilter = this.getListFromFilter();
+      });
   }
 
   getRole(key: UserRole): RoleDto {
@@ -62,10 +90,17 @@ export class UsersListComponent implements OnInit {
       .getList()
       .subscribe(list => {
         this.users = list;
+        this.listFromFilter = this.getListFromFilter();
         this.loading = false;
       }, error => {
         this.loading = false;
       });
+  }
+
+  getListFromFilter(): UserClient[] {
+    return this.users
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByEmail.bind(this));
   }
 
   onSave(): void {
@@ -73,17 +108,17 @@ export class UsersListComponent implements OnInit {
   }
 
   filterByName(item: StudentData): boolean {
-    if (!this.name) {
+    if (!this.formValue.name) {
       return true;
     }
-    return filterByString(item.name, this.name);
+    return filterByString(item.name, this.formValue.name);
   }
 
   filterByEmail(item: StudentData): boolean {
-    if (!this.email) {
+    if (!this.formValue.email) {
       return true;
     }
-    return filterByString(item.email, this.email);
+    return filterByString(item.email, this.formValue.email);
   }
 
   onClick(event): void {

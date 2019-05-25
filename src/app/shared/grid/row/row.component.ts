@@ -7,11 +7,7 @@ import { Component, HostBinding, Input } from '@angular/core';
 })
 export class RowComponent {
 
-  @HostBinding('class.point')
-  @Input() point = false;
-
-  @HostBinding('class.multiline')
-  @Input() multiline = false;
-
+  @Input()
+  @HostBinding('class.pointer') point;
 
 }

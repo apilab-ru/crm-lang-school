@@ -13,11 +13,11 @@ import {
 import { forkJoin, Observable, of } from 'rxjs/index';
 import { map, take, tap } from 'rxjs/internal/operators';
 import { CrmHttpService } from '../core/crm-http.service';
-import { LangsService } from '../langs/langs.service';
-import { CoursesService } from '../courses/courses.service';
+import { LangsService } from '../core/services/langs.service';
+import { CoursesService } from '../core/services/courses.service';
 import { LevelsService } from '../core/services/levels.service';
 import { findById } from '../shared/utils/filters-utils';
-import { GroupsService } from '../groups/groups.service';
+import { GroupsService } from '../core/services/groups.service';
 
 @Injectable({
   providedIn: 'root'

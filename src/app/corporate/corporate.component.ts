@@ -6,7 +6,7 @@ import { SpinnerService } from '../core/spinner.service';
 import { CorporateBrowseService } from './browse.service';
 import { takeUntil } from 'rxjs/operators';
 import { ManagedComponent } from '../shared/managed-component';
-import { CorporateUserService } from './corporate-user.service';
+import { CorporateUserService } from '../core/services/corporate-user.service';
 
 @Component({
   selector: 'app-corporate',

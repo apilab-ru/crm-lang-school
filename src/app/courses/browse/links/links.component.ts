@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BaseResponse, CourseData, Link } from '../../../../api';
 import { CoursesBrowseService } from '../../browse.service';
-import { CoursesService } from '../../courses.service';
+import { CoursesService } from '../../../core/services/courses.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/internal/operators';

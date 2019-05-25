@@ -10,11 +10,12 @@ import { SpinnerService } from './core/spinner.service';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  title = 'app';
 
   user: User;
 
   year: string;
+
+  version: string = require( '../../package.json').version;
 
   @HostBinding('class.sidebar-collapse') isCollapseSidebar = false;
 

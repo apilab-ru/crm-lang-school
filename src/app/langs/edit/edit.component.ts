@@ -6,7 +6,7 @@ import { EventSave } from '../../students/edit/edit.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { take, tap } from 'rxjs/internal/operators';
 import { Observable } from 'rxjs';
-import { LangsService } from '../langs.service';
+import { LangsService } from '../../core/services/langs.service';
 import { NoticeService } from '../../shared/notice.service';
 
 @Component({

@@ -1,5 +1,5 @@
 import { Directive, Input, TemplateRef, TrackByFunction } from '@angular/core';
-import { RowContext } from './grid.component';
+import { RowContext } from './interfaces';
 
 @Directive({
   selector: '[gridIterator][gridIteratorOf]'

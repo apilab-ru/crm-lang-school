@@ -1,0 +1,32 @@
+.grid-icon {
+  //font-family: 'grid-font' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.grid-icon.up:before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  background-size: contain;
+  background-image: url('data:image/svg+xml;base64,PCEtLSBHZW5lcmF0ZWQgYnkgSWNvTW9vbi5pbyAtLT4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiPgo8dGl0bGU+bW92ZS11cDwvdGl0bGU+CjxwYXRoIGQ9Ik0yMiAxNnYxMmgydi0xMmg1bC02LTYtNiA2eiI+PC9wYXRoPgo8cGF0aCBkPSJNMiA2aDN2MmgtM3YtMnoiPjwvcGF0aD4KPHBhdGggZD0iTTYgNmgzdjJoLTN2LTJ6Ij48L3BhdGg+CjxwYXRoIGQ9Ik0xMCA2aDJ2M2gtMnYtM3oiPjwvcGF0aD4KPHBhdGggZD0iTTIgMTNoMnYzaC0ydi0zeiI+PC9wYXRoPgo8cGF0aCBkPSJNNSAxNGgzdjJoLTN2LTJ6Ij48L3BhdGg+CjxwYXRoIGQ9Ik05IDE0aDN2MmgtM3YtMnoiPjwvcGF0aD4KPHBhdGggZD0iTTIgOWgydjNoLTJ2LTN6Ij48L3BhdGg+CjxwYXRoIGQ9Ik0xMCAxMGgydjNoLTJ2LTN6Ij48L3BhdGg+CjxwYXRoIGQ9Ik0xMCAyMnY2aC02di02aDZ6TTEyIDIwaC0xMHYxMGgxMHYtMTB6Ij48L3BhdGg+Cjwvc3ZnPgo=')
+}
+
+.grid-icon.down:before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  background-size: contain;
+  background-image: url('data:image/svg+xml;base64,PCEtLSBHZW5lcmF0ZWQgYnkgSWNvTW9vbi5pbyAtLT4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiB2aWV3Qm94PSIwIDAgMzIgMzIiPgo8dGl0bGU+bW92ZS1kb3duPC90aXRsZT4KPHBhdGggZD0iTTI0IDIydi0xMmgtMnYxMmgtNWw2IDYgNi02eiI+PC9wYXRoPgo8cGF0aCBkPSJNMTAgOHY2aC02di02aDZ6TTEyIDZoLTEwdjEwaDEwdi0xMHoiPjwvcGF0aD4KPHBhdGggZD0iTTIgMjBoM3YyaC0zdi0yeiI+PC9wYXRoPgo8cGF0aCBkPSJNNiAyMGgzdjJoLTN2LTJ6Ij48L3BhdGg+CjxwYXRoIGQ9Ik0xMCAyMGgydjNoLTJ2LTN6Ij48L3BhdGg+CjxwYXRoIGQ9Ik0yIDI3aDJ2M2gtMnYtM3oiPjwvcGF0aD4KPHBhdGggZD0iTTUgMjhoM3YyaC0zdi0yeiI+PC9wYXRoPgo8cGF0aCBkPSJNOSAyOGgzdjJoLTN2LTJ6Ij48L3BhdGg+CjxwYXRoIGQ9Ik0yIDIzaDJ2M2gtMnYtM3oiPjwvcGF0aD4KPHBhdGggZD0iTTEwIDI0aDJ2M2gtMnYtM3oiPjwvcGF0aD4KPC9zdmc+Cg==');
+}
+

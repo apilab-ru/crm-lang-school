@@ -1,18 +1,18 @@
 <grid [list]="groups" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
+    <grid-cell class="cell-name" sortField="name">
       Имя
     </grid-cell>
-    <grid-cell sortFiled="students_count">
+    <grid-cell sortField="students_count">
       Учеников
     </grid-cell>
-    <grid-cell sortFiled="lang" [sortFunction]="sortByName">
+    <grid-cell sortField="lang" [sortFunction]="sortByName">
       Язык
     </grid-cell>
-    <grid-cell sortFiled="level" [sortFunction]="sortByName">
+    <grid-cell sortField="level" [sortFunction]="sortByName">
       Уровень
     </grid-cell>
-    <grid-cell sortFiled="course" [sortFunction]="sortByName">
+    <grid-cell sortField="course" [sortFunction]="sortByName">
       Курс
     </grid-cell>
   </grid-header>

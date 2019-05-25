@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "http://apiphp.pm/",
+    "target": "http://crm-lang.pm/",
     "secure": false,
     "changeOrigin": true
   }

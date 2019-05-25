@@ -1,14 +1,14 @@
 import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { BaseResponse, Lead, LeadStatus, Source, Student } from '../../../api';
+import { BaseResponse, Lead, Source, Student } from '../../../api';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { EventSave } from '../../students/edit/edit.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
-import { LeadsService, LeadsStatuses } from '../leads.service';
-import { StudentService } from '../../students/student.service';
+import { LeadsService } from '../../core/services/leads.service';
+import { StudentService } from '../../core/services/student.service';
 import { DateService } from '../../core/date.service';
 import { SourcesService } from '../../core/services/sources.service';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { tap } from 'rxjs/internal/operators';
 import { NoticeService } from '../../shared/notice.service';
 
@@ -23,7 +23,7 @@ export class LeadsEditComponent {
 
   lead: Lead = null;
 
-  statuses = LeadsStatuses;
+  statuses$ = this.leadsService.getStatusList();
 
   sources: Source[] = [];
 
@@ -33,12 +33,14 @@ export class LeadsEditComponent {
 
   @Output() save = new EventEmitter<EventSave>();
 
-  constructor(private fb: FormBuilder,
-              private studentService: StudentService,
-              private dateService: DateService,
-              private sourcesServices: SourcesService,
-              private leadsService: LeadsService,
-              private noticeService: NoticeService) {
+  constructor(
+    private fb: FormBuilder,
+    private studentService: StudentService,
+    private dateService: DateService,
+    private sourcesServices: SourcesService,
+    private leadsService: LeadsService,
+    private noticeService: NoticeService
+  ) {
     this.initForm();
   }
 
@@ -49,7 +51,7 @@ export class LeadsEditComponent {
       name: '',
       phone: null,
       sources: null,
-      status: LeadStatus.new,
+      status: '',
       student_id: null,
     });
   }
@@ -68,7 +70,7 @@ export class LeadsEditComponent {
       this.lead = null;
       assignDataToForm({
         date_create: this.dateService.getDtoNow(),
-        status: LeadStatus.new
+        status: 1
       }, this.form);
     }
 

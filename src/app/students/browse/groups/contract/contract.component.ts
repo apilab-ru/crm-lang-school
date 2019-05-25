@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { GroupStudent, StudentData } from '../../../../../api';
 import { ModalComponent } from '../../../../shared/modal/modal.component';
 import { SpinnerService } from '../../../../core/spinner.service';
-import { StudentService } from '../../../student.service';
+import { StudentService } from '../../../../core/services/student.service';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { DocPrint } from '../../../../docs/doc-print';
 

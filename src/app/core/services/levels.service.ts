@@ -1,29 +1,31 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../crm-http.service';
 import { Level } from '../../../api';
-import { map, tap } from 'rxjs/operators';
-import { Observable, of } from 'rxjs/index';
+import { Observable } from 'rxjs';
+import { CacheService } from './cache.service';
+
+const EXPIRED = 60 * 60 * 24 * 30;
 
 @Injectable({
   providedIn: 'root'
 })
 export class LevelsService {
 
-  private list: Level[] = null;
+  private readonly keyList = 'levels-list';
 
-  constructor(private http: CrmHttpService) {
+  constructor(
+    private http: CrmHttpService,
+    private cache: CacheService,
+  ) {
+    this.cache.register<Level[]>(
+      this.keyList,
+      this.loadList.bind(this),
+      EXPIRED
+    );
   }
 
   getList(): Observable<Level[]> {
-    if (this.list) {
-      return of(this.list);
-    } else {
-      return this.loadList()
-        .pipe(
-          tap(list => this.list = list),
-          map(() => this.list)
-        );
-    }
+    return this.cache.get<Level[]>(this.keyList);
   }
 
   loadList(): Observable<Level[]> {

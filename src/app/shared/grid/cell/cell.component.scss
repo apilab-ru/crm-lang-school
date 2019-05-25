@@ -1,4 +1,5 @@
-@import '../font/style.css';
+@import '../styles/icons';
+@import '../styles/theme';
 
 :host {
   flex: 1;
@@ -6,6 +7,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding: 10px 0;
+  line-height: 1em;
+  display: flex;
+  align-items: center;
 
   &:last-child {
     margin-right: 0;
@@ -43,7 +48,7 @@
 
       .sort {
         display: block;
-        color: #0b3e6f;
+        color: $text-hover;
       }
     }
 

@@ -18,18 +18,18 @@ import {
   UserRole
 } from '../../../api';
 import { SourcesService } from '../../core/services/sources.service';
-import { StudentService } from '../student.service';
+import { StudentService } from '../../core/services/student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { Observable, of } from 'rxjs';
 import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
-import { LangsService } from '../../langs/langs.service';
+import { LangsService } from '../../core/services/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
 import { NoticeService } from '../../shared/notice.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { findById } from '../../shared/utils/filters-utils';
-import { GroupsService } from '../../groups/groups.service';
-import { LeadsService } from '../../leads/leads.service';
+import { GroupsService } from '../../core/services/groups.service';
+import { LeadsService } from '../../core/services/leads.service';
 import { UsersService } from '../../users/users.service';
 
 export type EventSave = number | null;

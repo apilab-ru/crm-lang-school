@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Category, DateDto, Sex, STUDENT_TYPE_LIST, StudentData, StudentType } from '../../../api';
-import { StudentService } from '../student.service';
+import { StudentService } from '../../core/services/student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { StudentsEditComponent } from '../edit/edit.component';
@@ -11,32 +11,46 @@ import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
 import { compareString } from '../../shared/sort.utils';
 import { CategoriesService } from '../../core/services/categories.service';
+import { FilterQueryService } from '../../core/services/filter-query.service';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { GridComponent } from '../../shared/grid/grid.component';
+import { GridState } from '../../shared/grid/interfaces';
+
+interface Filter {
+  name: string;
+  phone: string;
+  type: StudentType;
+  sex: Sex;
+  category: number;
+}
 
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.css']
+  styleUrls: ['./list.component.css'],
+  providers: [ FilterQueryService ]
 })
 export class StudentsListComponent implements OnInit {
 
   students: StudentData[] = [];
-
-  name: string;
-
-  phone: string;
-
+  listFromFilter: StudentData[];
   loading = true;
-
   categories: Category[];
+  form: FormGroup;
 
-  type: StudentType;
-
-  sex: Sex;
-
-  category: number;
+  state: GridState;
 
   readonly typeList = STUDENT_TYPE_LIST;
 
+  private readonly baseFilter = {
+    name: '',
+    phone: '',
+    type: null,
+    sex: null,
+    category: null
+  };
+
+  @ViewChild(GridComponent) private grid: GridComponent<StudentData>;
   @ViewChild(StudentsEditComponent) private studentEdit: StudentsEditComponent;
 
   constructor(
@@ -45,11 +59,14 @@ export class StudentsListComponent implements OnInit {
     private noticeService: NoticeService,
     private dateService: DateService,
     private confirmService: ConfirmService,
-    private categoriesService: CategoriesService
+    private categoriesService: CategoriesService,
+    private filterQueryService: FilterQueryService<Filter>,
+    private fb: FormBuilder,
   ) {
+    this.initForm();
   }
 
-  get listFromFilter(): StudentData[] {
+  getListFromFilter(): StudentData[] {
     return this.students
       .filter(this.filterByName.bind(this))
       .filter(this.filterBySex.bind(this))
@@ -70,47 +87,61 @@ export class StudentsListComponent implements OnInit {
     };
   }
 
+  get formValue(): Filter {
+    return this.form.getRawValue() as Filter;
+  }
+
   ngOnInit(): void {
     this.reload();
 
     this.categoriesService
       .getList()
       .subscribe(list => this.categories = list);
+
+    this.filterQueryService
+      .connect(this.form, this.baseFilter, this.grid);
+
+    this.filterQueryService
+      .dataChanges
+      .subscribe(res => {
+        this.listFromFilter = this.getListFromFilter();
+        this.state = res.state;
+      });
   }
 
   filterByName(item: StudentData): boolean {
-    if (!this.name) {
+    if (!this.formValue.name) {
       return true;
     }
-    return filterByString(item.name, this.name);
+    return filterByString(item.name, this.formValue.name);
   }
 
   filterByPhone(item: StudentData): boolean {
-    if (!this.phone) {
+    if (!this.formValue.phone) {
       return true;
     }
-    return filterByString(item.phone, this.phone);
+    return filterByString(item.phone, this.formValue.phone);
   }
 
   filterBySex(item: StudentData): boolean {
-    if (!this.sex) {
+    if (!this.formValue.sex) {
       return true;
     }
-    return item.sex === this.sex;
+    return item.sex === this.formValue.sex;
   }
 
   filterByCategory(item: StudentData): boolean {
-    if (!this.category) {
+    if (!this.formValue.category) {
       return true;
     }
-    return item.category_id === this.category;
+    return item.category_id === this.formValue.category;
   }
 
   filterByType(item: StudentData): boolean {
-    if (!this.type) {
+    if (!this.formValue.type) {
       return true;
     }
-    return item.type === this.type;
+    return item.type === this.formValue.type;
   }
 
   reload(): void {
@@ -119,6 +150,7 @@ export class StudentsListComponent implements OnInit {
       .getListData()
       .subscribe(list => {
         this.students = list;
+        this.listFromFilter = this.getListFromFilter();
         this.loading = false;
       }, error => {
         this.loading = false;
@@ -156,5 +188,9 @@ export class StudentsListComponent implements OnInit {
           this.noticeService.error('Ошибка удаления');
         }
       );
+  }
+
+  private initForm(): void {
+    this.form = this.fb.group(this.baseFilter);
   }
 }

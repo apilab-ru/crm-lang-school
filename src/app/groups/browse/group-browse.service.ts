@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { GroupData, GroupStudentDataStatistic } from '../../../api';
 import { Observable, ReplaySubject } from 'rxjs/index';
-import { GroupsService } from '../groups.service';
+import { GroupsService } from '../../core/services/groups.service';
 import { map, tap } from 'rxjs/internal/operators';
 import { forkJoin } from 'rxjs';
-import { StudentService } from '../../students/student.service';
+import { StudentService } from '../../core/services/student.service';
 
 @Injectable({
   providedIn: 'root'

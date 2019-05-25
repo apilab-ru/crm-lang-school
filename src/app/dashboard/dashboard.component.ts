@@ -1,12 +1,26 @@
-import { AfterViewInit, Component } from '@angular/core';
-import { DateDto, LeadStatistic, Statistic, StatisticLeadTotal } from '../../api';
-import { StatisticService } from './statistic.service';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
+import {
+  DateDto,
+  LeadFilter,
+  LeadStatusDto,
+  Source,
+  Statistic, StatisticChangeStatus,
+  StatisticModeMap, StatisticTotal
+} from '../../api';
+import { StatisticService } from '../core/services/statistic.service';
 import { SpinnerService } from '../core/spinner.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { DateService, TimeUnit } from '../core/date.service';
-import { LeadsStatuses } from '../leads/leads.service';
 import { SortFunction } from '../shared/grid/utils';
-import { ChartLine, ColorSchema, LineData } from '../../api/api-dashboard';
+import { LineData } from '../../api/api-dashboard';
+import { ChartOptions, ChartType, ChartDataSets } from 'chart.js';
+import { LeadsService } from '../core/services/leads.service';
+import { SourcesService } from '../core/services/sources.service';
+import { finalize } from 'rxjs/operators';
+import { forkJoin } from 'rxjs';
+import { FilterQuery, FilterQueryService } from '../core/services/filter-query.service';
+import { LeadFilterForm } from '../leads/list/list.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,107 +30,99 @@ import { ChartLine, ColorSchema, LineData } from '../../api/api-dashboard';
     StatisticService
   ]
 })
-export class DashboardComponent implements AfterViewInit {
+export class DashboardComponent implements OnInit {
 
   statistic: Statistic;
 
-  statuses = LeadsStatuses;
-
-  modes = [
-    {
-      key: 'day',
-      title: 'По дням'
-    },
-    {
-      key: 'week',
-      title: 'По неделям'
-    },
-    {
-      key: 'month',
-      title: 'По месяцам'
-    },
-    {
-      key: 'year',
-      title: 'По годам'
-    }
-  ];
+  state: {
+    itemsPerPage: 100
+  };
 
   form: FormGroup;
 
-  lineChartData: ChartLine[] = [
-    { data: [], label: 'Новый' }, // Синий
-    { data: [], label: 'В работе' }, // Зелёный
-    { data: [], label: 'Отменён' }, // Красный
-    { data: [], label: 'Завершён' } // Желтый
-  ];
+  listFromFilter: LineData[];
+  leadStatusList: LeadStatusDto[];
+  sourceList: Source[];
 
-  lineChartLabels: string[] = [];
-
-  lineChartOptions: any = {
-    responsive: true
+  barChartLabels: string[];
+  barChartType: ChartType = 'bar';
+  barChartLegend = true;
+  barChartOptions: ChartOptions = {
+    responsive: true,
+    // We use these empty structures as placeholders for dynamic theming.
+    scales: { xAxes: [{}], yAxes: [{}] },
+    plugins: {
+      datalabels: {
+        anchor: 'end',
+        align: 'end'
+      }
+    }
   };
 
-  lineChartColors: Array<any> = [
-    {
-      backgroundColor: ColorSchema.new.opacity,
-      borderColor: ColorSchema.new.border,
-      pointBackgroundColor: ColorSchema.new.secondary,
-      pointBorderColor: ColorSchema.new.background,
-      pointHoverBackgroundColor: ColorSchema.new.background,
-      pointHoverBorderColor: ColorSchema.new.secondary
-    },
-    {
-      backgroundColor: ColorSchema.work.opacity,
-      borderColor: ColorSchema.work.border,
-      pointBackgroundColor: ColorSchema.work.secondary,
-      pointBorderColor: ColorSchema.work.background,
-      pointHoverBackgroundColor: ColorSchema.work.background,
-      pointHoverBorderColor: ColorSchema.work.secondary
-    },
-    {
-      backgroundColor: ColorSchema.cancel.opacity,
-      borderColor: ColorSchema.cancel.border,
-      pointBackgroundColor: ColorSchema.cancel.secondary,
-      pointBorderColor: ColorSchema.cancel.background,
-      pointHoverBackgroundColor: ColorSchema.cancel.background,
-      pointHoverBorderColor: ColorSchema.cancel.secondary
-    },
-    {
-      backgroundColor: ColorSchema.complete.opacity,
-      borderColor: ColorSchema.complete.border,
-      pointBackgroundColor: ColorSchema.complete.secondary,
-      pointBorderColor: ColorSchema.complete.background,
-      pointHoverBackgroundColor: ColorSchema.complete.background,
-      pointHoverBorderColor: ColorSchema.complete.secondary
-    },
-  ];
-
-  lineChartLegend = true;
-
-  lineChartType = 'line';
-
-  lines: LineData[];
+  barChartData: ChartDataSets[];
 
   loading = true;
 
-  statisticLeadTotal: StatisticLeadTotal;
+  statisticLeadTotal: StatisticTotal;
+  tableChangeStatus: StatisticChangeStatus[];
+  isShowChart = false;
 
-  constructor(private statisticService: StatisticService,
-              private fb: FormBuilder,
-              private dateService: DateService,
-              private spinner: SpinnerService) {
+  readonly modes = StatisticModeMap;
+
+  constructor(
+    private statisticService: StatisticService,
+    private fb: FormBuilder,
+    private dateService: DateService,
+    private spinner: SpinnerService,
+    private leadsService: LeadsService,
+    private sourcesService: SourcesService,
+    private router: Router,
+  ) {
     this.initForm();
   }
 
-  ngAfterViewInit(): void {
+  ngOnInit(): void {
     this.loadStatistic();
     this.load();
+    this.leadsService
+      .getStatusList()
+      .subscribe(list => this.leadStatusList = list);
+    this.sourcesService
+      .getList()
+      .subscribe(list => this.sourceList = list);
   }
 
   get dateCompare(): SortFunction {
     return (a: DateDto, b: DateDto) => {
       return this.dateService.dateDtoCompare(a, b);
     };
+  }
+
+  get formFilter(): LeadFilter {
+    const form = this.form.getRawValue();
+    return {
+      ...form,
+      from: this.dateService.getIsoDate(form.from),
+      to: this.dateService.getIsoDate(form.to)
+    };
+  }
+
+  getStatusName(id: number): string {
+    return this.leadStatusList
+      && this.leadStatusList.find(st => st.id === id).name;
+  }
+
+  getPercent(from: number, to: number): number {
+    return Math.ceil(to / from * 100);
+  }
+
+  clickOnRow(item: StatisticChangeStatus): void {
+    const data = {
+      ...this.form.getRawValue(),
+      status_list: [item.to]
+    };
+    delete(data.mode);
+    FilterQuery.navigate(this.router, data, ['/leads']);
   }
 
   loadStatistic(): void {
@@ -134,15 +140,37 @@ export class DashboardComponent implements AfterViewInit {
   load(): void {
     this.spinner.show();
     this.loading = true;
-    this.statisticService.loadStatistic(
-      this.form.value.from,
-      this.form.value.to,
-      this.form.value.mode
+
+    forkJoin(
+      this.leadsService.getStatusList(),
+      this.statisticService.loadStatistic(this.formFilter)
+    ).pipe(
+      finalize(() => {
+        this.spinner.hide();
+        this.loading = false;
+      })
     ).subscribe(data => {
-      this.spinner.hide();
-      this.loading = false;
-      this.statisticLeadTotal = data.totalStatistic;
-      this.gen(data.list);
+      const [statusList, statistic] = data;
+      const chartData = statistic.chart;
+
+      this.statisticLeadTotal = {
+        ...statistic.total,
+        0: this.aggregateTotal(statistic.total)
+      };
+
+      this.tableChangeStatus = statistic.table;
+
+      if (chartData && chartData.length) {
+        this.barChartLabels = chartData[0].meta.map(meta => meta.label);
+        this.barChartData = chartData
+          .map(item => ({
+            ...item,
+            label: statusList.find(st => st.id === item.label).name
+          }));
+        this.isShowChart = true;
+      } else {
+        this.isShowChart = false;
+      }
     });
   }
 
@@ -154,39 +182,9 @@ export class DashboardComponent implements AfterViewInit {
         TimeUnit.MONTH
       ),
       to: this.dateService.getDtoNow(),
-      mode: 'day'
-    });
-  }
-
-  gen(data: LeadStatistic): void {
-
-    this.lineChartData = [
-      { data: data.new, label: 'Новый' },
-      { data: data.work, label: 'В работе' },
-      { data: data.cancel, label: 'Отменён' },
-      { data: data.complete, label: 'Завершён' },
-    ];
-
-    while (this.lineChartLabels.length) {
-      this.lineChartLabels.splice(0, 1);
-    }
-
-    data.keys.map(date => {
-      return this.getMark(date);
-    }).forEach(it => {
-      this.lineChartLabels.push(it);
-    });
-
-    this.lines = [];
-    data.keys.forEach((date, i) => {
-      this.lines.push({
-        date: this.getMark(date),
-        dateDto: date,
-        new: data.new[i],
-        work: data.work[i],
-        complete: data.complete[i],
-        cancel: data.cancel[i]
-      });
+      mode: 'day',
+      status_list: '',
+      source_list: ''
     });
   }
 
@@ -206,40 +204,16 @@ export class DashboardComponent implements AfterViewInit {
     }
   }
 
-  get listFromFilter(): LineData[] {
-    if (!this.lines) {
-      return null;
-    }
-    return [
-      ...this.lines,
-      this.totalFromFilter
-    ];
+  onChartClick(event): void {
+    console.log('event', event);
   }
 
-  get totalFromFilter(): LineData {
-    const list = this.lines;
+  onChartHover(event): void {
+    console.log('hover', event);
+  }
 
-    const total: LineData = {
-      date: 'Всего',
-      dateDto: null,
-      new: 0,
-      work: 0,
-      cancel: 0,
-      complete: 0
-    };
-
-    if (!list) {
-      return total;
-    }
-
-    list.forEach(item => {
-      total.new += item.new;
-      total.work += item.work;
-      total.cancel += item.cancel;
-      total.complete += item.complete;
-    });
-
-    return total;
+  private aggregateTotal(list: StatisticTotal): number {
+    return Object.values(list).reduce((prev, next) => prev + next, 0);
   }
 
 }

@@ -3,7 +3,7 @@ import { UsersService } from '../users/users.service';
 import { Observable, ReplaySubject } from 'rxjs';
 import { UserClient } from '../../api';
 import { mergeMap, take, tap } from 'rxjs/operators';
-import { CorporateUserService } from './corporate-user.service';
+import { CorporateUserService } from '../core/services/corporate-user.service';
 
 @Injectable({
   providedIn: 'root'

@@ -8,7 +8,30 @@
       "sourceRoot": "src",
       "projectType": "application",
       "prefix": "app",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss",
+          "skipTests": true
+        },
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:guard": {
+          "skipTests": true
+        },
+        "@schematics/angular:module": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
@@ -27,10 +50,6 @@
               "src/styles.scss"
             ],
             "scripts": [
-              "./src/bower_components/jquery/dist/jquery.min.js",
-              "./src/bower_components/jquery-ui/jquery-ui.min.js",
-              "./src/bower_components/bootstrap/dist/js/bootstrap.min.js",
-              "./src/bower_components/jquery-knob/dist/jquery.knob.min.js",
               "./src/bower_components/moment/min/moment.min.js"
             ]
           },

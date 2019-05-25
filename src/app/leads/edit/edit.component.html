@@ -24,7 +24,7 @@
 
       <mat-form-field class="line">
         <mat-select placeholder="Статус" formControlName="status">
-          <mat-option *ngFor="let status of statuses" [value]="status.key">
+          <mat-option *ngFor="let status of (statuses$ | async)" [value]="status.id">
             {{ status.name }}
           </mat-option>
         </mat-select>

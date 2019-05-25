@@ -4,7 +4,7 @@ import { StudentBrowseService } from '../student-browse.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { UserService } from '../../../core/user.service';
 import { filter, mergeMap, take } from 'rxjs/operators';
-import { StudentService } from '../../student.service';
+import { StudentService } from '../../../core/services/student.service';
 import { NoticeService } from '../../../shared/notice.service';
 
 @Component({

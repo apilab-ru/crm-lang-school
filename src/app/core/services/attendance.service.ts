@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../crm-http.service';
 import { AttendanceStatus } from '../../../api';
-import { Observable, ReplaySubject } from 'rxjs/index';
+import { Observable, ReplaySubject } from 'rxjs';
 import { take } from 'rxjs/internal/operators';
 
 @Injectable({
@@ -11,7 +11,9 @@ export class AttendanceService {
 
   statuses = new ReplaySubject<AttendanceStatus[]>(1);
 
-  constructor(private http: CrmHttpService) {
+  constructor(
+    private http: CrmHttpService
+  ) {
     this.loadStatuses()
       .subscribe(list => this.statuses.next(list));
   }

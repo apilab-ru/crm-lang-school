@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
 import { Observable, ReplaySubject } from 'rxjs';
 import { CourseData } from '../../api';
-import { CoursesService } from './courses.service';
+import { CoursesService } from '../core/services/courses.service';
 import { take, tap } from 'rxjs/operators';
 
 @Injectable({

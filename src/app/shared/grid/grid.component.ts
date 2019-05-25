@@ -1,44 +1,60 @@
-import { Component, ContentChild, Input, OnInit, TemplateRef, TrackByFunction } from '@angular/core';
+import {
+  Component,
+  ContentChild,
+  Input,
+  OnInit,
+  TemplateRef,
+  TrackByFunction
+} from '@angular/core';
 import { GridIteratorDirective } from './iterator.directive';
 import { ItemsService } from './items.service';
-
-export interface RowContext<T> {
-  $implicit: T;
-}
+import { GridCallback, GridState, RowContext } from './interfaces';
+import { GridStateService } from './grid-state.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'grid',
   templateUrl: './grid.component.html',
   styleUrls: ['./grid.component.scss'],
   providers: [
-    ItemsService
-  ]
+    ItemsService,
+    GridStateService,
+  ],
 })
 export class GridComponent<T> implements OnInit {
 
   @Input() loading = false;
 
-  @Input() isShowTotal = true;
+  @Input() set list(list: T[]) {
+    this.itemsService.setList(list);
+  }
+
+  @Input() set funcReload(func: GridCallback<T>) {
+    this.itemsService.setCallback(func);
+  }
+
+  @Input() set state(state: GridState) {
+    this.stateService.setState(state);
+  }
+
+  data: T[];
 
   @ContentChild(GridIteratorDirective) private gridIterator: GridIteratorDirective<T>;
 
-  constructor(private itemsService: ItemsService<T>) {
+  constructor(
+    private itemsService: ItemsService<T>,
+    private stateService: GridStateService,
+  ) {
   }
 
-  @Input() set list(list: T[]) {
-    this.itemsService.list = list;
-  }
-
-  @Input() set limit(limit: number) {
-    this.itemsService.limit = limit;
+  ngOnInit(): void {
+    this.itemsService
+      .getList()
+      .subscribe(list => this.data = list);
   }
 
   get hasData(): boolean {
-    return this.itemsService.data && !!this.itemsService.data.length;
-  }
-
-  get data(): T[] {
-    return this.itemsService.list;
+    return this.data && !!this.data.length;
   }
 
   get trackBy(): TrackByFunction<T> {
@@ -49,7 +65,16 @@ export class GridComponent<T> implements OnInit {
     return this.gridIterator.template;
   }
 
-  ngOnInit() {
+  get isProcessSpinner(): boolean {
+    return this.loading || this.itemsService.isReload;
+  }
+
+  get stateChanges(): Observable<GridState> {
+    return this.stateService.changes;
+  }
+
+  refresh(): void {
+    this.stateService.refresh();
   }
 
 }

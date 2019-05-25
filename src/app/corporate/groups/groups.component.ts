@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { GroupData } from '../../../api/index';
-import { GroupsService } from '../../groups/groups.service';
+import { GroupsService } from '../../core/services/groups.service';
 import { CorporateBrowseService } from '../browse.service';
 import { ManagedComponent } from '../../shared/managed-component';
 import { mergeMap, takeUntil } from 'rxjs/operators';
@@ -30,10 +30,6 @@ export class CorporateGroupsComponent extends ManagedComponent implements OnInit
       .userChange
       .pipe(takeUntil(this.destroyed))
       .subscribe(userId => this.load(userId));
-  }
-
-  get listFromFilter(): GroupData[] {
-    return this.list;
   }
 
   openGroup(group: GroupData): void {

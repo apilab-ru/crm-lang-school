@@ -1,11 +1,18 @@
 import { DateDto } from './api-base';
 import { Student } from './api-students';
 
-export enum LeadStatus {
+/*export enum LeadStatus {
   new = 'new',
   work = 'work',
   cancel = 'cancel',
   complete = 'complete'
+}*/
+
+export interface LeadStatusDto {
+  name: string;
+  key: string;
+  id: number;
+  parent: number;
 }
 
 export interface Lead {
@@ -17,7 +24,7 @@ export interface Lead {
   sources: number[];
   email: string;
   comment: string;
-  status: LeadStatus;
+  status: number;
   phone: string;
 }
 

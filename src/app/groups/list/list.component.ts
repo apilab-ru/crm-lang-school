@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { DateDto, GroupData } from '../../../api';
-import { GroupsService } from '../groups.service';
+import { GroupsService } from '../../core/services/groups.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
 import { Router } from '@angular/router';
@@ -11,34 +11,50 @@ import { DateService } from '../../core/date.service';
 import { sortByName } from '../../shared/sort.utils';
 import { GroupStatusEnum, GroupStatuses } from '../group.statuses';
 import { SpinnerService } from '../../core/spinner.service';
+import { FilterQueryService } from '../../core/services/filter-query.service';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { GridComponent } from '../../shared/grid/grid.component';
+import { GridState } from '../../shared/grid/interfaces';
 
 enum GroupStatus {
   active = 'active',
   archive = 'archive'
 }
 
+interface Filter {
+  name: string;
+  teacher: string;
+  status: GroupStatus;
+}
+
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.scss']
+  styleUrls: ['./list.component.scss'],
+  providers: [
+    FilterQueryService
+  ]
 })
 export class GroupsListComponent implements OnInit {
 
   loading = false;
 
   groups: GroupData[] = [];
-
-  name: string;
-
-  teacher: string;
-
-  status: GroupStatus = GroupStatus.active;
+  listFromFilter: GroupData[];
+  form: FormGroup;
 
   statuses = GroupStatuses;
-
+  state: GridState;
   sortByName = sortByName;
 
-  @ViewChild(GroupsEditComponent) groupEdit: GroupsEditComponent;
+  private readonly baseFilter = {
+    status: GroupStatus.active,
+    name: '',
+    teacher: ''
+  };
+
+  @ViewChild(GroupsEditComponent) private groupEdit: GroupsEditComponent;
+  @ViewChild(GridComponent) private grid: GridComponent<GroupData>;
 
   constructor(
     private groupsService: GroupsService,
@@ -46,14 +62,10 @@ export class GroupsListComponent implements OnInit {
     private router: Router,
     private dateService: DateService,
     private spinner: SpinnerService,
+    private fb: FormBuilder,
+    private filterQueryService: FilterQueryService<Filter>,
   ) {
-  }
-
-  get listFromFilter(): GroupData[] {
-    return this.groups
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByTeacher.bind(this))
-      .filter(this.filterByActivity.bind(this));
+    this.form = this.fb.group(this.baseFilter);
   }
 
   get dateSort(): SortFunction {
@@ -63,25 +75,44 @@ export class GroupsListComponent implements OnInit {
   }
 
   get isStatusArchive(): boolean {
-    return this.status === GroupStatus.archive;
+    return this.formValue.status === GroupStatus.archive;
+  }
+
+  get formValue(): Filter {
+    return this.form.getRawValue();
   }
 
   ngOnInit(): void {
     this.reload();
+
+    this.filterQueryService
+      .connect(this.form, this.baseFilter, this.grid)
+      .dataChanges
+      .subscribe(res => {
+        this.state = res.state;
+        this.listFromFilter = this.getListFromFilter();
+      });
+  }
+
+  getListFromFilter(): GroupData[] {
+    return this.groups
+      .filter(this.filterByName.bind(this))
+      .filter(this.filterByTeacher.bind(this))
+      .filter(this.filterByActivity.bind(this));
   }
 
   filterByName(item: GroupData): boolean {
-    if (!this.name) {
+    if (!this.formValue.name) {
       return true;
     }
-    return filterByString(item.name, this.name);
+    return filterByString(item.name, this.formValue.name);
   }
 
   filterByTeacher(item: GroupData): boolean {
-    if (!this.teacher) {
+    if (!this.formValue.teacher) {
       return true;
     }
-    return item.teacher ? filterByString(item.teacher.name, this.teacher) : false;
+    return item.teacher ? filterByString(item.teacher.name, this.formValue.teacher) : false;
   }
 
   filterByActivity(item: GroupData): boolean {
@@ -99,6 +130,7 @@ export class GroupsListComponent implements OnInit {
       )
       .subscribe(list => {
         this.groups = list;
+        this.listFromFilter = this.getListFromFilter();
         this.loading = false;
       }, () => {
         this.loading = false;

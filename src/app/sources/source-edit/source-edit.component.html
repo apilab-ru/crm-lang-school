@@ -1,0 +1,24 @@
+<app-modal>
+  <form class="modal-form box box-primary"
+        [formGroup]="form"
+        (ngSubmit)="send();">
+    <div class="box-header with-border">
+      <h3 class="box-title">{{ !source ? 'Добавление' : 'Редактирование' }} источника</h3>
+      <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
+    </div>
+
+    <div class="box-body">
+
+      <div class="form-group">
+        <label>Название</label>
+        <app-input formControlName="name" placeholder="Имя"></app-input>
+      </div>
+
+    </div>
+
+    <div class="submit-line">
+      <app-button class="submit">Сохранить</app-button>
+    </div>
+
+  </form>
+</app-modal>

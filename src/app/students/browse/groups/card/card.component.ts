@@ -2,11 +2,11 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { NoticeService } from '../../../../shared/notice.service';
 import { StudentBrowseService } from '../../student-browse.service';
-import { GroupsService } from '../../../../groups/groups.service';
+import { GroupsService } from '../../../../core/services/groups.service';
 import { GroupStudent, StudentData, StudentType } from '../../../../../api';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { ConfirmService } from '../../../../core/services/confirm.service';
-import { StudentService } from '../../../student.service';
+import { StudentService } from '../../../../core/services/student.service';
 
 @Component({
   selector: 'app-student-group-card',

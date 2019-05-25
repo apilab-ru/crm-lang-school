@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { StudentService } from '../../../student.service';
+import { StudentService } from '../../../../core/services/student.service';
 import { StudentData, TRANSACTION_TYPES, TransactionType } from '../../../../../api';
 import { StudentBrowseService } from '../../student-browse.service';
 import { ModalComponent } from '../../../../shared/modal/modal.component';

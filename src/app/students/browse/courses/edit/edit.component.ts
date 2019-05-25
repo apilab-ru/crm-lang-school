@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { CourseData, StudentCourse } from '../../../../../api';
-import { CoursesService } from '../../../../courses/courses.service';
+import { CoursesService } from '../../../../core/services/courses.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ModalComponent } from '../../../../shared/modal/modal.component';
 import { SpinnerService } from '../../../../core/spinner.service';
-import { StudentService } from '../../../student.service';
+import { StudentService } from '../../../../core/services/student.service';
 import { NoticeService } from '../../../../shared/notice.service';
 
 @Component({

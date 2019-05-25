@@ -3,7 +3,7 @@ import { ModalComponent } from '../../../../shared/modal/modal.component';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { assignDataToForm } from '../../../../shared/forms/form-utils';
 import { SpinnerService } from '../../../../core/spinner.service';
-import { GroupsService } from '../../../groups.service';
+import { GroupsService } from '../../../../core/services/groups.service';
 import { Observable } from 'rxjs/index';
 import { BaseResponse, GroupData, Lesson } from '../../../../../api';
 import { GroupBrowseService } from '../../group-browse.service';

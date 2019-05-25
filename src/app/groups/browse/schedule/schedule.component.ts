@@ -9,7 +9,7 @@ import { GroupBrowseService } from '../group-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
 import { SpinnerService } from '../../../core/spinner.service';
-import { GroupsService } from '../../groups.service';
+import { GroupsService } from '../../../core/services/groups.service';
 import { findById } from '../../../shared/utils/filters-utils';
 import { UserService } from '../../../core/user.service';
 

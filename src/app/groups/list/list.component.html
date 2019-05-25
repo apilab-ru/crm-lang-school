@@ -1,9 +1,9 @@
-<app-filters>
-  <app-input [(ngModel)]="name" class="item" placeholder="Название"></app-input>
-  <app-input [(ngModel)]="teacher" class="item" placeholder="Имя педагога"></app-input>
+<app-filters [formGroup]="form">
+  <app-input formControlName="name" class="item" placeholder="Название"></app-input>
+  <app-input formControlName="teacher" class="item" placeholder="Имя педагога"></app-input>
 
   <mat-form-field class="item status">
-    <mat-select placeholder="Статус" [(ngModel)]="status">
+    <mat-select placeholder="Статус" formControlName="status">
       <mat-option value="active">
         Активные
       </mat-option>
@@ -13,33 +13,35 @@
     </mat-select>
   </mat-form-field>
 
-  <app-button [appRole]="['admin', 'manager']" (click)="add()" class="item-right">Добавить</app-button>
+  <app-button [appRole]="['admin', 'manager']" (click)="add()" class="item-right">
+    Добавить
+  </app-button>
 </app-filters>
 
-<grid [list]="listFromFilter" [loading]="loading" class="grid">
+<grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
+    <grid-cell class="cell-name" sortField="name">
       Название
     </grid-cell>
-    <grid-cell sortFiled="status">
+    <grid-cell sortField="status">
       Статус
     </grid-cell>
-    <grid-cell sortFiled="level" [sortFunction]="sortByName">
+    <grid-cell sortField="level" [sortFunction]="sortByName">
       Уровень
     </grid-cell>
-    <grid-cell sortFiled="lang" [sortFunction]="sortByName">
+    <grid-cell sortField="lang" [sortFunction]="sortByName">
       Язык
     </grid-cell>
-    <grid-cell sortFiled="course" [sortFunction]="sortByName">
+    <grid-cell sortField="course" [sortFunction]="sortByName">
       Курс
     </grid-cell>
-    <grid-cell sortFiled="date_start" class="cell-date" [sortFunction]="dateSort">
+    <grid-cell sortField="date_start" class="cell-date" [sortFunction]="dateSort">
       Дата начала
     </grid-cell>
-    <grid-cell sortFiled="date_end" class="cell-date" [sortFunction]="dateSort">
+    <grid-cell sortField="date_end" class="cell-date" [sortFunction]="dateSort">
       Дата конца
     </grid-cell>
-    <grid-cell sortFiled="teacher" class="cell-teacher" [sortFunction]="sortByName">
+    <grid-cell sortField="teacher" class="cell-teacher" [sortFunction]="sortByName">
       Педагог
     </grid-cell>
     <grid-cell [control]="true"></grid-cell>

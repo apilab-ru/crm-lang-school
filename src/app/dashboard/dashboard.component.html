@@ -1,4 +1,4 @@
-<script src="node_modules/chart.js/src/chart.js"></script>
+<!--script src="node_modules/chart.js/src/chart.js"></script-->
 <!-- Small boxes (Stat box) -->
 <div class="row">
   <div class="col-lg-3 col-xs-6">
@@ -69,9 +69,25 @@
     </mat-form-field>
 
     <mat-form-field class="it">
+      <mat-select placeholder="Статусы" formControlName="status_list" multiple>
+        <mat-option *ngFor="let status of leadStatusList" [value]="status.id">
+          {{ status.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="it">
+      <mat-select placeholder="Источники" formControlName="source_list" multiple>
+        <mat-option *ngFor="let source of sourceList" [value]="source.id">
+          {{ source.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="it">
       <mat-select placeholder="Режим" formControlName="mode">
-        <mat-option *ngFor="let mode of modes" [value]="mode.key">
-          {{ mode.title }}
+        <mat-option *ngFor="let mode of modes | keyvalue" [value]="mode.key">
+          {{ mode.value }}
         </mat-option>
       </mat-select>
     </mat-form-field>
@@ -82,31 +98,29 @@
 <div class="row">
   <div class="col-md-9">
     <canvas baseChart
-            [datasets]="lineChartData"
-            [labels]="lineChartLabels"
-            [options]="lineChartOptions"
-            [colors]="lineChartColors"
-            [legend]="lineChartLegend"
-            [chartType]="lineChartType"></canvas>
+            *ngIf="!loading && isShowChart"
+            (chartHover)="onChartHover($event)"
+            (chartClick)="onChartClick($event)"
+            [datasets]="barChartData"
+            [labels]="barChartLabels"
+            [options]="barChartOptions"
+            [legend]="barChartLegend"
+            [chartType]="barChartType">
+    </canvas>
   </div>
   <div class="col-md-3">
 
     <div class="small-box bg-maroon">
-      <div class="inner">
-        <div class="stat-count" *ngIf="statisticLeadTotal?.new">
-          Новые <b>{{ statisticLeadTotal?.new }}</b>
-        </div>
-        <div class="stat-count" *ngIf="statisticLeadTotal?.complete">
-          Завершённые <b>{{ statisticLeadTotal?.complete }}</b>
-        </div>
-        <div class="stat-count" *ngIf="statisticLeadTotal?.work">
-          В работе <b>{{ statisticLeadTotal?.work }}</b>
-        </div>
-        <div class="stat-count" *ngIf="statisticLeadTotal?.cancel">
-          Отменёные <b>{{ statisticLeadTotal?.cancel }}</b>
-        </div>
-        <div class="stat-count" *ngIf="statisticLeadTotal?.total">
-          Всего <b>{{ statisticLeadTotal?.total }}</b>
+      <div class="inner" *ngIf="statisticLeadTotal">
+
+        <ng-container *ngFor="let stat of statisticLeadTotal | keyvalue">
+          <div class="stat-count" *ngIf="stat.key && stat.key != 0">
+            {{ getStatusName(++stat.key) }} <b>{{ stat.value }}</b>
+          </div>
+        </ng-container>
+
+        <div class="stat-count">
+          Всего <b>{{ statisticLeadTotal[0] }}</b>
         </div>
       </div>
       <div class="icon">
@@ -115,41 +129,31 @@
       <a routerLink="/leads" class="small-box-footer">Список лидов <i class="fa fa-arrow-circle-right"></i></a>
     </div>
 
-    <grid [list]="listFromFilter" [loading]="loading" class="grid" [limit]="100">
+    <grid [list]="tableChangeStatus" [loading]="loading" [state]="state" class="grid">
       <grid-header class="table-head-line">
-        <grid-cell class="head-cell cell-date cell" sortFiled="dateDto" [sortFunction]="dateCompare">
-          Дата
+        <grid-cell class="head-cell  cell">
+          Прежний статус
         </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-new cell" sortFiled="new">
-          Новых
+        <grid-cell class="head-cell cell">
+          Новый статус
         </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-work cell" sortFiled="work">
-          В работе
+        <grid-cell class="head-cell cell">
+          Процент перехода
         </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-complete cell" sortFiled="complete">
-          Завершённые
-        </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-cancel cell" sortFiled="cancel">
-          Отменёные
-        </grid-cell>
-
       </grid-header>
 
-      <grid-row *gridIterator="let item of listFromFilter" class="table-line">
-        <grid-cell class="cell-date cell" [title]="item.date">
-          {{ item.date }}
+      <grid-row *gridIterator="let item of tableChangeStatus"
+                (click)="clickOnRow(item)"
+                class="table-line"
+                [point]="true">
+        <grid-cell class="cell">
+          {{ getStatusName(item.from) }} <b>{{ item.fromCount }}</b>
         </grid-cell>
-        <grid-cell class="cell-stat cell-new cell">
-          {{ item.new }}
+        <grid-cell class="cell">
+          {{ getStatusName(item.to) }} <b>{{ item.toCount }}</b>
         </grid-cell>
-        <grid-cell class="cell-stat cell-work cell">
-          {{ item.work }}
-        </grid-cell>
-        <grid-cell class="cell-stat cell-complete cell">
-          {{ item.complete }}
-        </grid-cell>
-        <grid-cell class="cell-stat cell-cancel cell">
-          {{ item.cancel }}
+        <grid-cell>
+          {{ getPercent(item.fromCount, item.toCount) }}%
         </grid-cell>
       </grid-row>
     </grid>

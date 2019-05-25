@@ -1,19 +1,19 @@
-<app-filters>
-  <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
-  <app-input [(ngModel)]="email" class="item" placeholder="Почта"></app-input>
+<app-filters [formGroup]="form">
+  <app-input formControlName="name" class="item" placeholder="Имя"></app-input>
+  <app-input formControlName="email" class="item" placeholder="Почта"></app-input>
 
   <app-button (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
+    <grid-cell class="cell-name" sortField="name">
       Язык
     </grid-cell>
-    <grid-cell sortFiled="role">
+    <grid-cell sortField="role">
       Роль
     </grid-cell>
-    <grid-cell sortFiled="email">
+    <grid-cell sortField="email">
       Email
     </grid-cell>
     <grid-cell [control]="true"></grid-cell>

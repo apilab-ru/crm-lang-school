@@ -1,19 +1,19 @@
-<app-filters>
-  <app-input [(ngModel)]="name" class="item" placeholder="Название"></app-input>
-  <app-input [(ngModel)]="lang" class="item" placeholder="Язык"></app-input>
+<app-filters [formGroup]="form">
+  <app-input formControlName="name" class="item" placeholder="Название"></app-input>
+  <app-input formControlName="lang" class="item" placeholder="Язык"></app-input>
 
   <app-button [appRole]="['admin', 'manager']" (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="lang" [sortFunction]="sortByName">
+    <grid-cell class="cell-name" sortField="lang" [sortFunction]="sortByName">
       Язык
     </grid-cell>
-    <grid-cell class="cell-name" sortFiled="name">
+    <grid-cell class="cell-name" sortField="name">
       Курс
     </grid-cell>
-    <grid-cell sortFiled="lessons">
+    <grid-cell sortField="lessons">
       Занятий
     </grid-cell>
     <grid-cell [control]="true"></grid-cell>

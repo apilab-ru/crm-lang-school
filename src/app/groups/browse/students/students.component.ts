@@ -3,9 +3,9 @@ import { GroupBrowseService } from '../group-browse.service';
 import { GroupData, Student } from '../../../../api';
 import { mergeMap, tap } from 'rxjs/internal/operators';
 import { Observable } from 'rxjs';
-import { GroupsService } from '../../groups.service';
+import { GroupsService } from '../../../core/services/groups.service';
 import { SpinnerService } from '../../../core/spinner.service';
-import { StudentService } from '../../../students/student.service';
+import { StudentService } from '../../../core/services/student.service';
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
 

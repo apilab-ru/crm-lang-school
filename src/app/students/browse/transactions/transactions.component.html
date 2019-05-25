@@ -16,10 +16,10 @@
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell sortFiled="type"> Тип </grid-cell>
-    <grid-cell sortFiled="value"> Значение </grid-cell>
-    <grid-cell sortFiled="date_create" [sortFunction]="dateSort"> Дата </grid-cell>
-    <grid-cell sortFiled="description"> Комментарий </grid-cell>
+    <grid-cell sortField="type"> Тип </grid-cell>
+    <grid-cell sortField="value"> Значение </grid-cell>
+    <grid-cell sortField="date_create" [sortFunction]="dateSort"> Дата </grid-cell>
+    <grid-cell sortField="description"> Комментарий </grid-cell>
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
 

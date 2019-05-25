@@ -1,32 +1,53 @@
-<app-filters>
-  <app-input [(ngModel)]="name" class="item" placeholder="Имя"></app-input>
-
-  <app-checkbox [(ngModel)]="onlyActual">Только актуальные</app-checkbox>
+<app-filters [formGroup]="form">
+  <app-input formControlName="name" class="item" placeholder="Имя"></app-input>
+  <app-checkbox formControlName="onlyActual" class="item">
+    Только актуальные
+  </app-checkbox>
+  <mat-form-field class="item">
+    <mat-select placeholder="Статус" formControlName="status_list" multiple>
+      <mat-option *ngFor="let status of (statuses$ | async)" [value]="status.id">
+        {{ status.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field class="item" multiple>
+    <mat-select placeholder="Источник" formControlName="source_list" multiple>
+      <mat-option *ngFor="let source of (sources$ | async)" [value]="source.id">
+        {{ source.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field class="item">
+    <app-datepicker placeholder="Изменён с" formControlName="from"></app-datepicker>
+  </mat-form-field>
+  <mat-form-field class="item">
+    <app-datepicker placeholder="Изменён по" formControlName="to"></app-datepicker>
+  </mat-form-field>
 
   <app-button (click)="add()" class="item-right">Добавить</app-button>
 </app-filters>
 
-<grid [list]="listFromFilter" [loading]="loading" class="grid">
+<grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
+    <grid-cell class="cell-name" sortField="name">
       Имя
     </grid-cell>
-    <grid-cell sortFiled="status">
+    <grid-cell sortField="status">
       Статус
     </grid-cell>
     <grid-cell>
       Источник
     </grid-cell>
-    <grid-cell sortFiled="phone">
+    <grid-cell sortField="phone">
       Телефон
     </grid-cell>
-    <grid-cell sortFiled="date_create" [sortFunction]="dateCompare">
+    <grid-cell sortField="date_create" [sortFunction]="dateCompare">
       Дата создания
     </grid-cell>
-    <grid-cell sortFiled="date_change" [sortFunction]="dateCompare">
-      Дата редактирвоания
+    <grid-cell sortField="date_change" [sortFunction]="dateCompare">
+      Дата редактирования
     </grid-cell>
-    <grid-cell sortFiled="comment">
+    <grid-cell sortField="comment">
       Комментарий
     </grid-cell>
     <grid-cell [control]="true"></grid-cell>
@@ -40,8 +61,8 @@
     </grid-cell>
 
     <grid-cell>
-      <ng-container *ngFor="let status of statuses;">
-        <ng-container *ngIf="status.key === item.status">{{ status.name }}</ng-container>
+      <ng-container *ngFor="let status of (statuses$ | async);">
+        <ng-container *ngIf="status.id === item.status">{{ status.name }}</ng-container>
       </ng-container>
     </grid-cell>
 

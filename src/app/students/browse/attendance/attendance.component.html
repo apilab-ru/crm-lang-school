@@ -4,15 +4,15 @@
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-group" sortFiled="group">Группа</grid-cell>
-    <grid-cell *ngIf="isSimple" sortFiled="cost">Стоимость</grid-cell>
-    <grid-cell sortFiled="status_id">Статус</grid-cell>
-    <grid-cell sortFiled="homework_status">Статус ДЗ</grid-cell>
+    <grid-cell class="cell-group" sortField="group">Группа</grid-cell>
+    <grid-cell *ngIf="isSimple" sortField="cost">Стоимость</grid-cell>
+    <grid-cell sortField="status_id">Статус</grid-cell>
+    <grid-cell sortField="homework_status">Статус ДЗ</grid-cell>
     <grid-cell>ДЗ</grid-cell>
-    <grid-cell class="cell-rating" sortFiled="rating">Результат</grid-cell>
-    <grid-cell sortFiled="comment">Рекомендация</grid-cell>
-    <grid-cell class="cell-date" sortFiled="date" [sortFunction]="dateSort">Дата</grid-cell>
-    <grid-cell class="cell-time" sortFiled="time" [sortFunction]="timeSort">Время</grid-cell>
+    <grid-cell class="cell-rating" sortField="rating">Результат</grid-cell>
+    <grid-cell sortField="comment">Рекомендация</grid-cell>
+    <grid-cell class="cell-date" sortField="date" [sortFunction]="dateSort">Дата</grid-cell>
+    <grid-cell class="cell-time" sortField="time" [sortFunction]="timeSort">Время</grid-cell>
   </grid-header>
 
   <grid-row *gridIterator="let item of listFromFilter" [point]="true" [routerLink]="['/groups', item.group.id]">

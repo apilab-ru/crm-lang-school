@@ -9,9 +9,9 @@ import { forkJoin, Observable } from 'rxjs';
 import { TeachersService } from '../teachers.service';
 import { NoticeService } from '../../shared/notice.service';
 import { SpinnerService } from '../../core/spinner.service';
-import { LangsService } from '../../langs/langs.service';
+import { LangsService } from '../../core/services/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
-import { CoursesService } from '../../courses/courses.service';
+import { CoursesService } from '../../core/services/courses.service';
 
 @Component({
   selector: 'app-teachers-edit',
