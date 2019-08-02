@@ -1,6 +1,7 @@
 <input autocomplete="false"
        [(ngModel)]="value"
        [type]="type"
+       [disabled]="disabled"
        class="form-control"
        [placeholder]="placeholder">
-<span *ngIf="icon" class="glyphicon {{ classIcon }} form-control-feedback"></span>
+<span *ngIf="icon" class="{{ classIcon }} form-control-feedback"></span>

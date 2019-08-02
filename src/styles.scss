@@ -1,15 +1,21 @@
 @import "./styles/variables";
 // Bootstrap 3.3.7
-@import './bower_components/bootstrap/dist/css/bootstrap.css';
-//  Font Awesome -->
-@import './bower_components/font-awesome/css/font-awesome.min.css';
-//  Ionicons -->
-@import './bower_components/Ionicons/css/ionicons.min.css';
-//  Theme style -->
-@import 'assets/css/AdminLTE';
-@import 'assets/css/skins/skin-blue';
+@import 'styles/bootstrap.css';
+@import "app/shared/grid/styles/style";
+
+@import 'styles/AdminLTE';
+@import 'styles/skin-blue';
+@import 'styles/grid';
 
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
+
+
+i {
+  display: inline-block;
+  line-height: 1em;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
 
 .cal-event-title {
   width: 100%;
@@ -21,13 +27,6 @@
 
 .cal-header {
   cursor: pointer;
-}
-
-datatable-body-cell:first-child {
-  width: 60px !important;
-}
-datatable-header-cell:first-child {
-  width: 60px !important;
 }
 
 @import "~@angular/cdk/a11y-prebuilt.css";
@@ -50,6 +49,14 @@ label {
   margin-right: 20px;
 }
 
+.mat-select-disabled .mat-select-value {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.mat-form-field-type-mat-native-select.mat-form-field-disabled .mat-form-field-infix::after, .mat-input-element:disabled {
+  color: rgba(0, 0, 0, 0.7);
+}
+
 .backdrop-primary {
   background: rgba(60, 141, 188, 0.68);
 }
@@ -58,24 +65,6 @@ label {
   z-index: 9999;
 }
 
-.point {
-
-  .datatable-body {
-    cursor: pointer;
-  }
-}
-
-.center {
-
-  .datatable-body-cell-label {
-    text-align: center;
-  }
-
-  .datatable-header-cell-template-wrap {
-    text-align: center;
-  }
-
-}
 
 .field-name {
   margin-right: 20px;
@@ -99,8 +88,30 @@ app-filters {
   }
 }
 
+@include mobile {
+  app-filters {
+    flex-wrap: wrap;
+
+    .item {
+      margin: 0 0 10px 0;
+      width: 100%;
+    }
+
+    .item-right {
+      margin-top: 10px;
+      width: 100%;
+    }
+  }
+}
+
 .hidden-access {
   display: none !important;
 }
 
 @import "./styles/modal";
+
+@include mobile {
+  .col-xs-6 {
+    width: 100%;
+  }
+}

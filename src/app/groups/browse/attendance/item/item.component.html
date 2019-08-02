@@ -8,6 +8,8 @@
       <div class="name">{{ item.student.name }}</div>
       <div>{{ item.student.email }}</div>
     </div>
+    <div class="attendance-item__mobile-separator"></div>
+
     <mat-form-field class="status-box">
       <mat-select placeholder="Статус" formControlName="status_id">
         <mat-option [value]="0">Не посещал</mat-option>
@@ -20,6 +22,7 @@
     <app-input class="rating"
                formControlName="rating"
                placeholder="Результат"></app-input>
+    <div class="attendance-item__mobile-separator"></div>
 
     <mat-form-field class="homework-status">
       <mat-select placeholder="Статус ДЗ" formControlName="homework_status">

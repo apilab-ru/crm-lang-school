@@ -50,3 +50,26 @@
     padding: 10px;
   }
 }
+
+.students-attendance-mobile {
+  background: #fff;
+  max-height: 100vh;
+  overflow: auto;
+  padding: 15px;
+  box-sizing: border-box;
+  max-width: 100vw;
+}
+
+.box-header {
+  display: flex;
+
+  .action-close {
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 0;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+}

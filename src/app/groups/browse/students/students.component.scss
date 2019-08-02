@@ -1,4 +1,5 @@
-@import "../../../../styles/variables";
+@import "~src/styles/variables";
+@import "~src/styles/breakpoints";
 
 .list {
   display: flex;
@@ -55,4 +56,13 @@
   }
 }
 
+@include mobile {
+  .list {
+    margin-right: 0;
 
+    .card {
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+}

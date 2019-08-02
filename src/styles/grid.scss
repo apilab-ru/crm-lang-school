@@ -1,0 +1,76 @@
+@import "breakpoints";
+@import "variables";
+
+.cell-rang {
+  width: 70px;
+  flex: none;
+  text-align: center;
+}
+
+.cell-date {
+  width: 80px;
+  flex: none;
+}
+
+.cell-sex {
+  flex: none;
+  width: 20px;
+}
+
+.cell-name {
+  flex: 2;
+}
+
+.cell-address {
+  flex: 2.5;
+}
+
+.mobile {
+  &__cell-name {
+    display: none;
+  }
+}
+
+@include mobile {
+
+  .mobile {
+    &__cell-name {
+      display: inline-block;
+      margin-right: 5px;
+    }
+  }
+
+  .card__row {
+    display: block;
+    padding: 15px;
+    border: 1px solid $primary;
+    margin-bottom: 10px;
+
+    .cell-rang, .cell-date, .cell-sex, .cell-name, .cell-address {
+      width: 100%;
+      flex: none;
+    }
+
+    .grid__cell {
+      .data {
+        white-space: normal;
+      }
+    }
+
+    &:after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+
+    .control {
+      float: left;
+      width: 33%;
+      margin: 0;
+
+      &:last-of-type {
+        float: right;
+      }
+    }
+  }
+}

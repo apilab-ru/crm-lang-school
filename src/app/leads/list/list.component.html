@@ -1,7 +1,10 @@
-<app-filters [formGroup]="form">
+<app-filters [formGroup]="form" class="leads__filters">
   <app-input formControlName="name" class="item" placeholder="Имя"></app-input>
   <app-checkbox formControlName="onlyActual" class="item">
     Только актуальные
+  </app-checkbox>
+  <app-checkbox formControlName="havePhone" class="item">
+    С телефоном
   </app-checkbox>
   <mat-form-field class="item">
     <mat-select placeholder="Статус" formControlName="status_list" multiple>
@@ -24,11 +27,12 @@
     <app-datepicker placeholder="Изменён по" formControlName="to"></app-datepicker>
   </mat-form-field>
 
-  <app-button (click)="add()" class="item-right">Добавить</app-button>
+  <app-button (click)="add()" class="item item-right">Добавить</app-button>
+  <app-button (click)="createDelivery()" [appRole]="['admin', 'manager']">Создать рассылку</app-button>
 </app-filters>
 
 <grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
-  <grid-header>
+  <grid-header *ngIf="!isMobile">
     <grid-cell class="cell-name" sortField="name">
       Имя
     </grid-cell>
@@ -55,36 +59,42 @@
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter">
+  <grid-row *gridIterator="let item of listFromFilter" class="card__row">
     <grid-cell class="cell-name">
       {{ item.name }}
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Статусы:</span>
       <ng-container *ngFor="let status of (statuses$ | async);">
         <ng-container *ngIf="status.id === item.status">{{ status.name }}</ng-container>
       </ng-container>
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile || item.source.length">
+      <span class="mobile__cell-name">Источники:</span>
       <span class="source" *ngFor="let it of item.source">
         {{ it.name }}
       </span>
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Телефон:</span>
       {{ item.phone }}
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Создан:</span>
       {{ item.date_create | appDate }}
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile || item.date_change">
+      <span class="mobile__cell-name">Изменён:</span>
       {{ item.date_change | appDate }}
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile || item.comment">
+      <div class="mobile__cell-name">Комментарий:</div>
       {{ item.comment }}
     </grid-cell>
 
@@ -114,3 +124,4 @@
 <app-leads-edit (save)="onSave()"></app-leads-edit>
 
 <app-students-edit [addGroups]="true" (save)="reload()"></app-students-edit>
+<app-delivery-edit></app-delivery-edit>

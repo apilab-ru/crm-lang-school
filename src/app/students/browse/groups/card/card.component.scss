@@ -1,4 +1,5 @@
-@import "../../../../../styles/variables";
+@import "~src/styles/variables";
+@import "~src/styles/breakpoints";
 
 .form {
   align-items: center;
@@ -37,6 +38,7 @@
   .title {
     cursor: pointer;
     padding-bottom: 20px;
+    text-decoration: underline;
   }
 
   &.add-box {
@@ -53,6 +55,12 @@
     display: flex;
     justify-content: center;
     width: 100%;
+  }
+
+  .sub-line {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
 
   .add {
@@ -91,5 +99,13 @@
   }
 }
 
+@include mobile {
+  .form {
+    margin-right: 0;
+    min-width: 0;
+  }
 
-
+  .card__button {
+    width: 100%;
+  }
+}

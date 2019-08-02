@@ -12,4 +12,4 @@ export * from './api-statistic';
 export * from './api-students';
 export * from './api-teacher';
 export * from './api-user';
-
+export * from './api-delivery';

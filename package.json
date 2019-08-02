@@ -36,7 +36,7 @@
     "jspdf": "^1.5.3",
     "moment": "2.24.0",
     "ng2-charts": "^1.6.0",
-    "ngx-color-picker": "=6.7.0",
+    "ngx-color-picker": "=7.5.0",
     "ngx-cookie-service": "=1.0.10",
     "npm": "=6.1.0",
     "rxjs": "6.5.1",

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { AttendanceDetail, AttendanceStatus, Group, HOMEWORK_STATUS_LIST, StudentAttendance } from '../../../../../api';
 import { GroupsService } from '../../../../core/services/groups.service';
 import { NoticeService } from '../../../../shared/notice.service';
@@ -9,7 +9,8 @@ import { debounceTime, takeUntil } from 'rxjs/operators';
 @Component({
   selector: 'app-attendance-item',
   templateUrl: './item.component.html',
-  styleUrls: ['./item.component.scss']
+  styleUrls: ['./item.component.scss'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class ItemComponent extends ManagedComponent implements OnInit {
 

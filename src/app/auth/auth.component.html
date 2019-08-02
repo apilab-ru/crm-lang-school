@@ -1,0 +1,33 @@
+<div class="login-box">
+  <div class="login-logo">
+    <a routerLink="/"><b>Leon</b> Школа языков</a>
+  </div>
+  <div class="login-box-body">
+    <p class="login-box-msg">Тип аккаунта</p>
+
+    <mat-radio-group class="role-select" [(ngModel)]="type">
+      <mat-radio-button *ngFor="let type of typeList" class="item" [value]="type.key">
+        {{ type.name }}
+      </mat-radio-button>
+    </mat-radio-group>
+
+    <form [formGroup]="form" (submit)="auth(); $event.preventDefault()">
+
+      <div class="form-group has-feedback">
+        <app-input formControlName="login" placeholder="Email" icon="envelop"></app-input>
+      </div>
+      <div class="form-group has-feedback">
+        <app-input formControlName="password" type="password" placeholder="Пароль" icon="lock"></app-input>
+      </div>
+      <div class="row">
+        <div class="col-xs-8">
+          <app-checkbox formControlName="remember">Запомнить меня</app-checkbox>
+        </div>
+        <div class="col-xs-4">
+          <app-button class="btn-in">Войти</app-button>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</div>

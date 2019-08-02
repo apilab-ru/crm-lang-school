@@ -18,6 +18,7 @@ import { filterByString } from '../../../shared/utils/filters-utils';
 import { AttendanceService } from '../../../core/services/attendance.service';
 import { SortFunction } from '../../../shared/grid/utils';
 import { DateService } from '../../../core/date.service';
+import { LayoutService } from '../../../core/services/layout.service';
 
 @Component({
   selector: 'app-attendance',
@@ -38,10 +39,17 @@ export class StudentAttendanceComponent implements OnInit {
 
   private readonly homeWorkStatusList = HOMEWORK_STATUS_LIST;
 
-  constructor(private studentBrowseService: StudentBrowseService,
-              private attendanceService: AttendanceService,
-              private dateService: DateService,
-              private studentService: StudentService) {
+  constructor(
+    private studentBrowseService: StudentBrowseService,
+    private attendanceService: AttendanceService,
+    private dateService: DateService,
+    private studentService: StudentService,
+    private layoutService: LayoutService,
+  ) {
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   get listFromFilter() {

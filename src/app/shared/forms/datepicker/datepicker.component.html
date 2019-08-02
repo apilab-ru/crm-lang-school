@@ -1,6 +1,7 @@
 <input class="inp-date mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-pristine"
        [matDatepicker]="picker"
+       [disabled]="disabled"
        [placeholder]="placeholder"
        [(ngModel)]="stringDate">
-<mat-datepicker-toggle class="icon" matSuffix [for]="picker"></mat-datepicker-toggle>
-<mat-datepicker [opened]="opened" #picker></mat-datepicker>
+<mat-datepicker-toggle *ngIf="!disabled" class="icon" matSuffix [for]="picker"></mat-datepicker-toggle>
+<mat-datepicker [opened]="opened" #picker [dateClass]="dateClass"></mat-datepicker>

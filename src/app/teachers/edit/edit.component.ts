@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { BaseResponse, Category, Course, Lang, TeacherDetail } from '../../../api';
 import { EventSave } from '../../students/edit/edit.component';
@@ -16,7 +16,8 @@ import { CoursesService } from '../../core/services/courses.service';
 @Component({
   selector: 'app-teachers-edit',
   templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
+  styleUrls: ['./edit.component.css'],
+  encapsulation: ViewEncapsulation.None
 })
 export class TeachersEditComponent {
 

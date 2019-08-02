@@ -60,7 +60,7 @@ export const MENU_ITEMS: MenuItem[] = [
     hideForRoles: [UserRole.corporate],
     data: {
       name: 'Ученики',
-      icon: 'group',
+      icon: 'students',
       description: null,
       roles: [UserRole.admin, UserRole.manager, UserRole.corporate],
     }
@@ -70,8 +70,19 @@ export const MENU_ITEMS: MenuItem[] = [
     loadChildren: './leads/leads.module#LeadsModule',
     data: {
       name: 'Лиды',
-      icon: 'paper-plane',
+      icon: 'lead',
       description: 'Возможные ученики',
+      roles: [UserRole.admin, UserRole.manager]
+    },
+    canActivate: [RoleGuard]
+  },
+  {
+    path: 'delivery',
+    loadChildren: './delivery/delivery.module#DeliveryModule',
+    data: {
+      name: 'Рассылки',
+      icon: 'paper-plane',
+      description: 'Статус рассылок',
       roles: [UserRole.admin, UserRole.manager]
     },
     canActivate: [RoleGuard]
@@ -92,7 +103,7 @@ export const MENU_ITEMS: MenuItem[] = [
     loadChildren: './courses/courses.module#CoursesModule',
     data: {
       name: 'Курсы',
-      icon: 'puzzle-piece',
+      icon: 'puzzle',
       description: 'Доп.занятия для разных языков',
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
@@ -102,7 +113,7 @@ export const MENU_ITEMS: MenuItem[] = [
     loadChildren: './teachers/teachers.module#TeachersModule',
     data: {
       name: 'Педагоги',
-      icon: 'graduation-cap',
+      icon: 'teacher',
       description: null,
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher]
     }
@@ -122,7 +133,7 @@ export const MENU_ITEMS: MenuItem[] = [
     loadChildren: './sources/sources.module#SourcesModule',
     data: {
       name: 'Источники',
-      icon: 'feed',
+      icon: 'rss',
       description: null,
       roles: [UserRole.admin]
     }
@@ -132,7 +143,7 @@ export const MENU_ITEMS: MenuItem[] = [
     loadChildren: './statuses/statuses.module#StatusesModule',
     data: {
       name: 'Статусы',
-      icon: 'black-tie',
+      icon: 'tie',
       description: null,
       roles: [UserRole.admin]
     }

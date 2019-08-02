@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subject } from 'rxjs/index';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -7,9 +7,6 @@ import { Observable, Subject } from 'rxjs/index';
 export class SpinnerService {
 
   private subject = new Subject<boolean>();
-
-  constructor() {
-  }
 
   get changes(): Observable<boolean> {
     return this.subject.asObservable();

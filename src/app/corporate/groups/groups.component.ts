@@ -5,6 +5,7 @@ import { CorporateBrowseService } from '../browse.service';
 import { ManagedComponent } from '../../shared/managed-component';
 import { mergeMap, takeUntil } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { LayoutService } from '../../core/services/layout.service';
 
 @Component({
   selector: 'app-groups',
@@ -17,10 +18,15 @@ export class CorporateGroupsComponent extends ManagedComponent implements OnInit
 
   loading = false;
 
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
+  }
+
   constructor(
     private browseService: CorporateBrowseService,
     private groupsService: GroupsService,
     private router: Router,
+    private layoutService: LayoutService,
   ) {
     super();
   }

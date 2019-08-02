@@ -1,5 +1,5 @@
-<button [type]="type" class="btn btn-{{ subtype }} btn-block btn-flat">
-  <span *ngIf="icon" class="fa fa-{{ icon }}"></span>
+<button [type]="type" class="btn btn-{{ subtype }} btn-block btn-flat" [disabled]="disabled">
+  <span *ngIf="icon" class="icon-{{ icon }}"></span>
   <div class="title" [class.icon]="icon">
     <ng-content></ng-content>
   </div>

@@ -1,5 +1,7 @@
 import { Component, forwardRef, HostBinding, HostListener, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { MatFieldBase } from '../mat-field-base';
+import { MatFormFieldControl } from '@angular/material';
 
 const NOOP = _ => {
 };
@@ -12,10 +14,10 @@ type TouchInputListener = () => void;
   templateUrl: './input.component.html',
   styleUrls: ['./input.component.scss'],
   providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => AppInputComponent), multi: true },
+    { provide: MatFormFieldControl, useExisting: AppInputComponent },
   ]
 })
-export class AppInputComponent implements ControlValueAccessor {
+export class AppInputComponent extends MatFieldBase implements ControlValueAccessor {
 
   value: string;
 
@@ -27,10 +29,10 @@ export class AppInputComponent implements ControlValueAccessor {
 
   @Input() icon: string = null;
 
-  private propagateChange = NOOP;
+  protected propagateChange = NOOP;
 
   get classIcon(): string {
-    return `glyphicon-${this.icon}`;
+    return `icon-${this.icon}`;
   }
 
   writeValue(value: string): void {

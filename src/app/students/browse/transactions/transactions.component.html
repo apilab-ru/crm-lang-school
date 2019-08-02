@@ -19,21 +19,22 @@
     <grid-cell sortField="type"> Тип </grid-cell>
     <grid-cell sortField="value"> Значение </grid-cell>
     <grid-cell sortField="date_create" [sortFunction]="dateSort"> Дата </grid-cell>
-    <grid-cell sortField="description"> Комментарий </grid-cell>
-    <grid-cell [control]="true"></grid-cell>
+    <grid-cell sortField="description" *ngIf="!isMobile"> Комментарий </grid-cell>
+    <grid-cell [control]="true" *ngIf="!isMobile"></grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter">
-    <grid-cell>
-      {{ getNameType(item.type) }}
+  <grid-row *gridIterator="let item of listFromFilter" class="transactions__row">
+    <grid-cell *ngIf="!isMobile">
+      {{ getType(item.type)?.name }}
     </grid-cell>
     <grid-cell>
+      <span *ngIf="isMobile">{{ isPositive(item) ? '+' : '-' }}</span>
       {{ item.value }}
     </grid-cell>
     <grid-cell>
       {{ item.date_create | appDate }}
     </grid-cell>
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile">
       {{ item.description }}
     </grid-cell>
     <grid-cell [control]="true">
@@ -41,6 +42,9 @@
                   icon="trash"
                   (click)="$event.stopPropagation(); deleteTransaction(item.id)"
                   subtype="danger"></app-button>
+    </grid-cell>
+    <grid-cell *ngIf="isMobile" class="transactions__description">
+      {{ getType(item.type)?.name }}: {{ item.description }}
     </grid-cell>
   </grid-row>
 </grid>

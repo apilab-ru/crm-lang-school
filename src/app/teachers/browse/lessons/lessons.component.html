@@ -1,10 +1,13 @@
 <app-filters>
-  <app-input [(ngModel)]="group" class="item" placeholder="Название группы"></app-input>
+  <app-input [(ngModel)]="group"
+             [formControl]="groupNameControl"
+             class="item"
+             placeholder="Название группы"></app-input>
 </app-filters>
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortField="name">
+    <grid-cell class="cell-name" sortField="group" [sortFunction]="compareByGroup">
       Группа
     </grid-cell>
     <grid-cell sortField="date" [sortFunction]="compareByDate">
@@ -15,9 +18,9 @@
     </grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter" (click)="onClick(item)">
+  <grid-row *gridIterator="let item of listFromFilter" [point]="true" (click)="onClick(item)">
     <grid-cell class="cell-name">
-      {{ item.name }}
+      {{ item.group?.name }}
     </grid-cell>
 
     <grid-cell>

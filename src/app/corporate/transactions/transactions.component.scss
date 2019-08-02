@@ -1,4 +1,5 @@
 @import "~src/styles/variables";
+@import "~src/styles/breakpoints";
 
 .transaction-type {
 
@@ -23,5 +24,19 @@
 .filters {
   .btn-add-transaction {
     margin-left: auto;
+  }
+}
+
+@include mobile {
+  .corporate {
+
+    &__row {
+      flex-wrap: wrap;
+    }
+
+    &__comment {
+      width: 100%;
+      flex: none;
+    }
   }
 }

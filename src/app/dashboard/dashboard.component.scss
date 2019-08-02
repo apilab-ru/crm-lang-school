@@ -1,3 +1,5 @@
+@import "~src/styles/breakpoints";
+
 .controls {
   display: flex;
   padding: 0 20px 10px;
@@ -57,4 +59,22 @@
 .stat-count {
   font-size: 18px;
   line-height: 1.4em;
+}
+
+@include mobile {
+  .controls {
+    flex-wrap: wrap;
+
+    .mat-form-field {
+      width: 100%;
+    }
+
+    .it {
+      width: 100%;
+    }
+  }
+
+  .chart {
+    display: none;
+  }
 }

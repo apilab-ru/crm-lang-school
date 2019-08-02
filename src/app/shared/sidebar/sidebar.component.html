@@ -15,36 +15,31 @@
         [hidden]="checkHiddenItem(item)"
         [routerLink]="item.path"
         routerLinkActive="menu-open"
+        (click)="selectItem()"
         [routerLinkActiveOptions]="!item.path ? { exact: true } : { exact: false } ">
       <a [href]="item.path" (click)="$event.preventDefault()">
-        <i class="fa fa-{{ item.data.icon }}"></i>
+        <i class="sidebar__icon icon-{{ item.data.icon }}"></i>
         <span>{{ item.data.name }}</span>
       </a>
     </li>
 
     <li [routerLink]="['/students', user.id]"
+        (click)="selectItem()"
         *ngIf="user?.role === 'student'"
         routerLinkActive="menu-open">
-      <a>
+      <a href="/students" (click)="$event.preventDefault()">
         <span>Кабинет</span>
       </a>
     </li>
 
     <li [routerLink]="['/users/corporate', user.id]"
+        (click)="selectItem()"
         *ngIf="user?.role === 'corporate'"
         routerLinkActive="menu-open">
-      <a>
+      <a href="/users/corporate" (click)="$event.preventDefault()">
         <span>Кабинет</span>
       </a>
     </li>
-
-    <!--li [routerLink]="['/teachers', user.id]"
-        *ngIf="user?.role === 'teacher'"
-        routerLinkActive="menu-open">
-      <a>
-        <span>Кабинет</span>
-      </a>
-    </li-->
 
   </ul>
 </section>

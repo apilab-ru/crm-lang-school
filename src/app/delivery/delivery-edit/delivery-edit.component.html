@@ -1,0 +1,62 @@
+<app-modal>
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
+    <div class="box-header with-border">
+      <h3 class="box-title">
+        <ng-container *ngIf="!form.enabled">
+          Просмотр рассылки
+        </ng-container>
+        <ng-container *ngIf="form.enabled">
+          {{ !isEditMode ? 'Создание' : 'Редактирование' }} рассылки
+        </ng-container>
+      </h3>
+      <i class="action-close icon-close" (click)="close()"></i>
+    </div>
+    <div class="box-body">
+      <div class="form-group">
+        <label>Адресатов</label>
+        <span class="value form-group__value-counter">
+          {{ count }} <a [href]="getLink()">Открыть список</a>
+        </span>
+      </div>
+      <div class="form-group">
+        <label>Тип рассылки</label>
+        <span class="value">{{ contactTypeMap.get(contactType) }}</span>
+      </div>
+      <div class="form-group">
+        <label>Название</label>
+        <app-input formControlName="name" placeholder="Название"></app-input>
+      </div>
+
+      <mat-form-field class="line">
+        <mat-select placeholder="Статус" formControlName="status" [disabled]="true">
+          <mat-option *ngFor="let status of statusMap | keyvalue"
+                      [disabled]="isDisabled(status.key)"
+                      [value]="status.key">
+            {{ status.value.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="delivery-form__date-line">
+        <mat-form-field class="line">
+          <app-datepicker placeholder="Дата рассылки" formControlName="date"></app-datepicker>
+        </mat-form-field>
+        <mat-form-field class="line">
+          <app-time-edit placeholder="Время рассылки" formControlName="time"></app-time-edit>
+        </mat-form-field>
+      </div>
+
+      <div class="delivery-form__variables" *ngIf="form.enabled">
+        <div class="delivery-form__variables-title">Переменные:</div>
+        <span class="delivery-form__var" (click)="insertTag('#name')">Имя ученика</span>
+      </div>
+      <mat-form-field class="line">
+        <app-textarea #messageTextarea placeholder="Сообщение" formControlName="message"></app-textarea>
+      </mat-form-field>
+
+      <div class="submit-line" *ngIf="form.enabled">
+        <app-button class="submit">Сохранить</app-button>
+      </div>
+    </div>
+  </form>
+</app-modal>

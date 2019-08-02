@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, HostBinding, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'grid-header',
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
+
+  @HostBinding('class.grid__header') isMainClass = true;
+
 }

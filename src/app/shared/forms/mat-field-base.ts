@@ -2,7 +2,7 @@ import { ElementRef, HostBinding, Input, OnDestroy, Optional, Self } from '@angu
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Subject } from 'rxjs/index';
+import { Subject } from 'rxjs';
 import { DateDto, TimeDto } from '../../../api';
 
 type ChangeValueListener = (value: string) => void;
@@ -23,9 +23,11 @@ export class MatFieldBase implements OnDestroy {
   @HostBinding('attr.aria-describedby') describedBy = '';
   protected propagateChange = NOOP;
 
-  constructor(@Optional() @Self() public ngControl: NgControl,
-              protected fm: FocusMonitor,
-              protected elRef: ElementRef) {
+  constructor(
+    @Optional() @Self() public ngControl: NgControl,
+    protected fm: FocusMonitor,
+    protected elRef: ElementRef,
+  ) {
     if (this.ngControl != null) {
       this.ngControl.valueAccessor = this;
     }
@@ -72,7 +74,7 @@ export class MatFieldBase implements OnDestroy {
 
   @Input()
   get disabled() {
-    return this._disabled;
+    return this._disabled || this.ngControl.disabled;
   }
 
   set disabled(dis) {

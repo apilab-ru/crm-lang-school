@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { DateDto, StudentData, Teacher } from '../../../api';
 import { TeachersService } from '../teachers.service';
 import { TeachersEditComponent } from '../edit/edit.component';
@@ -13,6 +13,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { FilterQueryService } from '../../core/services/filter-query.service';
 import { GridComponent } from '../../shared/grid/grid.component';
 import { GridState } from '../../shared/grid/interfaces';
+import { LayoutService } from '../../core/services/layout.service';
 
 interface Filter {
   name: string;
@@ -25,7 +26,8 @@ interface Filter {
   styleUrls: ['./list.component.scss'],
   providers: [
     FilterQueryService
-  ]
+  ],
+  encapsulation: ViewEncapsulation.None,
 })
 export class TeachersListComponent implements OnInit {
 
@@ -52,12 +54,17 @@ export class TeachersListComponent implements OnInit {
     private spinner: SpinnerService,
     private fb: FormBuilder,
     private filterQueryService: FilterQueryService<Filter>,
+    private layoutService: LayoutService,
   ) {
     this.form = this.fb.group(this.filterBase);
   }
 
   get formValues(): Filter {
     return this.form.getRawValue();
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   ngOnInit(): void {
@@ -68,6 +75,12 @@ export class TeachersListComponent implements OnInit {
       .dataChanges
       .subscribe(res => {
         this.state = res.state;
+        this.listFromFilter = this.getListFromFilter();
+      });
+
+    this.filterQueryService
+      .dataChanges
+      .subscribe(() => {
         this.listFromFilter = this.getListFromFilter();
       });
   }

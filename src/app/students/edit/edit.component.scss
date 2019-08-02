@@ -1,8 +1,16 @@
+@import "~src/styles/breakpoints";
+
 .flex-line {
   align-items: center;
   display: flex;
 
   .flex {
     flex: 1;
+  }
+}
+
+@include mobile {
+  .sex-box {
+    display: block;
   }
 }

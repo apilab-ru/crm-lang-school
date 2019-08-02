@@ -1,4 +1,3 @@
-<!--script src="node_modules/chart.js/src/chart.js"></script-->
 <!-- Small boxes (Stat box) -->
 <div class="row">
   <div class="col-lg-3 col-xs-6">
@@ -9,9 +8,12 @@
         <p>Лидов всего</p>
       </div>
       <div class="icon">
-        <i class="fa fa-paper-plane"></i>
+        <i class="icon-lead"></i>
       </div>
-      <a routerLink="/leads" class="small-box-footer">Открыть список <i class="fa fa-arrow-circle-right"></i></a>
+      <a routerLink="/leads" class="small-box-footer">
+        Открыть список
+        <i class="icon-right small-box__icon"></i>
+      </a>
     </div>
   </div>
   <!-- ./col -->
@@ -23,9 +25,12 @@
         <p>Лиды на этой неделе</p>
       </div>
       <div class="icon">
-        <i class="ion ion-stats-bars"></i>
+        <i class="icon-bar-chart"></i>
       </div>
-      <a routerLink="/leads" class="small-box-footer">Открыть список <i class="fa fa-arrow-circle-right"></i></a>
+      <a routerLink="/leads" class="small-box-footer">
+        Открыть список
+        <i class="icon-right small-box__icon"></i>
+      </a>
     </div>
   </div>
   <!-- ./col -->
@@ -37,9 +42,12 @@
         <p>Учеников</p>
       </div>
       <div class="icon">
-        <i class="fa fa-group"></i>
+        <i class="icon-students"></i>
       </div>
-      <a routerLink="/students" class="small-box-footer">Открыть список <i class="fa fa-arrow-circle-right"></i></a>
+      <a routerLink="/students" class="small-box-footer">
+        Открыть список
+        <i class="icon-right small-box__icon"></i>
+      </a>
     </div>
   </div>
   <!-- ./col -->
@@ -51,9 +59,12 @@
         <p>Групп</p>
       </div>
       <div class="icon">
-        <i class="fa fa-university"></i>
+        <i class="icon-university"></i>
       </div>
-      <a routerLink="/groups" class="small-box-footer">Открыть список <i class="fa fa-arrow-circle-right"></i></a>
+      <a routerLink="/groups" class="small-box-footer">
+        Открыть список
+        <i class="icon-right small-box__icon"></i>
+      </a>
     </div>
   </div>
   <!-- ./col -->
@@ -96,7 +107,7 @@
   </form>
 </div>
 <div class="row">
-  <div class="col-md-9">
+  <div class="col-md-9 chart">
     <canvas baseChart
             *ngIf="!loading && isShowChart"
             (chartHover)="onChartHover($event)"
@@ -124,9 +135,12 @@
         </div>
       </div>
       <div class="icon">
-        <i class="fa  fa-paw"></i>
+        <i class="icon-paw"></i>
       </div>
-      <a routerLink="/leads" class="small-box-footer">Список лидов <i class="fa fa-arrow-circle-right"></i></a>
+      <a routerLink="/leads" class="small-box-footer">
+        Список лидов
+        <i class="icon-right small-box__icon"></i>
+      </a>
     </div>
 
     <grid [list]="tableChangeStatus" [loading]="loading" [state]="state" class="grid">

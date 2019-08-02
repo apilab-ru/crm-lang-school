@@ -8,7 +8,7 @@
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
     <grid-cell class="cell-name" sortField="name">
-      Язык
+      Имя
     </grid-cell>
     <grid-cell sortField="role">
       Роль
@@ -16,11 +16,12 @@
     <grid-cell sortField="email">
       Email
     </grid-cell>
-    <grid-cell [control]="true"></grid-cell>
-    <grid-cell [control]="true"></grid-cell>
+    <grid-cell [control]="true" *ngIf="!isMobile"></grid-cell>
+    <grid-cell [control]="true" *ngIf="!isMobile"></grid-cell>
   </grid-header>
 
   <grid-row *gridIterator="let item of listFromFilter"
+            class="users__row"
             [point]="isOpenedUser(item)"
             [title]="isOpenedUser(item) ? 'Открыть': ''"
             (click)="openUser(item)">
@@ -28,11 +29,11 @@
       {{ item.name }}
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile">
       {{ getRole(item.role)?.name }}
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile">
       {{ item.email }}
     </grid-cell>
 
@@ -47,6 +48,10 @@
                   [appRole]="['admin', 'manager']"
                   (click)="$event.stopPropagation(); delete(item.id)"
                   subtype="danger"></app-button>
+    </grid-cell>
+
+    <grid-cell class="users__info" *ngIf="isMobile">
+      <span>{{ getRole(item.role)?.name }}</span> <span>{{ item.email }}</span>
     </grid-cell>
   </grid-row>
 </grid>

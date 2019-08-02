@@ -149,6 +149,10 @@ export class FilterQuery {
     return JSON.parse(query);
   }
 
+  static link(path: string, data: any): string {
+    return path + `?filter=` + this.serialize(data);
+  }
+
   static navigate(router: Router, data: any, commands: any[] = []): Promise<boolean> {
     const urlTree = router.createUrlTree(commands, {
       queryParams: { filter: FilterQuery.serialize(data) },

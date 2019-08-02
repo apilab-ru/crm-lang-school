@@ -1,8 +1,21 @@
 import { CalendarDateFormatter, DateFormatterParams } from 'angular-calendar';
 import { DatePipe } from '@angular/common';
-import { getISOWeek, endOfWeek, startOfWeek } from 'date-fns';
+import { endOfWeek, startOfWeek } from 'date-fns';
+import { LayoutService } from './services/layout.service';
+import * as moment from 'moment';
+
+declare global {
+  interface Window {
+    layoutService: LayoutService;
+  }
+}
 
 export class CustomDateFormatter extends CalendarDateFormatter {
+
+  get layoutService(): LayoutService {
+    return window.layoutService;
+  }
+
   public weekViewTitle({ date, locale }: DateFormatterParams): string {
     // const weekNumber: number = getISOWeek(date);
     const dayStartDate = startOfWeek(date, {
@@ -20,5 +33,23 @@ export class CustomDateFormatter extends CalendarDateFormatter {
 
   public dayViewHour({ date, locale }: DateFormatterParams): string {
     return new DatePipe(locale).transform(date, 'HH:mm', locale);
+  }
+
+  weekViewColumnHeader({ date, locale }: DateFormatterParams): string {
+    return !this.layoutService.isMobile
+      ? super.weekViewColumnHeader({ date, locale })
+      : moment(date, null, 'ru').format('dd');
+  }
+
+  weekViewColumnSubHeader({date, locale}: DateFormatterParams): string {
+    return !this.layoutService.isMobile
+      ? super.weekViewColumnHeader({ date, locale })
+      : moment(date, null, 'ru').format('DD');
+  }
+
+  monthViewColumnHeader({date, locale}: DateFormatterParams) {
+    return !this.layoutService.isMobile
+      ? super.monthViewColumnHeader({ date, locale })
+      : moment(date, null, 'ru').format('dd');
   }
 }

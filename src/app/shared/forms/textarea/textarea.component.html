@@ -1,5 +1,7 @@
 <textarea
+  #textarea
   [ngModel]="value"
+  [disabled]="disabled"
   (ngModelChange)="updateValue($event)"
   matInput
   [placeholder]="placeholder"></textarea>

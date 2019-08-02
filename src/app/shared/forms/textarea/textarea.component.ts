@@ -1,4 +1,4 @@
-import { Component, HostBinding, OnDestroy } from '@angular/core';
+import { Component, ElementRef, HostBinding, OnDestroy, ViewChild } from '@angular/core';
 import { ControlValueAccessor} from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material';
 import { MatFieldBase } from '../mat-field-base';
@@ -30,4 +30,14 @@ export class TextareaComponent
   }
 
   @HostBinding() id = `my-tel-input-${TextareaComponent.nextId++}`;
+
+  @ViewChild('textarea') private textarea: ElementRef;
+
+  insertInCursorPosition(value: string): void {
+    const position = this.textarea.nativeElement.selectionStart;
+    if (!this.value) {
+      this.value = '';
+    }
+    this.value = this.value.substr(0, position) + value + this.value.substr(position);
+  }
 }

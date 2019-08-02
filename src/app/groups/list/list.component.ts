@@ -15,6 +15,7 @@ import { FilterQueryService } from '../../core/services/filter-query.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { GridComponent } from '../../shared/grid/grid.component';
 import { GridState } from '../../shared/grid/interfaces';
+import { LayoutService } from '../../core/services/layout.service';
 
 enum GroupStatus {
   active = 'active',
@@ -64,6 +65,7 @@ export class GroupsListComponent implements OnInit {
     private spinner: SpinnerService,
     private fb: FormBuilder,
     private filterQueryService: FilterQueryService<Filter>,
+    private layoutService: LayoutService,
   ) {
     this.form = this.fb.group(this.baseFilter);
   }
@@ -80,6 +82,10 @@ export class GroupsListComponent implements OnInit {
 
   get formValue(): Filter {
     return this.form.getRawValue();
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   ngOnInit(): void {

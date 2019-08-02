@@ -6,8 +6,6 @@ import { ItemsService } from '../items.service';
 @Component({
   selector: 'app-paginator',
   templateUrl: './paginator.component.html',
-  styleUrls: ['./paginator.component.scss'],
-  encapsulation: ViewEncapsulation.None,
 })
 export class PaginatorComponent<T> {
 

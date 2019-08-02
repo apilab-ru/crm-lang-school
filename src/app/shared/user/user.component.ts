@@ -13,6 +13,8 @@ export class UserComponent implements OnInit {
 
   userRoleList = USER_ROLE_LIST;
 
+  isOpen = false;
+
   constructor(private userService: UserService) {
   }
 
@@ -39,7 +41,12 @@ export class UserComponent implements OnInit {
   }
 
   logout(): void {
+    this.close();
     this.userService.logout();
+  }
+
+  close(): void {
+    this.isOpen = false;
   }
 
 }

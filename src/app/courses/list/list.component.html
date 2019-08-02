@@ -16,37 +16,42 @@
     <grid-cell sortField="lessons">
       Занятий
     </grid-cell>
-    <grid-cell [control]="true"></grid-cell>
-    <grid-cell [control]="true"></grid-cell>
+    <grid-cell [control]="true" *ngIf="!isStudent && !isMobile"></grid-cell>
+    <grid-cell [control]="true" *ngIf="!isStudent && !isMobile"></grid-cell>
   </grid-header>
 
   <grid-row *gridIterator="let item of listFromFilter"
-            [point]="true"
+            [point]="!isStudent"
+            class="courses__row"
             title="Открыть"
             (click)="openCourse(item.id)">
     <grid-cell class="cell-name">
       {{ item.lang?.name }}
     </grid-cell>
 
-    <grid-cell class="cell-name">
+    <grid-cell class="cell-name" *ngIf="!isMobile">
       {{ item.name }}
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile">
       {{ item.lessons }}
     </grid-cell>
 
-    <grid-cell title="Редактировать" [control]="true">
+    <grid-cell title="Редактировать" [control]="true" *ngIf="!isStudent">
       <app-button icon="pencil"
                   [appRole]="['admin', 'manager']"
                   (click)="$event.stopPropagation(); edit(item.id)"
                   subtype="warning"></app-button>
     </grid-cell>
-    <grid-cell title="Удалить" [control]="true">
+    <grid-cell title="Удалить" [control]="true" *ngIf="!isStudent">
       <app-button icon="trash"
                   [appRole]="['admin', 'manager']"
                   (click)="$event.stopPropagation(); delete(item.id)"
                   subtype="danger"></app-button>
+    </grid-cell>
+
+    <grid-cell class="courses__comment" *ngIf="isMobile">
+      <span>{{ item.name }}</span> <span>{{ item.lessons }}</span>
     </grid-cell>
   </grid-row>
 </grid>

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { EMPLOYEE_ROLE_LIST, RoleDto, StudentData, User, UserClient, UserRole } from '../../../api';
 import { UsersService } from '../users.service';
 import { UsersEditComponent } from '../edit/edit.component';
@@ -9,6 +9,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { FilterQueryService } from '../../core/services/filter-query.service';
 import { GridComponent } from '../../shared/grid/grid.component';
 import { GridState } from '../../shared/grid/interfaces';
+import { LayoutService } from '../../core/services/layout.service';
 
 interface Filter {
   name: string;
@@ -21,7 +22,8 @@ interface Filter {
   styleUrls: ['./list.component.scss'],
   providers: [
     FilterQueryService
-  ]
+  ],
+  encapsulation: ViewEncapsulation.None
 })
 export class UsersListComponent implements OnInit {
 
@@ -48,12 +50,17 @@ export class UsersListComponent implements OnInit {
     private router: Router,
     private fb: FormBuilder,
     private filterQueryService: FilterQueryService<Filter>,
+    private layoutService: LayoutService,
   ) {
     this.form = this.fb.group(this.baseForm);
   }
 
   get formValue(): Filter {
     return this.form.getRawValue() as Filter;
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   ngOnInit(): void {

@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { Course, CourseData } from '../../../api';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { CourseData, UserRole } from '../../../api';
 import { CoursesService } from '../../core/services/courses.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { CoursesEditComponent } from '../edit/edit.component';
@@ -11,6 +11,8 @@ import { FilterQueryService } from '../../core/services/filter-query.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { GridComponent } from '../../shared/grid/grid.component';
 import { GridState } from '../../shared/grid/interfaces';
+import { UserService } from '../../core/user.service';
+import { LayoutService } from '../../core/services/layout.service';
 
 interface Filter {
   name: string;
@@ -20,9 +22,11 @@ interface Filter {
 @Component({
   selector: 'app-courses-list',
   templateUrl: './list.component.html',
+  styleUrls: ['./list.component.scss'],
   providers: [
     FilterQueryService
-  ]
+  ],
+  encapsulation: ViewEncapsulation.None,
 })
 export class CoursesListComponent implements OnInit {
 
@@ -34,6 +38,10 @@ export class CoursesListComponent implements OnInit {
 
   sortByName = sortByName;
   state: GridState;
+
+  get role(): UserRole {
+    return this.userService.currentRole;
+  }
 
   private readonly filterBase = {
     name: '',
@@ -50,12 +58,22 @@ export class CoursesListComponent implements OnInit {
     private router: Router,
     private fb: FormBuilder,
     private filterQueryService: FilterQueryService<Filter>,
+    private userService: UserService,
+    private layoutService: LayoutService,
   ) {
     this.form = this.fb.group(this.filterBase);
   }
 
   get formValue(): Filter {
     return this.form.getRawValue();
+  }
+
+  get isStudent(): boolean {
+    return this.role === UserRole.student;
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   ngOnInit() {
@@ -104,7 +122,9 @@ export class CoursesListComponent implements OnInit {
   }
 
   openCourse(id: number): void {
-    this.router.navigate(['courses', id]);
+    if (!this.isStudent) {
+      this.router.navigate(['courses', id]);
+    }
   }
 
   add(): void {

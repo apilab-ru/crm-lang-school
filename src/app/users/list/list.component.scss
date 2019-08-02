@@ -1,0 +1,18 @@
+@import "~src/styles/breakpoints";
+
+.users {
+  &__row {
+    flex-wrap: wrap;
+  }
+
+  &__info {
+    width: 100%;
+    flex: none;
+
+    .data {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+}

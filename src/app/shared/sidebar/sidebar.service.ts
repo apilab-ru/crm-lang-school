@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs/index';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { LayoutService } from '../../core/services/layout.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +9,12 @@ export class SidebarService {
 
   isOpen = new BehaviorSubject<boolean>(true);
 
-  constructor() {
+  constructor(
+    private layoutService: LayoutService,
+  ) {
+    if (this.layoutService.isMobile) {
+      this.close();
+    }
   }
 
   get isCollapse(): boolean {
@@ -21,5 +27,9 @@ export class SidebarService {
 
   toggle(): void {
     this.isOpen.next(!this.isOpen.getValue());
+  }
+
+  close(): void {
+    this.isOpen.next(false);
   }
 }

@@ -13,6 +13,7 @@ import { CorporateBrowseService } from '../browse.service';
 import { takeUntil } from 'rxjs/operators';
 import { ManagedComponent } from '../../shared/managed-component';
 import { CorporateTransactionsAddComponent } from './add/add.component';
+import { LayoutService } from '../../core/services/layout.service';
 
 @Component({
   selector: 'app-transactions',
@@ -37,9 +38,14 @@ export class CorporateTransactionsComponent extends ManagedComponent implements 
 
   constructor(
     private service: CorporateUserService,
-    private browseService: CorporateBrowseService
+    private browseService: CorporateBrowseService,
+    private layoutService: LayoutService,
   ) {
     super();
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   get listFromFilter(): TransactionUserCorporate[] {

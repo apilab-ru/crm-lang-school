@@ -15,7 +15,9 @@ export enum ButtonSubtype {
 })
 export class ButtonComponent {
 
-  @Input() type: string = 'submit';
+  @Input() type = 'submit';
+
+  @Input() disabled = false;
 
   @Input() subtype: ButtonSubtype = ButtonSubtype.primary;
 

@@ -28,11 +28,15 @@
     </div>
     <div class="box-body">
       <mat-form-field class="line" [hidden]="!studentsAvailable.length">
-        <mat-select placeholder="Ученик" [(ngModel)]="selectedStudent" name="student_id">
-          <mat-option *ngFor="let student of studentsAvailable" [value]="student.id">
+        <input matInput placeholder="Ученик"
+               aria-label="Ученик"
+               [matAutocomplete]="auto"
+               [formControl]="studentControl">
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+          <mat-option *ngFor="let student of filteredStudents" [value]="student">
             {{ student.name }}
           </mat-option>
-        </mat-select>
+        </mat-autocomplete>
       </mat-form-field>
 
       <div class="message" [hidden]="studentsAvailable.length">
@@ -40,7 +44,7 @@
       </div>
     </div>
     <div class="submit-line" [hidden]="!studentsAvailable.length">
-      <app-button class="submit">Добавить</app-button>
+      <app-button class="submit" [disabled]="isDisabled()">Добавить</app-button>
     </div>
   </form>
 </app-modal>

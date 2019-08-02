@@ -19,7 +19,7 @@
 </app-filters>
 
 <grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
-  <grid-header>
+  <grid-header *ngIf="!isMobile">
     <grid-cell class="cell-name" sortField="name">
       Название
     </grid-cell>
@@ -51,37 +51,46 @@
   <grid-row *gridIterator="let item of listFromFilter"
             [point]="true"
             title="Открыть"
+            class="card__row"
             (click)="openGroup(item.id)"
             [style.background]="item.lang?.color">
     <grid-cell class="cell-name">
+      <span class="mobile__cell-name">Название:</span>
       {{ item.name }}
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Статус:</span>
       {{ item.statusDto.name }}
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Уровень:</span>
       {{ item.level?.name }}
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Язык:</span>
       {{ item.lang?.name }}
     </grid-cell>
 
     <grid-cell>
+      <span class="mobile__cell-name">Курс:</span>
       {{ item.course?.name }}
     </grid-cell>
 
     <grid-cell class="cell-date">
+      <span class="mobile__cell-name">Дата начала:</span>
       {{ item.date_start | appDate }}
     </grid-cell>
 
     <grid-cell class="cell-date">
+      <span class="mobile__cell-name">Дата окончания:</span>
       {{ item.date_end | appDate }}
     </grid-cell>
 
     <grid-cell class="cell-teacher">
+      <span class="mobile__cell-name">Педагог:</span>
       <div class="teacher-box">
         {{ item.teacher?.name }}
       </div>

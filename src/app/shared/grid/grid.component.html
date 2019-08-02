@@ -1,22 +1,21 @@
-<div class="grid">
-  <ng-content select="grid-header"></ng-content>
+<ng-content select="grid-header"></ng-content>
 
-  <div class="grid__data" [hidden]="isProcessSpinner">
-    <div class="grid__placeholder" *ngIf="!hasData">
-      Нет данных для отображения
-    </div>
-
-    <ng-template *ngIf="hasData"
-                 ngFor
-                 [ngForOf]="data"
-                 [ngForTrackBy]="trackBy"
-                 [ngForTemplate]="rowTemplate"></ng-template>
+<div class="grid__data" [hidden]="isProcessSpinner">
+  <div class="grid__placeholder" *ngIf="!hasData">
+    Нет данных для отображения
   </div>
 
-  <app-paginator [hidden]="isProcessSpinner"></app-paginator>
-
-  <div class="grid__spinner-box" *ngIf="isProcessSpinner">
-    <!--div class="grid__spinner"></div-->
-    <mat-spinner></mat-spinner>
-  </div>
+  <ng-template *ngIf="hasData"
+               ngFor
+               [ngForOf]="data"
+               [ngForTrackBy]="trackBy"
+               [ngForTemplate]="rowTemplate"></ng-template>
 </div>
+
+<app-paginator [hidden]="isProcessSpinner"></app-paginator>
+
+<div class="grid__spinner-box" *ngIf="isProcessSpinner">
+  <!--div class="grid__spinner"></div-->
+  <mat-spinner></mat-spinner>
+</div>
+

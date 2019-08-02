@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
 import { Observable, Subject } from 'rxjs/index';
 import { CustomDateFormatter } from '../../../core/date-formatter.provider';
@@ -31,7 +31,8 @@ interface CalendarClick {
       provide: CalendarDateFormatter,
       useClass: CustomDateFormatter
     }
-  ]
+  ],
+  encapsulation: ViewEncapsulation.None
 })
 export class GroupScheduleComponent extends ManagedComponent implements OnInit {
 

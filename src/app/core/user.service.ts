@@ -23,7 +23,7 @@ export class UserService {
       .pipe(
         take(1),
         tap(user => {
-          this.userSubject.next(user);
+          this.userSubject.next(user && user.id ? user : null);
           this.currentRole = user.role;
         })
       );

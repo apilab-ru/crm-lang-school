@@ -15,6 +15,7 @@ import { StudentTransactionsComponent } from './browse/transactions/transactions
 import { StudentEditModule } from './edit/edit.module';
 import { StudentBrowseManualsComponent } from './browse/manuals/manuals.component';
 import { StudentContractComponent } from './browse/groups/contract/contract.component';
+import { DeliveryEditModule } from '../delivery/delivery-edit/delivery-edit.module';
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { StudentContractComponent } from './browse/groups/contract/contract.comp
     SharedModule,
     StudentEditModule,
     StudentsRoutingModule,
+    DeliveryEditModule,
   ],
   declarations: [
     AddTransactionComponent,

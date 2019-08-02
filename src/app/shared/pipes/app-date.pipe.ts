@@ -6,14 +6,15 @@ import { DateDto } from '../../../api';
 })
 export class AppDatePipe implements PipeTransform {
 
-  constructor() {
-  }
-
   transform(dateDto: DateDto, format: string = 'dd MMMM yyyy'): string {
     if (!dateDto) {
       return '';
     }
-    return `${dateDto.day}.${dateDto.month}.${dateDto.year}`;
+    return `${this.padStart(dateDto.day)}.${this.padStart(dateDto.month)}.${dateDto.year}`;
+  }
+
+  padStart(num: number): string {
+    return (num + '').padStart(2, '0');
   }
 
 }

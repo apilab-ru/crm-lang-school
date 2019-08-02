@@ -1,3 +1,5 @@
+@import "~src/styles/breakpoints";
+
 .calendar-header {
   align-items: center;
   display: flex;
@@ -24,3 +26,34 @@
     text-align: center;
   }
 }
+
+@include mobile {
+  .calendar-header {
+    flex-wrap: wrap;
+    justify-content: center;
+
+    .control:first-of-type {
+      padding-right: 0;
+    }
+
+    .note {
+      flex: none;
+      width: 100%;
+      margin-top: 7px;
+    }
+
+    .cur-date {
+      padding: 0;
+      width: 100%;
+      flex: none;
+      margin: 6px 0;
+    }
+  }
+
+  .cal-week-view .cal-event {
+    padding: 0;
+    transform: rotate(90deg) translate(22px, 24px);
+    width: 82px;
+  }
+}
+

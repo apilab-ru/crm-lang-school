@@ -1,8 +1,9 @@
-@import "../../../../styles/variables";
+@import "~src/styles/variables";
+@import "~src/styles/breakpoints";
 
 .title {
   margin-bottom: 20px;
-  fons-size: 22px;
+  font-size: 22px;
 }
 
 .list {
@@ -55,5 +56,17 @@
       max-width: 100%;
     }
 
+  }
+}
+
+@include mobile {
+  .list {
+    margin-right: 0;
+    display: block;
+
+    .card {
+      min-width: 0;
+      margin-right: 0;
+    }
   }
 }

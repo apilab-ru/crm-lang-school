@@ -3,7 +3,7 @@
 </app-filters>
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
-  <grid-header>
+  <grid-header *ngIf="!isMobile">
     <grid-cell class="cell-group" sortField="group">Группа</grid-cell>
     <grid-cell *ngIf="isSimple" sortField="cost">Стоимость</grid-cell>
     <grid-cell sortField="status_id">Статус</grid-cell>
@@ -15,33 +15,49 @@
     <grid-cell class="cell-time" sortField="time" [sortFunction]="timeSort">Время</grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter" [point]="true" [routerLink]="['/groups', item.group.id]">
+  <grid-row *gridIterator="let item of listFromFilter"
+            class="card__row"
+            [point]="true"
+            [routerLink]="['/groups', item.group.id]">
     <grid-cell class="cell-group">
       {{ item.group.name }}
     </grid-cell>
-    <grid-cell *ngIf="isSimple">
+    <grid-cell *ngIf="isSimple && (!isMobile || item.cost)">
+      <span class="mobile__cell-name">Стоимость:</span>
       {{ item.cost }}
     </grid-cell>
-    <grid-cell class="cell-address">
+    <grid-cell>
+      <span class="mobile__cell-name">Статус:</span>
       {{ getStatusName(item.status_id) }}
     </grid-cell>
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile || item.homework_status">
+      <span class="mobile__cell-name">Статус ДЗ:</span>
       {{ getHomeWorkStatus(item)?.name }}
     </grid-cell>
-    <grid-cell [title]="item.home_work">
+    <grid-cell *ngIf="!isMobile || item.home_work"
+               [title]="item.home_work ? item.home_work : ''">
+      <span class="mobile__cell-name">ДЗ:</span>
       {{ item.home_work }}
     </grid-cell>
-    <grid-cell class="cell-rating">
+    <grid-cell class="cell-rating" *ngIf="!isMobile || item.rating">
+      <span class="mobile__cell-name">Оценка:</span>
       {{ item.rating }}
     </grid-cell>
-    <grid-cell [title]="item.comment">
+    <grid-cell [title]="item.comment" *ngIf="!isMobile || item.comment">
+      <span class="mobile__cell-name">Комментарий:</span>
       {{ item.comment }}
     </grid-cell>
-    <grid-cell class="cell-date">
+    <grid-cell class="cell-date" *ngIf="!isMobile">
+      <span class="mobile__cell-name">Дата:</span>
       {{ item.date | appDate }}
     </grid-cell>
-    <grid-cell class="cell-time">
+    <grid-cell class="cell-time" *ngIf="!isMobile">
+      <span class="mobile__cell-name">Время:</span>
       {{ item.time | appTime }}
+    </grid-cell>
+    <grid-cell *ngIf="isMobile">
+      <span class="mobile__cell-name">Дата и время:</span>
+      {{ item.date | appDate }} {{ item.time | appTime }}
     </grid-cell>
   </grid-row>
 </grid>

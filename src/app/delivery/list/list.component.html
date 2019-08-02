@@ -1,0 +1,113 @@
+<app-filters [formGroup]="form">
+  <mat-form-field class="item">
+    <mat-select placeholder="Активность" formControlName="active">
+      <mat-option [value]="null">Все</mat-option>
+      <mat-option [value]="true">Активные</mat-option>
+      <mat-option [value]="false">Удалённые</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="item">
+    <mat-select [multiple]="true" placeholder="Статусы" formControlName="statusList">
+      <mat-option *ngFor="let status of statusMap | keyvalue" [value]="status.key">
+        {{ status.value.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="item">
+    <mat-select placeholder="Тип" formControlName="contactType">
+      <mat-option [value]="null">Все</mat-option>
+      <mat-option *ngFor="let type of contactTypeMap | keyvalue" [value]="type.key">
+        {{ type.value }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</app-filters>
+
+<grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
+  <grid-header *ngIf="!isMobile">
+    <grid-cell sortField="date" [sortFunction]="dateCompare">
+      Дата
+    </grid-cell>
+    <grid-cell sortField="name">
+      Название
+    </grid-cell>
+    <grid-cell sortField="contact_type">
+      Тип адресата
+    </grid-cell>
+    <grid-cell sortField="status">
+      Статус
+    </grid-cell>
+    <grid-cell sortField="active">
+      Активная
+    </grid-cell>
+    <grid-cell sortField="count">
+      Кол-во
+    </grid-cell>
+    <grid-cell title="В очереди / Отправленно / Ошибка">
+      Статистика
+    </grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+    <grid-cell [control]="true"></grid-cell>
+  </grid-header>
+
+  <grid-row *gridIterator="let item of listFromFilter"
+            class="card__row"
+            [point]="true"
+            (click)="show(item)">
+    <grid-cell>
+      <span class="mobile__cell-name">Дата:</span>
+      {{ item.date | appDate }} {{ item.date | appTime }}
+    </grid-cell>
+
+    <grid-cell>
+      <span class="mobile__cell-name">Название:</span>
+      {{ item.name }}
+    </grid-cell>
+
+    <grid-cell>
+      <span class="mobile__cell-name">Тип адресата:</span>
+      {{ contactTypeMap.get(item.contact_type) }}
+    </grid-cell>
+
+    <grid-cell>
+      <span class="mobile__cell-name">Статус:</span>
+      {{ statusMap.get(item.status).name }}
+    </grid-cell>
+
+    <grid-cell>
+      <span class="mobile__cell-name">Активная:</span>
+      {{ item.active ? 'Да' : 'Нет' }}
+    </grid-cell>
+
+    <grid-cell>
+      <span class="mobile__cell-name">Кол-во адресатов:</span>
+      {{ item.count }}
+    </grid-cell>
+
+    <grid-cell title="В очереди / Отправленно / Ошибка">
+      <span class="mobile__cell-name">В очереди / Отправленно / Ошибка:</span>
+      {{ item.statistic?.planned || '0' }}
+      / {{ item.statistic?.completed || '0' }}
+      / {{ item.statistic?.error || '0' }}
+    </grid-cell>
+
+    <grid-cell title="Редактировать" [control]="true">
+      <ng-container *ngIf="isEditable(item)">
+        <app-button icon="pencil"
+                    [appRole]="['admin', 'manager']"
+                    (click)="$event.stopPropagation(); edit(item.id)"
+                    subtype="warning"></app-button>
+      </ng-container>
+    </grid-cell>
+    <grid-cell title="Архивировать" [control]="true">
+      <app-button *ngIf="isCancelable(item)" icon="trash"
+                  [appRole]="['admin', 'manager']"
+                  (click)="$event.stopPropagation(); cancel(item.id)"
+                  subtype="danger"></app-button>
+    </grid-cell>
+  </grid-row>
+</grid>
+
+<app-delivery-edit (addUpdate)="onAddUpdate()"></app-delivery-edit>

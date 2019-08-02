@@ -1,10 +1,12 @@
 import {
   Component,
   ContentChild,
+  HostBinding,
   Input,
   OnInit,
   TemplateRef,
-  TrackByFunction
+  TrackByFunction,
+  ViewEncapsulation
 } from '@angular/core';
 import { GridIteratorDirective } from './iterator.directive';
 import { ItemsService } from './items.service';
@@ -15,7 +17,6 @@ import { Observable } from 'rxjs';
 @Component({
   selector: 'grid',
   templateUrl: './grid.component.html',
-  styleUrls: ['./grid.component.scss'],
   providers: [
     ItemsService,
     GridStateService,
@@ -36,6 +37,8 @@ export class GridComponent<T> implements OnInit {
   @Input() set state(state: GridState) {
     this.stateService.setState(state);
   }
+
+  @HostBinding('class.grid') isMainClass = true;
 
   data: T[];
 

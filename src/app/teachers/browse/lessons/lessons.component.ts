@@ -1,18 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { TeacherBrowseService } from '../../teacher-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
-import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
-import { AttendanceData, TeacherDetail } from '../../../../api';
-import { Observable } from 'rxjs/index';
+import { debounceTime, mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
+import { AttendanceData, Group, TeacherDetail } from '../../../../api';
+import { Observable } from 'rxjs';
 import { DateService } from '../../../core/date.service';
 import { filterByString } from '../../../shared/utils/filters-utils';
 import { Router } from '@angular/router';
 import { SortFunction } from '../../../shared/grid/utils';
-
-interface TableEvent {
-  row: AttendanceData;
-  type: string;
-}
+import { compareString } from '../../../shared/sort.utils';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-lessons',
@@ -24,10 +21,14 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
   teacher: TeacherDetail;
 
   list: AttendanceData[] = [];
+  listFromFilter: AttendanceData[] = [];
 
   loading: boolean;
 
   group: string;
+  groupNameControl = new FormControl();
+
+  private readonly debounceTime = 100;
 
   constructor(private browseService: TeacherBrowseService,
               private router: Router,
@@ -44,11 +45,21 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
         mergeMap(() => this.load())
       )
       .subscribe();
+
+    this.groupNameControl
+      .valueChanges
+      .pipe(
+        takeUntil(this.destroyed),
+        debounceTime(this.debounceTime)
+      )
+      .subscribe(() => {
+        this.listFromFilter = this.getListFromFilter();
+      });
   }
 
-  get listFromFilter(): AttendanceData[] {
+  getListFromFilter(): AttendanceData[] {
     return this.list
-      .filter(this.filterByGroup.bind(this))
+      .filter(this.filterByGroup.bind(this));
   }
 
   get compareByTime(): SortFunction {
@@ -60,6 +71,12 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
   get compareByDate(): SortFunction {
     return (a, b) => {
       return this.dateService.dateDtoCompare(a, b);
+    };
+  }
+
+  get compareByGroup(): SortFunction {
+    return (a: Group, b: Group) => {
+      return compareString(a.name, b.name);
     };
   }
 
@@ -76,14 +93,15 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
       .loadAttendancesData(this.teacher.id)
       .pipe(
         tap(() => this.loading = false),
-        tap(list => this.list = list)
+        tap(list => {
+          this.list = list;
+          this.listFromFilter = this.getListFromFilter();
+        })
       );
   }
 
-  onClick(event: TableEvent): void {
-    if (event.type === 'click') {
-      this.router.navigate(['/groups', event.row.group_id]);
-    }
+  onClick(item: AttendanceData): void {
+    this.router.navigate(['/groups', item.group_id]);
   }
 
 }

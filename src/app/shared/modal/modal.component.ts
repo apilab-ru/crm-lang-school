@@ -34,7 +34,7 @@ export class ModalComponent extends ManagedComponent implements OnInit {
 
   @Input() position: PositionStrategy;
 
-  isOpen: boolean = false;
+  isOpen = false;
 
   private subjectClose: Subject<{}>;
 

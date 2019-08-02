@@ -24,12 +24,13 @@
     <grid-cell>
       Дата
     </grid-cell>
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile">
       Комментарий
     </grid-cell>
   </grid-header>
 
   <grid-row *gridIterator="let item of listFromFilter"
+            class="corporate__row"
             [point]="false">
     <grid-cell class="cell-name">
       {{ getType(item)?.name }}
@@ -45,7 +46,7 @@
       {{ item.date_create | appDate }}
     </grid-cell>
 
-    <grid-cell>
+    <grid-cell class="corporate__comment">
       <ng-container *ngIf="item.student">
         Оплата за ученика <a [routerLink]="getLinkStudent(item.student)">{{ item.student.name }}</a>
       </ng-container>

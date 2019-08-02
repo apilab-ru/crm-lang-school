@@ -1,4 +1,6 @@
-:host {
+@import "~src/styles/variables";
+
+app-datepicker {
   max-width: 200px;
   display: flex;
   align-items: center;
@@ -9,6 +11,12 @@
 
   .icon {
     position: absolute;
-    right: 0px;
+    right: 0;
+  }
+}
+
+.highlight-date {
+  .mat-calendar-body-cell-content {
+    background: $primary;
   }
 }

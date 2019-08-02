@@ -17,20 +17,28 @@
     </grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of groups" (click)="onClick(item)">
+  <grid-row *gridIterator="let item of groups"
+            [point]="true"
+            class="card__row"
+            (click)="onClick(item)">
     <grid-cell class="cell-name">
+      <span class="mobile__cell-name">Группа:</span>
       {{ item.name }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Учеников:</span>
       {{ item.students_count }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Язык:</span>
       {{ item.lang.name }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Уровень:</span>
       {{ item.level.name }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Курс:</span>
       {{ item.course.name }}
     </grid-cell>
 

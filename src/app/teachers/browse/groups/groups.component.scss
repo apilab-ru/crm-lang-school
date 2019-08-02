@@ -1,0 +1,9 @@
+@import "~src/styles/breakpoints";
+
+@include mobile {
+  .teachers-groups {
+    &__row {
+      display: block;
+    }
+  }
+}

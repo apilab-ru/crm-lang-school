@@ -1,0 +1,17 @@
+@import "~src/styles/breakpoints";
+
+.source {
+  display: inline-block;
+  background: #f3e8d8;
+  padding: 4px 6px;
+  line-height: 1em;
+  margin: 1px;
+}
+
+@include mini-desktop {
+  .leads {
+    &__filters {
+      flex-wrap: wrap;
+    }
+  }
+}

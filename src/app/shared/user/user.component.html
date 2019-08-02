@@ -1,7 +1,6 @@
 <ul class="nav navbar-nav">
-  <!-- User Account: style can be found in dropdown.less -->
-  <li class="dropdown user user-menu">
-    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+  <li class="dropdown user user-menu" [class.open]="isOpen">
+    <a class="dropdown-toggle" (click)="isOpen = !isOpen">
       <app-user-photo class="user-mini-photo" size="sm" [user]="user"></app-user-photo>
       <span class="hidden-xs">{{ user?.name }}</span>
     </a>
@@ -16,16 +15,19 @@
       <li class="user-footer">
         <div class="pull-left">
           <a class="btn btn-default btn-flat"
+             (click)="close()"
              [routerLink]="['/students', user.id]"
              *ngIf="isStudent">
             Кабинет
           </a>
           <a class="btn btn-default btn-flat"
+             (click)="close()"
              [routerLink]="['/teachers', user.id]"
              *ngIf="isTeacher">
             Кабинет
           </a>
           <a class="btn btn-default btn-flat"
+             (click)="close()"
              [routerLink]="['/users/corporate', user.id]"
              *ngIf="isCorporate">
             Кабинет

@@ -1,3 +1,5 @@
+@import "~src/styles/breakpoints";
+
 :host {
   margin-bottom: 20px;
   background: #fff;
@@ -13,5 +15,10 @@
     border-top-right-radius: 3px;
     border-top-left-radius: 3px;
     display: flex;
+  }
+
+  @include mobile {
+    display: block;
+    overflow-x: auto;
   }
 }

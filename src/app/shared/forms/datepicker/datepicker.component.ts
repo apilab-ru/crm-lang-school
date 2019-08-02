@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostBinding, Input, Optional, Self } from '@angular/core';
+import { Component, ElementRef, HostBinding, Input, Optional, Self, ViewEncapsulation } from '@angular/core';
 import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { DateDto } from '../../../../api';
 import { DateService } from '../../../core/date.service';
@@ -7,7 +7,8 @@ import { MAT_MOMENT_DATE_FORMATS, MomentDateAdapter } from '@angular/material-mo
 import { MatFieldBase } from '../mat-field-base';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import * as moment from 'moment';
-import { TimeEditComponent } from '../time-edit/time-edit.component';
+
+export type CheckDateFunction = (date: moment.Moment) => boolean;
 
 @Component({
   selector: 'app-datepicker',
@@ -18,7 +19,8 @@ import { TimeEditComponent } from '../time-edit/time-edit.component';
     { provide: MAT_DATE_LOCALE, useValue: 'ru' },
     { provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE] },
     { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS }
-  ]
+  ],
+  encapsulation: ViewEncapsulation.None
 })
 export class DatepickerComponent extends MatFieldBase implements ControlValueAccessor  {
 
@@ -29,6 +31,8 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
   controlType = 'my-date-picker';
 
   @Input() opened = false;
+
+  @Input() checkDate: CheckDateFunction;
 
   @HostBinding() id = `mmy-date-picker-${DatepickerComponent.nextId++}`;
 
@@ -76,6 +80,14 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
     setTimeout(() => {
       this.propagateChange(value);
     });
+  }
+
+  get dateClass(): (date: moment.Moment) => string {
+    return (date: moment.Moment) => {
+      return this.checkDate
+        ? (this.checkDate(date) ? 'highlight-date' : null)
+        : null;
+    };
   }
 
 }

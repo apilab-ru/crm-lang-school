@@ -21,7 +21,7 @@ import { SourcesService } from '../../core/services/sources.service';
 import { StudentService } from '../../core/services/student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { Observable, of } from 'rxjs';
-import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
+import { finalize, map, mergeMap, take, tap } from 'rxjs/internal/operators';
 import { LangsService } from '../../core/services/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';
@@ -63,7 +63,7 @@ export class StudentsEditComponent implements OnInit {
 
   @Output() save = new EventEmitter<EventSave>();
 
-  @Input() addGroups = false;
+  @Input() addGroups = true;
 
   readonly typeList = STUDENT_TYPE_LIST;
 
@@ -182,6 +182,18 @@ export class StudentsEditComponent implements OnInit {
     this.form.reset();
     this.init(student);
 
+    if (student) {
+      this.spinner.show();
+      this.studentService
+        .loadGroups(student.id)
+        .pipe(finalize(() => this.spinner.hide()))
+        .subscribe(groups => {
+          this.form.patchValue({
+            groups: groups.map(gr => gr.id)
+          });
+        });
+    }
+
     if (this.addGroups) {
       this.groupsService
         .getList()
@@ -224,9 +236,6 @@ export class StudentsEditComponent implements OnInit {
     this.spinner.show();
 
     const form = this.form.getRawValue();
-    if (!this.lead) {
-      delete form.groups;
-    }
 
     this.addOrUpdate(form)
       .pipe(take(1))

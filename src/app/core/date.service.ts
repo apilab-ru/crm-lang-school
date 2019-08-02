@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { DateDto, TimeDto } from '../../api';
+import * as moment from 'moment';
 
 export enum TimeUnit {
   YEAR,
@@ -30,9 +31,6 @@ export class DateService {
   ];
 
   private readonly minutesInHour = 60;
-
-  constructor() {
-  }
 
   getDateDtoFromString(date: string): DateDto {
     const [year, month, day] = date.split('-');
@@ -95,6 +93,10 @@ export class DateService {
       && dateOne.day === dateTwo.day);
   }
 
+  getStringFromMoment(date: moment.Moment): string {
+    return date.format('DD.MM.YYYY');
+  }
+
   getStringFromDto(date: DateDto, padStr: boolean = false): string {
     if (!date || !date.day || !date.month || !date.year) {
       return null;
@@ -147,6 +149,14 @@ export class DateService {
     const hour = time.hour.toString().padStart(minuteStrRequiredLength, '0');
     const minute = time.minute.toString().padStart(minuteStrRequiredLength, '0');
     return `${hour}:${minute}`;
+  }
+
+  getTimeNow(): TimeDto {
+    const date = new Date();
+    return {
+      hour: date.getHours(),
+      minute: date.getMinutes()
+    };
   }
 
   stringToTime(time: string): TimeDto {

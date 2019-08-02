@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import {
   AttendanceForm,
   AttendanceStatus,
@@ -18,6 +18,10 @@ import { SpinnerService } from '../../../core/spinner.service';
 import { DateService } from '../../../core/date.service';
 import { AttendanceService } from '../../../core/services/attendance.service';
 import { NoticeService } from '../../../shared/notice.service';
+import * as moment from 'moment';
+import { CheckDateFunction } from '../../../shared/forms/datepicker/datepicker.component';
+import { LayoutService } from '../../../core/services/layout.service';
+import { ModalComponent } from '../../../shared/modal/modal.component';
 
 @Component({
   selector: 'app-attendance',
@@ -46,19 +50,33 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
 
   private readonly debounceTime = 1500;
 
-  constructor(private fb: FormBuilder,
-              private groupBrowseService: GroupBrowseService,
-              private spinner: SpinnerService,
-              private dateService: DateService,
-              private attendanceService: AttendanceService,
-              private notice: NoticeService,
-              private groupsService: GroupsService) {
+  private schedule = {
+    week: new Map<number, boolean>(),
+    dates: new Map<string, boolean>()
+  };
+
+  @ViewChild('studentsModal') private studentsModal: ModalComponent;
+
+  constructor(
+    private fb: FormBuilder,
+    private groupBrowseService: GroupBrowseService,
+    private spinner: SpinnerService,
+    private dateService: DateService,
+    private attendanceService: AttendanceService,
+    private notice: NoticeService,
+    private groupsService: GroupsService,
+    private layoutService: LayoutService,
+  ) {
     super();
     this.initForm();
   }
 
   get date(): DateDto {
     return this.form.value.date;
+  }
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
   }
 
   ngOnInit(): void {
@@ -81,6 +99,16 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
     this.attendanceService
       .getStatuses()
       .subscribe(list => this.statuses = list);
+
+    this.groupBrowseService
+      .getGroup()
+      .pipe(
+        take(1),
+        mergeMap(group => this.groupsService.getLessonsGroup(group.id))
+      ).subscribe(schedule => {
+        this.genSchedule(schedule);
+      });
+
   }
 
   initForm(): void {
@@ -126,7 +154,7 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
   }
 
   loadLesson(lesson: Lesson): void {
-    this.selected = lesson;
+    this.openLesson(lesson);
     this.spinner.show();
     this.groupsService
       .loadAttendanceByDateTime(this.group.id, this.date, lesson.time_start)
@@ -160,6 +188,20 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       .add(() => this.spinner.hide());
   }
 
+  openLesson(lesson: Lesson): void {
+    this.selected = lesson;
+    if (this.isMobile) {
+      this.studentsModal.open();
+    }
+  }
+
+  close(): void {
+    this.selected = null;
+    if (this.isMobile) {
+      this.studentsModal.close();
+    }
+  }
+
   updateLessonAttendee(): void {
     const attendee = {
       id: this.lessonAttendance.id,
@@ -173,6 +215,25 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       .subscribe(() => {
         this.notice.complete('Домашнее задание сохранено');
       });
+  }
+
+  get checkDate(): CheckDateFunction {
+    return (date: moment.Moment) => {
+      return this.schedule.week.get(date.day())
+        || this.schedule.dates.get(this.dateService.getStringFromMoment(date));
+    };
+  }
+
+  private genSchedule(lessons: Lesson[]): void {
+    lessons.forEach(lesson => {
+      if (lesson.is_regular) {
+        this.schedule.week.set(lesson.day_week, true);
+      } else {
+        this.schedule.dates.set(
+          this.dateService.getStringFromDto(lesson.date), true
+        );
+      }
+    });
   }
 
 }

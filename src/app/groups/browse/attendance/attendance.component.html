@@ -2,6 +2,7 @@
   <form class="col" [formGroup]="form">
     <mat-form-field>
       <app-datepicker placeholder="Дата занятия"
+                      [checkDate]="checkDate"
                       formControlName="date"></app-datepicker>
     </mat-form-field>
 
@@ -24,8 +25,13 @@
       </div>
     </div>
   </form>
-  <div class="col" [hidden]="!selected">
-    <h3 class="students-title"> Список посетивших учеников </h3>
+
+  <ng-template #students>
+    <h3 class="students-title" *ngIf="!isMobile">Список посетивших учеников</h3>
+    <div class="box-header with-border" *ngIf="isMobile">
+      <h3 class="box-title">Список посетивших учеников</h3>
+      <i class="action-close icon-close" (click)="close()"></i>
+    </div>
     <div class="students-list">
       <div class="list">
         <app-attendance-item *ngFor="let item of attendances"
@@ -40,5 +46,13 @@
         <app-textarea [formControl]="homeWorkControl" placeholder="Текст домашнего задания"></app-textarea>
       </mat-form-field>
     </div>
+  </ng-template>
+  <div class="col" [hidden]="!selected" *ngIf="!isMobile">
+    <ng-container [ngTemplateOutlet]="students"></ng-container>
   </div>
+  <app-modal #studentsModal *ngIf="isMobile">
+    <div class="students-attendance-mobile">
+      <ng-container [ngTemplateOutlet]="students"></ng-container>
+    </div>
+  </app-modal>
 </div>

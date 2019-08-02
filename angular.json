@@ -47,11 +47,10 @@
               "src/.htaccess"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "src/assets/fonts/icomoon.css"
             ],
-            "scripts": [
-              "./src/bower_components/moment/min/moment.min.js"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {

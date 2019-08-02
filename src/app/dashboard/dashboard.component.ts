@@ -163,15 +163,25 @@ export class DashboardComponent implements OnInit {
       if (chartData && chartData.length) {
         this.barChartLabels = chartData[0].meta.map(meta => meta.label);
         this.barChartData = chartData
-          .map(item => ({
-            ...item,
-            label: statusList.find(st => st.id === item.label).name
-          }));
+          .map(item => this.findLabel(item, statusList))
+          .filter(item => !!item);
         this.isShowChart = true;
       } else {
         this.isShowChart = false;
       }
     });
+  }
+
+  private findLabel(item, statusList) {
+    const status = statusList.find(st => st.id === item.label);
+    if (status) {
+      return {
+        ...item,
+        label: status.name
+      };
+    } else {
+      return null;
+    }
   }
 
   initForm(): void {

@@ -1,0 +1,42 @@
+@import "../../styles/variables";
+@import "../../styles/breakpoints";
+
+:host {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3000;
+  background: $background-dark;
+  display: none;
+
+  @include mobile {
+    overflow: auto;
+  }
+
+  &.show {
+    display: block;
+  }
+
+  .btn-in {
+    width: 100%;
+  }
+
+  .role-select {
+    display: flex;
+    margin-bottom: 15px;
+  }
+}
+
+@include mobile {
+  .role-select {
+    flex-wrap: wrap;
+
+    .mat-radio-button {
+      margin-right: 0;
+      width: 100%;
+      margin-bottom: 5px;
+    }
+  }
+}

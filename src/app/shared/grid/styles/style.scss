@@ -1,0 +1,168 @@
+@import "theme";
+@import "icons";
+@import "~src/styles/breakpoints";
+
+.grid {
+  margin: 0 1px;
+  display: flex;
+  flex-direction: column;
+  background: $background;
+
+  &__data {
+    overflow: hidden;
+  }
+
+  &__spinner-box {
+    background: $background;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__placeholder {
+    padding: 30px;
+    text-align: center;
+  }
+
+  &__spinner {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+
+    &:after {
+      content: " ";
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin: 1px;
+      border-radius: 50%;
+      border: 5px solid $primary;
+      border-color: $primary transparent $primary transparent;
+      animation: grid-spinner 1.2s linear infinite;
+    }
+  }
+
+  &__cell {
+    flex: 1;
+    margin-right: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 10px 0;
+    line-height: 1em;
+    display: flex;
+    align-items: center;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    .data {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &.head {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      position: relative;
+
+      .sort {
+        display: none;
+        font-size: 16px;
+      }
+
+      .data {
+        padding-right: 5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &.sort-active {
+        .sort {
+          display: block;
+        }
+      }
+
+      &:hover {
+
+        .sort {
+          display: block;
+          color: $text-hover;
+        }
+      }
+
+    }
+
+    &.control {
+      flex: none;
+      width: 50px;
+    }
+  }
+
+  &__header {
+    background: $background;
+    box-shadow: $header-box-shadow;
+    color: $text;
+    display: flex;
+    flex-direction: row;
+    font-size: 12px;
+    height: $header-height;
+    line-height: $header-height;
+    padding: 0 21px;
+    position: relative;
+  }
+
+  &__row {
+    align-items: center;
+    background: white;
+    border: 1px solid $border-secondary;
+    border-bottom-color: $border-primary;
+    border-top-width: 0;
+    color: $text;
+    display: flex;
+    flex-direction: row;
+    font-size: 14px;
+    padding: 0 21px;
+
+    &.pointer {
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(140, 135, 146, 0.3);
+      }
+    }
+  }
+}
+
+.grid-paginator {
+  display: block;
+
+  .mat-select-value {
+    color: #000;
+  }
+}
+
+@keyframes grid-spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@include mobile {
+  .grid {
+    &__row {
+      padding: 0 10px;
+    }
+
+    &__cell.control {
+      flex: none;
+      width: 38px;
+    }
+  }
+}

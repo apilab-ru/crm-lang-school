@@ -21,7 +21,7 @@
     <grid-cell title="Редактировать" [control]="true">
       <app-button icon="pencil"
                   [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); edit(item.id)"
+                  (click)="edit(item.id); $event.stopPropagation();"
                   subtype="warning"></app-button>
     </grid-cell>
     <grid-cell title="Удалить" [control]="true">

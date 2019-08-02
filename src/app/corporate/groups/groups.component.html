@@ -3,7 +3,7 @@
     <grid-cell class="cell-name" sortField="name">
       Группа
     </grid-cell>
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile">
       Расписание
     </grid-cell>
     <grid-cell>
@@ -19,8 +19,8 @@
     <grid-cell class="cell-name">
       {{ item.name }}
     </grid-cell>
-    <grid-cell>
-      {{ item.comment }}
+    <grid-cell *ngIf="!isMobile">
+      {{ item.note }}
     </grid-cell>
     <grid-cell>
       {{ item.teacher?.name }}

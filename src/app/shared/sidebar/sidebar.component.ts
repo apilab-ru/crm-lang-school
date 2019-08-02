@@ -4,6 +4,7 @@ import { User } from '../../../api';
 import { SidebarService } from './sidebar.service';
 import { PhotoSize } from '../user/photo/photo.component';
 import { MENU_ITEMS, MenuItem } from '../../menu-items';
+import { LayoutService } from '../../core/services/layout.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -18,7 +19,8 @@ export class SideBarComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private sidebarService: SidebarService
+    private sidebarService: SidebarService,
+    private layoutService: LayoutService,
   ) {
   }
 
@@ -37,6 +39,7 @@ export class SideBarComponent implements OnInit {
     this.userService
       .getUser()
       .subscribe(user => this.user = user);
+
   }
 
   checkHiddenItem(item: MenuItem): boolean {
@@ -47,6 +50,12 @@ export class SideBarComponent implements OnInit {
       return item.hideForRoles.indexOf(this.user.role) !== -1;
     }
     return false;
+  }
+
+  selectItem(): void {
+    if (this.layoutService.isMobile) {
+      this.sidebarService.close();
+    }
   }
 
 }

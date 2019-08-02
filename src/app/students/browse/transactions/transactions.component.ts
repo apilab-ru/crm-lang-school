@@ -1,12 +1,22 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { StudentService } from '../../../core/services/student.service';
-import { DateDto, StudentData, Transaction, TRANSACTION_TYPES, TransactionType } from '../../../../api';
+import {
+  DateDto,
+  StudentData,
+  Transaction,
+  TRANSACTION_TYPE_MAP,
+  TRANSACTION_TYPES,
+  TransactionDirection,
+  TransactionType,
+  TransactionTypeDto
+} from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
 import { mergeMap, take, tap } from 'rxjs/internal/operators';
 import { AddTransactionComponent } from './add-transaction/add-transaction.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { DateService } from '../../../core/date.service';
 import { SortFunction } from '../../../shared/grid/utils';
+import { LayoutService } from '../../../core/services/layout.service';
 
 @Component({
   templateUrl: './transactions.component.html',
@@ -25,13 +35,21 @@ export class StudentTransactionsComponent implements OnInit {
   type: TransactionType;
 
   types = TRANSACTION_TYPES;
+  typeMap = TRANSACTION_TYPE_MAP;
+
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
+  }
 
   @ViewChild(AddTransactionComponent) addTransaction: AddTransactionComponent;
 
-  constructor(private studentService: StudentService,
-              private confirmService: ConfirmService,
-              private dateService: DateService,
-              private studentBrowseService: StudentBrowseService) {
+  constructor(
+    private studentService: StudentService,
+    private confirmService: ConfirmService,
+    private dateService: DateService,
+    private studentBrowseService: StudentBrowseService,
+    private layoutService: LayoutService,
+  ) {
   }
 
   ngOnInit(): void {
@@ -47,8 +65,12 @@ export class StudentTransactionsComponent implements OnInit {
     return !this.type ? true : item.type === this.type;
   }
 
-  getNameType(type: string): string {
-    return this.types.find(it => it.key === type).name;
+  getType(type: TransactionType): TransactionTypeDto {
+    return this.typeMap.get(type);
+  }
+
+  isPositive(item: Transaction): boolean {
+    return this.getType(item.type).direction === TransactionDirection.POSITIVE;
   }
 
   load(): void {

@@ -13,6 +13,7 @@ import { ScheduleEditLessonComponent } from './browse/schedule/edit-lesson/edit-
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { GroupStatisticComponent } from './browse/statistic/statistic.component';
 import { ItemComponent } from './browse/attendance/item/item.component';
+import { MatAutocompleteModule, MatInputModule } from '@angular/material';
 
 @NgModule({
   imports: [
@@ -21,6 +22,8 @@ import { ItemComponent } from './browse/attendance/item/item.component';
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
+    MatAutocompleteModule,
+    MatInputModule,
     CalendarModule.forRoot(),
   ],
   declarations: [

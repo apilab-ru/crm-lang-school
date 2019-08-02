@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, HostBinding, HostListener, Input, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostBinding,
+  HostListener,
+  Input,
+  OnInit,
+  ViewEncapsulation
+} from '@angular/core';
 import { SortFunction } from '../utils';
 import { SortType } from '../interfaces';
 import { GridStateService } from '../grid-state.service';
@@ -7,7 +15,6 @@ import { ItemsService } from '../items.service';
 @Component({
   selector: 'grid-cell',
   templateUrl: './cell.component.html',
-  styleUrls: ['./cell.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GridCellComponent<T> implements OnInit {
@@ -15,6 +22,8 @@ export class GridCellComponent<T> implements OnInit {
   @Input() sortFunction: SortFunction;
 
   @Input() sortField: string;
+
+  @HostBinding('class.grid__cell') isMainClass = true;
 
   @HostBinding('class.control')
   @Input()

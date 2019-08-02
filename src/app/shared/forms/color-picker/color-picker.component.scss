@@ -1,7 +1,20 @@
+@import "~src/styles/breakpoints";
+
 .picker {
   display: block;
   width: 100%;
   height: 34px;
   cursor: pointer;
   border: 1px solid #d2d6de;
+}
+
+.color-picker .button-area {
+  display: flex;
+  justify-content: space-between;
+}
+
+@include mobile {
+  .color-picker {
+    transform: translateY(50%);
+  }
 }

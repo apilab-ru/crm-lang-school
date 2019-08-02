@@ -2,6 +2,10 @@
   <app-input formControlName="name" class="item" placeholder="Имя"></app-input>
   <app-input formControlName="phone" class="item" placeholder="Телефон"></app-input>
 
+  <app-checkbox formControlName="havePhone" class="item">
+    С телефоном
+  </app-checkbox>
+
   <mat-form-field class="item">
     <mat-select placeholder="Категория" formControlName="category">
       <mat-option [value]="null">не выбранно</mat-option>
@@ -32,13 +36,14 @@
     </mat-select>
   </mat-form-field>
 
-  <app-button (click)="addStudent()" class="item-right">Добавить</app-button>
+  <app-button (click)="addStudent()" class="item item-right">Добавить</app-button>
+  <app-button (click)="createDelivery()" [appRole]="['admin', 'manager']">Создать рассылку</app-button>
 </app-filters>
 
 <app-students-edit (save)="onSave()"></app-students-edit>
 
 <grid [list]="listFromFilter" [loading]="loading" [state]="state" class="grid">
-  <grid-header>
+  <grid-header *ngIf="!isMobile">
     <grid-cell class="cell-name" sortField="name"> Имя </grid-cell>
     <grid-cell class="cell-sex" sortField="sex"> Пол </grid-cell>
     <grid-cell class="cell-address" sortField="address"> Адрес </grid-cell>
@@ -55,39 +60,49 @@
 
   <grid-row *gridIterator="let item of listFromFilter"
             [point]="true"
+            class="card__row"
             title="Открыть"
             (click)="openStudent(item.id)">
     <grid-cell class="cell-name">
       {{ item.name }}
     </grid-cell>
     <grid-cell class="cell-sex">
+      <span class="mobile__cell-name">Пол:</span>
       {{ item.sex === 'male' ? 'М' : 'Ж' }}
     </grid-cell>
-    <grid-cell class="cell-address">
+    <grid-cell class="cell-address" *ngIf="!isMobile || item.address">
+      <span class="mobile__cell-name">Адрес:</span>
       {{ item.address }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Телефон:</span>
       {{ item.phone }}
     </grid-cell>
     <grid-cell class="cell-rang">
+      <span class="mobile__cell-name">Лояльность:</span>
       {{ item.loyalty }}
     </grid-cell>
-    <grid-cell>
+    <grid-cell *ngIf="!isMobile || item.source.length">
+      <span class="mobile__cell-name">Источники:</span>
       <span class="source" *ngFor="let it of item.source">
         {{ it.name }}
       </span>
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Язык:</span>
       {{ item.lang?.name }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Уровень:</span>
       {{ item.level?.name }}
     </grid-cell>
     <grid-cell>
+      <span class="mobile__cell-name">Категория:</span>
       {{ item.category?.name }}
     </grid-cell>
-    <grid-cell class="cell-date">
-      {{ item.birthday | appDate}}
+    <grid-cell class="cell-date" *ngIf="!isMobile || item.birthday">
+      <span class="mobile__cell-name">День рождения:</span>
+      {{ item.birthday | appDate }}
     </grid-cell>
     <grid-cell title="Редактировать" [control]="true">
       <app-button icon="pencil"
@@ -103,3 +118,5 @@
     </grid-cell>
   </grid-row>
 </grid>
+
+<app-delivery-edit></app-delivery-edit>

@@ -5,6 +5,7 @@ import { LeadsRoutingModule } from './leads-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { LeadsEditComponent } from './edit/edit.component';
 import { StudentEditModule } from '../students/edit/edit.module';
+import { DeliveryEditModule } from '../delivery/delivery-edit/delivery-edit.module';
 
 @NgModule({
   imports: [
@@ -12,8 +13,12 @@ import { StudentEditModule } from '../students/edit/edit.module';
     LeadsRoutingModule,
     SharedModule,
     StudentEditModule,
+    DeliveryEditModule,
   ],
-  declarations: [LeadsListComponent, LeadsEditComponent]
+  declarations: [
+    LeadsListComponent,
+    LeadsEditComponent
+  ]
 })
 export class LeadsModule {
 }

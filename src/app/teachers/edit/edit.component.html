@@ -4,7 +4,7 @@
         (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !teacher ? 'Добавление' : 'Редактирование' }} педагога</h3>
-      <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
+      <i class="action-close icon-close" (click)="close()"></i>
     </div>
 
     <div class="box-body">
@@ -31,7 +31,7 @@
 
       <div class="form-group">
         <label class="field-name">Пол</label>
-        <mat-radio-group formControlName="sex">
+        <mat-radio-group class="sex-mat-group" formControlName="sex">
           <mat-radio-button value="male">
             Мужской
           </mat-radio-button>

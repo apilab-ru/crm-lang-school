@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Category, DateDto, Sex, STUDENT_TYPE_LIST, StudentData, StudentType } from '../../../api';
+import { Category, DateDto, DeliveryContactType, Sex, STUDENT_TYPE_LIST, StudentData, StudentType } from '../../../api';
 import { StudentService } from '../../core/services/student.service';
 import { Router } from '@angular/router';
 import { filterByString } from '../../shared/utils/filters-utils';
@@ -15,6 +15,8 @@ import { FilterQueryService } from '../../core/services/filter-query.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { GridComponent } from '../../shared/grid/grid.component';
 import { GridState } from '../../shared/grid/interfaces';
+import { LayoutService } from '../../core/services/layout.service';
+import { DeliveryEditComponent } from '../../delivery/delivery-edit/delivery-edit.component';
 
 interface Filter {
   name: string;
@@ -22,12 +24,13 @@ interface Filter {
   type: StudentType;
   sex: Sex;
   category: number;
+  havePhone: boolean;
 }
 
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
-  styleUrls: ['./list.component.css'],
+  styleUrls: ['./list.component.scss'],
   providers: [ FilterQueryService ]
 })
 export class StudentsListComponent implements OnInit {
@@ -40,18 +43,24 @@ export class StudentsListComponent implements OnInit {
 
   state: GridState;
 
+  get isMobile(): boolean {
+    return this.layoutService.isMobile;
+  }
+
   readonly typeList = STUDENT_TYPE_LIST;
 
-  private readonly baseFilter = {
+  private readonly baseFilter: Filter = {
     name: '',
     phone: '',
     type: null,
     sex: null,
-    category: null
+    category: null,
+    havePhone: false
   };
 
   @ViewChild(GridComponent) private grid: GridComponent<StudentData>;
   @ViewChild(StudentsEditComponent) private studentEdit: StudentsEditComponent;
+  @ViewChild(DeliveryEditComponent) private deliveryEdit: DeliveryEditComponent;
 
   constructor(
     private studentService: StudentService,
@@ -62,6 +71,7 @@ export class StudentsListComponent implements OnInit {
     private categoriesService: CategoriesService,
     private filterQueryService: FilterQueryService<Filter>,
     private fb: FormBuilder,
+    private layoutService: LayoutService,
   ) {
     this.initForm();
   }
@@ -72,7 +82,8 @@ export class StudentsListComponent implements OnInit {
       .filter(this.filterBySex.bind(this))
       .filter(this.filterByCategory.bind(this))
       .filter(this.filterByType.bind(this))
-      .filter(this.filterByPhone.bind(this));
+      .filter(this.filterByPhone.bind(this))
+      .filter(this.filterByHavePhone.bind(this));
   }
 
   get dateSort(): SortFunction {
@@ -107,41 +118,6 @@ export class StudentsListComponent implements OnInit {
         this.listFromFilter = this.getListFromFilter();
         this.state = res.state;
       });
-  }
-
-  filterByName(item: StudentData): boolean {
-    if (!this.formValue.name) {
-      return true;
-    }
-    return filterByString(item.name, this.formValue.name);
-  }
-
-  filterByPhone(item: StudentData): boolean {
-    if (!this.formValue.phone) {
-      return true;
-    }
-    return filterByString(item.phone, this.formValue.phone);
-  }
-
-  filterBySex(item: StudentData): boolean {
-    if (!this.formValue.sex) {
-      return true;
-    }
-    return item.sex === this.formValue.sex;
-  }
-
-  filterByCategory(item: StudentData): boolean {
-    if (!this.formValue.category) {
-      return true;
-    }
-    return item.category_id === this.formValue.category;
-  }
-
-  filterByType(item: StudentData): boolean {
-    if (!this.formValue.type) {
-      return true;
-    }
-    return item.type === this.formValue.type;
   }
 
   reload(): void {
@@ -188,6 +164,58 @@ export class StudentsListComponent implements OnInit {
           this.noticeService.error('Ошибка удаления');
         }
       );
+  }
+
+  createDelivery(): void {
+    this.form.patchValue({ havePhone: true });
+    this.listFromFilter = this.getListFromFilter();
+    this.deliveryEdit.create(
+      DeliveryContactType.STUDENTS,
+      this.formValue,
+      this.listFromFilter.length
+    );
+  }
+
+  private filterByName(item: StudentData): boolean {
+    if (!this.formValue.name) {
+      return true;
+    }
+    return filterByString(item.name, this.formValue.name);
+  }
+
+  private filterByPhone(item: StudentData): boolean {
+    if (!this.formValue.phone) {
+      return true;
+    }
+    return filterByString(item.phone, this.formValue.phone);
+  }
+
+  private filterBySex(item: StudentData): boolean {
+    if (!this.formValue.sex) {
+      return true;
+    }
+    return item.sex === this.formValue.sex;
+  }
+
+  private filterByCategory(item: StudentData): boolean {
+    if (!this.formValue.category) {
+      return true;
+    }
+    return item.category_id === this.formValue.category;
+  }
+
+  private filterByType(item: StudentData): boolean {
+    if (!this.formValue.type) {
+      return true;
+    }
+    return item.type === this.formValue.type;
+  }
+
+  private filterByHavePhone(item: StudentData): boolean {
+    if (!this.formValue.havePhone) {
+      return true;
+    }
+    return !!item.phone;
   }
 
   private initForm(): void {
