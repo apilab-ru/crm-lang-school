@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs/index';
-import { tap } from 'rxjs/internal/operators';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, Subject } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { NoticeService } from '../shared/notice.service';
 
 @Injectable({
@@ -9,68 +9,55 @@ import { NoticeService } from '../shared/notice.service';
 })
 export class CrmHttpService {
 
+  /** Emits when the server answers 401 (session expired / not logged in). */
+  readonly unauthorized = new Subject<void>();
+
   constructor(
     private httpClient: HttpClient,
     private notice: NoticeService,
-    @Inject('fullRest') private fullRest: string,
     @Inject('API') private api: string,
     @Inject('apiDomen') private apiDomen: string
   ) {
   }
 
   delete<T>(url: string): Observable<T> {
-    const refinedUrl = this.helperLink(url);
-
-    if (this.fullRest) {
-      return this.wrapRequest(
-        this.httpClient.delete<T>(refinedUrl)
-      );
-    } else {
-      return this.wrapRequest(
-        this.httpClient.post<T>(refinedUrl + '/delete', null)
-      );
-    }
+    return this.wrapRequest(
+      this.httpClient.delete<T>(this.helperLink(url))
+    );
   }
 
   get<T>(url: string,
          params?: { [param: string]: string | string[]; }): Observable<T> {
-    const refinedUrl = this.helperLink(url);
+    return this.wrapRequest(
+      this.httpClient.get<T>(this.helperLink(url), params ? { params } : {})
+    );
+  }
 
-    const result = !params
-      ? this.httpClient.get<T>(refinedUrl)
-      : this.httpClient.get<T>(refinedUrl, { params: params });
-
-    return this.wrapRequest(result);
+  /** GET a non-JSON resource (e.g. a rendered HTML document) as text. */
+  getText(url: string): Observable<string> {
+    return this.wrapRequest(
+      this.httpClient.get(this.helperLink(url), { responseType: 'text' })
+    );
   }
 
   patch<T>(url: string,
            body?: object): Observable<T> {
-    const refinedUrl = this.helperLink(url);
-
-    if (this.fullRest) {
-      return this.wrapRequest(
-        this.httpClient.patch<T>(refinedUrl, JSON.stringify(body))
-      );
-    } else {
-      return this.wrapRequest(
-        this.httpClient.post<T>(refinedUrl + '/update', JSON.stringify(body))
-      );
-    }
+    return this.wrapRequest(
+      this.httpClient.patch<T>(this.helperLink(url), body)
+    );
   }
 
   post<T>(url: string,
           body?: object): Observable<T> {
-    const refinedUrl = this.helperLink(url);
     return this.wrapRequest(
-      this.httpClient.post<T>(refinedUrl, JSON.stringify(body))
+      this.httpClient.post<T>(this.helperLink(url), body)
     );
   }
 
   put<T>(url: string,
          body?: object): Observable<T> {
-    const refinedUrl = this.helperLink(url);
     return this.wrapRequest(
-      this.httpClient.put<T>(refinedUrl, JSON.stringify(body))
+      this.httpClient.put<T>(this.helperLink(url), body)
     );
   }
 
@@ -82,6 +69,9 @@ export class CrmHttpService {
   private wrapRequest<T>(result: Observable<T>): Observable<T> {
     return result.pipe(
       tap(null, error => {
+        if (error instanceof HttpErrorResponse && error.status === 401) {
+          this.unauthorized.next();
+        }
         this.notice.error(error);
       })
     );

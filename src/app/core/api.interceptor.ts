@@ -1,25 +1,21 @@
 import { Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
-import { CookieService } from 'ngx-cookie-service';
+import { getToken } from './auth-token';
 
+/** Adds `Authorization: Bearer <token>` to every request when the user is logged in. */
 @Injectable()
 export class ApiInterceptor implements HttpInterceptor {
 
-  constructor(private cookieService: CookieService) {
-  }
-
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    const auth = this.cookieService.get('auth');
-    const type = this.cookieService.get('type');
+    const token = getToken();
 
-    const newReq = req.clone({
-      url: req.url,
-      setHeaders: {
-        auth,
-        type
-      }
-    });
-    return next.handle(newReq);
+    if (!token) {
+      return next.handle(req);
+    }
+
+    return next.handle(req.clone({
+      setHeaders: { Authorization: `Bearer ${token}` }
+    }));
   }
 }

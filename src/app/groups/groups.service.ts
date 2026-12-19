@@ -13,12 +13,11 @@ import {
   Student,
   TimeDto
 } from '../../api';
-import { map } from 'rxjs/internal/operators';
+import { map, take } from 'rxjs/operators';
 import { LevelsService } from '../core/services/levels.service';
 import { LangsService } from '../langs/langs.service';
 import { CoursesService } from '../courses/courses.service';
 import { TeachersService } from '../teachers/teachers.service';
-import { take } from 'rxjs/operators';
 import { GroupStatusEnum, GroupStatuses } from './group.statuses';
 import { StudentService } from '../students/student.service';
 
@@ -53,7 +52,7 @@ export class GroupsService {
   getListData(groups: Group[]): Observable<GroupData[]> {
     return forkJoin(
       this.levelsService.getList(),
-      this.langsService.getList(),
+      this.langsService.getFullList(),
       this.coursesService.getFullList(),
       this.teachersService.getFullList()
     ).pipe(
@@ -82,7 +81,7 @@ export class GroupsService {
     return forkJoin(
       this.loadGroup(id),
       this.levelsService.getList(),
-      this.langsService.getList(),
+      this.langsService.getFullList(),
       this.coursesService.getFullList(),
       this.teachersService.getFullList()
     ).pipe(

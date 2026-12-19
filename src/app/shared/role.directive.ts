@@ -2,7 +2,7 @@ import { Directive, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
 import { User, UserRole } from '../../api';
 import { UserService } from '../core/user.service';
 import { ManagedComponent } from './managed-component';
-import { takeUntil } from 'rxjs/internal/operators';
+import { takeUntil } from 'rxjs/operators';
 
 @Directive({
   selector: '[appRole]'

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BaseResponse, Lead, LeadData } from '../../api';
-import { forkJoin, Observable, of } from 'rxjs/index';
-import { map, tap } from 'rxjs/internal/operators';
+import { forkJoin, Observable, of } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
 import { CrmHttpService } from '../core/crm-http.service';
 import { SourcesService } from '../core/services/sources.service';
 import { filterByIds } from '../shared/utils/filters-utils';

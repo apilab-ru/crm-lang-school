@@ -3,6 +3,6 @@
     <div class="control-box">
       <app-button icon="print" (click)="print()">Сохранить Docx</app-button>
     </div>
-    <iframe #doc class="doc" [src]="linkDocument"></iframe>
+    <iframe #doc class="doc" [srcdoc]="document"></iframe>
   </div>
 </app-modal>

@@ -5,7 +5,7 @@ import { StudentData, TRANSACTION_TYPES, TransactionType } from '../../../../../
 import { StudentBrowseService } from '../../student-browse.service';
 import { ModalComponent } from '../../../../shared/modal/modal.component';
 import { SpinnerService } from '../../../../core/spinner.service';
-import { take } from 'rxjs/internal/operators';
+import { take } from 'rxjs/operators';
 import { NoticeService } from '../../../../shared/notice.service';
 
 @Component({

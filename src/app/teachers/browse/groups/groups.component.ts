@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TeacherBrowseService } from '../../teacher-browse.service';
 import { GroupDetailData, TeacherDetail } from '../../../../api';
 import { ManagedComponent } from '../../../shared/managed-component';
-import { take, takeUntil } from 'rxjs/internal/operators';
+import { take, takeUntil } from 'rxjs/operators';
 import { TeachersService } from '../../teachers.service';
 import { Router } from '@angular/router';
 import { sortByName } from '../../../shared/sort.utils';

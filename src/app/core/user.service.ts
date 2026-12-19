@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from './crm-http.service';
 import { Observable, ReplaySubject } from 'rxjs';
-import { AuthSend, UserClient, UserRole } from '../../api';
-import { take, tap } from 'rxjs/internal/operators';
-import { CookieService } from 'ngx-cookie-service';
+import { AuthResponse, AuthSend, UserClient, UserRole } from '../../api';
+import { map, take, tap } from 'rxjs/operators';
+import { clearToken, saveToken } from './auth-token';
 
 @Injectable({
   providedIn: 'root'
@@ -14,18 +14,19 @@ export class UserService {
 
   currentRole: UserRole;
 
-  constructor(private http: CrmHttpService,
-              private cookieService: CookieService) {
+  constructor(private http: CrmHttpService) {
+    // Token expired or revoked on the server: drop it and show the login form.
+    this.http.unauthorized.subscribe(() => {
+      clearToken();
+      this.userSubject.next(null);
+    });
   }
 
   loadUser(): Observable<UserClient> {
-    return this.http.get<UserClient>('user')
+    return this.http.get<UserClient>('auth/me')
       .pipe(
         take(1),
-        tap(user => {
-          this.userSubject.next(user);
-          this.currentRole = user.role;
-        })
+        tap(user => this.setUser(user))
       );
   }
 
@@ -33,24 +34,25 @@ export class UserService {
     return this.userSubject.asObservable();
   }
 
-  auth(form: AuthSend): Observable<UserClient> {
-    return this.http.post<UserClient>('auth', form)
+  auth(form: AuthSend, remember: boolean): Observable<UserClient> {
+    return this.http.post<AuthResponse>('auth/login', form)
       .pipe(
-        tap((user: UserClient) => {
-          this.userSubject.next(user);
-          if (form.remember) {
-            this.cookieService.set('auth', user.cookie);
-            this.cookieService.set('type', form.type);
-          }
-        }),
-        take(1)
+        take(1),
+        tap(response => saveToken(response.token, remember)),
+        map(response => response.user),
+        tap(user => this.setUser(user))
       );
   }
 
   logout(): void {
-    this.cookieService.set('auth', null);
-    this.cookieService.set('type', null);
+    // Send the request first, while the token is still attached by the interceptor.
+    this.http.post('auth/logout').subscribe();
+    clearToken();
     this.userSubject.next(null);
-    this.http.get('user/logout').subscribe();
+  }
+
+  private setUser(user: UserClient): void {
+    this.userSubject.next(user);
+    this.currentRole = user.role;
   }
 }

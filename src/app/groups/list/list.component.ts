@@ -4,7 +4,7 @@ import { GroupsService } from '../groups.service';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { GroupsEditComponent } from '../edit/edit.component';
 import { Router } from '@angular/router';
-import { mergeMap } from 'rxjs/internal/operators';
+import { mergeMap } from 'rxjs/operators';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';

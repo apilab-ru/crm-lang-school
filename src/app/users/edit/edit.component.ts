@@ -5,7 +5,7 @@ import { assignDataToForm } from '../../shared/forms/form-utils';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { Observable } from 'rxjs';
 import { UsersService } from '../users.service';
-import { take, tap } from 'rxjs/internal/operators';
+import { take, tap } from 'rxjs/operators';
 import { NoticeService } from '../../shared/notice.service';
 
 export type EventSave = number | null;

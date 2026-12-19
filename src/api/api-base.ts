@@ -1,4 +1,4 @@
-import { User, UserRole } from './api-user';
+import { UserAuthType, UserClient } from './api-user';
 
 export interface BaseResponse {
   error?: string;
@@ -6,15 +6,17 @@ export interface BaseResponse {
   id?: number;
 }
 
+/** Body of `POST auth/login`. */
 export interface AuthSend {
   login: string;
   password: string;
-  remember?: boolean;
-  type: UserRole;
+  type: UserAuthType;
 }
 
-export interface AuthResponse extends BaseResponse {
-  user: User;
+/** Response of `POST auth/login`. The token is sent back as `Authorization: Bearer <token>`. */
+export interface AuthResponse {
+  token: string;
+  user: UserClient;
 }
 
 export interface DateDto {

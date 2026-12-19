@@ -11,7 +11,7 @@ import {
   TimeDto
 } from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
-import { mergeMap, take, tap } from 'rxjs/internal/operators';
+import { mergeMap, take, tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { StudentService } from '../../student.service';
 import { filterByString } from '../../../shared/utils/filters-utils';

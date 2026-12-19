@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, OnInit, ViewChild } from '@angular/core';
 import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
-import { Observable, Subject } from 'rxjs/index';
+import { Observable, Subject } from 'rxjs';
 import { CustomDateFormatter } from '../../../core/date-formatter.provider';
 import { ScheduleEditLessonComponent } from './edit-lesson/edit-lesson.component';
 import { CalendarMode, colors, GroupData, Lesson, TimeDto, UserRole } from '../../../../api';
 import { DateService } from '../../../core/date.service';
 import { GroupBrowseService } from '../group-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
-import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
+import { mergeMap, takeUntil, tap } from 'rxjs/operators';
 import { SpinnerService } from '../../../core/spinner.service';
 import { GroupsService } from '../../groups.service';
 import { findById } from '../../../shared/utils/filters-utils';

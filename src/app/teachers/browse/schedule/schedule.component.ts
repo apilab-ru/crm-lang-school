@@ -3,13 +3,13 @@ import { CustomDateFormatter } from '../../../core/date-formatter.provider';
 import { CalendarDateFormatter, CalendarEvent as CalendarEventBase, DAYS_OF_WEEK } from 'angular-calendar';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { CalendarMode, colors, LessonData, TeacherDetail, TimeDto } from '../../../../api';
-import { Subject } from 'rxjs/index';
+import { Subject } from 'rxjs';
 import { SpinnerService } from '../../../core/spinner.service';
 import { DateService } from '../../../core/date.service';
 import { TeacherBrowseService } from '../../teacher-browse.service';
 import { TeachersService } from '../../teachers.service';
 import { Router } from '@angular/router';
-import { takeUntil } from 'rxjs/internal/operators';
+import { takeUntil } from 'rxjs/operators';
 import { startOfWeek } from 'date-fns';
 
 interface CalendarEvent extends CalendarEventBase {

@@ -15,12 +15,11 @@ import {
 } from '../../api';
 import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
-import { map, take } from 'rxjs/operators';
+import { map, take, tap } from 'rxjs/operators';
 import { SourcesService } from '../core/services/sources.service';
 import { LangsService } from '../langs/langs.service';
 import { LevelsService } from '../core/services/levels.service';
 import { CategoriesService } from '../core/services/categories.service';
-import { tap } from 'rxjs/internal/operators';
 import { GroupsService } from '../groups/groups.service';
 import { filterByIds, findById } from '../shared/utils/filters-utils';
 import { CoursesService } from '../courses/courses.service';
@@ -60,7 +59,7 @@ export class StudentService {
     return forkJoin(
       this.getList(),
       this.sourceService.getList(),
-      this.langService.getList(),
+      this.langService.getFullList(),
       this.levelsService.getList(),
       this.categoriesService.getList()
     ).pipe(
@@ -106,7 +105,7 @@ export class StudentService {
     return forkJoin(
       this.loadStudent(id),
       this.sourceService.getList(),
-      this.langService.getList(),
+      this.langService.getFullList(),
       this.levelsService.getList(),
       this.categoriesService.getList()
     ).pipe(
@@ -220,7 +219,8 @@ export class StudentService {
     });
   }
 
-  getLinkDocument(studentId: number, groupId: number): string {
-    return this.http.helperLink(`docs/student-contract/${studentId}/${groupId}`, false);
+  /** Rendered contract HTML. Loaded via HttpClient so the Bearer token is sent. */
+  loadContract(studentId: number, groupId: number): Observable<string> {
+    return this.http.getText(`docs/student-contract/${studentId}/${groupId}`);
   }
 }

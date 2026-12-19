@@ -1,29 +1,31 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../core/crm-http.service';
 import { BaseResponse, Lang } from '../../api';
-import { map, tap } from 'rxjs/operators';
-import { Observable, of } from 'rxjs/index';
+import { catchError, shareReplay, tap } from 'rxjs/operators';
+import { Observable, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LangsService {
 
-  private list: Lang[] = null;
+  /** Cached list, shared between all concurrent subscribers. */
+  private list$: Observable<Lang[]> = null;
 
   constructor(private http: CrmHttpService) {
   }
 
   getFullList(): Observable<Lang[]> {
-    if (this.list) {
-      return of(this.list);
-    } else {
-      return this.getList()
-        .pipe(
-          tap(list => this.list = list),
-          map(() => this.list)
-        );
+    if (!this.list$) {
+      this.list$ = this.getList().pipe(
+        shareReplay(1),
+        catchError(error => {
+          this.resetCache();
+          return throwError(error);
+        })
+      );
     }
+    return this.list$;
   }
 
   getList(): Observable<Lang[]> {
@@ -31,14 +33,21 @@ export class LangsService {
   }
 
   updateLang(form: Lang, id: number): Observable<BaseResponse> {
-    return this.http.patch<BaseResponse>(`langs/${id}`, form);
+    return this.http.patch<BaseResponse>(`langs/${id}`, form)
+      .pipe(tap(() => this.resetCache()));
   }
 
   addLang(form: Lang): Observable<BaseResponse> {
-    return this.http.post<BaseResponse>(`langs`, form);
+    return this.http.post<BaseResponse>(`langs`, form)
+      .pipe(tap(() => this.resetCache()));
   }
 
   delete(id: number): Observable<BaseResponse> {
-    return this.http.delete<BaseResponse>(`langs/${id}`);
+    return this.http.delete<BaseResponse>(`langs/${id}`)
+      .pipe(tap(() => this.resetCache()));
+  }
+
+  resetCache(): void {
+    this.list$ = null;
   }
 }

@@ -21,7 +21,7 @@ import { SourcesService } from '../../core/services/sources.service';
 import { StudentService } from '../student.service';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { Observable, of } from 'rxjs';
-import { map, mergeMap, take, tap } from 'rxjs/internal/operators';
+import { map, mergeMap, take, tap } from 'rxjs/operators';
 import { LangsService } from '../../langs/langs.service';
 import { CategoriesService } from '../../core/services/categories.service';
 import { LevelsService } from '../../core/services/levels.service';

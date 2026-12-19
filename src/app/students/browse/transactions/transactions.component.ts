@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { StudentService } from '../../student.service';
 import { DateDto, StudentData, Transaction, TRANSACTION_TYPES, TransactionType } from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
-import { mergeMap, take, tap } from 'rxjs/internal/operators';
+import { mergeMap, take, tap } from 'rxjs/operators';
 import { AddTransactionComponent } from './add-transaction/add-transaction.component';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { DateService } from '../../../core/date.service';

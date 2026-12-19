@@ -6,7 +6,7 @@ import { BaseResponse, Course, Group, GROUP_TYPE_VISIT, Lang, Level, Teacher } f
 import { LevelsService } from '../../core/services/levels.service';
 import { TeachersService } from '../../teachers/teachers.service';
 import { CoursesService } from '../../courses/courses.service';
-import { take, tap } from 'rxjs/internal/operators';
+import { take, tap } from 'rxjs/operators';
 import { assignDataToForm } from '../../shared/forms/form-utils';
 import { LangsService } from '../../langs/langs.service';
 import { Observable } from 'rxjs';

@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { ConfirmComponent } from '../../shared/confirm/confirm.component';
-import { filter, take } from 'rxjs/internal/operators';
+import { filter, take } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'

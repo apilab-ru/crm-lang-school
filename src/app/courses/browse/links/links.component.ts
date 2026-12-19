@@ -4,7 +4,7 @@ import { CoursesBrowseService } from '../../browse.service';
 import { CoursesService } from '../../courses.service';
 import { SpinnerService } from '../../../core/spinner.service';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/internal/operators';
+import { map } from 'rxjs/operators';
 import { NoticeService } from '../../../shared/notice.service';
 
 @Component({

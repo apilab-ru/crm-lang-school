@@ -4,7 +4,7 @@ import { BaseResponse, Category, Course, Lang, TeacherDetail } from '../../../ap
 import { EventSave } from '../../students/edit/edit.component';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
-import { take, tap } from 'rxjs/internal/operators';
+import { take, tap } from 'rxjs/operators';
 import { forkJoin, Observable } from 'rxjs';
 import { TeachersService } from '../teachers.service';
 import { NoticeService } from '../../shared/notice.service';

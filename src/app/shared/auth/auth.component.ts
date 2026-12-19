@@ -1,7 +1,7 @@
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { UserService } from '../../core/user.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { User, USER_AUTH_TYPE_LIST, UserAuthType } from '../../../api';
+import { AuthSend, User, USER_AUTH_TYPE_LIST, UserAuthType } from '../../../api';
 import { NoticeService } from '../notice.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { Router } from '@angular/router';
@@ -53,14 +53,12 @@ export class AuthComponent implements OnInit {
       this.noticeService.error('Заполните обязательные поля!');
     }
 
-    const form = {
-      ...this.form.getRawValue(),
-      type: this.type
-    };
+    const { login, password, remember } = this.form.getRawValue();
+    const form: AuthSend = { login, password, type: this.type };
 
     this.spinner.show();
 
-    this.userService.auth(form)
+    this.userService.auth(form, remember)
       .subscribe(
         () => {
           this.noticeService.complete('Добро пожаловать !');

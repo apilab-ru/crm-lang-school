@@ -6,7 +6,7 @@ import { filterByString } from '../../shared/utils/filters-utils';
 import { StudentsEditComponent } from '../edit/edit.component';
 import { NoticeService } from '../../shared/notice.service';
 import { ConfirmService } from '../../core/services/confirm.service';
-import { mergeMap } from 'rxjs/internal/operators';
+import { mergeMap } from 'rxjs/operators';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
 import { compareString } from '../../shared/sort.utils';

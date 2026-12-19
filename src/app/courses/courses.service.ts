@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BaseResponse, Course, CourseData, Link } from '../../api';
-import { forkJoin, Observable, of } from 'rxjs/index';
+import { forkJoin, Observable, of } from 'rxjs';
 import { CrmHttpService } from '../core/crm-http.service';
-import { map, tap } from 'rxjs/internal/operators';
+import { map, tap } from 'rxjs/operators';
 import { LangsService } from '../langs/langs.service';
 import { findById } from '../shared/utils/filters-utils';
 

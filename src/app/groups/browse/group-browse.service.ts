@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
 import { GroupData, GroupStudentDataStatistic } from '../../../api';
-import { Observable, ReplaySubject } from 'rxjs/index';
+import { forkJoin, Observable, ReplaySubject } from 'rxjs';
 import { GroupsService } from '../groups.service';
-import { map, tap } from 'rxjs/internal/operators';
-import { forkJoin } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
 import { StudentService } from '../../students/student.service';
 
 @Injectable({

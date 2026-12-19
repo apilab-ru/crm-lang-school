@@ -26,8 +26,7 @@ registerLocaleData(localeRu, 'ru');
   ],
   providers: [
     { provide: 'API', useValue: environment.apiUrl },
-    { provide: 'apiDomen', useValue: environment.apiDomen },
-    { provide: 'fullRest', useValue: environment.fullRest }
+    { provide: 'apiDomen', useValue: environment.apiDomen }
   ],
   bootstrap: [AppComponent]
 })

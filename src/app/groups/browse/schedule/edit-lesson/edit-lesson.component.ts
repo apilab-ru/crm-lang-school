@@ -4,10 +4,10 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { assignDataToForm } from '../../../../shared/forms/form-utils';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { GroupsService } from '../../../groups.service';
-import { Observable } from 'rxjs/index';
+import { Observable } from 'rxjs';
 import { BaseResponse, GroupData, Lesson } from '../../../../../api';
 import { GroupBrowseService } from '../../group-browse.service';
-import { takeUntil, tap } from 'rxjs/internal/operators';
+import { takeUntil, tap } from 'rxjs/operators';
 import { ManagedComponent } from '../../../../shared/managed-component';
 import { NoticeService } from '../../../../shared/notice.service';
 

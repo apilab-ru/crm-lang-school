@@ -5,7 +5,7 @@ import { LeadsEditComponent } from '../edit/edit.component';
 import { filterByString, findById } from '../../shared/utils/filters-utils';
 import { NoticeService } from '../../shared/notice.service';
 import { ConfirmService } from '../../core/services/confirm.service';
-import { mergeMap } from 'rxjs/internal/operators';
+import { mergeMap } from 'rxjs/operators';
 import { DateService } from '../../core/date.service';
 import { SortFunction } from '../../shared/grid/utils';
 import { StudentsEditComponent } from '../../students/edit/edit.component';

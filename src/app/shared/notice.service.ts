@@ -22,10 +22,14 @@ export class NoticeService {
     if (typeof message === 'string') {
       text = message;
     } else {
-      if (message.error.error) {
+      if (message && message.error && message.error.error) {
         text = this.parseError(message.error.error);
       } else {
-        switch (message.status) {
+        switch (message && message.status) {
+          case 0:
+            text = 'Нет связи с сервером';
+            break;
+
           case 404:
             text = 'Не найдено';
             break;

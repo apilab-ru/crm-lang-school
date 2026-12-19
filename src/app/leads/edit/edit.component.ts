@@ -8,8 +8,8 @@ import { LeadsService, LeadsStatuses } from '../leads.service';
 import { StudentService } from '../../students/student.service';
 import { DateService } from '../../core/date.service';
 import { SourcesService } from '../../core/services/sources.service';
-import { Observable } from 'rxjs/index';
-import { tap } from 'rxjs/internal/operators';
+import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
 import { NoticeService } from '../../shared/notice.service';
 
 @Component({

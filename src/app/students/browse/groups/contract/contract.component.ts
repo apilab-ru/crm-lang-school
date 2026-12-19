@@ -3,7 +3,7 @@ import { GroupStudent, StudentData } from '../../../../../api';
 import { ModalComponent } from '../../../../shared/modal/modal.component';
 import { SpinnerService } from '../../../../core/spinner.service';
 import { StudentService } from '../../../student.service';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DocPrint } from '../../../../docs/doc-print';
 
 @Component({
@@ -13,7 +13,7 @@ import { DocPrint } from '../../../../docs/doc-print';
 })
 export class StudentContractComponent {
 
-  linkDocument: SafeUrl;
+  document: SafeHtml = null;
 
   docPrint: DocPrint;
 
@@ -30,12 +30,15 @@ export class StudentContractComponent {
   }
 
   open(student: StudentData, group: GroupStudent): void {
-    this.linkDocument = this.getLink(student.id, group.id);
-    this.modal.open();
-  }
-
-  getLink(studentId: number, groupId: number): SafeUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(this.studentService.getLinkDocument(studentId, groupId));
+    this.document = null;
+    this.spinner.show();
+    this.studentService.loadContract(student.id, group.id)
+      .subscribe(html => {
+        // Trusted: the HTML is rendered by our own API.
+        this.document = this.sanitizer.bypassSecurityTrustHtml(html);
+        this.modal.open();
+      })
+      .add(() => this.spinner.hide());
   }
 
   print(): void {

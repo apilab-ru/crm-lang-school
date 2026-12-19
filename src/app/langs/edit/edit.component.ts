@@ -4,7 +4,7 @@ import { BaseResponse, Lang } from '../../../api';
 import { ModalComponent } from '../../shared/modal/modal.component';
 import { EventSave } from '../../students/edit/edit.component';
 import { assignDataToForm } from '../../shared/forms/form-utils';
-import { take, tap } from 'rxjs/internal/operators';
+import { take, tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { LangsService } from '../langs.service';
 import { NoticeService } from '../../shared/notice.service';

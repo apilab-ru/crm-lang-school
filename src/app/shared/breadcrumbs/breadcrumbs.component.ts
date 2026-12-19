@@ -1,6 +1,6 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs/internal/operators';
+import { filter } from 'rxjs/operators';
 import { RouteData } from '../../menu-items';
 import { HeaderService } from './header.service';
 

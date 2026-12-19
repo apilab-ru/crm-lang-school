@@ -1,29 +1,31 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs/index';
 import { CrmHttpService } from '../crm-http.service';
 import { Source } from '../../../api';
-import { map, tap } from 'rxjs/operators';
+import { catchError, shareReplay } from 'rxjs/operators';
+import { Observable, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SourcesService {
 
-  private list: Source[] = null;
+  /** Cached list, shared between all concurrent subscribers. */
+  private list$: Observable<Source[]> = null;
 
   constructor(private http: CrmHttpService) {
   }
 
   getList(): Observable<Source[]> {
-    if (this.list) {
-      return of(this.list);
-    } else {
-      return this.loadList()
-        .pipe(
-          tap(list => this.list = list),
-          map(() => this.list)
-        );
+    if (!this.list$) {
+      this.list$ = this.loadList().pipe(
+        shareReplay(1),
+        catchError(error => {
+          this.list$ = null;
+          return throwError(error);
+        })
+      );
     }
+    return this.list$;
   }
 
   loadList(): Observable<Source[]> {

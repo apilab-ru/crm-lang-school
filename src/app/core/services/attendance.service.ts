@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { CrmHttpService } from '../crm-http.service';
 import { AttendanceStatus } from '../../../api';
-import { Observable, ReplaySubject } from 'rxjs/index';
-import { take } from 'rxjs/internal/operators';
+import { Observable, ReplaySubject } from 'rxjs';
+import { take } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'

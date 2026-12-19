@@ -6,7 +6,7 @@ import { filterByString } from '../../shared/utils/filters-utils';
 import { SpinnerService } from '../../core/spinner.service';
 import { Router } from '@angular/router';
 import { ConfirmService } from '../../core/services/confirm.service';
-import { mergeMap, tap } from 'rxjs/internal/operators';
+import { mergeMap, tap } from 'rxjs/operators';
 import { SortFunction } from '../../shared/grid/utils';
 import { DateService } from '../../core/date.service';
 

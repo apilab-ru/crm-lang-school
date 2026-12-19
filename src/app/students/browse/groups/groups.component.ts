@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { GroupStudent, StudentData } from '../../../../api';
 import { StudentBrowseService } from '../student-browse.service';
-import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
+import { mergeMap, takeUntil, tap } from 'rxjs/operators';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { SpinnerService } from '../../../core/spinner.service';
 import { findById } from '../../../shared/utils/filters-utils';

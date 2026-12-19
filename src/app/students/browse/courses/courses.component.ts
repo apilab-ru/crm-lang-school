@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { StudentCourseData, StudentData } from '../../../../api';
 import { StudentService } from '../../student.service';
 import { SpinnerService } from '../../../core/spinner.service';
-import { mergeMap, takeUntil, tap } from 'rxjs/internal/operators';
+import { mergeMap, takeUntil, tap } from 'rxjs/operators';
 import { StudentBrowseService } from '../student-browse.service';
 import { ManagedComponent } from '../../../shared/managed-component';
 import { StudentCourseEditComponent } from './edit/edit.component';

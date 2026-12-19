@@ -10,8 +10,8 @@ import {
   Teacher,
   TeacherDetail
 } from '../../api';
-import { forkJoin, Observable, of } from 'rxjs/index';
-import { map, take, tap } from 'rxjs/internal/operators';
+import { forkJoin, Observable, of } from 'rxjs';
+import { map, take, tap } from 'rxjs/operators';
 import { CrmHttpService } from '../core/crm-http.service';
 import { LangsService } from '../langs/langs.service';
 import { CoursesService } from '../courses/courses.service';

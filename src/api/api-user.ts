@@ -58,7 +58,6 @@ export interface User extends Entity {
   email: string;
   photo?: string;
   role: UserRole;
-  cookie?: string;
 }
 
 export interface UserClient extends User {

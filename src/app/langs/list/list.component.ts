@@ -4,7 +4,7 @@ import { LangsService } from '../langs.service';
 import { LangsEditComponent } from '../edit/edit.component';
 import { filterByString } from '../../shared/utils/filters-utils';
 import { ConfirmService } from '../../core/services/confirm.service';
-import { mergeMap } from 'rxjs/internal/operators';
+import { mergeMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-langs-list',
