@@ -1,0 +1,7 @@
+# Legacy Angular 6 app: own package.json / package-lock.json, runs on Node 10.
+# Not managed by Nx. See apps/crm/README.md.
+apps/crm
+
+# PHP dependencies and runtime files
+apps/api/vendor
+apps/api/var
