@@ -5,6 +5,7 @@ import { AuthSend, User, USER_AUTH_TYPE_LIST, UserAuthType } from '../../../api'
 import { NoticeService } from '../notice.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-auth',
@@ -51,6 +52,7 @@ export class AuthComponent implements OnInit {
   auth(): void {
     if (this.form.invalid) {
       this.noticeService.error('Заполните обязательные поля!');
+      return;
     }
 
     const { login, password, remember } = this.form.getRawValue();
@@ -76,8 +78,12 @@ export class AuthComponent implements OnInit {
               break;
           }
         },
-        () => {
-          this.noticeService.error('Логин или пароль не верны');
+        (error: HttpErrorResponse) => {
+          // Only 401 means wrong credentials. Other errors (server down, 500, ...)
+          // are already shown by CrmHttpService via NoticeService.
+          if (error && error.status === 401) {
+            this.noticeService.error('Логин или пароль не верны');
+          }
         })
       .add(() => this.spinner.hide());
   }

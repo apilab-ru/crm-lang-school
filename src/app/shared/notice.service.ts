@@ -27,7 +27,10 @@ export class NoticeService {
       } else {
         switch (message && message.status) {
           case 0:
-            text = 'Нет связи с сервером';
+          case 502:
+          case 503:
+          case 504:
+            text = 'Сервер недоступен, попробуйте позже';
             break;
 
           case 404:
