@@ -96,7 +96,8 @@ Conventions for the endpoints of `docs/plans/api-implementation.md`:
   stored one.
 - **Responses**: lists are bare arrays; create returns `ApiJsonResponse::created($id)`
   (`{success, id}`), update and delete return `ApiJsonResponse::ok()`.
-- **Access** (`docs/api-spec.md` §8): `App\Security\AccessScope`. Filter lists with
+- **Access** (`docs/api-spec.md` §8): admin-or-manager endpoints use `#[IsGranted('ROLE_STAFF')]`.
+  Per-record rules use `App\Security\AccessScope`. Filter lists with
   `groupIds()` / `studentIds()` (+ `AccessScope::restrict()` for SQL), check single records with
   `canSeeGroup()` / `canSeeStudent()` / `canManageGroup()`. Answer **404** for records the caller
   can't see, so ids don't leak; 403 only for visible records the caller can't change.
@@ -104,7 +105,10 @@ Conventions for the endpoints of `docs/plans/api-implementation.md`:
   must filter `deletedAt IS NULL`; history (attendance, payments) still points to them.
 - **Tests**: extend `App\Tests\DatabaseTestCase`. `$this->data` builds records (users, students,
   teachers, groups, members, attendance); `$this->tokenFor($account)` gives a Bearer token;
-  `$this->json($method, $uri, $body, $token)` sends a request. Cover every role of §8.
+  `$this->json($method, $uri, $body, $token)` sends a request. Cover every role of §8 with
+  `#[DataProvider('roles')]` and `$this->tokenAs($role)`.
+- **Form values**: `App\Http\Input` turns `""` into `null` and reads numbers sent as strings
+  (`count()`, `money()`).
 
 ## Layout
 

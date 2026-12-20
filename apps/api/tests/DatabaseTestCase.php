@@ -46,6 +46,24 @@ abstract class DatabaseTestCase extends WebTestCase
         return self::getContainer()->get(TokenService::class)->issue($account);
     }
 
+    /** A token for a fresh account of the role (admin, manager, corporate, teacher, student). */
+    protected function tokenAs(string $role): string
+    {
+        return $this->tokenFor($this->data->account($role));
+    }
+
+    /**
+     * Data provider for the role matrix of docs/api-spec.md §8: pair it with tokenAs().
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function roles(): iterable
+    {
+        foreach (['admin', 'manager', 'corporate', 'teacher', 'student'] as $role) {
+            yield $role => [$role];
+        }
+    }
+
     /**
      * Sends a JSON request and returns the decoded response body.
      *

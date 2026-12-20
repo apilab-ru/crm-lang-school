@@ -33,4 +33,10 @@ class Level
 
         return $this;
     }
+
+    /** @return array{id: int|null, name: string} */
+    public function toClient(): array
+    {
+        return ['id' => $this->id, 'name' => $this->name];
+    }
 }

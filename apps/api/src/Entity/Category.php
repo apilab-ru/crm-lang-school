@@ -53,4 +53,10 @@ class Category
 
         return $this;
     }
+
+    /** @return array{id: int|null, name: string, age: int} */
+    public function toClient(): array
+    {
+        return ['id' => $this->id, 'name' => $this->name, 'age' => $this->age];
+    }
 }

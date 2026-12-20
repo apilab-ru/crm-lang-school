@@ -2,6 +2,7 @@
 
 namespace App\Tests\Support;
 
+use App\Entity\Course;
 use App\Entity\Lang;
 use App\Entity\Student;
 use App\Entity\Teacher;
@@ -68,6 +69,27 @@ final class TestData
         return $lang;
     }
 
+    public function course(?Lang $lang = null, string $name = 'Basic English A1'): Course
+    {
+        $course = (new Course())->setName($name)->setLang($lang ?? $this->lang())->setLessons(24)->setTotalPrice('360.00');
+        $this->em->persist($course);
+        $this->em->flush();
+
+        return $course;
+    }
+
+    /**
+     * An account of the role from docs/api-spec.md §8: admin, manager, corporate, teacher or student.
+     */
+    public function account(string $role): AuthAccount
+    {
+        return match ($role) {
+            'teacher' => $this->teacher(),
+            'student' => $this->student(),
+            default => $this->user(StaffRole::from($role)),
+        };
+    }
+
     /** @return int group id */
     public function group(Teacher $teacher, ?Lang $lang = null, string $status = 'work'): int
     {
@@ -77,6 +99,11 @@ final class TestData
             'INSERT INTO groups (name, status, lang_id, teacher_id) VALUES (?, ?, ?, ?) RETURNING id',
             ['Group '.++$this->sequence, $status, $lang->getId(), $teacher->getId()],
         );
+    }
+
+    public function studentCourse(Student $student, Course $course): void
+    {
+        $this->db->insert('students_courses', ['student_id' => $student->getId(), 'course_id' => $course->getId()]);
     }
 
     public function member(Student $student, int $groupId): void

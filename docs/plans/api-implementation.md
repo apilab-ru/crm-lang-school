@@ -52,7 +52,7 @@ Shared pieces every endpoint uses. Doing them first keeps the endpoint code shor
 
 Every phase after this follows the same checklist ("definition of done" below).
 
-## Phase 1. Lookups, courses, links (1 day)
+## Phase 1. Lookups, courses, links (1 day) · done 2026-12-20
 
 | Endpoints | Notes |
 |---|---|
@@ -62,6 +62,17 @@ Every phase after this follows the same checklist ("definition of done" below).
 | `GET/POST links/course/{courseId}` | POST replaces the whole set (§6.4). |
 
 New entities: `Source`, `AttendanceStatus`, `Course`, `Link`.
+
+*Done*: all endpoints above, with tests for every role.
+- A migration fills statuses, levels, categories and sources on an empty database; a restored
+  dump keeps its own rows.
+- Delete answers 409 with what still uses the record ("групп: 1, курсов: 1"). Hidden students and
+  teachers don't block a delete.
+- Number fields accept numbers or strings (the client's number inputs send strings).
+- `GET links/course/{id}`: corporate users get 403 (§6.4 roles).
+- `ROLE_STAFF` (admin or manager) is defined in `security.yaml` for `#[IsGranted]`.
+- Tests: `tokenAs($role)` and the `roles()` data provider in `DatabaseTestCase` run a test for
+  each of the five roles.
 
 ## Phase 2. Staff users (0.5 day)
 

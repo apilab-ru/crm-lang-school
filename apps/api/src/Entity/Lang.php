@@ -65,4 +65,10 @@ class Lang
 
         return $this;
     }
+
+    /** @return array{id: int|null, name: string, name_dative: string|null, color: string|null} */
+    public function toClient(): array
+    {
+        return ['id' => $this->id, 'name' => $this->name, 'name_dative' => $this->nameDative, 'color' => $this->color];
+    }
 }

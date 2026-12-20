@@ -13,6 +13,11 @@ security:
             migrate_from:
                 - legacy_md5
 
+    # ROLE_STAFF = admin or manager: the roles with full access (docs/api-spec.md §8).
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_STAFF]
+        ROLE_MANAGER: [ROLE_STAFF]
+
     providers:
         # Users are built by App\Security\AccessTokenHandler from the token,
         # so no provider lookup is needed.
