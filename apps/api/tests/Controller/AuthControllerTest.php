@@ -2,30 +2,22 @@
 
 namespace App\Tests\Controller;
 
+use App\Entity\Student;
+use App\Entity\Teacher;
 use App\Entity\User;
 use App\Enum\StaffRole;
 use App\Security\AccountUser;
+use App\Tests\DatabaseTestCase;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Tools\SchemaTool;
-use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-final class AuthControllerTest extends WebTestCase
+final class AuthControllerTest extends DatabaseTestCase
 {
-    private KernelBrowser $client;
-
     protected function setUp(): void
     {
-        $this->client = self::createClient();
+        parent::setUp();
         $container = self::getContainer();
-
-        /** @var EntityManagerInterface $em */
         $em = $container->get(EntityManagerInterface::class);
-        $tool = new SchemaTool($em);
-        $metadata = $em->getMetadataFactory()->getAllMetadata();
-        $tool->dropSchema($metadata);
-        $tool->createSchema($metadata);
 
         $user = (new User())
             ->setName('Admin')
@@ -75,6 +67,81 @@ final class AuthControllerTest extends WebTestCase
 
         $this->login('legacy@admin.ru', 'old-secret');
         self::assertResponseIsSuccessful();
+    }
+
+    public function testStudentLogin(): void
+    {
+        $this->createStudent('student@mail.ru', 'student-pass');
+
+        $data = $this->login('student@mail.ru', 'student-pass', 'student');
+        self::assertResponseIsSuccessful();
+        self::assertSame('student', $data['user']['role']);
+        self::assertSame('Student', $data['user']['name']);
+
+        $me = $this->json('GET', '/api/auth/me', token: $data['token']);
+        self::assertResponseIsSuccessful();
+        self::assertSame(['id' => $data['user']['id'], 'name' => 'Student', 'email' => 'student@mail.ru', 'role' => 'student', 'photo' => null, 'company' => null], $me);
+    }
+
+    public function testTeacherLogin(): void
+    {
+        $this->createTeacher('teacher@mail.ru', 'teacher-pass');
+
+        $data = $this->login('Teacher@Mail.ru', 'teacher-pass', 'teacher');
+        self::assertResponseIsSuccessful();
+        self::assertSame('teacher', $data['user']['role']);
+
+        $me = $this->json('GET', '/api/auth/me', token: $data['token']);
+        self::assertSame('teacher', $me['role']);
+    }
+
+    public function testLoginChecksTheTableOfTheGivenType(): void
+    {
+        $this->createStudent('student@mail.ru', 'student-pass');
+
+        $this->login('student@mail.ru', 'student-pass', 'teacher');
+        self::assertResponseStatusCodeSame(401);
+
+        $this->login('student@mail.ru', 'student-pass', 'user');
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testStudentWithoutPasswordCannotLogIn(): void
+    {
+        $this->createStudent('nopass@mail.ru', null);
+
+        $this->login('nopass@mail.ru', '', 'student');
+        self::assertResponseStatusCodeSame(400); // empty password is rejected by validation
+
+        $this->login('nopass@mail.ru', 'anything', 'student');
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testTokenResolvesToTheRightAccountWhenIdsCollide(): void
+    {
+        // The staff user from setUp() has id 1; this student gets id 1 in its own table.
+        $student = $this->createStudent('student@mail.ru', 'student-pass');
+        self::assertSame(1, $student->getId());
+
+        $token = $this->login('student@mail.ru', 'student-pass', 'student')['token'];
+        $me = $this->json('GET', '/api/auth/me', token: $token);
+
+        self::assertSame('student', $me['role']);
+        self::assertSame('student@mail.ru', $me['email']);
+    }
+
+    public function testLegacyMd5StudentPasswordIsUpgraded(): void
+    {
+        $id = $this->createStudent('legacy@mail.ru', null)->getId();
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $em->find(Student::class, $id)->setPassword(md5('old-secret'));
+        $em->flush();
+
+        $this->login('legacy@mail.ru', 'old-secret', 'student');
+        self::assertResponseIsSuccessful();
+
+        $em->clear();
+        self::assertTrue(password_verify('old-secret', $em->find(Student::class, $id)->getPassword()));
     }
 
     public function testWrongPasswordIs401(): void
@@ -145,6 +212,43 @@ final class AuthControllerTest extends WebTestCase
 
         self::assertResponseStatusCodeSame(404);
         self::assertSame('Не найдено', $data['error']);
+    }
+
+    private function createStudent(string $email, ?string $password): Student
+    {
+        $student = (new Student())->setName('Student')->setEmail($email);
+
+        return $this->persistAccount($student, $password);
+    }
+
+    private function createTeacher(string $email, ?string $password): Teacher
+    {
+        $teacher = (new Teacher())->setName('Teacher')->setEmail($email);
+
+        return $this->persistAccount($teacher, $password);
+    }
+
+    /**
+     * @template T of Student|Teacher
+     *
+     * @param T $account
+     *
+     * @return T
+     */
+    private function persistAccount(Student|Teacher $account, ?string $password): Student|Teacher
+    {
+        $container = self::getContainer();
+        if (null !== $password) {
+            $account->setPassword(
+                $container->get(UserPasswordHasherInterface::class)->hashPassword(new AccountUser($account), $password)
+            );
+        }
+
+        $em = $container->get(EntityManagerInterface::class);
+        $em->persist($account);
+        $em->flush();
+
+        return $account;
     }
 
     /** @return array<string, mixed> */

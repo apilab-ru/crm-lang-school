@@ -33,7 +33,7 @@ createdb -O crm crm_test             # tests: the "_test" suffix is added automa
 - Connection: `DATABASE_URL` in `.env` (dev default). Production: put the real one in `.env.local`
   together with `APP_ENV=prod` and its own `APP_SECRET` (the one in `.env.dev` is a dev-only default).
 - Schema: `src/Migrations`. The first migration creates the whole schema: the tables with entities
-  (`users`, `api_tokens`) and the legacy tables (students, groups, attendance, leads, transactions, ...).
+  (`users`, `api_tokens`, `students`, `teachers`, `langs`, `levels`, `categories`) and the legacy tables (students, groups, attendance, leads, transactions, ...).
 - Doctrine only manages tables that have entities (`schema_filter` in `config/packages/doctrine.yaml`).
   **When you add an entity for a legacy table, add the table to `schema_filter`**, otherwise
   `doctrine:migrations:diff` won't see it (and without the filter it would propose dropping the others).
@@ -78,9 +78,10 @@ replaced with a modern hash (`migrate_from` in `security.yaml`) on the first suc
 - Lifetime: `API_TOKEN_TTL` in `.env` (default `P30D`). Clean up with `php bin/console app:tokens:purge` (cron).
 - Roles map to `ROLE_ADMIN`, `ROLE_MANAGER`, `ROLE_CORPORATE`, `ROLE_TEACHER`, `ROLE_STUDENT`;
   use `#[IsGranted('ROLE_ADMIN')]` etc. on controllers.
-- Login `type` selects the account table through `App\Security\AuthAccountRepository`.
-  Only `user` (staff) exists so far. For students and teachers: create the entity implementing
-  `App\Security\AuthAccount` and make its repository implement `AuthAccountRepository`. Nothing else changes.
+- Login `type` selects the account table through `App\Security\AuthAccountRepository`:
+  `user` -> `users` (staff), `student` -> `students`, `teacher` -> `teachers`. Students and teachers
+  can log in when they have an e-mail and a password. A new account type needs an entity implementing
+  `App\Security\AuthAccount` and a repository implementing `AuthAccountRepository`, nothing else.
 
 ## Layout
 
@@ -96,5 +97,6 @@ src/
   Security/        token handler, account registry, JSON 401 responses
   Migrations/
   Command/         app:tokens:purge
-tests/             PHPUnit functional tests (crm_test database)
+tests/             PHPUnit functional tests. tests/bootstrap.php rebuilds crm_test from the
+                   migrations once per run; DatabaseTestCase empties the tables before each test.
 ```

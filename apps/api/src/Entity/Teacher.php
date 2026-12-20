@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Entity;
+
+use App\Enum\AuthType;
+use App\Enum\Sex;
+use App\Repository\TeacherRepository;
+use App\Security\AuthAccount;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Teacher account (docs/api-spec.md §5.3). Logs in with type "teacher".
+ */
+#[ORM\Entity(repositoryClass: TeacherRepository::class)]
+#[ORM\Table(name: 'teachers')]
+#[ORM\UniqueConstraint(name: 'uniq_teachers_email', columns: ['email'])]
+class Teacher implements AuthAccount
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private string $name = '';
+
+    #[ORM\Column(length: 255)]
+    private string $email = '';
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $password = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $photo = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $phone = null;
+
+    /** Free text about the teacher. The client model calls it `info` (docs/api-spec.md §9 #1). */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $birthday = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $employmentDate = null;
+
+    #[ORM\Column(length: 10, nullable: true, enumType: Sex::class)]
+    private ?Sex $sex = null;
+
+    public static function authType(): AuthType
+    {
+        return AuthType::Teacher;
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+
+    public function setEmail(string $email): static
+    {
+        $this->email = mb_strtolower(trim($email));
+
+        return $this;
+    }
+
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(?string $password): static
+    {
+        $this->password = $password;
+
+        return $this;
+    }
+
+    public function getRoleName(): string
+    {
+        return 'teacher';
+    }
+
+    public function getPhoto(): ?string
+    {
+        return $this->photo;
+    }
+
+    public function setPhoto(?string $photo): static
+    {
+        $this->photo = $photo;
+
+        return $this;
+    }
+
+    public function getPhone(): ?string
+    {
+        return $this->phone;
+    }
+
+    public function setPhone(?string $phone): static
+    {
+        $this->phone = $phone;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getBirthday(): ?\DateTimeImmutable
+    {
+        return $this->birthday;
+    }
+
+    public function setBirthday(?\DateTimeImmutable $birthday): static
+    {
+        $this->birthday = $birthday;
+
+        return $this;
+    }
+
+    public function getEmploymentDate(): ?\DateTimeImmutable
+    {
+        return $this->employmentDate;
+    }
+
+    public function setEmploymentDate(?\DateTimeImmutable $employmentDate): static
+    {
+        $this->employmentDate = $employmentDate;
+
+        return $this;
+    }
+
+    public function getSex(): ?Sex
+    {
+        return $this->sex;
+    }
+
+    public function setSex(?Sex $sex): static
+    {
+        $this->sex = $sex;
+
+        return $this;
+    }
+
+    public function toClient(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'role' => 'teacher',
+            'photo' => $this->photo,
+            'company' => null,
+        ];
+    }
+}

@@ -1,9 +1,9 @@
 # Plan: student and teacher logins
 
-Status: planned · Estimate: about half a day
+Status: done (2026-12-20)
 
-Today only staff accounts (`users`, login `type: "user"`) can log in. Student and teacher
-logins (`type: "student"` / `"teacher"`) return 401. The auth layer already supports more
+Before this step only staff accounts (`users`, login `type: "user"`) could log in. Student and
+teacher logins (`type: "student"` / `"teacher"`) returned 401. The auth layer already supports more
 account types: each one only needs an entity implementing `App\Security\AuthAccount` and a
 repository implementing `App\Security\AuthAccountRepository`. See `apps/api/README.md`.
 
@@ -41,9 +41,14 @@ repository implementing `App\Security\AuthAccountRepository`. See `apps/api/READ
      resolve to the student, never to the user
    - legacy MD5 password of a student is accepted and upgraded
 
-7. **Fixtures** (optional): add a demo student and teacher to the append-only `AppFixtures`.
+7. **Fixtures** (optional, skipped): the restored dump already has student and teacher accounts.
 
-8. **Check against the imported data**: log in through the API with one test account of each kind.
+8. **Check against the imported data**: all 498 students and 17 teachers load through Doctrine;
+   89 students and 14 teachers have an e-mail and a password. A login with a real student e-mail
+   and a wrong password returns 401 (real passwords are unknown).
+
+Also done: the test database is now built from the migrations (`tests/bootstrap.php`) instead of
+Doctrine's SchemaTool, so tests run against the real schema with its constraints.
 
 ## Client
 

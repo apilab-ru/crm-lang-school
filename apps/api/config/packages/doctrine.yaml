@@ -13,7 +13,7 @@ doctrine:
         # created by migrations for the legacy data (src/Migrations) and get
         # entities as their endpoints are built: add them here when they do,
         # or `doctrine:migrations:diff` would propose dropping them.
-        schema_filter: '~^(users|api_tokens|doctrine_migration_versions)$~'
+        schema_filter: '~^(users|api_tokens|students|teachers|langs|levels|categories|doctrine_migration_versions)$~'
     orm:
         validate_xml_mapping: true
         use_schema_editor_api: true
