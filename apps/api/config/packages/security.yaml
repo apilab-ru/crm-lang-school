@@ -13,11 +13,6 @@ security:
             migrate_from:
                 - legacy_md5
 
-    # ROLE_STAFF = admin or manager: the roles with full access (docs/api-spec.md §8).
-    role_hierarchy:
-        ROLE_ADMIN: [ROLE_STAFF]
-        ROLE_MANAGER: [ROLE_STAFF]
-
     providers:
         # Users are built by App\Security\AccessTokenHandler from the token,
         # so no provider lookup is needed.
@@ -37,6 +32,8 @@ security:
                 failure_handler: App\Security\JsonAuthenticationFailureHandler
             entry_point: App\Security\JsonAuthenticationEntryPoint
 
+    # Per-endpoint permissions are #[IsGranted] attributes on the controllers:
+    # App\Security\Permission (role matrix) and App\Security\Voter\* (record rules).
     # Only the first matching rule is applied.
     access_control:
         - { path: ^/api/auth/login$, roles: PUBLIC_ACCESS }

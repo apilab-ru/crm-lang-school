@@ -8,6 +8,7 @@ use App\Http\ApiException;
 use App\Http\ApiJsonResponse;
 use App\Http\Input;
 use App\Repository\LangRepository;
+use App\Security\Permission;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
@@ -32,7 +33,7 @@ final class LangController
     }
 
     #[Route('', name: 'create', methods: ['POST'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function create(#[MapRequestPayload(validationFailedStatusCode: 400)] LangRequest $request): ApiJsonResponse
     {
         $lang = $this->fill(new Lang(), $request);
@@ -43,7 +44,7 @@ final class LangController
     }
 
     #[Route('/{id}', name: 'update', methods: ['PATCH'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function update(Lang $lang, #[MapRequestPayload(validationFailedStatusCode: 400)] LangRequest $request): ApiJsonResponse
     {
         $this->fill($lang, $request);
@@ -53,7 +54,7 @@ final class LangController
     }
 
     #[Route('/{id}', name: 'delete', methods: ['DELETE'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function delete(Lang $lang): ApiJsonResponse
     {
         $usage = $this->langs->usage($lang);

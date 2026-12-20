@@ -36,8 +36,9 @@ Shared pieces every endpoint uses. Doing them first keeps the endpoint code shor
 - **Request DTOs** with `#[MapRequestPayload]`. Rules from spec §1.3: updates send the whole form
   (`null` = empty), unknown keys are ignored, a `null` password never overwrites the stored one.
 - **Responses**: helpers for `{id}` on create and `{success: true}` on update/delete (spec §1.4).
-- **Authorization** (spec §8): one Symfony voter per area (student, group, teacher, transaction,
-  lead) and an `AccessScope` service that answers "which students/groups can this account see".
+- **Authorization** (spec §8): declared with `#[IsGranted]` on each controller method
+  (2026-12-21): role-only rules in `Permission::MATRIX`, record rules in one voter per area
+  (student, group, teacher, transaction, lead), and an `AccessScope` service that answers "which students/groups can this account see".
   List endpoints filter with it, single-record endpoints check with it (404 for invisible records,
   so ids don't leak).
 - **Link tables**: a migration that drops the surrogate `id` column of `members`,
@@ -70,15 +71,24 @@ New entities: `Source`, `AttendanceStatus`, `Course`, `Link`.
   teachers don't block a delete.
 - Number fields accept numbers or strings (the client's number inputs send strings).
 - `GET links/course/{id}`: corporate users get 403 (§6.4 roles).
-- `ROLE_STAFF` (admin or manager) is defined in `security.yaml` for `#[IsGranted]`.
 - Tests: `tokenAs($role)` and the `roles()` data provider in `DatabaseTestCase` run a test for
   each of the five roles.
 
-## Phase 2. Staff users (0.5 day)
+## Phase 2. Staff users (0.5 day) · done 2026-12-21
 
 `GET/POST users`, `GET/PATCH/DELETE users/{id}`. A and M manage; a corporate user may read only
 itself (`users/{id}` is the corporate cabinet). Roles limited to admin/manager/corporate (§6.2).
 Unique e-mail returns 409 with a Russian message.
+
+*Done*, with tests for every role. Also:
+- A manager can't create, edit, promote to or delete an admin (403).
+- Nobody deletes themselves; the last admin can't be demoted (409).
+- A corporate user with active employees or own transactions can't be deleted (409). A deleted
+  user's tokens are removed.
+- E-mails are stored in lower case. `password` is required on create; `null` or `""` on update
+  keeps the old one (`App\Security\AccountPasswords`, reused for teachers and students).
+- `GET users/{id}` answers 404 to anyone who may not see the record, including a teacher or
+  student whose id happens to match.
 
 ## Phase 3. Teachers (1 day)
 

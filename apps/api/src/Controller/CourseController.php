@@ -12,12 +12,10 @@ use App\Http\ApiJsonResponse;
 use App\Http\Input;
 use App\Repository\CourseRepository;
 use App\Repository\LinkRepository;
-use App\Security\AccessScope;
-use App\Security\AccountUser;
+use App\Security\Permission;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
@@ -47,7 +45,7 @@ final class CourseController
     }
 
     #[Route('/courses', name: 'courses_create', methods: ['POST'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function create(#[MapRequestPayload(validationFailedStatusCode: 400)] CourseRequest $request): ApiJsonResponse
     {
         $course = $this->fill(new Course(), $request);
@@ -58,7 +56,7 @@ final class CourseController
     }
 
     #[Route('/courses/{id}', name: 'courses_update', methods: ['PATCH'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function update(Course $course, #[MapRequestPayload(validationFailedStatusCode: 400)] CourseRequest $request): ApiJsonResponse
     {
         $this->fill($course, $request);
@@ -69,7 +67,7 @@ final class CourseController
 
     /** Refused while groups, students or teachers use the course; its links go with it. */
     #[Route('/courses/{id}', name: 'courses_delete', methods: ['DELETE'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function delete(Course $course): ApiJsonResponse
     {
         $usage = $this->courses->usage($course);
@@ -87,20 +85,16 @@ final class CourseController
         return ApiJsonResponse::ok();
     }
 
-    /** Course manuals: everyone except corporate users (docs/api-spec.md §6.4, §8). */
     #[Route('/links/course/{id}', name: 'course_links_list', methods: ['GET'])]
-    public function links(Course $course, #[CurrentUser] AccountUser $user): ApiJsonResponse
+    #[IsGranted(Permission::COURSE_LINKS_VIEW)]
+    public function links(Course $course): ApiJsonResponse
     {
-        if (AccessScope::isCorporate($user)) {
-            throw ApiException::forbidden();
-        }
-
         return LookupController::list($this->links->findFor(LinkEntity::Course, (int) $course->getId()));
     }
 
     /** Replaces the whole set of links. */
     #[Route('/links/course/{id}', name: 'course_links_save', methods: ['POST'])]
-    #[IsGranted('ROLE_STAFF')]
+    #[IsGranted(Permission::CATALOG_EDIT)]
     public function saveLinks(Course $course, #[MapRequestPayload(validationFailedStatusCode: 400)] LinksRequest $request): ApiJsonResponse
     {
         $this->links->replaceAll(LinkEntity::Course, (int) $course->getId(), $request->links);

@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\ApiToken;
+use App\Enum\AuthType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -28,6 +29,18 @@ class ApiTokenRepository extends ServiceEntityRepository
             ->delete()
             ->where('t.expiresAt <= :now')
             ->setParameter('now', $now)
+            ->getQuery()
+            ->execute();
+    }
+
+    /** Signs the account out everywhere (deleted account). */
+    public function deleteForAccount(AuthType $type, int $accountId): int
+    {
+        return $this->createQueryBuilder('t')
+            ->delete()
+            ->where('t.accountType = :type AND t.accountId = :id')
+            ->setParameter('type', $type)
+            ->setParameter('id', $accountId)
             ->getQuery()
             ->execute();
     }

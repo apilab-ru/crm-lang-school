@@ -96,17 +96,29 @@ Conventions for the endpoints of `docs/plans/api-implementation.md`:
   stored one.
 - **Responses**: lists are bare arrays; create returns `ApiJsonResponse::created($id)`
   (`{success, id}`), update and delete return `ApiJsonResponse::ok()`.
-- **Access** (`docs/api-spec.md` §8): admin-or-manager endpoints use `#[IsGranted('ROLE_STAFF')]`.
-  Per-record rules use `App\Security\AccessScope`. Filter lists with
-  `groupIds()` / `studentIds()` (+ `AccessScope::restrict()` for SQL), check single records with
-  `canSeeGroup()` / `canSeeStudent()` / `canManageGroup()`. Answer **404** for records the caller
-  can't see, so ids don't leak; 403 only for visible records the caller can't change.
+- **Access** (`docs/api-spec.md` §8) is declared on the controller method with `#[IsGranted]`:
+  - role-only rules: `#[IsGranted(Permission::CATALOG_EDIT)]`. `App\Security\Permission::MATRIX`
+    lists which roles have each permission; it is the §8 table in code.
+  - record rules: a voter per area in `src/Security/Voter` (`UserVoter`), with the record as the
+    subject: `#[IsGranted(UserVoter::MANAGE, subject: 'user')]`. A value from the request body can
+    be the subject too: `subject: static function (array $args) { return $args['request']->...; }`
+    (PHP allows only `static function` closures in attributes, no arrow functions).
+  - records the caller may not see answer **404**, so ids don't leak: add `statusCode: 404`.
+    Otherwise 403; a voter can explain it with `$vote?->addReason('…')`, which becomes `error`.
+  - lists are filtered with `App\Security\AccessScope` (`groupIds()` / `studentIds()`,
+    `AccessScope::restrict()` for SQL); voters use it for single records.
+  - data rules that aren't about who calls (self-delete, last admin, record in use) stay in the
+    code and answer 409.
+  - `PermissionDeclarationTest` fails when an endpoint has no `#[IsGranted]` and isn't on its
+    list of routes open to any signed-in account.
 - **Hidden records**: students and teachers are never deleted. `markDeleted()` hides them; lists
   must filter `deletedAt IS NULL`; history (attendance, payments) still points to them.
 - **Tests**: extend `App\Tests\DatabaseTestCase`. `$this->data` builds records (users, students,
   teachers, groups, members, attendance); `$this->tokenFor($account)` gives a Bearer token;
   `$this->json($method, $uri, $body, $token)` sends a request. Cover every role of §8 with
   `#[DataProvider('roles')]` and `$this->tokenAs($role)`.
+- **Passwords** from forms go through `App\Security\AccountPasswords::apply()`: an empty value
+  keeps the stored hash.
 - **Form values**: `App\Http\Input` turns `""` into `null` and reads numbers sent as strings
   (`count()`, `money()`).
 

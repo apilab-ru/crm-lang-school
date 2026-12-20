@@ -6,6 +6,8 @@ use App\Http\ApiException;
 use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use App\Http\ApiJsonResponse;
@@ -81,6 +83,11 @@ final class ApiExceptionListener
             return [409, 'Запись используется в других данных'];
         }
 
+        $reason = $this->denialReason($exception);
+        if (null !== $reason) {
+            return [403, $reason];
+        }
+
         if ($exception instanceof HttpExceptionInterface) {
             $status = $exception->getStatusCode();
 
@@ -88,6 +95,28 @@ final class ApiExceptionListener
         }
 
         return [500, 'Внутренняя ошибка сервера'];
+    }
+
+    /**
+     * The Russian reasons voters gave for an #[IsGranted] denial (Vote::addReason()),
+     * so the client can show why. Null when there are none.
+     */
+    private function denialReason(\Throwable $exception): ?string
+    {
+        for ($e = $exception; null !== $e; $e = $e->getPrevious()) {
+            if ($e instanceof AccessDeniedException && null !== $decision = $e->getAccessDecision()) {
+                $reasons = [];
+                foreach ($decision->votes as $vote) {
+                    if (VoterInterface::ACCESS_DENIED === $vote->result) {
+                        array_push($reasons, ...$vote->reasons);
+                    }
+                }
+
+                return $reasons ? implode(' ', array_unique($reasons)) : null;
+            }
+        }
+
+        return null;
     }
 
     private function findValidationFailure(\Throwable $exception): ?ValidationFailedException
