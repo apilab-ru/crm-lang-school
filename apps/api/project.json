@@ -1,0 +1,92 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "api",
+  "projectType": "application",
+  "sourceRoot": "apps/api/src",
+  "tags": [
+    "type:app",
+    "lang:php"
+  ],
+  "namedInputs": {
+    "php": [
+      "{projectRoot}/src/**/*",
+      "{projectRoot}/config/**/*",
+      "{projectRoot}/tests/**/*",
+      "{projectRoot}/composer.json",
+      "{projectRoot}/composer.lock",
+      "{projectRoot}/phpunit.dist.xml",
+      "{projectRoot}/.env",
+      "{projectRoot}/.env.test"
+    ]
+  },
+  "targets": {
+    "install": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/api",
+        "command": "composer install"
+      }
+    },
+    "setup": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/api",
+        "commands": [
+          "composer install",
+          "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration"
+        ],
+        "parallel": false
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "cwd": "apps/api",
+        "command": "php -S 127.0.0.1:8000 -t public public/index.php"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "php"
+      ],
+      "options": {
+        "cwd": "apps/api",
+        "command": "php bin/phpunit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "php"
+      ],
+      "options": {
+        "cwd": "apps/api",
+        "commands": [
+          "php bin/console lint:container",
+          "php bin/console lint:yaml config --parse-tags",
+          "composer validate --strict --no-check-publish",
+          "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null"
+        ],
+        "parallel": false
+      }
+    },
+    "migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/api",
+        "command": "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration"
+      }
+    },
+    "seed": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/api",
+        "command": "php bin/console doctrine:fixtures:load --append --no-interaction"
+      }
+    }
+  }
+}

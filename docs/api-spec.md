@@ -1,6 +1,6 @@
 # CRM Lang School: Backend API Specification
 
-This spec is reverse-engineered from the Angular client (branch `version-3`, last commit `d4e02e5`). It describes what the backend must do so the current client works unchanged. The backend lives in `apps/api` (PHP / Symfony). In development the client (`apps/crm`) proxies `/api` to it at `http://127.0.0.1:8000`.
+This spec is reverse-engineered from the Angular client (branch `version-3`, last commit `d4e02e5`). It describes what the backend must do so the current client works unchanged. The backend lives in `apps/api` (PHP / Symfony / PostgreSQL; the actual schema is in `apps/api/src/Migrations`). In development the client (`apps/crm`) proxies `/api` to it at `http://127.0.0.1:8000`.
 
 Each item is marked by how certain it is:
 
