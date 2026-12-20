@@ -15,4 +15,16 @@ class ApiJsonResponse extends JsonResponse
 
         parent::__construct($data, $status, $headers, $json);
     }
+
+    /** Create endpoints return the new id (docs/api-spec.md §1.4); the client chains calls with it. */
+    public static function created(int $id): self
+    {
+        return new self(['success' => true, 'id' => $id]);
+    }
+
+    /** Update and delete endpoints return BaseResponse. */
+    public static function ok(): self
+    {
+        return new self(['success' => true]);
+    }
 }

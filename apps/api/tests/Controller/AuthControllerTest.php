@@ -16,18 +16,7 @@ final class AuthControllerTest extends DatabaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $container = self::getContainer();
-        $em = $container->get(EntityManagerInterface::class);
-
-        $user = (new User())
-            ->setName('Admin')
-            ->setEmail('admin@admin.ru')
-            ->setRole(StaffRole::Admin);
-        $user->setPassword(
-            $container->get(UserPasswordHasherInterface::class)->hashPassword(new AccountUser($user), 'secret')
-        );
-        $em->persist($user);
-        $em->flush();
+        $this->data->user(StaffRole::Admin, 'admin@admin.ru', 'secret');
     }
 
     public function testLoginReturnsTokenAndUser(): void
@@ -37,7 +26,7 @@ final class AuthControllerTest extends DatabaseTestCase
         self::assertResponseIsSuccessful();
         self::assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $data['token']);
         self::assertSame(
-            ['id' => 1, 'name' => 'Admin', 'email' => 'admin@admin.ru', 'role' => 'admin', 'photo' => null, 'company' => null],
+            ['id' => 1, 'name' => 'Admin 1', 'email' => 'admin@admin.ru', 'role' => 'admin', 'photo' => null, 'company' => null],
             $data['user'],
         );
     }
@@ -71,21 +60,21 @@ final class AuthControllerTest extends DatabaseTestCase
 
     public function testStudentLogin(): void
     {
-        $this->createStudent('student@mail.ru', 'student-pass');
+        $student = $this->data->student('student@mail.ru', 'student-pass');
 
         $data = $this->login('student@mail.ru', 'student-pass', 'student');
         self::assertResponseIsSuccessful();
         self::assertSame('student', $data['user']['role']);
-        self::assertSame('Student', $data['user']['name']);
+        self::assertSame($student->getName(), $data['user']['name']);
 
         $me = $this->json('GET', '/api/auth/me', token: $data['token']);
         self::assertResponseIsSuccessful();
-        self::assertSame(['id' => $data['user']['id'], 'name' => 'Student', 'email' => 'student@mail.ru', 'role' => 'student', 'photo' => null, 'company' => null], $me);
+        self::assertSame(['id' => $data['user']['id'], 'name' => $student->getName(), 'email' => 'student@mail.ru', 'role' => 'student', 'photo' => null, 'company' => null], $me);
     }
 
     public function testTeacherLogin(): void
     {
-        $this->createTeacher('teacher@mail.ru', 'teacher-pass');
+        $this->data->teacher('teacher@mail.ru', 'teacher-pass');
 
         $data = $this->login('Teacher@Mail.ru', 'teacher-pass', 'teacher');
         self::assertResponseIsSuccessful();
@@ -97,7 +86,7 @@ final class AuthControllerTest extends DatabaseTestCase
 
     public function testLoginChecksTheTableOfTheGivenType(): void
     {
-        $this->createStudent('student@mail.ru', 'student-pass');
+        $this->data->student('student@mail.ru', 'student-pass');
 
         $this->login('student@mail.ru', 'student-pass', 'teacher');
         self::assertResponseStatusCodeSame(401);
@@ -108,7 +97,7 @@ final class AuthControllerTest extends DatabaseTestCase
 
     public function testStudentWithoutPasswordCannotLogIn(): void
     {
-        $this->createStudent('nopass@mail.ru', null);
+        $this->data->student('nopass@mail.ru', null);
 
         $this->login('nopass@mail.ru', '', 'student');
         self::assertResponseStatusCodeSame(400); // empty password is rejected by validation
@@ -120,7 +109,7 @@ final class AuthControllerTest extends DatabaseTestCase
     public function testTokenResolvesToTheRightAccountWhenIdsCollide(): void
     {
         // The staff user from setUp() has id 1; this student gets id 1 in its own table.
-        $student = $this->createStudent('student@mail.ru', 'student-pass');
+        $student = $this->data->student('student@mail.ru', 'student-pass');
         self::assertSame(1, $student->getId());
 
         $token = $this->login('student@mail.ru', 'student-pass', 'student')['token'];
@@ -132,7 +121,7 @@ final class AuthControllerTest extends DatabaseTestCase
 
     public function testLegacyMd5StudentPasswordIsUpgraded(): void
     {
-        $id = $this->createStudent('legacy@mail.ru', null)->getId();
+        $id = $this->data->student('legacy@mail.ru', null)->getId();
         $em = self::getContainer()->get(EntityManagerInterface::class);
         $em->find(Student::class, $id)->setPassword(md5('old-secret'));
         $em->flush();
@@ -142,6 +131,33 @@ final class AuthControllerTest extends DatabaseTestCase
 
         $em->clear();
         self::assertTrue(password_verify('old-secret', $em->find(Student::class, $id)->getPassword()));
+    }
+
+    public function testHiddenStudentCannotLogInAndLosesTheirToken(): void
+    {
+        $student = $this->data->student('student@mail.ru', 'student-pass');
+        $token = $this->login('student@mail.ru', 'student-pass', 'student')['token'];
+
+        $em = $this->em();
+        $em->find(Student::class, $student->getId())->markDeleted();
+        $em->flush();
+
+        $this->json('GET', '/api/auth/me', token: $token);
+        self::assertResponseStatusCodeSame(401);
+
+        $this->login('student@mail.ru', 'student-pass', 'student');
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testHiddenTeacherCannotLogIn(): void
+    {
+        $teacher = $this->data->teacher('teacher@mail.ru', 'teacher-pass');
+        $em = $this->em();
+        $em->find(Teacher::class, $teacher->getId())->markDeleted();
+        $em->flush();
+
+        $this->login('teacher@mail.ru', 'teacher-pass', 'teacher');
+        self::assertResponseStatusCodeSame(401);
     }
 
     public function testWrongPasswordIs401(): void
@@ -214,63 +230,9 @@ final class AuthControllerTest extends DatabaseTestCase
         self::assertSame('Не найдено', $data['error']);
     }
 
-    private function createStudent(string $email, ?string $password): Student
-    {
-        $student = (new Student())->setName('Student')->setEmail($email);
-
-        return $this->persistAccount($student, $password);
-    }
-
-    private function createTeacher(string $email, ?string $password): Teacher
-    {
-        $teacher = (new Teacher())->setName('Teacher')->setEmail($email);
-
-        return $this->persistAccount($teacher, $password);
-    }
-
-    /**
-     * @template T of Student|Teacher
-     *
-     * @param T $account
-     *
-     * @return T
-     */
-    private function persistAccount(Student|Teacher $account, ?string $password): Student|Teacher
-    {
-        $container = self::getContainer();
-        if (null !== $password) {
-            $account->setPassword(
-                $container->get(UserPasswordHasherInterface::class)->hashPassword(new AccountUser($account), $password)
-            );
-        }
-
-        $em = $container->get(EntityManagerInterface::class);
-        $em->persist($account);
-        $em->flush();
-
-        return $account;
-    }
-
     /** @return array<string, mixed> */
     private function login(string $login, string $password, string $type = 'user'): array
     {
         return $this->json('POST', '/api/auth/login', ['login' => $login, 'password' => $password, 'type' => $type]);
-    }
-
-    /**
-     * @param array<string, mixed>|null $body
-     *
-     * @return array<string, mixed>
-     */
-    private function json(string $method, string $uri, ?array $body = null, ?string $token = null): array
-    {
-        $server = ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json'];
-        if (null !== $token) {
-            $server['HTTP_AUTHORIZATION'] = 'Bearer '.$token;
-        }
-
-        $this->client->request($method, $uri, server: $server, content: null === $body ? null : json_encode($body));
-
-        return json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
     }
 }

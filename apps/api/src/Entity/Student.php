@@ -94,6 +94,10 @@ class Student implements AuthAccount
     #[ORM\JoinColumn(name: 'corporate_manager', onDelete: 'SET NULL')]
     private ?User $corporateManager = null;
 
+    /** Set when the record is hidden (soft delete). Hidden records keep their history. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $deletedAt = null;
+
     public static function authType(): AuthType
     {
         return AuthType::Student;
@@ -346,6 +350,24 @@ class Student implements AuthAccount
     public function setCorporateManager(?User $corporateManager): static
     {
         $this->corporateManager = $corporateManager;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTimeImmutable
+    {
+        return $this->deletedAt;
+    }
+
+    public function isDeleted(): bool
+    {
+        return null !== $this->deletedAt;
+    }
+
+    /** Hides the record. It disappears from lists and can no longer log in. */
+    public function markDeleted(\DateTimeImmutable $at = new \DateTimeImmutable()): static
+    {
+        $this->deletedAt = $at;
 
         return $this;
     }

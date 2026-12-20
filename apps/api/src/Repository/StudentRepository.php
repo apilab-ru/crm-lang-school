@@ -27,11 +27,12 @@ class StudentRepository extends ServiceEntityRepository implements AuthAccountRe
     {
         $login = mb_strtolower(trim($login));
 
-        return '' === $login ? null : $this->findOneBy(['email' => $login]);
+        return '' === $login ? null : $this->findOneBy(['email' => $login, 'deletedAt' => null]);
     }
 
+    /** Hidden (soft-deleted) accounts can't log in, and their tokens stop working. */
     public function findAccount(int $id): ?Student
     {
-        return $this->find($id);
+        return $this->findOneBy(['id' => $id, 'deletedAt' => null]);
     }
 }

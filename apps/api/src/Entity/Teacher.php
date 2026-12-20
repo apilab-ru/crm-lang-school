@@ -50,6 +50,10 @@ class Teacher implements AuthAccount
     #[ORM\Column(length: 10, nullable: true, enumType: Sex::class)]
     private ?Sex $sex = null;
 
+    /** Set when the record is hidden (soft delete). Hidden records keep their history. */
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $deletedAt = null;
+
     public static function authType(): AuthType
     {
         return AuthType::Teacher;
@@ -169,6 +173,24 @@ class Teacher implements AuthAccount
     public function setSex(?Sex $sex): static
     {
         $this->sex = $sex;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTimeImmutable
+    {
+        return $this->deletedAt;
+    }
+
+    public function isDeleted(): bool
+    {
+        return null !== $this->deletedAt;
+    }
+
+    /** Hides the record. It disappears from lists and can no longer log in. */
+    public function markDeleted(\DateTimeImmutable $at = new \DateTimeImmutable()): static
+    {
+        $this->deletedAt = $at;
 
         return $this;
     }

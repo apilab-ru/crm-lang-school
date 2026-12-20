@@ -83,6 +83,29 @@ replaced with a modern hash (`migrate_from` in `security.yaml`) on the first suc
   can log in when they have an e-mail and a password. A new account type needs an entity implementing
   `App\Security\AuthAccount` and a repository implementing `AuthAccountRepository`, nothing else.
 
+## Writing endpoints
+
+Conventions for the endpoints of `docs/plans/api-implementation.md`:
+
+- **Dates and times** travel as objects (`docs/api-spec.md` §1.5). Use `App\Http\Wire\DateDto`,
+  `TimeDto` and `DateTimeDto`: as typed properties in request DTOs (add `#[Assert\Valid]`) and in
+  responses (`DateDto::fromNullable($entity->getBirthday())`, they serialize to the right shape).
+  Path dates are not zero-padded: `DateDto::fromPath('2026-1-5')`.
+- **Requests**: a DTO with `#[MapRequestPayload(validationFailedStatusCode: 400)]`. Updates send the
+  whole form (`null` means empty); unknown keys are ignored; a `null` password never replaces the
+  stored one.
+- **Responses**: lists are bare arrays; create returns `ApiJsonResponse::created($id)`
+  (`{success, id}`), update and delete return `ApiJsonResponse::ok()`.
+- **Access** (`docs/api-spec.md` §8): `App\Security\AccessScope`. Filter lists with
+  `groupIds()` / `studentIds()` (+ `AccessScope::restrict()` for SQL), check single records with
+  `canSeeGroup()` / `canSeeStudent()` / `canManageGroup()`. Answer **404** for records the caller
+  can't see, so ids don't leak; 403 only for visible records the caller can't change.
+- **Hidden records**: students and teachers are never deleted. `markDeleted()` hides them; lists
+  must filter `deletedAt IS NULL`; history (attendance, payments) still points to them.
+- **Tests**: extend `App\Tests\DatabaseTestCase`. `$this->data` builds records (users, students,
+  teachers, groups, members, attendance); `$this->tokenFor($account)` gives a Bearer token;
+  `$this->json($method, $uri, $body, $token)` sends a request. Cover every role of §8.
+
 ## Layout
 
 ```
@@ -92,9 +115,9 @@ src/
   Entity/          Doctrine entities
   Enum/            AuthType, StaffRole, ...
   EventListener/   ApiExceptionListener: every error → {"error": ...}
-  Http/            ApiException, ApiJsonResponse
+  Http/            ApiException, ApiJsonResponse; Wire/: DateDto, TimeDto, DateTimeDto
   Repository/
-  Security/        token handler, account registry, JSON 401 responses
+  Security/        token handler, account registry, AccessScope (who sees what), JSON 401 responses
   Migrations/
   Command/         app:tokens:purge
 tests/             PHPUnit functional tests. tests/bootstrap.php rebuilds crm_test from the
