@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Enum\AuthType;
 use App\Enum\Sex;
+use App\Http\Wire\DateDto;
 use App\Repository\TeacherRepository;
 use App\Security\AuthAccount;
 use Doctrine\DBAL\Types\Types;
@@ -205,5 +206,51 @@ class Teacher implements AuthAccount
             'photo' => $this->photo,
             'company' => null,
         ];
+    }
+
+    /**
+     * Fields every signed-in role may read in the list (docs/api-spec.md §6.8): the group views
+     * show the teacher's name and contacts.
+     *
+     * @return array<string, mixed>
+     */
+    public function toPublic(float $rate): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'photo' => $this->photo,
+            'rate' => $rate,
+        ];
+    }
+
+    /**
+     * The teacher card and the list for admins and managers (docs/api-spec.md §5.3).
+     * The text is returned under both `info` and `description` (§9 #1).
+     *
+     * @return array<string, mixed>
+     */
+    public function toStaffList(float $rate): array
+    {
+        return $this->toPublic($rate) + [
+            'role' => 'teacher',
+            'sex' => $this->sex?->value,
+            'birthday' => DateDto::fromNullable($this->birthday),
+            'employment_date' => DateDto::fromNullable($this->employmentDate),
+            'info' => $this->description,
+            'description' => $this->description,
+        ];
+    }
+
+    /**
+     * @param array{courses: list<int>, langs: list<int>, categories: list<int>} $links
+     *
+     * @return array<string, mixed>
+     */
+    public function toDetail(float $rate, array $links): array
+    {
+        return $this->toStaffList($rate) + $links;
     }
 }

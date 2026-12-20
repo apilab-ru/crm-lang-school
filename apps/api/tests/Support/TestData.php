@@ -106,6 +106,14 @@ final class TestData
         $this->db->insert('students_courses', ['student_id' => $student->getId(), 'course_id' => $course->getId()]);
     }
 
+    /** A student's loyalty mark for a teacher (0-10), the base of the teacher rate. */
+    public function rateTeacher(Teacher $teacher, Student $student, int $loyalty): void
+    {
+        $this->db->insert('teachers_loyalty', [
+            'teacher_id' => $teacher->getId(), 'student_id' => $student->getId(), 'loyalty' => $loyalty,
+        ]);
+    }
+
     public function member(Student $student, int $groupId): void
     {
         $this->db->insert('members', ['student_id' => $student->getId(), 'group_id' => $groupId]);

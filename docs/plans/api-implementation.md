@@ -90,7 +90,7 @@ Unique e-mail returns 409 with a Russian message.
 - `GET users/{id}` answers 404 to anyone who may not see the record, including a teacher or
   student whose id happens to match.
 
-## Phase 3. Teachers (1 day)
+## Phase 3. Teachers (1 day) · done 2026-12-21
 
 `GET/POST teachers`, `GET/PATCH/DELETE teachers/{id}`.
 
@@ -98,6 +98,15 @@ Unique e-mail returns 409 with a Russian message.
 - Write accepts `description` and `info`; read returns both (§9 #1). `rate` from D6.
 - `GET teachers` returns only public fields (id, name, email, phone, photo, rate) to C, T, S (§6.8).
 - Delete per D2 (409 while assigned to a non-archived group).
+
+*Done*, with tests for every role; checked on the restored dump too.
+- `GET teachers`: admins and managers get the cards without the id lists; everyone else gets the
+  public fields only. Hidden teachers are never listed.
+- `GET teachers/{id}`: admins, managers and the teacher itself (`TeacherVoter`); 404 for anyone else.
+- `rate` (D6): average of `teachers_loyalty`, one decimal, 0 when nobody rated.
+- Delete hides the teacher and removes their tokens. The e-mail stays taken, so creating a new
+  teacher with it answers 409.
+- `GET teachers/{id}/groups` comes with Phase 4 (groups), `teachers/{id}/attendances` with Phase 7.
 
 ## Phase 4. Groups and schedule (2 days)
 

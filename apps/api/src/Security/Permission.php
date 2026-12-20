@@ -20,10 +20,14 @@ final class Permission
     /** Staff users: list, create, update, delete (record rules: Voter\UserVoter). */
     public const USERS_MANAGE = 'users.manage';
 
+    /** Teachers: create, update, delete (record rules: Voter\TeacherVoter). */
+    public const TEACHERS_MANAGE = 'teachers.manage';
+
     /** @var array<string, list<string>> permission => roles that have it */
     public const MATRIX = [
         self::CATALOG_EDIT => ['admin', 'manager'],
         self::COURSE_LINKS_VIEW => ['admin', 'manager', 'teacher', 'student'],
         self::USERS_MANAGE => ['admin', 'manager'],
+        self::TEACHERS_MANAGE => ['admin', 'manager'],
     ];
 }
