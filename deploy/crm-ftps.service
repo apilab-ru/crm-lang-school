@@ -1,0 +1,11 @@
+[Unit]
+Description=CRM release upload via FTPS
+After=network.target
+
+[Service]
+ExecStart=/usr/sbin/vsftpd /etc/crm-ftps.conf
+Restart=on-failure
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

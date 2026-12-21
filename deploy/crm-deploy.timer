@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for uploaded CRM releases
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=10s
+AccuracySec=1s
+Unit=crm-deploy.service
+
+[Install]
+WantedBy=timers.target

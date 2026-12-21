@@ -1,0 +1,7 @@
+[Unit]
+Description=Activate queued CRM releases
+After=network.target docker.service postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/crm-deploy/receive-ftp-release.sh

@@ -1,0 +1,82 @@
+name: Deploy CRM
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'apps/api/**'
+      - 'apps/crm/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crm-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: ctype, iconv, intl, mbstring, pdo_pgsql
+          tools: composer:2
+          coverage: none
+      - name: Package Symfony API
+        working-directory: apps/api
+        env:
+          APP_ENV: prod
+        run: |
+          composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts
+          tar -czf "$RUNNER_TEMP/api.tar.gz" --exclude=./tests --exclude=./var --exclude=./.env.dev --exclude=./.env.test -C . .
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '10.24.1'
+      - name: Build Angular frontend
+        working-directory: apps/crm
+        run: |
+          npm ci --no-audit
+          npm run build -- --progress=false
+          test -s dist/crm-lang-school/index.html
+          tar -czf "$RUNNER_TEMP/frontend.tar.gz" -C dist/crm-lang-school .
+      - name: Publish release via FTPS
+        working-directory: ${{ runner.temp }}
+        env:
+          FTP_PASSWORD: ${{ secrets.CRM_FTP_PASSWORD }}
+          FTP_USER: crm-deploy
+          FTP_BASE: ftp://crm-api.apilab.ru:2121
+        run: |
+          set -euo pipefail
+          test -n "$FTP_PASSWORD"
+          release="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          api_hash=$(sha256sum api.tar.gz | cut -d ' ' -f 1)
+          frontend_hash=$(sha256sum frontend.tar.gz | cut -d ' ' -f 1)
+          printf '%s %s\n' "$api_hash" "$frontend_hash" > release.ready
+          ftp=(curl --ssl-reqd --silent --show-error --fail --connect-timeout 15 --user "$FTP_USER:$FTP_PASSWORD")
+          "${ftp[@]}" --upload-file api.tar.gz "$FTP_BASE/incoming/$release.api.tar.gz"
+          "${ftp[@]}" --upload-file frontend.tar.gz "$FTP_BASE/incoming/$release.frontend.tar.gz"
+          "${ftp[@]}" --upload-file release.ready --quote "-RNFR $release.ready.tmp" --quote "-RNTO $release.ready" "$FTP_BASE/incoming/$release.ready.tmp"
+          for attempt in $(seq 1 90); do
+            if result=$("${ftp[@]}" "$FTP_BASE/status/$release" 2>/dev/null); then
+              if [[ "$result" == success ]]; then
+                curl --fail --silent --show-error https://crm-api.apilab.ru/api/health
+                curl --fail --silent --show-error https://crm-lang.apilab.ru/api/health
+                curl --fail --silent --show-error https://crm-lang.apilab.ru/ -o /dev/null
+                exit 0
+              fi
+              echo "VPS deployment result: $result" >&2
+              exit 1
+            fi
+            sleep 10
+          done
+          echo 'Timed out waiting for VPS deployment.' >&2
+          exit 1
