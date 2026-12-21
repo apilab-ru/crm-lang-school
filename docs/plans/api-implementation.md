@@ -168,7 +168,7 @@ own, past and foreign groups).
 - Client fix: `updateLoyalty()` in `students/browse/groups/card` failed when the student had no mark
   for the teacher yet, so a first mark couldn't be given.
 
-## Phase 6. Transactions and balances (1 day)
+## Phase 6. Transactions and balances (1 day) · done 2026-12-21
 
 `GET/POST transactions/student/{studentId}`, `DELETE transactions/{id}`,
 `GET transactions/corporate-user/{userId}`, `GET transactions/corporate-user/{userId}/balance`,
@@ -178,6 +178,23 @@ own, past and foreign groups).
 - `value` > 0; the server sets `entity_type`, `entity_id`, `date_create` (school-local time).
 - `transactions.entity_id` has no FK (student or user): check it in code on every write.
 - The corporate list mixes `entity_type = user` rows and the charges of the user's employees.
+
+*Done*, with tests for every role.
+- A student's payments and balance: admins, managers and the student itself; corporate users and
+  teachers get 403 (§8). Corporate endpoints: admins, managers and that user (404 otherwise); the
+  user must have the role `corporate`.
+- Corporate balance also subtracts `payment` rows entered on the corporate user: the client's form
+  offers them and the list shows them. Deposits and withdrawals of an employee are listed, but
+  they don't change the company's balance (§7.3).
+- Charges of hidden employees stay in the company's list and balance.
+- Amounts: strings with a comma or a point, more than 0, less than 100 000 000 (`NUMERIC(10, 2)`).
+- `date_create` uses the PHP default time zone, which is UTC until D4 is answered.
+  Migration `Version20261221150000` drops the column default, which used the database's zone.
+- Deleting is a hard delete, lesson charges included. Saving the attendance again may recreate a
+  charge: decide in Phase 7.
+- For D1: a student switched from `simple` to `corporate` brings the earlier payments into the
+  company's balance, because the formula has no start date.
+- Entities `Transaction`, `Attendance` and `AttendanceStudent` are mapped (Phase 7 uses them too).
 
 ## Phase 7. Attendance and billing (2.5 days)
 

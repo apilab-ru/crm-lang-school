@@ -41,6 +41,12 @@ final class Permission
     /** Personal links of a student (links/student/{id}). */
     public const STUDENT_LINKS_EDIT = 'student_links.edit';
 
+    /** Payments and balance of a student (record rules: Voter\StudentVoter). */
+    public const STUDENT_BALANCE_VIEW = 'student_balance.view';
+
+    /** Payments of students and corporate users: add, delete. */
+    public const TRANSACTIONS_MANAGE = 'transactions.manage';
+
     /** @var array<string, list<string>> permission => roles that have it */
     public const MATRIX = [
         self::CATALOG_EDIT => ['admin', 'manager'],
@@ -53,5 +59,7 @@ final class Permission
         self::TEACHER_RATE => ['admin', 'manager', 'student'],
         self::STUDENT_MANUALS_VIEW => ['admin', 'manager', 'teacher', 'student'],
         self::STUDENT_LINKS_EDIT => ['admin', 'manager', 'teacher'],
+        self::STUDENT_BALANCE_VIEW => ['admin', 'manager', 'student'],
+        self::TRANSACTIONS_MANAGE => ['admin', 'manager'],
     ];
 }

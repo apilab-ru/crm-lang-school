@@ -660,7 +660,8 @@ The UI has no CRUD for levels, sources or categories. Seed them in a migration.
 Notes:
 
 - The server sets `entity_type`, `entity_id` and `date_create`.
-- `value` must be > 0. Reject a negative or zero value. **[recommend]**
+- `value` must be > 0. Reject a negative or zero value. **[recommend]** The client sends it as a string, `""` or `null`.
+- Lists are ordered from the newest. `GET students/{id}/balance` is in §6.3.
 - `GET transactions/corporate-user/{id}` must return **both** of these [client]:
   - transactions with `entity_type = user` and `entity_id = id`, such as deposits made by the company;
   - transactions with `entity_type = student` for students where `corporate_manager = id`, such as lesson charges. The client looks these students up by `entity_id` to show their names.
@@ -714,8 +715,8 @@ Balances:
 ```
 student balance   = Σ deposit − Σ payment − Σ withdrawal    (entity = this student)
 
-corporate balance = Σ deposit − Σ withdrawal   (entity = user, this corporate user)
-                  − Σ payment                  (entity = student, corporate_manager = user)
+corporate balance = Σ deposit − Σ payment − Σ withdrawal   (entity = user, this corporate user)
+                  − Σ payment                              (entity = student, corporate_manager = user)
 ```
 
 Students may also have `deposit`/`withdrawal`/`payment` rows entered by hand on the balance tab.

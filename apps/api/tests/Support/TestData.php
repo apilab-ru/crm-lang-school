@@ -201,6 +201,15 @@ final class TestData
         ]);
     }
 
+    /** A balance transaction of a student or a corporate user ($type: deposit, payment, withdrawal). @return int transaction id */
+    public function transaction(string $entityType, int $entityId, string $type, string $value, string $date = '2026-01-15 18:30:00', ?string $description = null): int
+    {
+        return (int) $this->db->fetchOne(
+            'INSERT INTO transactions (type, entity_type, entity_id, value, date_create, description) VALUES (?, ?, ?, ?, ?, ?) RETURNING id',
+            [$type, $entityType, $entityId, $value, $date, $description],
+        );
+    }
+
     public function member(Student $student, int $groupId): void
     {
         $this->db->insert('members', ['student_id' => $student->getId(), 'group_id' => $groupId]);
