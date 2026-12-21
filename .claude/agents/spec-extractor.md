@@ -3,7 +3,7 @@ name: spec-extractor
 description: Read-only. Given a phase of docs/plans/api-implementation.md (or a list of endpoints), returns a compact implementation brief - spec excerpts, DB columns from migrations, client calls in apps/crm. Use before starting any API phase.
 tools: Read, Grep, Glob, Bash
 model: haiku
-maxTurns: 15
+maxTurns: 25
 ---
 You prepare a compact brief so the main session doesn't have to read the whole spec. Never edit files.
 

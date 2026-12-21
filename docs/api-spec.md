@@ -497,9 +497,9 @@ How `GET groups` is used:
 
 ```ts
 { student_id: number,
-  rating: number,          // [inferred] average AttendanceDetail.rating
-  visited_lesson: number,  // [inferred] count of lessons with a non-absent status
-  total_lesson: number }   // [inferred] count of LessonAttendance rows for the group, or course.lessons
+  rating: number | null,   // average AttendanceDetail.rating in the last 30 days
+  visited_lesson: number,  // marks with a `visited` status in the last 30 days
+  total_lesson: number }   // lessons the group held in the last 30 days
 ```
 
 The client looks up `student_id` in `GET students`.
@@ -697,7 +697,7 @@ The lead list shows "only actual" leads by default, meaning leads where `student
 - Group membership is many-to-many. Enrolling a student who is already in the group is a no-op and returns 200. **[recommend]**
 - Removing a student does not delete their attendance or transactions. **[recommend]**
 
-### 7.3 Billing **[inferred, confirm with the business]**
+### 7.3 Billing (confirmed with the legacy data, 2026-12-21)
 
 When `POST groups/{id}/attendances` saves a status:
 
@@ -706,8 +706,10 @@ When `POST groups/{id}/attendances` saves a status:
   - for a **`corporate`** student, the student has **no balance tab** in the UI; the company pays. Record it as `entity_type = student` and count it in the corporate user's balance through `corporate_manager`. This matches how `transactions/corporate-user/{id}` mixes both entity types.
 - The charge is **idempotent per (student, lesson attendance)**:
   - Re-saving with another charged status, or changing the rating or comment, must not charge twice.
+  - Only a mark that becomes billable is charged: a new mark, or one whose status had no `charge`. Editing an old unpaid mark doesn't charge it (decided 2026-12-21).
   - Changing to a non-charged status must void or delete the charge.
-  - Store a reference to the attendance detail on the transaction (`attendance_detail_id`) so the charge can be matched later.
+  - The amount is fixed when the charge is created. A later change of `group.cost` doesn't change it.
+  - Store a reference to the attendance detail on the transaction (`attendee_id`, unique) so the charge can be matched later.
 - `AttendanceStudent.cost` in `GET students/{id}/attendances` is the amount charged for that row.
 
 Balances:

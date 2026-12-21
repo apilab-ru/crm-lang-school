@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Group;
 use App\Entity\Student;
 use App\Entity\Transaction;
 use App\Entity\User;
@@ -72,6 +73,26 @@ class TransactionRepository extends ServiceEntityRepository
                     AND t.entity_id IN (SELECT id FROM students WHERE corporate_manager = :id))",
             ['id' => $user->getId()],
         );
+    }
+
+    /**
+     * Charges a student the current price of the group, once per attendance mark; an existing
+     * charge keeps its amount. Nothing is charged when the group has no price.
+     */
+    public function chargeLesson(int $markId, int $studentId, Group $group): void
+    {
+        $this->getEntityManager()->getConnection()->executeStatement(
+            "INSERT INTO transactions (type, entity_type, entity_id, attendee_id, value, date_create, description)
+             SELECT 'payment', 'student', CAST(? AS INT), CAST(? AS INT), g.cost, CAST(? AS TIMESTAMP), 'Оплата занятия'
+             FROM groups g WHERE g.id = ? AND g.cost > 0
+             ON CONFLICT (attendee_id) DO NOTHING",
+            [$studentId, $markId, (new \DateTimeImmutable())->format('Y-m-d H:i:s'), $group->getId()],
+        );
+    }
+
+    public function removeLessonCharge(int $markId): void
+    {
+        $this->getEntityManager()->getConnection()->delete('transactions', ['attendee_id' => $markId]);
     }
 
     /** @param array<int|string, mixed> $params */

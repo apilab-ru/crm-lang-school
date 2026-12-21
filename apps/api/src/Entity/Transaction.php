@@ -17,7 +17,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: TransactionRepository::class)]
 #[ORM\Table(name: 'transactions')]
 #[ORM\Index(name: 'idx_transactions_entity', columns: ['entity_type', 'entity_id'])]
-#[ORM\Index(name: 'idx_transactions_attendee', columns: ['attendee_id'])]
+#[ORM\UniqueConstraint(name: 'uniq_transactions_attendee', columns: ['attendee_id'])]
 class Transaction
 {
     #[ORM\Id]

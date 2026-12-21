@@ -127,6 +127,7 @@ final class GroupControllerTest extends DatabaseTestCase
             'unknown status' => $form(['status' => 'closed']),
             'unknown visit type' => $form(['type_visit' => 'night']),
             'negative cost' => $form(['cost' => -1]),
+            'cost that no payment can hold' => $form(['cost' => 100000000]),
             'end before start' => $form(['date_end' => ['year' => 2026, 'month' => 8, 'day' => 31]]),
             'invalid date' => $form(['date_start' => ['year' => 2026, 'month' => 2, 'day' => 30]]),
         ] as $case => $body) {

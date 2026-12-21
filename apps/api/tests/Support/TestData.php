@@ -138,6 +138,12 @@ final class TestData
         );
     }
 
+    /** The price of one lesson of the group, charged to a student for a status with `charge`. */
+    public function groupCost(int $groupId, ?string $cost): void
+    {
+        $this->db->executeStatement('UPDATE groups SET cost = ? WHERE id = ?', [$cost, $groupId]);
+    }
+
     /** @return int source id */
     public function source(string $name = 'Instagram'): int
     {

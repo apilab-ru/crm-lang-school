@@ -47,6 +47,9 @@ final class Permission
     /** Payments of students and corporate users: add, delete. */
     public const TRANSACTIONS_MANAGE = 'transactions.manage';
 
+    /** Homework of a held lesson (record rules: Voter\GroupVoter). */
+    public const ATTENDANCE_EDIT = 'attendance.edit';
+
     /** @var array<string, list<string>> permission => roles that have it */
     public const MATRIX = [
         self::CATALOG_EDIT => ['admin', 'manager'],
@@ -61,5 +64,6 @@ final class Permission
         self::STUDENT_LINKS_EDIT => ['admin', 'manager', 'teacher'],
         self::STUDENT_BALANCE_VIEW => ['admin', 'manager', 'student'],
         self::TRANSACTIONS_MANAGE => ['admin', 'manager'],
+        self::ATTENDANCE_EDIT => ['admin', 'manager', 'teacher'],
     ];
 }

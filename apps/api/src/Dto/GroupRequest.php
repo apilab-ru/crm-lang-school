@@ -84,9 +84,15 @@ final class GroupRequest
         return Input::count($this->course_id, 'Курс');
     }
 
+    /** @throws ApiException 400 for a price that doesn't fit transactions.value, NUMERIC(10, 2) */
     public function cost(): ?string
     {
-        return Input::money($this->cost, 'Стоимость');
+        $cost = Input::money($this->cost, 'Стоимость');
+        if (null !== $cost && (float) $cost >= 1e8) {
+            throw ApiException::badRequest('Стоимость должна быть меньше 100 000 000');
+        }
+
+        return $cost;
     }
 
     #[Assert\IsTrue(message: 'Дата окончания раньше даты начала')]

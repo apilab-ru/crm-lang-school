@@ -16,10 +16,10 @@ Answers change the schema or the billing code, so they come before the phases th
 
 | # | Question | Needed by | Proposal |
 |---|---|---|---|
-| D1 | **Billing rule** (spec §7.3 is inferred): is every lesson with a charged status billed at `group.cost`? Are groups of a prepaid course (`course.total_price`) billed per lesson? | Phase 7 | Check the rule against the legacy data first: `transactions.attendee_id` links each charge to its attendance row, so the real rule can be read from the data. |
+| D1 | **Billing rule** (spec §7.3 is inferred): is every lesson with a charged status billed at `group.cost`? Are groups of a prepaid course (`course.total_price`) billed per lesson? | Phase 7 | **Decided (2026-12-21) from the legacy data:** every lesson with a charged status, prepaid courses too. See Phase 7. |
 | D2 | **Deleting students and teachers** | Phases 3, 5 | **Decided (2026-12-20): hide (soft delete).** `deleted_at` on `students` and `teachers`; hidden accounts disappear from lists and can't log in; attendance and payments stay valid. |
 | D3 | **Contract template** (`docs/student-contract`): the old backend source with the contract text is not available. | Phase 9 | Get the template text (a recent contract .docx or the old server's PHP code). Without it, Phase 9 can't start. |
-| D4 | **School time zone**: timestamps are stored in UTC, the client shows wall-clock dates. | Phase 0 | Set one `APP_TIMEZONE` (for example `Asia/Novosibirsk`; legacy timestamps suggest UTC+7). |
+| D4 | **School time zone**: timestamps are stored in UTC, the client shows wall-clock dates. | Phase 0 | **Decided (2026-12-21): UTC.** Nothing to configure while PHP runs in UTC. |
 | D5 | **Statistics meaning** (spec §6.9, §6.5 `GroupStudentStatistic`): which leads count as "open", what counts as a visited lesson. | Phases 7, 8 | Use the [inferred] definitions in the spec; check them against the old screens with the same data. |
 | D6 | **Teacher `rate`**: not in any form. | Phase 3 | Average `teachers_loyalty.loyalty` of the teacher, rounded to one decimal; 0 when nobody rated. |
 
@@ -27,7 +27,7 @@ Client fixes from spec §9 (small, in `apps/crm`, Node 10): teacher form `descri
 template `students_count`, add the `DELETE lessons/{id}` call. The API accepts both teacher keys,
 so these fixes don't block anything.
 
-## Phase 0. Foundation (1.5 days) · done 2026-12-20, except the time zone (waits for D4)
+## Phase 0. Foundation (1.5 days) · done 2026-12-20
 
 Shared pieces every endpoint uses. Doing them first keeps the endpoint code short and uniform.
 
@@ -46,7 +46,7 @@ Shared pieces every endpoint uses. Doing them first keeps the endpoint code shor
   makes the pair the primary key. Then Doctrine maps them as plain many-to-many relations.
 - **Tests**: factories for each entity and `loginAs(role)` in `DatabaseTestCase`; a data provider
   that runs every endpoint against all five roles and checks the allowed/denied result from §8.
-- **Time zone** from D4. *Not done yet: waits for the answer.*
+- **Time zone**: UTC (D4).
 - *Also done*: `deleted_at` on `students` and `teachers` (D2); hidden accounts can't log in and
   their tokens stop working. Conventions for endpoint code are in `apps/api/README.md`
   ("Writing endpoints"). Voters come with each phase; `AccessScope` is their shared base.
@@ -188,15 +188,15 @@ own, past and foreign groups).
   they don't change the company's balance (§7.3).
 - Charges of hidden employees stay in the company's list and balance.
 - Amounts: strings with a comma or a point, more than 0, less than 100 000 000 (`NUMERIC(10, 2)`).
-- `date_create` uses the PHP default time zone, which is UTC until D4 is answered.
+- `date_create` is in UTC (D4).
   Migration `Version20261221150000` drops the column default, which used the database's zone.
-- Deleting is a hard delete, lesson charges included. Saving the attendance again may recreate a
-  charge: decide in Phase 7.
+- Deleting is a hard delete, lesson charges included. Saving the attendance again
+  doesn't recreate the charge (see Phase 7).
 - For D1: a student switched from `simple` to `corporate` brings the earlier payments into the
   company's balance, because the formula has no start date.
 - Entities `Transaction`, `Attendance` and `AttendanceStudent` are mapped (Phase 7 uses them too).
 
-## Phase 7. Attendance and billing (2.5 days)
+## Phase 7. Attendance and billing (2.5 days) · done 2026-12-21
 
 | Endpoints | Notes |
 |---|---|
@@ -211,6 +211,37 @@ own, past and foreign groups).
   charged status creates or keeps one payment, a non-charged status removes it (§7.3). One DB
   transaction per save; the client saves after every change (1.5 s debounce), so make it cheap.
 - New entities: `Attendance`, `AttendanceStudent`, `Transaction` (if not done in Phase 6).
+
+*Done*, with tests for every role.
+- **D1, read from the legacy data** (2,130 marks, 1,114 lesson charges): the status decides
+  (`charge`), groups with a course are charged per lesson too, and each charge belongs to one mark.
+  The amount is the group's price when the mark was saved, and it stays when the price changes.
+- The old system cut the decimals (17.50 was charged as 17). The API charges the exact price.
+- A mark is charged when it becomes billable: a new mark, or one whose status had no `charge`
+  before. Any other status, or none, removes the payment. A mark that was billable already stays as
+  it is, so old unpaid marks (168 in the restored data), marks made before the group had a price,
+  and charges deleted by hand stay uncharged. To charge such a mark, change its status and back.
+- `transactions.attendee_id` is unique (migration `Version20261221180000`), and a save locks the
+  held lesson, so parallel saves can't charge twice.
+- A mark needs a current member, or a student who already has a mark for that lesson. Marks of
+  hidden students can't be changed.
+- A group's price must be below 100 000 000, so that a payment can hold it.
+- Two old charges (transactions 281 and 298) belong to student 272, but their marks belong to
+  student 275.
+- When a lesson moves to another time, its old marks stay under the old time (§7.4). Marking the
+  same day again under the new time charges the lesson a second time.
+- Marks are scoped like `GET groups/{id}/students`: a student sees its own, a corporate user those
+  of its employees. `GET students/{id}/attendances` returns only lessons of groups the caller can
+  see, because the client fails on a row whose group is missing in `GET groups`.
+- **D5**: the statistic covers the last 30 days, because the client's columns are "Посещения за месяц"
+  and "Результат за месяц". Visited lessons are marks with a `visited` status, the total is the
+  lessons held by the group.
+- Client fixes:
+  - `groups/browse/attendance/item`: "Не посещал" (value 0) was replaced with the first status, so an
+    absent student was saved as "Посетил" and charged. A stored mark without a status is now shown
+    as "Не посещал".
+  - `students/browse/attendance`: the page failed on a mark without a status (117 in the restored
+    data).
 
 ## Phase 8. Leads and statistics (1.5 days)
 
@@ -238,7 +269,7 @@ HTML page with inline CSS (§6.12). Only for `simple` students. Fields from §6.
   screen for all five roles. Compare with the old backend where it still runs.
 - **OpenAPI** (optional): describe the endpoints with `nelmio/api-doc-bundle`, so the contract is
   checked by tooling instead of by reading `api-spec.md`.
-- **Deploy** with `server-config`: release layout under `/var/www/api` (the PHP container only
+- **Deploy** with `server-config` (check that PHP's `date.timezone` is UTC, D4): release layout under `/var/www/api` (the PHP container only
   mounts `/var/www`), `.env.local` with `DATABASE_URL`, `APP_SECRET`, `APP_ENV=prod`; run
   migrations; restore the PostgreSQL dump; install the cron job (`crm-lang-api-cron.yml`);
   switch nginx `/api/` from the old backend.
@@ -256,7 +287,7 @@ timestamp would shift them by a day in another time zone.
 |---|---|---|
 | Date | `{year: 2026, month: 1, day: 5}` | `"2026-01-05"` |
 | Time | `{hour: 9, minute: 0}` | `"09:00"` |
-| Moment | flat `DateTimeDto` | `"2026-12-20T09:00:00+03:00"` (zone from D4) |
+| Moment | flat `DateTimeDto` | `"2026-12-20T09:00:00+00:00"` (UTC, D4) |
 | Path date | `leads/statistic/2026-1-5/...` | `leads/statistic/2026-01-05/...` |
 
 - **API (0.5 day)**: change serialization and parsing in `App\Http\Wire\DateDto`, `TimeDto`,

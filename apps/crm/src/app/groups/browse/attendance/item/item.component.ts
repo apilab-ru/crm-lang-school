@@ -52,7 +52,8 @@ export class ItemComponent extends ManagedComponent implements OnInit {
     });
 
     this.form.patchValue({
-      status_id: this.attendee.status_id,
+      // A stored mark without a status is shown as "Не посещал" (0).
+      status_id: this.attendee.id && !this.attendee.status_id ? 0 : this.attendee.status_id,
       rating: this.attendee.rating,
       comment: this.attendee.comment,
       homework_status: this.attendee.homework_status
@@ -66,7 +67,8 @@ export class ItemComponent extends ManagedComponent implements OnInit {
       )
       .subscribe(() => {
         const attendee = this.form.getRawValue();
-        this.attendee.status_id = attendee.status_id ? attendee.status_id : this.statusAttendee;
+        // Only an untouched status gets the default: 0 is "Не посещал" and must not be charged.
+        this.attendee.status_id = attendee.status_id === null ? this.statusAttendee : attendee.status_id;
         this.attendee.comment = attendee.comment;
         this.attendee.homework_status = attendee.homework_status;
 

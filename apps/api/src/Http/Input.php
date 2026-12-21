@@ -8,6 +8,9 @@ namespace App\Http;
  */
 final class Input
 {
+    /** The largest PostgreSQL INT: ids and counts are stored in INT columns. */
+    private const MAX_INT = 2147483647;
+
     public static function text(?string $value): ?string
     {
         $value = null === $value ? null : trim($value);
@@ -19,7 +22,7 @@ final class Input
     public static function count(int|float|string|null $value, string $label): ?int
     {
         $value = self::number($value, $label);
-        if (null !== $value && (floor($value) !== $value || $value < 0 || $value > \PHP_INT_MAX)) {
+        if (null !== $value && (floor($value) !== $value || $value < 0 || $value > self::MAX_INT)) {
             throw ApiException::badRequest(sprintf('Поле «%s» должно быть целым неотрицательным числом', $label));
         }
 
@@ -69,7 +72,7 @@ final class Input
 
         $ids = [];
         foreach (\is_array($values) ? $values : [$values] as $value) {
-            $id = filter_var($value, \FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
+            $id = filter_var($value, \FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => self::MAX_INT]]);
             if (false === $id || \is_bool($value)) {
                 throw ApiException::badRequest(sprintf('Поле «%s»: некорректный список', $label));
             }

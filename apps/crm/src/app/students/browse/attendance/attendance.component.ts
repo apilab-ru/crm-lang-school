@@ -97,8 +97,12 @@ export class StudentAttendanceComponent implements OnInit {
     return filterByString(item.group.name, this.name);
   }
 
-  getStatusName(status: number): string {
-    return (this.statuses) ? this.statuses.find(it => it.id === status).name : null;
+  getStatusName(statusId: number): string {
+    if (!statusId) {
+      return 'Не посещал';
+    }
+    const status = this.statuses && this.statuses.find(it => it.id === statusId);
+    return status ? status.name : null;
   }
 
   getHomeWorkStatus(item: AttendanceStudentData): HomeworkStatusDto {
