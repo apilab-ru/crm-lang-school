@@ -17,6 +17,7 @@ final class PermissionDeclarationTest extends KernelTestCase
         'auth_login', 'auth_me', 'auth_logout', 'health',
         'levels', 'sources', 'categories', 'attendance_statuses',
         'langs_list', 'courses_list', 'courses_show', 'teachers_list',
+        'groups_list',
     ];
 
     public function testEveryEndpointDeclaresWhoMayCallIt(): void

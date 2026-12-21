@@ -23,11 +23,15 @@ final class Permission
     /** Teachers: create, update, delete (record rules: Voter\TeacherVoter). */
     public const TEACHERS_MANAGE = 'teachers.manage';
 
+    /** Groups: create, update, delete, archive (record rules for members/schedule: Voter\GroupVoter). */
+    public const GROUPS_MANAGE = 'groups.manage';
+
     /** @var array<string, list<string>> permission => roles that have it */
     public const MATRIX = [
         self::CATALOG_EDIT => ['admin', 'manager'],
         self::COURSE_LINKS_VIEW => ['admin', 'manager', 'teacher', 'student'],
         self::USERS_MANAGE => ['admin', 'manager'],
         self::TEACHERS_MANAGE => ['admin', 'manager'],
+        self::GROUPS_MANAGE => ['admin', 'manager'],
     ];
 }

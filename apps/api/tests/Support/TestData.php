@@ -90,6 +90,43 @@ final class TestData
         };
     }
 
+    /**
+     * Three groups and an account of each role (docs/api-spec.md §8) to check group scoping:
+     *  - group 1: taught by "teacher", members "student" and the employee of "corporate";
+     *  - group 2: archived, another teacher; "student" attended it but is no longer a member;
+     *  - group 3: another teacher, nobody from the accounts.
+     * The admin and the manager see all three.
+     *
+     * @return array{accounts: array<string, AuthAccount>, groups: list<int>, employee: Student, otherTeacher: Teacher}
+     */
+    public function groupScope(): array
+    {
+        $corporate = $this->user(StaffRole::Corporate);
+        $employee = $this->student(corporateManager: $corporate);
+        $teacher = $this->teacher();
+        $otherTeacher = $this->teacher();
+        $student = $this->student();
+        $lang = $this->lang();
+
+        $groups = [$this->group($teacher, $lang), $this->group($otherTeacher, $lang, 'archive'), $this->group($otherTeacher, $lang)];
+        $this->member($student, $groups[0]);
+        $this->member($employee, $groups[0]);
+        $this->attended($student, $groups[1]);
+
+        return [
+            'accounts' => [
+                'admin' => $this->user(StaffRole::Admin),
+                'manager' => $this->user(StaffRole::Manager),
+                'corporate' => $corporate,
+                'teacher' => $teacher,
+                'student' => $student,
+            ],
+            'groups' => $groups,
+            'employee' => $employee,
+            'otherTeacher' => $otherTeacher,
+        ];
+    }
+
     /** @return int group id */
     public function group(Teacher $teacher, ?Lang $lang = null, string $status = 'work'): int
     {
@@ -98,6 +135,15 @@ final class TestData
         return (int) $this->db->fetchOne(
             'INSERT INTO groups (name, status, lang_id, teacher_id) VALUES (?, ?, ?, ?) RETURNING id',
             ['Group '.++$this->sequence, $status, $lang->getId(), $teacher->getId()],
+        );
+    }
+
+    /** A schedule slot: regular on $dayWeek, or one-off on $date when given. @return int lesson id */
+    public function lesson(int $groupId, int $dayWeek = 1, string $start = '18:00', string $end = '19:30', ?string $date = null): int
+    {
+        return (int) $this->db->fetchOne(
+            'INSERT INTO lessons (group_id, is_regular, day_week, time_start, time_end, date) VALUES (?, ?, ?, ?, ?, ?) RETURNING id',
+            [$groupId, null === $date ? 'true' : 'false', null === $date ? $dayWeek : null, $start, $end, $date],
         );
     }
 

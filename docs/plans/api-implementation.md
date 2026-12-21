@@ -108,7 +108,7 @@ Unique e-mail returns 409 with a Russian message.
   teacher with it answers 409.
 - `GET teachers/{id}/groups` comes with Phase 4 (groups), `teachers/{id}/attendances` with Phase 7.
 
-## Phase 4. Groups and schedule (2 days)
+## Phase 4. Groups and schedule (2 days) · done 2026-12-21
 
 | Endpoints | Notes |
 |---|---|
@@ -119,6 +119,22 @@ Unique e-mail returns 409 with a Russian message.
 | `GET lessons/group/{groupId}`, `POST lessons/group/{groupId}`, `GET/PATCH lessons/{id}`, `DELETE lessons/{id}`, `GET lessons/teacher/{teacherId}` | Validation from §6.6 (regular: `day_week` 1-7; one-off: `date`; end after start). |
 
 New entities: `Group` (table `groups`), `Lesson`.
+
+*Done*, with tests for every role (`TestData::groupScope()` builds one account per role with
+own, past and foreign groups).
+- Access follows the group: `GroupVoter::VIEW` (AccessScope, 404) and `GroupVoter::MANAGE`
+  (staff and the group's teacher, 403). Lessons use the voter of their group.
+- `?corporate_manager=` only narrows the caller's scope; another corporate user gets `[]`.
+- `GET groups/{id}/students` returns the full student card (`Student::toCard()`, reused in
+  Phase 5) and is scoped like `GET students`: a corporate user sees own employees, a student
+  only itself. Hidden students are not listed and can't be enrolled (404).
+- Delete answers 409 while the group has attendance; members and lessons go with it.
+- A regular lesson stores no date, a one-off lesson no weekday. `PATCH lessons/{id}` with
+  another `group_id` moves the slot only if the caller manages the target group (400 if not
+  visible, 403 if read-only).
+- `teachers/{id}/groups` and `lessons/teacher/{id}`: staff and the teacher itself (404 otherwise);
+  all statuses, `students_count` counts visible members.
+- Migration: indexes on `groups.level_id` and `groups.lang_id`.
 
 ## Phase 5. Students (2 days)
 

@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Enum\AuthType;
 use App\Enum\Sex;
 use App\Enum\StudentType;
+use App\Http\Wire\DateDto;
 use App\Repository\StudentRepository;
 use App\Security\AuthAccount;
 use Doctrine\DBAL\Types\Types;
@@ -381,6 +382,46 @@ class Student implements AuthAccount
             'role' => 'student',
             'photo' => $this->photo,
             'company' => null,
+        ];
+    }
+
+    /** @return list<int> source ids; the legacy column holds them as text ("3" or "1,4") */
+    public function getSourceIds(): array
+    {
+        preg_match_all('/\d+/', (string) $this->sources, $m);
+
+        return array_values(array_unique(array_map('intval', $m[0])));
+    }
+
+    /**
+     * The student card (docs/api-spec.md §5.2), also used by the lists. The password is never returned.
+     *
+     * @return array<string, mixed>
+     */
+    public function toCard(): array
+    {
+        return [
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'photo' => $this->photo,
+            'role' => 'student',
+            'type' => $this->type->value,
+            'phone' => $this->phone,
+            'sex' => $this->sex?->value,
+            'birthday' => DateDto::fromNullable($this->birthday),
+            'address' => $this->address,
+            'sources' => $this->getSourceIds(),
+            'lang_id' => $this->lang?->getId(),
+            'level_id' => $this->level?->getId(),
+            'category_id' => $this->category?->getId(),
+            'loyalty' => $this->loyalty,
+            'parent_name' => $this->parentName,
+            'parent_phone' => $this->parentPhone,
+            'school' => $this->school,
+            'passport' => $this->passport,
+            'contract_number' => $this->contractNumber,
+            'corporate_manager' => $this->corporateManager?->getId(),
         ];
     }
 }
