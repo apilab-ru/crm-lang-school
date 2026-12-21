@@ -1,0 +1,15 @@
+# PHP app: Prettier has no built-in PHP support, and its YAML follows Symfony style
+apps/api
+
+# Third-party and static files
+apps/crm/src/bower_components
+apps/crm/src/assets
+package-lock.json
+
+# Build output and tool caches
+dist
+.nx
+
+# Hand-formatted text
+*.md
+.claude
