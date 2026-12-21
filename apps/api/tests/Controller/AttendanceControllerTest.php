@@ -9,8 +9,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 final class AttendanceControllerTest extends DatabaseTestCase
 {
-    private const DATE = ['year' => 2026, 'month' => 1, 'day' => 15];
-    private const TIME = ['hour' => 18, 'minute' => 0];
+    private const DATE = '2026-01-15';
+    private const TIME = '18:00';
     private const STAFF = ['admin', 'manager'];
 
     private int $charged;
@@ -28,14 +28,13 @@ final class AttendanceControllerTest extends DatabaseTestCase
     {
         [$date, $time] = explode(' ', $when);
         [$y, $m, $d] = array_map('intval', explode('-', $date));
-        [$h, $min] = array_map('intval', explode(':', $time));
 
         return $this->json('POST', "/api/groups/$groupId/attendances", [
             'attendance' => $mark + [
                 'id' => null, 'student_id' => $studentId, 'status_id' => $statusId,
                 'rating' => null, 'comment' => null, 'homework_status' => null,
             ],
-            'dateTime' => ['year' => $y, 'month' => $m, 'day' => $d, 'hour' => $h, 'minute' => $min],
+            'dateTime' => sprintf('%04d-%02d-%02dT%s:00+00:00', $y, $m, $d, $time),
         ], $token);
     }
 
@@ -271,13 +270,13 @@ final class AttendanceControllerTest extends DatabaseTestCase
             self::assertArrayHasKey('error', $response, $case);
         }
 
-        $time = ['dateTime' => ['year' => 2026, 'month' => 1, 'day' => 15, 'hour' => 18, 'minute' => 0]];
+        $time = ['dateTime' => '2026-01-15T18:00:00+00:00'];
         $attendance = ['attendance' => ['id' => null, 'student_id' => $sid, 'status_id' => null]];
         foreach ([
             'no attendance' => $time,
             'no dateTime' => $attendance,
             'no student_id' => ['attendance' => ['status_id' => null]] + $time,
-            'bad day' => $attendance + ['dateTime' => ['year' => 2026, 'month' => 2, 'day' => 30, 'hour' => 18, 'minute' => 0]],
+            'bad day' => $attendance + ['dateTime' => '2026-02-30T18:00:00+00:00'],
             'empty body' => [],
         ] as $case => $body) {
             $response = $this->json('POST', "/api/groups/$group/attendances", $body, $token);
@@ -637,8 +636,8 @@ final class AttendanceControllerTest extends DatabaseTestCase
             'no group_id' => ['group_id' => null],
             'no date' => ['date' => null],
             'no time' => ['time' => null],
-            'bad date' => ['date' => ['year' => 2026, 'month' => 2, 'day' => 30]],
-            'bad time' => ['time' => ['hour' => 25, 'minute' => 0]],
+            'bad date' => ['date' => '2026-02-30'],
+            'bad time' => ['time' => '25:00'],
         ] as $case => $override) {
             $response = $this->homework($token, $group, 'x', $override);
             self::assertResponseStatusCodeSame(400, $case);

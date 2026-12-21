@@ -5,7 +5,7 @@ namespace App\Http\Wire;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A wall-clock time on the wire: {"hour": 18, "minute": 30}, 24-hour (docs/api-spec.md §1.5).
+ * A wall-clock time on the wire: "18:30", 24-hour (docs/api-spec.md §1.5).
  */
 final class TimeDto implements \JsonSerializable
 {
@@ -27,6 +27,12 @@ final class TimeDto implements \JsonSerializable
         return null === $time ? null : self::from($time);
     }
 
+    /** @return self|null null unless the value is "HH:MM"; the constraints check the ranges */
+    public static function parse(string $value): ?self
+    {
+        return preg_match('/^(\d{2}):(\d{2})\z/', $value, $m) ? new self((int) $m[1], (int) $m[2]) : null;
+    }
+
     /** For Doctrine `time_immutable` columns, which only use the time part. */
     public function toTime(): \DateTimeImmutable
     {
@@ -39,9 +45,8 @@ final class TimeDto implements \JsonSerializable
         return $this->hour * 60 + $this->minute;
     }
 
-    /** @return array{hour: int, minute: int} */
-    public function jsonSerialize(): array
+    public function jsonSerialize(): string
     {
-        return ['hour' => $this->hour, 'minute' => $this->minute];
+        return sprintf('%02d:%02d', $this->hour, $this->minute);
     }
 }

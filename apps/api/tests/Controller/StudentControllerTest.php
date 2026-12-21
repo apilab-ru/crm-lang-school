@@ -117,7 +117,7 @@ final class StudentControllerTest extends DatabaseTestCase
         self::assertSame([
             'id' => $student->getId(), 'name' => $student->getName(), 'email' => 'card@test.ru', 'photo' => 'p.jpg',
             'role' => 'student', 'type' => 'corporate', 'phone' => '+7 900 000', 'sex' => 'female',
-            'birthday' => ['year' => 2010, 'month' => 3, 'day' => 4], 'address' => null, 'sources' => [1, 2],
+            'birthday' => '2010-03-04', 'address' => null, 'sources' => [1, 2],
             'lang_id' => $lang->getId(), 'level_id' => null, 'category_id' => null, 'loyalty' => 7,
             'parent_name' => null, 'parent_phone' => null, 'school' => null, 'passport' => 'AB123',
             'contract_number' => null, 'corporate_manager' => $corporate->getId(),
@@ -184,7 +184,7 @@ final class StudentControllerTest extends DatabaseTestCase
 
         $created = $this->json('POST', '/api/students', $this->form([
             'email' => 'Anna@Test.RU', 'password' => 'pass123', 'type' => 'corporate', 'phone' => '+7 900 000', 'sex' => 'female',
-            'birthday' => ['year' => 2010, 'month' => 3, 'day' => 4], 'address' => 'ул. Ленина, 1', 'sources' => [2, '1', 2],
+            'birthday' => '2010-03-04', 'address' => 'ул. Ленина, 1', 'sources' => [2, '1', 2],
             'lang_id' => (string) $lang->getId(), 'level_id' => (string) $level, 'category_id' => $category, 'loyalty' => '8',
             'parent_name' => 'Мария', 'parent_phone' => '+7 911 111', 'school' => 'Школа 5', 'passport' => 'AB123',
             'contract_number' => 'C-1', 'corporate_manager' => $corporate->getId(), 'groups' => [], 'id' => 99, 'photo' => 'x.jpg',
@@ -196,7 +196,7 @@ final class StudentControllerTest extends DatabaseTestCase
         self::assertSame([
             'id' => $id, 'name' => 'Анна Иванова', 'email' => 'anna@test.ru', 'photo' => null, 'role' => 'student',
             'type' => 'corporate', 'phone' => '+7 900 000', 'sex' => 'female',
-            'birthday' => ['year' => 2010, 'month' => 3, 'day' => 4], 'address' => 'ул. Ленина, 1', 'sources' => [1, 2],
+            'birthday' => '2010-03-04', 'address' => 'ул. Ленина, 1', 'sources' => [1, 2],
             'lang_id' => $lang->getId(), 'level_id' => $level, 'category_id' => $category, 'loyalty' => 8,
             'parent_name' => 'Мария', 'parent_phone' => '+7 911 111', 'school' => 'Школа 5', 'passport' => 'AB123',
             'contract_number' => 'C-1', 'corporate_manager' => $corporate->getId(),
@@ -283,7 +283,7 @@ final class StudentControllerTest extends DatabaseTestCase
             'long contract number' => ['contract_number' => str_repeat('1', 21)],
             'unknown corporate manager' => ['type' => 'corporate', 'corporate_manager' => 999],
             'corporate manager is not corporate' => ['type' => 'corporate', 'corporate_manager' => $manager->getId()],
-            'invalid birthday' => ['birthday' => ['year' => 2026, 'month' => 2, 'day' => 30]],
+            'invalid birthday' => ['birthday' => '2026-02-30'],
             'sources is a number' => ['sources' => 3],
             'sources holds null' => ['sources' => [null]],
             'sources holds a boolean' => ['sources' => [true]],

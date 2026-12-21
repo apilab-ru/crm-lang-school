@@ -16,7 +16,7 @@ final class GroupControllerTest extends DatabaseTestCase
         return $override + [
             'name' => 'Английский A1', 'status' => 'recruiting', 'level_id' => null, 'lang_id' => (string) $langId,
             'teacher_id' => $teacherId, 'course_id' => null, 'cost' => '15,50',
-            'date_start' => ['year' => 2026, 'month' => 9, 'day' => 1], 'date_end' => ['year' => 2027, 'month' => 5, 'day' => 31],
+            'date_start' => '2026-09-01', 'date_end' => '2027-05-31',
             'note' => ' ', 'address' => 'ул. Ленина, 1', 'type_visit' => 'evening', 'id' => 99,
         ];
     }
@@ -82,7 +82,7 @@ final class GroupControllerTest extends DatabaseTestCase
         self::assertSame([
             'id' => 1, 'name' => 'Английский A1', 'status' => 'recruiting', 'level_id' => null,
             'lang_id' => $lang->getId(), 'teacher_id' => $teacher->getId(), 'course_id' => $course->getId(),
-            'date_start' => ['year' => 2026, 'month' => 9, 'day' => 1], 'date_end' => ['year' => 2027, 'month' => 5, 'day' => 31],
+            'date_start' => '2026-09-01', 'date_end' => '2027-05-31',
             'cost' => 15.5, 'note' => null, 'address' => 'ул. Ленина, 1', 'type_visit' => 'evening',
         ], $this->json('GET', '/api/groups/1', token: $token));
     }
@@ -128,8 +128,8 @@ final class GroupControllerTest extends DatabaseTestCase
             'unknown visit type' => $form(['type_visit' => 'night']),
             'negative cost' => $form(['cost' => -1]),
             'cost that no payment can hold' => $form(['cost' => 100000000]),
-            'end before start' => $form(['date_end' => ['year' => 2026, 'month' => 8, 'day' => 31]]),
-            'invalid date' => $form(['date_start' => ['year' => 2026, 'month' => 2, 'day' => 30]]),
+            'end before start' => $form(['date_end' => '2026-08-31']),
+            'invalid date' => $form(['date_start' => '2026-02-30']),
         ] as $case => $body) {
             $response = $this->json('POST', '/api/groups', $body, $token);
             self::assertResponseStatusCodeSame(400, $case);
@@ -271,7 +271,7 @@ final class GroupControllerTest extends DatabaseTestCase
 
         self::assertSame([2, 3], $card['sources']);
         self::assertSame(7, $card['loyalty']);
-        self::assertSame(['year' => 2010, 'month' => 3, 'day' => 4], $card['birthday']);
+        self::assertSame('2010-03-04', $card['birthday']);
         self::assertSame('simple', $card['type']);
     }
 

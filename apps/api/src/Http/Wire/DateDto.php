@@ -5,8 +5,8 @@ namespace App\Http\Wire;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A calendar date on the wire: {"year": 2026, "month": 12, "day": 4} (docs/api-spec.md §1.5).
- * Month is 1-12. Dates are school-local, without a time zone.
+ * A calendar date on the wire: "2026-12-04" (docs/api-spec.md §1.5).
+ * Dates are school-local, without a time zone.
  */
 final class DateDto implements \JsonSerializable
 {
@@ -31,17 +31,30 @@ final class DateDto implements \JsonSerializable
     }
 
     /**
-     * Parses a date from a URL path, which the client doesn't zero-pad: "2026-1-5".
+     * Reads "Y-m-d". Only the format is checked: the constraints report an impossible date.
+     *
+     * @return self|null null for another format
+     */
+    public static function parse(string $value): ?self
+    {
+        return preg_match('/^(\d{4})-(\d{2})-(\d{2})\z/', $value, $m)
+            ? new self((int) $m[1], (int) $m[2], (int) $m[3])
+            : null;
+    }
+
+    /**
+     * Parses a date from a URL path.
      *
      * @throws \InvalidArgumentException
      */
     public static function fromPath(string $value): self
     {
-        if (!preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $value, $m) || !checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
-            throw new \InvalidArgumentException(sprintf('Invalid date "%s", expected Y-M-D.', $value));
+        $date = self::parse($value);
+        if (null === $date || !$date->isValid()) {
+            throw new \InvalidArgumentException(sprintf('Invalid date "%s", expected Y-m-d.', $value));
         }
 
-        return new self((int) $m[1], (int) $m[2], (int) $m[3]);
+        return $date;
     }
 
     #[Assert\IsTrue(message: 'Некорректная дата')]
@@ -55,9 +68,8 @@ final class DateDto implements \JsonSerializable
         return new \DateTimeImmutable(sprintf('%04d-%02d-%02d', $this->year, $this->month, $this->day));
     }
 
-    /** @return array{year: int, month: int, day: int} */
-    public function jsonSerialize(): array
+    public function jsonSerialize(): string
     {
-        return ['year' => $this->year, 'month' => $this->month, 'day' => $this->day];
+        return sprintf('%04d-%02d-%02d', $this->year, $this->month, $this->day);
     }
 }

@@ -114,7 +114,7 @@ final class TransactionControllerTest extends DatabaseTestCase
         self::assertSame([$sameB, $sameA, $old], array_column($list, 'id'));
         self::assertSame([
             'id' => $old, 'type' => 'deposit', 'entity_type' => 'student', 'entity_id' => $id, 'value' => 100.5,
-            'date_create' => ['year' => 2026, 'month' => 1, 'day' => 10, 'hour' => 9, 'minute' => 5],
+            'date_create' => '2026-01-10T09:05:00+00:00',
             'description' => 'Cash',
         ], $list[2]);
         self::assertNull($list[0]['description']);
@@ -161,7 +161,7 @@ final class TransactionControllerTest extends DatabaseTestCase
         $token = $this->tokenAs('admin');
 
         $created = $this->json('POST', '/api/transactions/student/'.$student->getId(), $this->body([
-            'entity_type' => 'user', 'entity_id' => $other->getId(), 'date_create' => ['year' => 2000, 'month' => 1, 'day' => 1, 'hour' => 0, 'minute' => 0],
+            'entity_type' => 'user', 'entity_id' => $other->getId(), 'date_create' => '2000-01-01T00:00:00+00:00',
             'id' => 77, 'unknown' => 'x', 'value' => '12,50', 'type' => 'payment',
         ]), $token);
         self::assertSame(['success' => true, 'id' => 1], $created);
@@ -176,9 +176,7 @@ final class TransactionControllerTest extends DatabaseTestCase
         self::assertSame(12.5, $row['value']);
         self::assertSame('Cash', $row['description']);
         $now = new \DateTimeImmutable();
-        self::assertSame((int) $now->format('Y'), $row['date_create']['year']);
-        self::assertSame((int) $now->format('n'), $row['date_create']['month']);
-        self::assertSame((int) $now->format('j'), $row['date_create']['day']);
+        self::assertStringStartsWith($now->format('Y-m-d').'T', $row['date_create']);
         self::assertSame([], $this->json('GET', '/api/transactions/student/'.$other->getId(), token: $token));
     }
 
@@ -316,7 +314,7 @@ final class TransactionControllerTest extends DatabaseTestCase
         self::assertSame([$b, $a, $own], array_column($list, 'id'));
         self::assertEquals([
             'id' => $own, 'type' => 'deposit', 'entity_type' => 'user', 'entity_id' => $corporate->getId(), 'value' => 1000,
-            'date_create' => ['year' => 2026, 'month' => 1, 'day' => 1, 'hour' => 10, 'minute' => 0],
+            'date_create' => '2026-01-01T10:00:00+00:00',
             'description' => 'Top up',
         ], $list[2]);
         self::assertSame(['id', 'type', 'entity_type', 'entity_id', 'value', 'date_create', 'description'], array_keys($list[2]));

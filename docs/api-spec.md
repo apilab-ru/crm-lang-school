@@ -65,23 +65,22 @@ The client uses standard REST methods: `GET`, `POST`, `PATCH` and `DELETE`. Ther
 
   **Create endpoints must return `id`**. The client uses it to chain follow-up calls: a lead is converted into a student, and a newly added lesson is fetched with `GET lessons/{id}`. **[client]**
 
-### 1.5 Dates and times are objects, not strings
+### 1.5 Dates and times are ISO 8601 strings
 
-```ts
-interface DateDto     { year: number; month: number; day: number }  // month is 1-12
-interface TimeDto     { hour: number; minute: number }               // 24h
-interface DateTimeDto { year; month; day; hour; minute }             // flat merge of the two
-```
+| Type | Format | Example |
+|---|---|---|
+| `Date` | `YYYY-MM-DD` | `"2026-01-05"` |
+| `Time` | `HH:MM`, 24h | `"09:00"` |
+| `Moment` | `YYYY-MM-DDTHH:MM:SS+00:00`, UTC | `"2026-12-20T09:00:00+00:00"` |
 
-- Every date field on the wire (`birthday`, `date_start`, `date_create`, ...) is a `DateDto` or `null`. Every time field (`time_start`, `time`, ...) is a `TimeDto`. **[client]**
-- `Transaction.date_create` is a `DateTimeDto`.
+- Every date field on the wire (`birthday`, `date_start`, `date_create`, ...) is a `Date` or `null`. Every time field (`time_start`, `time`, ...) is a `Time`.
+- `Transaction.date_create` and `dateTime` of `POST groups/{id}/attendances` are a `Moment`. A request may leave out the seconds and write `Z` for `+00:00`. Other offsets are refused.
+- In a request, `""` means empty, like `null`.
 - **Day of week**: `1` = Monday … `7` = Sunday (ISO-8601). **[client]**
-- Path-embedded dates are **not zero-padded**:
-  - `leads/statistic/2026-1-5/2026-12-4/day`
-  - `groups/3/attendances/2026/1/5/9/0`
-
-  Parse them as integers. **[client]**
-- No time zone is sent. All dates and times are school-local wall-clock time. **[inferred]**
+- Path dates are zero-padded: `leads/statistic/2026-01-05/2026-12-04/day`.
+- The attendance path takes separate integers: `groups/3/attendances/2026/1/5/9/0`.
+- Dates and times are school-local wall-clock values and are not converted between time zones. PHP runs in UTC.
+- The client keeps `{year, month, day}` and `{hour, minute}` objects internally and converts them in its HTTP layer.
 
 ### 1.6 IDs and query parameters
 
@@ -236,7 +235,7 @@ Student {
   type: 'simple' | 'corporate'
   phone: string
   sex: 'male' | 'female' | null
-  birthday: DateDto | null
+  birthday: Date | null
   address: string
   sources: number[]          // Source ids; may be null or empty
   lang_id: number | null
@@ -260,8 +259,8 @@ TeacherDetail {
   id, name, email, photo?, role: 'teacher'
   phone: string
   sex: 'male' | 'female' | null
-  birthday: DateDto | null
-  employment_date: DateDto | null
+  birthday: Date | null
+  employment_date: Date | null
   info: string               // ⚠ the form sends this as `description` (see §9)
   rate: number               // read-only; shown in the teacher list (see §9)
   courses: number[]          // Course ids the teacher can teach
@@ -281,7 +280,7 @@ Group {
   name: string
   status: 'other' | 'work' | 'recruiting' | 'archive'
   level_id, lang_id, teacher_id, course_id: number | null
-  date_start, date_end: DateDto | null
+  date_start, date_end: Date | null
   cost: number               // price per lesson (see §7.3)
   note: string
   address: string
@@ -307,9 +306,9 @@ Lesson {
   group_id: number
   is_regular: boolean
   day_week: number | null    // 1-7; required when is_regular
-  date: DateDto | null       // required when !is_regular (one-off lesson)
-  time_start: TimeDto
-  time_end: TimeDto
+  date: Date | null       // required when !is_regular (one-off lesson)
+  time_start: Time
+  time_end: Time
 }
 ```
 
@@ -319,7 +318,7 @@ There are two levels of attendance record.
 
 ```ts
 // One row per held lesson (group + date + start time)
-LessonAttendance { id, group_id, date: DateDto, time: TimeDto, home_work: string | null }
+LessonAttendance { id, group_id, date: Date, time: Time, home_work: string | null }
 
 // One row per student per held lesson
 AttendanceDetail {
@@ -345,8 +344,8 @@ Lead {
   status: 'new' | 'work' | 'cancel' | 'complete'
   sources: number[]          // Source ids
   student_id: number | null  // set once the lead is converted into a student
-  date_create: DateDto       // the client sends "today" on create
-  date_change: DateDto       // the server should maintain this
+  date_create: Date       // the client sends "today" on create
+  date_change: Date       // the server should maintain this
 }
 ```
 
@@ -367,7 +366,7 @@ Transaction {
   entity_type: 'student' | 'user'
   entity_id: number          // Student.id or User.id
   value: number              // positive amount; the sign comes from `type`
-  date_create: DateTimeDto   // set by the server
+  date_create: Moment   // set by the server
   description: string
 }
 ```
@@ -437,7 +436,7 @@ Notes:
 
 ```ts
 {
-  id, group_id, date: DateDto, time: TimeDto, home_work,   // from the LessonAttendance
+  id, group_id, date: Date, time: Time, home_work,   // from the LessonAttendance
   status_id, rating, comment, homework_status,             // from the student's AttendanceDetail
   cost: number                                             // amount charged for this lesson, 0 if not charged
 }
@@ -528,7 +527,7 @@ The group schedule screen and the attendance screen work out lesson occurrences 
 |---|---|---|---|
 | `GET attendances/statuses` | — | `AttendanceStatus[]` (ordered) | any authenticated |
 | `GET groups/{id}/attendances/{y}/{m}/{d}/{h}/{min}` | — | `LessonAttendanceResponse` | A, M, T, S, C (scoped) |
-| `POST groups/{id}/attendances` | `{attendance: AttendanceDetail, dateTime: DateTimeDto}` | `BaseResponse` | A, M, T (own group) |
+| `POST groups/{id}/attendances` | `{attendance: AttendanceDetail, dateTime: Moment}` | `BaseResponse` | A, M, T (own group) |
 | `POST attendances` | `{id, group_id, date, time, home_work}` | `BaseResponse` | A, M, T (own group) |
 | `GET groups/{id}/attendances/{y}/{m}/{d}` | — | `Attendance[]` | (defined in the client, **never called**; optional) |
 | `GET teachers/{id}/attendances` | — | `LessonAttendance[]` | A, M, T (self) |
@@ -563,7 +562,7 @@ The server must:
 
 #### `POST attendances`
 
-This upserts the lesson-level homework text: `{id|null, group_id, date: DateDto, time: TimeDto, home_work}`. As above, match on (group_id, date, time) when `id` is null.
+This upserts the lesson-level homework text: `{id|null, group_id, date: Date, time: Time, home_work}`. As above, match on (group_id, date, time) when `id` is null.
 
 #### `GET teachers/{id}/attendances`
 
@@ -598,7 +597,7 @@ Lessons the teacher actually held: `LessonAttendance[]` for the teacher's groups
 ```ts
 ResponseLeadStatistic {
   list: {
-    keys: DateDto[]                 // bucket start dates, ascending
+    keys: Date[]                 // bucket start dates, ascending
     new: number[]; work: number[]; cancel: number[]; complete: number[]   // same length as keys
   }
   totalStatistic: { new?, work?, cancel?, complete?: number; total: number }
@@ -859,9 +858,9 @@ lead_sources     lead_id, source_id
 
 Serialization helpers needed everywhere:
 
-- `DATE` → `{year, month, day}`
-- `TIME` → `{hour, minute}`
-- `DATETIME` → `{year, month, day, hour, minute}`
+- `DATE` → `"YYYY-MM-DD"`
+- `TIME` → `"HH:MM"`
+- `DATETIME` → `"YYYY-MM-DDTHH:MM:SS+00:00"`
 - the reverse of each, accepting `null`.
 
 ---

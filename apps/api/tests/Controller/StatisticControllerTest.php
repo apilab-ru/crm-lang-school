@@ -18,10 +18,9 @@ final class StatisticControllerTest extends DatabaseTestCase
         return (new \DateTimeImmutable('today', new \DateTimeZone('UTC')))->modify($modifier)->format('Y-m-d');
     }
 
-    /** @return array{year: int, month: int, day: int} */
-    private static function date(int $year, int $month, int $day): array
+    private static function date(int $year, int $month, int $day): string
     {
-        return ['year' => $year, 'month' => $month, 'day' => $day];
+        return sprintf('%04d-%02d-%02d', $year, $month, $day);
     }
 
     #[DataProvider('roles')]
@@ -32,7 +31,7 @@ final class StatisticControllerTest extends DatabaseTestCase
 
         $this->json('GET', '/api/statistic', token: $token);
         self::assertResponseStatusCodeSame($expected);
-        $this->json('GET', '/api/leads/statistic/2026-1-1/2026-1-31/day', token: $token);
+        $this->json('GET', '/api/leads/statistic/2026-01-01/2026-01-31/day', token: $token);
         self::assertResponseStatusCodeSame($expected);
     }
 
@@ -69,7 +68,7 @@ final class StatisticControllerTest extends DatabaseTestCase
         $this->data->lead(status: 'complete', dateCreate: '2026-02-02');
         $this->data->lead(dateCreate: '2026-02-03');
 
-        $response = $this->json('GET', '/api/leads/statistic/2026-1-30/2026-2-2/day', token: $this->tokenAs('manager'));
+        $response = $this->json('GET', '/api/leads/statistic/2026-01-30/2026-02-02/day', token: $this->tokenAs('manager'));
 
         self::assertResponseStatusCodeSame(200);
         self::assertSame([
@@ -90,19 +89,19 @@ final class StatisticControllerTest extends DatabaseTestCase
     public static function buckets(): iterable
     {
         yield 'weeks start on Monday' => [
-            'week', '2026-1-7/2026-1-20',
+            'week', '2026-01-07/2026-01-20',
             ['2026-01-06', '2026-01-07', '2026-01-11', '2026-01-20', '2026-01-21'],
             [self::date(2026, 1, 5), self::date(2026, 1, 12), self::date(2026, 1, 19)],
             [2, 0, 1],
         ];
         yield 'months across a year' => [
-            'month', '2025-11-15/2026-2-10',
+            'month', '2025-11-15/2026-02-10',
             ['2025-11-14', '2025-11-15', '2026-01-01', '2026-01-31', '2026-02-10', '2026-02-11'],
             [self::date(2025, 11, 1), self::date(2025, 12, 1), self::date(2026, 1, 1), self::date(2026, 2, 1)],
             [1, 0, 2, 1],
         ];
         yield 'years' => [
-            'year', '2024-6-1/2026-3-1',
+            'year', '2024-06-01/2026-03-01',
             ['2024-05-31', '2024-06-01', '2024-12-31', '2026-03-01', '2026-03-02'],
             [self::date(2024, 1, 1), self::date(2025, 1, 1), self::date(2026, 1, 1)],
             [2, 0, 1],
@@ -140,7 +139,7 @@ final class StatisticControllerTest extends DatabaseTestCase
     {
         $token = $this->tokenAs('admin');
         $from = new \DateTimeImmutable('2016-01-01');
-        $uri = static fn (int $days): string => '/api/leads/statistic/2016-1-1/'.$from->modify("+$days days")->format('Y-n-j').'/day';
+        $uri = static fn (int $days): string => '/api/leads/statistic/2016-01-01/'.$from->modify("+$days days")->format('Y-m-d').'/day';
 
         $response = $this->json('GET', $uri(3699), token: $token);
         self::assertResponseStatusCodeSame(200);
@@ -156,10 +155,10 @@ final class StatisticControllerTest extends DatabaseTestCase
         $token = $this->tokenAs('admin');
 
         foreach ([
-            'unknown mode' => '2026-1-1/2026-1-31/quarter',
-            'impossible from' => '2026-2-30/2026-3-31/day',
-            'impossible to' => '2026-1-1/2026-2-30/day',
-            'from after to' => '2026-1-2/2026-1-1/day',
+            'unknown mode' => '2026-01-01/2026-01-31/quarter',
+            'impossible from' => '2026-02-30/2026-03-31/day',
+            'impossible to' => '2026-01-01/2026-02-30/day',
+            'from after to' => '2026-01-02/2026-01-01/day',
         ] as $case => $path) {
             $response = $this->json('GET', '/api/leads/statistic/'.$path, token: $token);
             self::assertResponseStatusCodeSame(400, $case);

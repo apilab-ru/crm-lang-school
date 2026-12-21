@@ -87,10 +87,10 @@ replaced with a modern hash (`migrate_from` in `security.yaml`) on the first suc
 
 Conventions for the endpoints of `docs/plans/api-implementation.md`:
 
-- **Dates and times** travel as objects (`docs/api-spec.md` §1.5). Use `App\Http\Wire\DateDto`,
+- **Dates and times** travel as ISO 8601 strings (`docs/api-spec.md` §1.5). Use `App\Http\Wire\DateDto`,
   `TimeDto` and `DateTimeDto`: as typed properties in request DTOs (add `#[Assert\Valid]`) and in
-  responses (`DateDto::fromNullable($entity->getBirthday())`, they serialize to the right shape).
-  Path dates are not zero-padded: `DateDto::fromPath('2026-1-5')`.
+  responses (`DateDto::fromNullable($entity->getBirthday())`, they serialize to the right format).
+  `WireDenormalizer` reads them from requests. Path dates: `DateDto::fromPath('2026-01-05')`.
 - **Requests**: a DTO with `#[MapRequestPayload(validationFailedStatusCode: 400)]`. Updates send the
   whole form (`null` means empty); unknown keys are ignored; a `null` password never replaces the
   stored one.

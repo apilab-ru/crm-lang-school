@@ -22,13 +22,13 @@ final class WireFormatPayload
 
 final class WireFormatTest extends KernelTestCase
 {
-    public function testDatesAndTimesSerializeAsObjects(): void
+    public function testDatesAndTimesSerializeAsIsoStrings(): void
     {
         $at = new \DateTimeImmutable('2026-01-05 09:07:00');
 
-        self::assertSame('{"year":2026,"month":1,"day":5}', json_encode(DateDto::from($at)));
-        self::assertSame('{"hour":9,"minute":7}', json_encode(TimeDto::from($at)));
-        self::assertSame('{"year":2026,"month":1,"day":5,"hour":9,"minute":7}', json_encode(DateTimeDto::from($at)));
+        self::assertSame('"2026-01-05"', json_encode(DateDto::from($at)));
+        self::assertSame('"09:07"', json_encode(TimeDto::from($at)));
+        self::assertSame('"2026-01-05T09:07:00+00:00"', json_encode(DateTimeDto::from($at)));
         self::assertNull(DateDto::fromNullable(null));
     }
 
@@ -40,19 +40,19 @@ final class WireFormatTest extends KernelTestCase
         self::assertSame(1110, (new TimeDto(18, 30))->minutes());
     }
 
-    public function testPathDatesAreNotZeroPadded(): void
+    public function testPathDatesAreZeroPadded(): void
     {
-        self::assertSame('2026-01-05', DateDto::fromPath('2026-1-5')->toDate()->format('Y-m-d'));
-        self::assertSame('2026-12-04', DateDto::fromPath('2026-12-04')->toDate()->format('Y-m-d'));
+        self::assertSame('2026-01-05', DateDto::fromPath('2026-01-05')->toDate()->format('Y-m-d'));
     }
 
     /** @return iterable<array{string}> */
     public static function invalidPathDates(): iterable
     {
-        yield ['2026-2-30'];
-        yield ['2026-13-1'];
-        yield ['26-1-5'];
-        yield ['2026/1/5'];
+        yield ['2026-02-30'];
+        yield ['2026-13-01'];
+        yield ['2026-1-5'];
+        yield ['26-01-05'];
+        yield ['2026/01/05'];
         yield [''];
     }
 
@@ -70,19 +70,42 @@ final class WireFormatTest extends KernelTestCase
         $validator = self::getContainer()->get(ValidatorInterface::class);
 
         $ok = $serializer->deserialize(
-            '{"birthday":{"year":2010,"month":3,"day":31},"timeStart":{"hour":18,"minute":30},"dateTime":{"year":2026,"month":12,"day":4,"hour":9,"minute":0},"unknown":1}',
+            '{"birthday":"2010-03-31","timeStart":"18:30","dateTime":"2026-12-04T09:00:00.000Z","unknown":1}',
             WireFormatPayload::class,
             'json',
         );
         self::assertSame('2010-03-31', $ok->birthday->toDate()->format('Y-m-d'));
         self::assertSame(18, $ok->timeStart->hour);
+        self::assertSame('2026-12-04 09:00', $ok->dateTime->toDateTime()->format('Y-m-d H:i'));
         self::assertCount(0, $validator->validate($ok->birthday));
 
-        $bad = $serializer->deserialize('{"birthday":{"year":2026,"month":2,"day":30}}', WireFormatPayload::class, 'json');
+        $empty = $serializer->deserialize('{"birthday":"","timeStart":null}', WireFormatPayload::class, 'json');
+        self::assertNull($empty->birthday);
+        self::assertNull($empty->timeStart);
+
+        $bad = $serializer->deserialize('{"birthday":"2026-02-30"}', WireFormatPayload::class, 'json');
         $violations = $validator->validate($bad->birthday);
         self::assertCount(1, $violations);
         self::assertSame('Некорректная дата', $violations[0]->getMessage());
 
         self::assertCount(2, $validator->validate(new TimeDto(24, 60)));
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function otherFormats(): iterable
+    {
+        yield 'date object' => ['{"birthday":{"year":2026,"month":1,"day":5}}'];
+        yield 'date without padding' => ['{"birthday":"2026-1-5"}'];
+        yield 'time with seconds' => ['{"timeStart":"18:30:00"}'];
+        yield 'moment without offset' => ['{"dateTime":"2026-12-04T09:00:00"}'];
+        yield 'moment in another zone' => ['{"dateTime":"2026-12-04T09:00:00+03:00"}'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('otherFormats')]
+    public function testOtherFormatsAreRefused(string $json): void
+    {
+        self::bootKernel();
+        $this->expectException(\Symfony\Component\Serializer\Exception\NotNormalizableValueException::class);
+        self::getContainer()->get(SerializerInterface::class)->deserialize($json, WireFormatPayload::class, 'json');
     }
 }

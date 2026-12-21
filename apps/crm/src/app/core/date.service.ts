@@ -114,7 +114,7 @@ export class DateService {
     if (!date || !date.day || !date.month || !date.year) {
       return null;
     }
-    return `${date.year}-${date.month}-${date.day}`;
+    return `${date.year}-${this.getPadString(date.month)}-${this.getPadString(date.day)}`;
   }
 
   getPadString(num: string | number, length: number = 2, template: string = '0'): string {

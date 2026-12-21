@@ -15,8 +15,8 @@ final class TeacherControllerTest extends DatabaseTestCase
     {
         return $override + [
             'name' => 'Анна', 'email' => 'Anna@Test.ru', 'password' => 'secret', 'phone' => '+375 29 111',
-            'description' => 'Опыт 10 лет', 'birthday' => ['year' => 1990, 'month' => 2, 'day' => 3],
-            'employment_date' => ['year' => 2020, 'month' => 9, 'day' => 1], 'sex' => 'female',
+            'description' => 'Опыт 10 лет', 'birthday' => '1990-02-03',
+            'employment_date' => '2020-09-01', 'sex' => 'female',
             'courses' => [], 'langs' => [], 'categories' => [],
         ];
     }
@@ -86,8 +86,8 @@ final class TeacherControllerTest extends DatabaseTestCase
 
         self::assertSame([
             'id' => 1, 'name' => 'Анна', 'email' => $teacher->getEmail(), 'phone' => '+375 29 111', 'photo' => null, 'rate' => 0,
-            'role' => 'teacher', 'sex' => 'female', 'birthday' => ['year' => 1990, 'month' => 2, 'day' => 3],
-            'employment_date' => ['year' => 2020, 'month' => 9, 'day' => 1],
+            'role' => 'teacher', 'sex' => 'female', 'birthday' => '1990-02-03',
+            'employment_date' => '2020-09-01',
             'info' => 'Опыт 10 лет', 'description' => 'Опыт 10 лет',
             'courses' => [1], 'langs' => [1], 'categories' => [],
         ], $card);
@@ -164,7 +164,7 @@ final class TeacherControllerTest extends DatabaseTestCase
             [$this->form(['email' => 'nope']), 'Некорректный email'],
             [$this->form(['password' => null]), 'Введите пароль'],
             [$this->form(['sex' => 'other']), 'Неизвестный пол'],
-            [$this->form(['birthday' => ['year' => 2026, 'month' => 2, 'day' => 30]]), 'Некорректная дата'],
+            [$this->form(['birthday' => '2026-02-30']), 'Некорректная дата'],
             [$this->form(['courses' => [99]]), 'Курс не найден(а)'],
             [$this->form(['langs' => ['x']]), 'Некорректный список'],
         ] as [$form, $error]) {

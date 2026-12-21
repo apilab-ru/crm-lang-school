@@ -291,7 +291,7 @@ HTML page with inline CSS (§6.12). Only for `simple` students. Fields from §6.
 - **After cutover**: once most users have logged in, force a password reset for accounts still on
   MD5 and remove the `legacy_md5` hasher.
 
-## Phase 11. ISO 8601 dates on the wire (1.5-2.5 days)
+## Phase 11. ISO 8601 dates on the wire (1.5-2.5 days) · done 2026-12-21
 
 Replace the date objects of spec §1.5 with ISO 8601 strings. The database already uses `DATE`,
 `TIME` and `TIMESTAMP` columns, so this changes only the JSON and the URLs. Unix timestamps are
@@ -316,9 +316,17 @@ timestamp would shift them by a day in another time zone.
   the cutover keeps the screen-by-screen comparison with the old backend possible until then.
   If the client is upgraded or rewritten, do this phase as part of that work instead.
 
+*Done*, before the cutover.
+- API: `App\Http\Wire\WireDenormalizer` reads the strings; the old objects are refused (400).
+  A moment must be in UTC (`Z` or `+00:00`). The attendance path keeps its separate integers.
+- Client: `core/wire-format.ts` converts in `CrmHttpService`. Responses are converted only in the
+  listed date and time fields, so **add a new date field to `WIRE_FIELDS`**.
+- Not clicked through yet: do it with the client check of Phase 10.
+- The API and the client must be released together. The old backend can't be used with this client.
+
 ## Definition of done (each endpoint)
 
-1. Route, request DTO with validation, response in the exact spec shape (field names, `DateDto`).
+1. Route, request DTO with validation, response in the exact spec shape (field names, ISO 8601 dates).
 2. Voter / scope check matching spec §8; invisible records return 404.
 3. Functional tests: happy path, validation error (400), not found (404), conflict (409) where it
    applies, and the role matrix.

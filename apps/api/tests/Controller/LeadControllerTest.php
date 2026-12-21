@@ -21,16 +21,13 @@ final class LeadControllerTest extends DatabaseTestCase
     {
         return $override + [
             'name' => 'Анна', 'phone' => '+7 900 000-00-00', 'comment' => 'Звонить вечером', 'sources' => [],
-            'status' => 'new', 'date_create' => ['year' => 2026, 'month' => 1, 'day' => 5], 'student_id' => null,
+            'status' => 'new', 'date_create' => '2026-01-05', 'student_id' => null,
         ];
     }
 
-    /** @return array{year: int, month: int, day: int} */
-    private function date(string $date = 'today'): array
+    private function date(string $date = 'today'): string
     {
-        $date = new \DateTimeImmutable($date, new \DateTimeZone('UTC'));
-
-        return ['year' => (int) $date->format('Y'), 'month' => (int) $date->format('n'), 'day' => (int) $date->format('j')];
+        return (new \DateTimeImmutable($date, new \DateTimeZone('UTC')))->format('Y-m-d');
     }
 
     private function history(): array
@@ -73,7 +70,7 @@ final class LeadControllerTest extends DatabaseTestCase
         self::assertSame([
             'id' => $old, 'name' => 'Old', 'phone' => '123', 'comment' => 'note', 'status' => 'work',
             'sources' => [$first, $second], 'student_id' => $student->getId(),
-            'date_create' => ['year' => 2026, 'month' => 1, 'day' => 5], 'date_change' => null,
+            'date_create' => '2026-01-05', 'date_change' => null,
         ], $list[2]);
     }
 
@@ -93,7 +90,7 @@ final class LeadControllerTest extends DatabaseTestCase
         self::assertSame([[
             'id' => 1, 'name' => 'Анна', 'phone' => '+7 900 000-00-00', 'comment' => 'Звонить вечером', 'status' => 'work',
             'sources' => [$first, $second], 'student_id' => null,
-            'date_create' => ['year' => 2026, 'month' => 1, 'day' => 5], 'date_change' => $this->date(),
+            'date_create' => '2026-01-05', 'date_change' => $this->date(),
         ]], $this->json('GET', '/api/leads', token: $token));
         self::assertSame([['lead_id' => 1, 'status_id' => $this->statuses['work'], 'user_id' => $user->getId()]], $this->history());
     }
@@ -143,7 +140,7 @@ final class LeadControllerTest extends DatabaseTestCase
             'source that is not a number' => $this->form(['sources' => ['abc']]),
             'unknown student' => $this->form(['student_id' => 999]),
             'hidden student' => $this->form(['student_id' => $hidden->getId()]),
-            'invalid date' => $this->form(['date_create' => ['year' => 2026, 'month' => 2, 'day' => 30]]),
+            'invalid date' => $this->form(['date_create' => '2026-02-30']),
         ] as $case => $body) {
             foreach (['POST' => '/api/leads', 'PATCH' => "/api/leads/$id"] as $method => $uri) {
                 $response = $this->json($method, $uri, $body, $token);
@@ -167,14 +164,14 @@ final class LeadControllerTest extends DatabaseTestCase
         $response = $this->json('PATCH', "/api/leads/$id", [
             'name' => 'New', 'phone' => null, 'comment' => null, 'sources' => null, 'status' => '',
             'date_create' => null, 'student_id' => '',
-            'id' => 99, 'date_change' => ['year' => 2000, 'month' => 1, 'day' => 1], 'email' => 'x@test.ru',
+            'id' => 99, 'date_change' => '2000-01-01', 'email' => 'x@test.ru',
         ], $token);
         self::assertResponseStatusCodeSame(200);
         self::assertSame(['success' => true], $response);
 
         self::assertSame([[
             'id' => $id, 'name' => 'New', 'phone' => null, 'comment' => null, 'status' => 'work', 'sources' => [],
-            'student_id' => null, 'date_create' => ['year' => 2025, 'month' => 12, 'day' => 31], 'date_change' => $this->date(),
+            'student_id' => null, 'date_create' => '2025-12-31', 'date_change' => $this->date(),
         ]], $this->json('GET', '/api/leads', token: $token));
         self::assertSame([], $this->history());
     }
@@ -194,7 +191,7 @@ final class LeadControllerTest extends DatabaseTestCase
 
         $lead = $this->json('GET', '/api/leads', token: $token)[0];
         self::assertSame([$second, $third], $lead['sources']);
-        self::assertSame(['year' => 2026, 'month' => 1, 'day' => 5], $lead['date_create']);
+        self::assertSame('2026-01-05', $lead['date_create']);
 
         $this->json('PATCH', "/api/leads/$id", $this->form(['sources' => '']), $token);
         self::assertResponseStatusCodeSame(200);
