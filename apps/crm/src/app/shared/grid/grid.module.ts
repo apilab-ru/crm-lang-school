@@ -9,26 +9,15 @@ import { PaginationComponent } from './pagination/pagination.component';
 import { GridIteratorDirective } from './iterator.directive';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    MatProgressSpinnerModule
-  ],
+  imports: [CommonModule, MatProgressSpinnerModule],
   declarations: [
     GridComponent,
     RowComponent,
     HeaderComponent,
     GridCellComponent,
     PaginationComponent,
-    GridIteratorDirective,
+    GridIteratorDirective
   ],
-  exports: [
-    GridComponent,
-    GridIteratorDirective,
-    RowComponent,
-    HeaderComponent,
-    GridCellComponent,
-    PaginationComponent,
-  ]
+  exports: [GridComponent, GridIteratorDirective, RowComponent, HeaderComponent, GridCellComponent, PaginationComponent]
 })
-export class GridModule {
-}
+export class GridModule {}

@@ -6,18 +6,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSliderModule } from '@angular/material';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    MatSliderModule,
-    ReactiveFormsModule,
-    SharedModule,
-  ],
-  declarations: [
-    StudentsEditComponent
-  ],
-  exports: [
-    StudentsEditComponent
-  ]
+  imports: [CommonModule, FormsModule, MatSliderModule, ReactiveFormsModule, SharedModule],
+  declarations: [StudentsEditComponent],
+  exports: [StudentsEditComponent]
 })
-export class StudentEditModule { }
+export class StudentEditModule {}

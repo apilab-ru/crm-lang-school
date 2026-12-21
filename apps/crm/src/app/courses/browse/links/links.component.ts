@@ -12,7 +12,6 @@ import { NoticeService } from '../../../shared/notice.service';
   styleUrls: ['./links.component.scss']
 })
 export class CoursesBrowseLinksComponent implements OnInit {
-
   course: CourseData;
 
   links: Link[] = [];
@@ -21,24 +20,21 @@ export class CoursesBrowseLinksComponent implements OnInit {
     private courseBrowseService: CoursesBrowseService,
     private coursesService: CoursesService,
     private spinner: SpinnerService,
-    private notice: NoticeService,
-  ) {
-  }
+    private notice: NoticeService
+  ) {}
 
   ngOnInit(): void {
-    this.courseBrowseService
-      .getCourse()
-      .subscribe(course => {
-        this.course = course;
-        this.init();
-      });
-
+    this.courseBrowseService.getCourse().subscribe(course => {
+      this.course = course;
+      this.init();
+    });
   }
 
   saveLinks(): void {
     const id = this.course.id;
     this.spinner.show();
-    this.coursesService.saveLinksForCourse(id, this.links)
+    this.coursesService
+      .saveLinksForCourse(id, this.links)
       .subscribe(() => this.notice.complete('Ссылки сохранены'))
       .add(() => this.spinner.hide());
   }
@@ -47,8 +43,7 @@ export class CoursesBrowseLinksComponent implements OnInit {
     this.spinner.show();
     this.coursesService
       .loadLinksForCourse(this.course.id)
-      .subscribe(list => this.links = list)
+      .subscribe(list => (this.links = list))
       .add(() => this.spinner.hide());
   }
-
 }

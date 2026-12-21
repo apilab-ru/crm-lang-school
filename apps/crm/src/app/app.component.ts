@@ -24,29 +24,25 @@ export class AppComponent implements OnInit {
 
   isShowSpinner = false;
 
-  constructor(private userService: UserService,
-              private sidebarService: SidebarService,
-              private spinnerService: SpinnerService) {
-    this.spinnerService
-      .changes
-      .subscribe(show => this.isShowSpinner = show);
+  constructor(
+    private userService: UserService,
+    private sidebarService: SidebarService,
+    private spinnerService: SpinnerService
+  ) {
+    this.spinnerService.changes.subscribe(show => (this.isShowSpinner = show));
   }
 
   ngOnInit(): void {
-    this.userService.getUser()
-      .subscribe(user => {
-        this.user = user;
-      });
+    this.userService.getUser().subscribe(user => {
+      this.user = user;
+    });
 
     this.year = new Date().getFullYear().toString();
 
-    this.sidebarService
-      .changes
-      .subscribe(result => this.isCollapseSidebar = !result);
+    this.sidebarService.changes.subscribe(result => (this.isCollapseSidebar = !result));
   }
 
   toggle(): void {
     this.sidebarService.toggle();
   }
-
 }

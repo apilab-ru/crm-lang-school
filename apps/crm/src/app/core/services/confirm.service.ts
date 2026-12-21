@@ -8,9 +8,7 @@ import { filter, take } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class ConfirmService {
-
-  constructor(public dialog: MatDialog) {
-  }
+  constructor(public dialog: MatDialog) {}
 
   confirm(message: string, title?: string): Observable<boolean> {
     const dialogRef = this.dialog.open(ConfirmComponent, {
@@ -19,10 +17,9 @@ export class ConfirmService {
         title: title
       }
     });
-    return dialogRef.afterClosed()
-      .pipe(
-        take(1),
-        filter(accept => accept)
-      );
+    return dialogRef.afterClosed().pipe(
+      take(1),
+      filter(accept => accept)
+    );
   }
 }

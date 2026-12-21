@@ -6,7 +6,10 @@ import { AppInputComponent } from './input/input.component';
 import { ButtonComponent } from './button/button.component';
 import { DatepickerComponent } from './datepicker/datepicker.component';
 import {
-  MatDatepickerModule, MatInputModule, MatNativeDateModule, MatRadioModule,
+  MatDatepickerModule,
+  MatInputModule,
+  MatNativeDateModule,
+  MatRadioModule,
   MatSlideToggleModule
 } from '@angular/material';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -30,7 +33,7 @@ import { LinksComponent } from './links/links.component';
     MatRadioModule,
     MatSlideToggleModule,
     ReactiveFormsModule,
-    TextMaskModule,
+    TextMaskModule
   ],
   declarations: [
     AppCheckboxComponent,
@@ -41,7 +44,7 @@ import { LinksComponent } from './links/links.component';
     FaButtonComponent,
     LinksComponent,
     TextareaComponent,
-    TimeEditComponent,
+    TimeEditComponent
   ],
   exports: [
     AppCheckboxComponent,
@@ -57,7 +60,7 @@ import { LinksComponent } from './links/links.component';
     MatSlideToggleModule,
     ReactiveFormsModule,
     TextareaComponent,
-    TimeEditComponent,
+    TimeEditComponent
   ]
 })
-export class AppFormsModule { }
+export class AppFormsModule {}

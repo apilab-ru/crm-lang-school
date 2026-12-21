@@ -8,12 +8,9 @@ import { LOYALTY_COLORS, StudentData, StudentType } from '../../../api';
 @Component({
   templateUrl: './browse.component.html',
   styleUrls: ['./browse.component.scss'],
-  providers: [
-    StudentBrowseService
-  ]
+  providers: [StudentBrowseService]
 })
 export class StudentsBrowseComponent extends ManagedComponent implements OnInit {
-
   student: StudentData;
 
   constructor(
@@ -39,14 +36,14 @@ export class StudentsBrowseComponent extends ManagedComponent implements OnInit 
 
   load(id: number): void {
     this.spinner.show();
-    this.studentBrowseService
-      .loadStudent(id)
-      .subscribe(student => {
+    this.studentBrowseService.loadStudent(id).subscribe(
+      student => {
         this.spinner.hide();
         this.student = student;
-      }, er => {
+      },
+      er => {
         this.spinner.hide();
-      });
+      }
+    );
   }
-
 }

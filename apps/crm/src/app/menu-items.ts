@@ -3,13 +3,13 @@ import { UserRole } from '../api';
 import { RoleGuard } from './core/role.guard';
 
 export class RouteData {
-
   roles: UserRole[];
 
-  constructor(public name: string,
-              public icon: string = null,
-              public description: string = null) {
-  }
+  constructor(
+    public name: string,
+    public icon: string = null,
+    public description: string = null
+  ) {}
 }
 
 export interface MenuItem extends Route {
@@ -62,7 +62,7 @@ export const MENU_ITEMS: MenuItem[] = [
       name: 'Ученики',
       icon: 'group',
       description: null,
-      roles: [UserRole.admin, UserRole.manager, UserRole.corporate],
+      roles: [UserRole.admin, UserRole.manager, UserRole.corporate]
     }
   },
   {
@@ -116,5 +116,5 @@ export const MENU_ITEMS: MenuItem[] = [
       description: null,
       roles: [UserRole.admin, UserRole.manager, UserRole.teacher, UserRole.student]
     }
-  },
+  }
 ];

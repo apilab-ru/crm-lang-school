@@ -14,7 +14,6 @@ import { NoticeService } from '../../../shared/notice.service';
   styleUrls: ['./courses.component.scss']
 })
 export class StudentCoursesComponent extends ManagedComponent implements OnInit {
-
   list: StudentCourseData[];
 
   student: StudentData;
@@ -40,7 +39,7 @@ export class StudentCoursesComponent extends ManagedComponent implements OnInit 
       .getStudent()
       .pipe(
         takeUntil(this.destroyed),
-        tap(student => this.student = student),
+        tap(student => (this.student = student)),
         mergeMap(student => this.studentService.getCourses(student.id))
       )
       .subscribe(list => {
@@ -67,5 +66,4 @@ export class StudentCoursesComponent extends ManagedComponent implements OnInit 
       })
       .add(() => this.spinner.hide());
   }
-
 }

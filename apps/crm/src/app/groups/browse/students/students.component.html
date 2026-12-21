@@ -7,9 +7,11 @@
       <div class="email text">{{ student.phone }}</div>
     </div>
     <div class="submit">
-      <app-button subtype="danger"
-                  [appRole]="['admin', 'manager', 'teacher']"
-                  (click)="$event.stopPropagation(); deleteStudent(student.id)">
+      <app-button
+        subtype="danger"
+        [appRole]="['admin', 'manager', 'teacher']"
+        (click)="$event.stopPropagation(); deleteStudent(student.id)"
+      >
         Удалить
       </app-button>
     </div>
@@ -21,8 +23,7 @@
 </div>
 
 <app-modal #addStudent>
-  <form class="modal-form box box-primary"
-        (submit)="send(); $event.preventDefault()">
+  <form class="modal-form box box-primary" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">Добавление ученика</h3>
     </div>
@@ -35,9 +36,7 @@
         </mat-select>
       </mat-form-field>
 
-      <div class="message" [hidden]="studentsAvailable.length">
-        Нет доступных учеников
-      </div>
+      <div class="message" [hidden]="studentsAvailable.length">Нет доступных учеников</div>
     </div>
     <div class="submit-line" [hidden]="!studentsAvailable.length">
       <app-button class="submit">Добавить</app-button>

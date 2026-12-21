@@ -6,18 +6,8 @@ import { OverlayModule } from '@angular/cdk/overlay';
 import { PortalModule } from '@angular/cdk/portal';
 
 @NgModule({
-  imports: [
-    A11yModule,
-    CommonModule,
-    OverlayModule,
-    PortalModule
-  ],
-  declarations: [
-    ModalComponent
-  ],
-  exports: [
-    ModalComponent
-  ]
+  imports: [A11yModule, CommonModule, OverlayModule, PortalModule],
+  declarations: [ModalComponent],
+  exports: [ModalComponent]
 })
-export class ModalModule {
-}
+export class ModalModule {}

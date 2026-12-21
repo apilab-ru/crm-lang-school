@@ -8,7 +8,6 @@ import { takeUntil } from 'rxjs/operators';
   selector: '[appRole]'
 })
 export class RoleDirective extends ManagedComponent implements OnInit {
-
   @Input()
   set appRole(roles: UserRole[] | UserRole) {
     if (roles instanceof Array) {
@@ -22,9 +21,11 @@ export class RoleDirective extends ManagedComponent implements OnInit {
 
   private readonly HIDE_CLASS = 'hidden-access';
 
-  constructor(private element: ElementRef,
-              private renderer: Renderer2,
-              private userService: UserService) {
+  constructor(
+    private element: ElementRef,
+    private renderer: Renderer2,
+    private userService: UserService
+  ) {
     super();
   }
 
@@ -52,5 +53,4 @@ export class RoleDirective extends ManagedComponent implements OnInit {
   private clear(): void {
     this.renderer.removeClass(this.element.nativeElement, this.HIDE_CLASS);
   }
-
 }

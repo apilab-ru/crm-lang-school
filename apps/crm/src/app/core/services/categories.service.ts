@@ -8,12 +8,10 @@ import { Observable, throwError } from 'rxjs';
   providedIn: 'root'
 })
 export class CategoriesService {
-
   /** Cached list, shared between all concurrent subscribers. */
   private list$: Observable<Category[]> = null;
 
-  constructor(private http: CrmHttpService) {
-  }
+  constructor(private http: CrmHttpService) {}
 
   getList(): Observable<Category[]> {
     if (!this.list$) {

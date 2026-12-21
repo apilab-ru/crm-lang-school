@@ -4,7 +4,7 @@ import { User } from '../../../../api';
 export enum PhotoSize {
   sm = 'sm', // 25
   md = 'md', // 45
-  xl = 'xl'  // 90
+  xl = 'xl' // 90
 }
 
 @Component({
@@ -13,7 +13,6 @@ export enum PhotoSize {
   styleUrls: ['./photo.component.scss']
 })
 export class UserPhotoComponent {
-
   @Input() user: User;
 
   @Input() size: PhotoSize = PhotoSize.sm;
@@ -37,5 +36,4 @@ export class UserPhotoComponent {
   get photo(): string {
     return this.user.photo ? `url(${this.user.photo})` : null;
   }
-
 }

@@ -7,9 +7,7 @@
       <div class="indicator" [style.background]="loyaltyColor"></div>
     </div>
 
-    <div *ngIf="student?.phone" class="info">
-      Телефон: {{ student?.phone }}
-    </div>
+    <div *ngIf="student?.phone" class="info">Телефон: {{ student?.phone }}</div>
 
     <div *ngIf="student?.contract_number" class="info" [appRole]="['admin', 'manager']">
       Договор № {{ student?.contract_number }}

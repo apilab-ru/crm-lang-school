@@ -25,17 +25,17 @@ const routes: Routes = [
       {
         path: 'schedule',
         component: TeacherScheduleComponent,
-        data: new RouteData('Расписание'),
+        data: new RouteData('Расписание')
       },
       {
         path: 'groups',
         component: TeacherGroupsComponent,
-        data: new RouteData('Группы'),
+        data: new RouteData('Группы')
       },
       {
         path: 'lessons',
         component: TeacherLessonsComponent,
-        data: new RouteData('Проведённые занятия'),
+        data: new RouteData('Проведённые занятия')
       },
       {
         path: '',
@@ -49,5 +49,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class TeachersRoutingModule {
-}
+export class TeachersRoutingModule {}

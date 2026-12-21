@@ -6,15 +6,7 @@ import { SharedModule } from '../shared/shared.module';
 import { LangsEditComponent } from './edit/edit.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    LangsRoutingModule,
-    SharedModule
-  ],
-  declarations: [
-    LangsListComponent,
-    LangsEditComponent
-  ]
+  imports: [CommonModule, LangsRoutingModule, SharedModule],
+  declarations: [LangsListComponent, LangsEditComponent]
 })
-export class LangsModule {
-}
+export class LangsModule {}

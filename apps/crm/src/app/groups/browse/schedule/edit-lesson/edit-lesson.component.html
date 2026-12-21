@@ -1,21 +1,16 @@
 <app-modal>
-  <form class="modal-form box box-primary"
-        [formGroup]="form"
-        (submit)="send(); $event.preventDefault()">
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !lesson ? 'Добавление' : 'Редактирование' }} занятия</h3>
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
     <div class="box-body">
-
       <div class="form-group">
-        <mat-slide-toggle formControlName="is_regular">
-          Регулярное
-        </mat-slide-toggle>
+        <mat-slide-toggle formControlName="is_regular"> Регулярное </mat-slide-toggle>
       </div>
 
       <mat-form-field class="week" [hidden]="!isRegular">
-        <mat-select  placeholder="День недели" formControlName="day_week">
+        <mat-select placeholder="День недели" formControlName="day_week">
           <mat-option *ngFor="let week of weekDays; let i = index" [value]="i + 1">
             {{ week }}
           </mat-option>
@@ -37,7 +32,6 @@
           <app-time-edit placeholder="Время окончания" formControlName="time_end"></app-time-edit>
         </mat-form-field>
       </div>
-
     </div>
     <div class="submit-line">
       <app-button class="submit"> Сохранить </app-button>

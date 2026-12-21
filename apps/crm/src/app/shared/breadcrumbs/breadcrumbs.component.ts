@@ -14,29 +14,24 @@ interface ActiveRouteData extends RouteData {
   styleUrls: ['./breadcrumbs.component.scss']
 })
 export class BreadcrumbsComponent implements OnInit {
-
   list: ActiveRouteData[];
 
   headerContent: TemplateRef<{}>;
 
-  constructor(private router: Router,
-              private headerService: HeaderService,
-              private route: ActivatedRoute) {
-  }
+  constructor(
+    private router: Router,
+    private headerService: HeaderService,
+    private route: ActivatedRoute
+  ) {}
 
   get main(): ActiveRouteData {
     return this.list ? this.list[0] : null;
   }
 
   ngOnInit(): void {
-    this.router.events
-      .pipe(
-        filter(event => event instanceof NavigationEnd)
-      )
-      .subscribe(() => this.init());
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(() => this.init());
 
-    this.headerService.contentChanges
-      .subscribe(content => this.headerContent = content);
+    this.headerService.contentChanges.subscribe(content => (this.headerContent = content));
   }
 
   init(): void {
@@ -50,7 +45,7 @@ export class BreadcrumbsComponent implements OnInit {
   }
 
   getTree(item: ActivatedRoute, list, prefix = null) {
-    const link = (prefix ? (prefix + '/') : '') + (item.snapshot.url[0] ? item.snapshot.url[0].path : '');
+    const link = (prefix ? prefix + '/' : '') + (item.snapshot.url[0] ? item.snapshot.url[0].path : '');
 
     list.push({
       ...item.routeConfig.data,

@@ -5,9 +5,7 @@ import { MatSnackBar } from '@angular/material';
   providedIn: 'root'
 })
 export class NoticeService {
-
-  constructor(private snackBar: MatSnackBar) {
-  }
+  constructor(private snackBar: MatSnackBar) {}
 
   complete(message: string): void {
     this.snackBar.open(message, null, {
@@ -16,7 +14,6 @@ export class NoticeService {
   }
 
   error(message): void {
-
     let text = message;
 
     if (typeof message === 'string') {

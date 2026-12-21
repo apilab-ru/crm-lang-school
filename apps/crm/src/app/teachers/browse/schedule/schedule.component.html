@@ -6,14 +6,16 @@
         mwlCalendarPreviousView
         [view]="view"
         [(viewDate)]="viewDate"
-        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()">
+        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()"
+      >
         <
       </div>
       <div
         class="btn btn-outline-secondary"
         mwlCalendarToday
         (viewDateChange)="activeDayIsOpen = true; onViewDateChange()"
-        [(viewDate)]="viewDate">
+        [(viewDate)]="viewDate"
+      >
         Сегодня
       </div>
       <div
@@ -21,43 +23,29 @@
         mwlCalendarNextView
         [view]="view"
         [(viewDate)]="viewDate"
-        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()">
+        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()"
+      >
         >
       </div>
     </div>
   </div>
   <div class="col-md-4">
-    <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'ru' }}</h3>
+    <h3>{{ viewDate | calendarDate: view + 'ViewTitle' : 'ru' }}</h3>
   </div>
   <div class="col-md-4">
     <div class="btn-group">
-      <div
-        class="btn btn-primary"
-        (click)="setModeMonth()"
-        [class.active]="isModeMonth">
-        Месяц
-      </div>
-      <div
-        class="btn btn-primary"
-        (click)="setModeWeek()"
-        [class.active]="isModeWeek">
-        Неделя
-      </div>
-      <div
-        class="btn btn-primary"
-        (click)="setModeDay()"
-        [class.active]="isModeDay">
-        День
-      </div>
+      <div class="btn btn-primary" (click)="setModeMonth()" [class.active]="isModeMonth">Месяц</div>
+      <div class="btn btn-primary" (click)="setModeWeek()" [class.active]="isModeWeek">Неделя</div>
+      <div class="btn btn-primary" (click)="setModeDay()" [class.active]="isModeDay">День</div>
     </div>
   </div>
 </div>
-<br>
+<br />
 
 <ng-template #customTemplate let-day="day" let-locale="locale">
   <div class="cal-cell-top">
     <span class="cal-day-badge" *ngIf="day.badgeTotal > 0">{{ day.badgeTotal }}</span>
-    <span class="cal-day-number">{{ day.date | calendarDate:'monthViewDayNumber':locale }}</span>
+    <span class="cal-day-number">{{ day.date | calendarDate: 'monthViewDayNumber' : locale }}</span>
   </div>
   <small style="margin: 5px">There are {{ day.events.length }} events on this day</small>
 </ng-template>
@@ -72,7 +60,8 @@
     [weekStartsOn]="weekStartsOn"
     (eventClicked)="eventClicked($event)"
     (dayClicked)="viewDate = $event.day.date; view = 'day'"
-    [weekendDays]="weekendDays">
+    [weekendDays]="weekendDays"
+  >
   </mwl-calendar-month-view>
   <mwl-calendar-week-view
     *ngSwitchCase="'week'"
@@ -83,7 +72,8 @@
     [weekStartsOn]="weekStartsOn"
     (eventClicked)="eventClicked($event)"
     (dayHeaderClicked)="viewDate = $event.day.date; view = 'day'"
-    [weekendDays]="weekendDays">
+    [weekendDays]="weekendDays"
+  >
   </mwl-calendar-week-view>
   <mwl-calendar-day-view
     [dayStartHour]="8"
@@ -93,6 +83,7 @@
     [refresh]="refresh"
     (eventClicked)="eventClicked($event)"
     [events]="events"
-    [locale]="locale">
+    [locale]="locale"
+  >
   </mwl-calendar-day-view>
 </div>

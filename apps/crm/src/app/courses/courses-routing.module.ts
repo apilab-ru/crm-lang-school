@@ -9,7 +9,7 @@ const routes: Routes = [
   {
     path: '',
     component: CoursesListComponent,
-    data: new RouteData('Список'),
+    data: new RouteData('Список')
   },
   {
     path: ':id',
@@ -19,19 +19,18 @@ const routes: Routes = [
       {
         path: 'links',
         component: CoursesBrowseLinksComponent,
-        data: new RouteData('Ссылки'),
+        data: new RouteData('Ссылки')
       },
       {
         path: '',
         redirectTo: 'links'
       }
     ]
-  },
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class CoursesRoutingModule {
-}
+export class CoursesRoutingModule {}

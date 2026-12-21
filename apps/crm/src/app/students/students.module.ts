@@ -17,13 +17,7 @@ import { StudentBrowseManualsComponent } from './browse/manuals/manuals.componen
 import { StudentContractComponent } from './browse/groups/contract/contract.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    MatSliderModule,
-    SharedModule,
-    StudentEditModule,
-    StudentsRoutingModule,
-  ],
+  imports: [CommonModule, MatSliderModule, SharedModule, StudentEditModule, StudentsRoutingModule],
   declarations: [
     AddTransactionComponent,
     StudentAttendanceComponent,
@@ -35,8 +29,7 @@ import { StudentContractComponent } from './browse/groups/contract/contract.comp
     StudentGroupsComponent,
     StudentsBrowseComponent,
     StudentsListComponent,
-    StudentTransactionsComponent,
+    StudentTransactionsComponent
   ]
 })
-export class StudentsModule {
-}
+export class StudentsModule {}

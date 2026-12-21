@@ -17,10 +17,9 @@ type EventSave = number | null;
 
 @Component({
   selector: 'app-groups-edit',
-  templateUrl: './edit.component.html',
+  templateUrl: './edit.component.html'
 })
 export class GroupsEditComponent implements OnInit {
-
   @ViewChild(ModalComponent) modal: ModalComponent;
 
   statuses = GroupStatuses;
@@ -41,13 +40,15 @@ export class GroupsEditComponent implements OnInit {
 
   @Output() save = new EventEmitter<EventSave>();
 
-  constructor(private fb: FormBuilder,
-              private levelsService: LevelsService,
-              private teachersService: TeachersService,
-              private coursesService: CoursesService,
-              private langsService: LangsService,
-              private noticeService: NoticeService,
-              private groupService: GroupsService) {
+  constructor(
+    private fb: FormBuilder,
+    private levelsService: LevelsService,
+    private teachersService: TeachersService,
+    private coursesService: CoursesService,
+    private langsService: LangsService,
+    private noticeService: NoticeService,
+    private groupService: GroupsService
+  ) {
     this.initForm();
   }
 
@@ -55,22 +56,22 @@ export class GroupsEditComponent implements OnInit {
     this.levelsService
       .getList()
       .pipe(take(1))
-      .subscribe(list => this.levels = list);
+      .subscribe(list => (this.levels = list));
 
     this.teachersService
       .getFullList()
       .pipe(take(1))
-      .subscribe(list => this.teachers = list);
+      .subscribe(list => (this.teachers = list));
 
     this.coursesService
       .getFullList()
       .pipe(take(1))
-      .subscribe(list => this.courses = list);
+      .subscribe(list => (this.courses = list));
 
     this.langsService
       .getFullList()
       .pipe(take(1))
-      .subscribe(list => this.langs = list);
+      .subscribe(list => (this.langs = list));
   }
 
   initForm(): void {
@@ -86,7 +87,7 @@ export class GroupsEditComponent implements OnInit {
       cost: null,
       note: null,
       address: null,
-      type_visit: null,
+      type_visit: null
     });
   }
 
@@ -113,27 +114,27 @@ export class GroupsEditComponent implements OnInit {
     const form = this.form.value;
     this.addOrSave(form)
       .pipe(take(1))
-      .subscribe(result => {
-        this.close();
-      }, error => {
-        this.noticeService.error(error);
-      });
+      .subscribe(
+        result => {
+          this.close();
+        },
+        error => {
+          this.noticeService.error(error);
+        }
+      );
   }
 
   addOrSave(form: Group): Observable<BaseResponse> {
     if (this.group) {
-      return this.groupService.update(form, this.group.id)
-        .pipe(
-          tap(() => this.save.emit()),
-          tap(() => this.noticeService.complete('Группа сохранена'))
-        );
+      return this.groupService.update(form, this.group.id).pipe(
+        tap(() => this.save.emit()),
+        tap(() => this.noticeService.complete('Группа сохранена'))
+      );
     } else {
-      return this.groupService.add(form)
-        .pipe(
-          tap(response => this.save.emit(response.id)),
-          tap(() => this.noticeService.complete('Группа добавлена'))
-        );
+      return this.groupService.add(form).pipe(
+        tap(response => this.save.emit(response.id)),
+        tap(() => this.noticeService.complete('Группа добавлена'))
+      );
     }
   }
-
 }

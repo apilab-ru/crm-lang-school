@@ -12,12 +12,9 @@ import { ChartLine, ColorSchema, LineData } from '../../api/api-dashboard';
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  providers: [
-    StatisticService
-  ]
+  providers: [StatisticService]
 })
 export class DashboardComponent implements AfterViewInit {
-
   statistic: Statistic;
 
   statuses = LeadsStatuses;
@@ -88,7 +85,7 @@ export class DashboardComponent implements AfterViewInit {
       pointBorderColor: ColorSchema.complete.background,
       pointHoverBackgroundColor: ColorSchema.complete.background,
       pointHoverBorderColor: ColorSchema.complete.secondary
-    },
+    }
   ];
 
   lineChartLegend = true;
@@ -101,10 +98,12 @@ export class DashboardComponent implements AfterViewInit {
 
   statisticLeadTotal: StatisticLeadTotal;
 
-  constructor(private statisticService: StatisticService,
-              private fb: FormBuilder,
-              private dateService: DateService,
-              private spinner: SpinnerService) {
+  constructor(
+    private statisticService: StatisticService,
+    private fb: FormBuilder,
+    private dateService: DateService,
+    private spinner: SpinnerService
+  ) {
     this.initForm();
   }
 
@@ -121,61 +120,57 @@ export class DashboardComponent implements AfterViewInit {
 
   loadStatistic(): void {
     this.spinner.show();
-    this.statisticService
-      .loadTotal()
-      .subscribe(statistic => {
+    this.statisticService.loadTotal().subscribe(
+      statistic => {
         this.spinner.hide();
         this.statistic = statistic;
-      }, er => {
+      },
+      er => {
         this.spinner.hide();
-      });
+      }
+    );
   }
 
   load(): void {
     this.spinner.show();
     this.loading = true;
-    this.statisticService.loadStatistic(
-      this.form.value.from,
-      this.form.value.to,
-      this.form.value.mode
-    ).subscribe(data => {
-      this.spinner.hide();
-      this.loading = false;
-      this.statisticLeadTotal = data.totalStatistic;
-      this.gen(data.list);
-    });
+    this.statisticService
+      .loadStatistic(this.form.value.from, this.form.value.to, this.form.value.mode)
+      .subscribe(data => {
+        this.spinner.hide();
+        this.loading = false;
+        this.statisticLeadTotal = data.totalStatistic;
+        this.gen(data.list);
+      });
   }
 
   initForm(): void {
     this.form = this.fb.group({
-      from: this.dateService.add(
-        this.dateService.getDtoNow(),
-        -1,
-        TimeUnit.MONTH
-      ),
+      from: this.dateService.add(this.dateService.getDtoNow(), -1, TimeUnit.MONTH),
       to: this.dateService.getDtoNow(),
       mode: 'day'
     });
   }
 
   gen(data: LeadStatistic): void {
-
     this.lineChartData = [
       { data: data.new, label: 'Новый' },
       { data: data.work, label: 'В работе' },
       { data: data.cancel, label: 'Отменён' },
-      { data: data.complete, label: 'Завершён' },
+      { data: data.complete, label: 'Завершён' }
     ];
 
     while (this.lineChartLabels.length) {
       this.lineChartLabels.splice(0, 1);
     }
 
-    data.keys.map(date => {
-      return this.getMark(date);
-    }).forEach(it => {
-      this.lineChartLabels.push(it);
-    });
+    data.keys
+      .map(date => {
+        return this.getMark(date);
+      })
+      .forEach(it => {
+        this.lineChartLabels.push(it);
+      });
 
     this.lines = [];
     data.keys.forEach((date, i) => {
@@ -210,10 +205,7 @@ export class DashboardComponent implements AfterViewInit {
     if (!this.lines) {
       return null;
     }
-    return [
-      ...this.lines,
-      this.totalFromFilter
-    ];
+    return [...this.lines, this.totalFromFilter];
   }
 
   get totalFromFilter(): LineData {
@@ -241,5 +233,4 @@ export class DashboardComponent implements AfterViewInit {
 
     return total;
   }
-
 }

@@ -12,7 +12,6 @@ import { debounceTime, takeUntil } from 'rxjs/operators';
   styleUrls: ['./item.component.scss']
 })
 export class ItemComponent extends ManagedComponent implements OnInit {
-
   @Input() item: StudentAttendance;
 
   @Input() statuses: AttendanceStatus[];
@@ -59,44 +58,38 @@ export class ItemComponent extends ManagedComponent implements OnInit {
       homework_status: this.attendee.homework_status
     });
 
-    this.form
-      .valueChanges
-      .pipe(
-        takeUntil(this.destroyed),
-        debounceTime(this.debounceTime)
-      )
-      .subscribe(() => {
-        const attendee = this.form.getRawValue();
-        // Only an untouched status gets the default: 0 is "Не посещал" and must not be charged.
-        this.attendee.status_id = attendee.status_id === null ? this.statusAttendee : attendee.status_id;
-        this.attendee.comment = attendee.comment;
-        this.attendee.homework_status = attendee.homework_status;
+    this.form.valueChanges.pipe(takeUntil(this.destroyed), debounceTime(this.debounceTime)).subscribe(() => {
+      const attendee = this.form.getRawValue();
+      // Only an untouched status gets the default: 0 is "Не посещал" and must not be charged.
+      this.attendee.status_id = attendee.status_id === null ? this.statusAttendee : attendee.status_id;
+      this.attendee.comment = attendee.comment;
+      this.attendee.homework_status = attendee.homework_status;
 
-        this.form.patchValue({
+      this.form.patchValue(
+        {
           status_id: this.attendee.status_id
-        },{
+        },
+        {
           onlySelf: true,
           emitEvent: false
-        });
-
-        if (attendee.rating > this.maxRating) {
-          this.form.patchValue({
-            rating: this.maxRating
-          });
-          return;
         }
+      );
 
-        this.attendee.rating = attendee.rating;
-        this.update();
-      });
+      if (attendee.rating > this.maxRating) {
+        this.form.patchValue({
+          rating: this.maxRating
+        });
+        return;
+      }
+
+      this.attendee.rating = attendee.rating;
+      this.update();
+    });
   }
 
   update(): void {
-    this.groupsService
-      .updateStudentAttendance(this.group.id, this.item.dateTime, this.attendee)
-      .subscribe(() => {
-        this.notice.complete('Посещение изменено');
-      });
+    this.groupsService.updateStudentAttendance(this.group.id, this.item.dateTime, this.attendee).subscribe(() => {
+      this.notice.complete('Посещение изменено');
+    });
   }
-
 }

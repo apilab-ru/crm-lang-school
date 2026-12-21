@@ -8,11 +8,9 @@ import { HeaderService } from '../breadcrumbs/header.service';
   styles: []
 })
 export class HeaderComponent implements AfterViewInit, OnDestroy {
-
   @ContentChild(HeaderContentDirective, { read: TemplateRef }) content: TemplateRef<{}>;
 
-  constructor(private headerService: HeaderService) {
-  }
+  constructor(private headerService: HeaderService) {}
 
   ngAfterViewInit(): void {
     setTimeout(() => {

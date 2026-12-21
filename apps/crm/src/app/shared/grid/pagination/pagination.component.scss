@@ -1,4 +1,4 @@
-@import "../font/style.css";
+@import '../font/style.css';
 
 :host {
   align-items: center;
@@ -30,7 +30,8 @@
       color: rgba(0, 0, 0, 0.54);
       text-decoration: none;
 
-      &.active, &:hover:not(:disabled) {
+      &.active,
+      &:hover:not(:disabled) {
         background-color: rgba(158, 158, 158, 0.2);
       }
 

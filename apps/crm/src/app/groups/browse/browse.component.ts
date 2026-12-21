@@ -8,19 +8,17 @@ import { GroupData } from '../../../api';
 @Component({
   templateUrl: './browse.component.html',
   styleUrls: ['./browse.component.css'],
-  providers: [
-    GroupBrowseService
-  ]
+  providers: [GroupBrowseService]
 })
 export class GroupBrowseComponent extends ManagedComponent implements OnInit {
-
   group: GroupData;
 
-  constructor(private groupBrowseService: GroupBrowseService,
-              private spinner: SpinnerService,
-              private router: Router,
-              private route: ActivatedRoute) {
-
+  constructor(
+    private groupBrowseService: GroupBrowseService,
+    private spinner: SpinnerService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
     super();
   }
 
@@ -30,12 +28,9 @@ export class GroupBrowseComponent extends ManagedComponent implements OnInit {
 
   load(id: number): void {
     this.spinner.show();
-    this.groupBrowseService
-      .loadGroup(id)
-      .subscribe(group => {
-        this.spinner.hide();
-        this.group = group;
-      });
+    this.groupBrowseService.loadGroup(id).subscribe(group => {
+      this.spinner.hide();
+      this.group = group;
+    });
   }
-
 }

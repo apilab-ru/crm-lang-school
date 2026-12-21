@@ -12,7 +12,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./groups.component.scss']
 })
 export class CorporateGroupsComponent extends ManagedComponent implements OnInit {
-
   list: GroupData[];
 
   loading = false;
@@ -20,16 +19,13 @@ export class CorporateGroupsComponent extends ManagedComponent implements OnInit
   constructor(
     private browseService: CorporateBrowseService,
     private groupsService: GroupsService,
-    private router: Router,
+    private router: Router
   ) {
     super();
   }
 
   ngOnInit(): void {
-    this.browseService
-      .userChange
-      .pipe(takeUntil(this.destroyed))
-      .subscribe(userId => this.load(userId));
+    this.browseService.userChange.pipe(takeUntil(this.destroyed)).subscribe(userId => this.load(userId));
   }
 
   get listFromFilter(): GroupData[] {
@@ -44,13 +40,10 @@ export class CorporateGroupsComponent extends ManagedComponent implements OnInit
     this.loading = true;
     this.groupsService
       .getList({
-        corporate_manager : userId
+        corporate_manager: userId
       })
-      .pipe(
-        mergeMap(list => this.groupsService.getListData(list))
-      )
-      .subscribe(list => this.list = list)
-      .add(() => this.loading = false);
+      .pipe(mergeMap(list => this.groupsService.getListData(list)))
+      .subscribe(list => (this.list = list))
+      .add(() => (this.loading = false));
   }
-
 }

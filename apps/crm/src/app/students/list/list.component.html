@@ -14,12 +14,8 @@
   <mat-form-field class="item">
     <mat-select placeholder="Пол" [(ngModel)]="sex">
       <mat-option [value]="null">не выбранно</mat-option>
-      <mat-option value="male">
-        Мужской
-      </mat-option>
-      <mat-option value="female">
-        Женский
-      </mat-option>
+      <mat-option value="male"> Мужской </mat-option>
+      <mat-option value="female"> Женский </mat-option>
     </mat-select>
   </mat-form-field>
 
@@ -53,10 +49,7 @@
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter"
-            [point]="true"
-            title="Открыть"
-            (click)="openStudent(item.id)">
+  <grid-row *gridIterator="let item of listFromFilter" [point]="true" title="Открыть" (click)="openStudent(item.id)">
     <grid-cell class="cell-name">
       {{ item.name }}
     </grid-cell>
@@ -87,19 +80,23 @@
       {{ item.category?.name }}
     </grid-cell>
     <grid-cell class="cell-date">
-      {{ item.birthday | appDate}}
+      {{ item.birthday | appDate }}
     </grid-cell>
     <grid-cell title="Редактировать" [control]="true">
-      <app-button icon="pencil"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); editStudent(item.id)"
-                  subtype="warning"></app-button>
+      <app-button
+        icon="pencil"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); editStudent(item.id)"
+        subtype="warning"
+      ></app-button>
     </grid-cell>
     <grid-cell title="Удалить" [control]="true">
-      <app-button icon="trash"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); deleteStudent(item.id)"
-                  subtype="danger"></app-button>
+      <app-button
+        icon="trash"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); deleteStudent(item.id)"
+        subtype="danger"
+      ></app-button>
     </grid-cell>
   </grid-row>
 </grid>

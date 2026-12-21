@@ -5,11 +5,9 @@ import { Observable, Subject } from 'rxjs';
   providedIn: 'root'
 })
 export class SpinnerService {
-
   private subject = new Subject<boolean>();
 
-  constructor() {
-  }
+  constructor() {}
 
   get changes(): Observable<boolean> {
     return this.subject.asObservable();

@@ -6,5 +6,4 @@ import { MENU_ITEMS } from './menu-items';
   imports: [RouterModule.forRoot(MENU_ITEMS)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {
-}
+export class AppRoutingModule {}

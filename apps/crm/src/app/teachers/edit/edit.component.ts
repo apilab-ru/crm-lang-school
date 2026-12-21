@@ -19,7 +19,6 @@ import { CoursesService } from '../../courses/courses.service';
   styleUrls: ['./edit.component.css']
 })
 export class TeachersEditComponent {
-
   form: FormGroup;
 
   teacher: TeacherDetail = null;
@@ -34,13 +33,15 @@ export class TeachersEditComponent {
 
   @ViewChild(ModalComponent) modal: ModalComponent;
 
-  constructor(private fb: FormBuilder,
-              private teachersService: TeachersService,
-              private spinner: SpinnerService,
-              private langsService: LangsService,
-              private categoriesService: CategoriesService,
-              private coursesService: CoursesService,
-              private noticeService: NoticeService) {
+  constructor(
+    private fb: FormBuilder,
+    private teachersService: TeachersService,
+    private spinner: SpinnerService,
+    private langsService: LangsService,
+    private categoriesService: CategoriesService,
+    private coursesService: CoursesService,
+    private noticeService: NoticeService
+  ) {
     this.initForm();
   }
 
@@ -73,11 +74,7 @@ export class TeachersEditComponent {
       this.categoriesService.getList(),
       this.coursesService.getFullList()
     ).subscribe(data => {
-      [
-        this.langs,
-        this.categories,
-        this.courses
-      ] = data;
+      [this.langs, this.categories, this.courses] = data;
       this.spinner.hide();
     });
   }
@@ -96,28 +93,28 @@ export class TeachersEditComponent {
     this.spinner.show();
     this.addOrUpdate(this.form.value)
       .pipe(take(1))
-      .subscribe(result => {
-        this.close();
-        this.spinner.hide();
-      }, error => {
-        this.spinner.hide();
-      });
+      .subscribe(
+        result => {
+          this.close();
+          this.spinner.hide();
+        },
+        error => {
+          this.spinner.hide();
+        }
+      );
   }
 
   addOrUpdate(form: TeacherDetail): Observable<BaseResponse> {
     if (this.teacher) {
-      return this.teachersService.updateTeacher(form, this.teacher.id)
-        .pipe(
-          tap(result => this.save.emit(null)),
-          tap(() => this.noticeService.complete('Педагог сохранён'))
-        );
+      return this.teachersService.updateTeacher(form, this.teacher.id).pipe(
+        tap(result => this.save.emit(null)),
+        tap(() => this.noticeService.complete('Педагог сохранён'))
+      );
     } else {
-      return this.teachersService.addTeacher(form)
-        .pipe(
-          tap(result => this.save.emit(result.id)),
-          tap(() => this.noticeService.complete('Педагог добавлен'))
-        );
+      return this.teachersService.addTeacher(form).pipe(
+        tap(result => this.save.emit(result.id)),
+        tap(() => this.noticeService.complete('Педагог добавлен'))
+      );
     }
   }
-
 }

@@ -10,30 +10,23 @@ import { GroupsService } from '../groups/groups.service';
   providedIn: 'root'
 })
 export class TeacherBrowseService {
-
   teacher = new ReplaySubject<TeacherDetail>(1);
 
-  constructor(private teachersService: TeachersService,
-              private groupsService: GroupsService) {
-  }
+  constructor(
+    private teachersService: TeachersService,
+    private groupsService: GroupsService
+  ) {}
 
   loadTeacher(id: number): Observable<TeacherDetail> {
-    return this.teachersService.loadTeacher(id)
-      .pipe(
-        tap(item => this.teacher.next(item))
-      );
+    return this.teachersService.loadTeacher(id).pipe(tap(item => this.teacher.next(item)));
   }
 
   getTeacher(): Observable<TeacherDetail> {
     return this.teacher.asObservable();
   }
 
-
   loadAttendancesData(teacherId: number): Observable<AttendanceData[]> {
-    return forkJoin(
-      this.teachersService.loadAttendances(teacherId),
-      this.groupsService.getList()
-    ).pipe(
+    return forkJoin(this.teachersService.loadAttendances(teacherId), this.groupsService.getList()).pipe(
       map(data => {
         const [attendances, groups] = data;
         const list: AttendanceData[] = [];
@@ -47,5 +40,4 @@ export class TeacherBrowseService {
       })
     );
   }
-
 }

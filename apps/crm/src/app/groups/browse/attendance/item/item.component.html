@@ -1,9 +1,11 @@
 <div [formGroup]="form">
   <div class="flex-line">
-    <app-user-photo class="photo"
-                    size="md"
-                    [user]="item.student"
-                    [routerLink]="['/students', item.student.id]"></app-user-photo>
+    <app-user-photo
+      class="photo"
+      size="md"
+      [user]="item.student"
+      [routerLink]="['/students', item.student.id]"
+    ></app-user-photo>
     <div class="info" [routerLink]="['/students', item.student.id]">
       <div class="name">{{ item.student.name }}</div>
       <div>{{ item.student.email }}</div>
@@ -17,9 +19,7 @@
       </mat-select>
     </mat-form-field>
 
-    <app-input class="rating"
-               formControlName="rating"
-               placeholder="Результат"></app-input>
+    <app-input class="rating" formControlName="rating" placeholder="Результат"></app-input>
 
     <mat-form-field class="homework-status">
       <mat-select placeholder="Статус ДЗ" formControlName="homework_status">
@@ -29,9 +29,6 @@
         </mat-option>
       </mat-select>
     </mat-form-field>
-
   </div>
-  <app-input class="comment"
-             formControlName="comment"
-             placeholder="Рекомендации"></app-input>
+  <app-input class="comment" formControlName="comment" placeholder="Рекомендации"></app-input>
 </div>

@@ -22,11 +22,7 @@ import { HeaderService } from '../shared/breadcrumbs/header.service';
 import { RoleGuard } from './role.guard';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    BrowserAnimationsModule,
-    MatDialogModule,
-  ],
+  imports: [CommonModule, BrowserAnimationsModule, MatDialogModule],
   providers: [
     DateService,
     UsersService,
@@ -50,9 +46,6 @@ import { RoleGuard } from './role.guard';
     ConfirmService,
     AttendanceService
   ],
-  exports: [
-    MatDialogModule,
-  ]
+  exports: [MatDialogModule]
 })
-export class CoreModule {
-}
+export class CoreModule {}

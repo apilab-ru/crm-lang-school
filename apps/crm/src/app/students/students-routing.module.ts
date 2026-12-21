@@ -28,27 +28,27 @@ const routes: Routes = [
       {
         path: 'transactions',
         component: StudentTransactionsComponent,
-        data: new RouteData('Баланс'),
+        data: new RouteData('Баланс')
       },
       {
         path: 'attendance',
         component: StudentAttendanceComponent,
-        data: new RouteData('Посещения'),
+        data: new RouteData('Посещения')
       },
       {
         path: 'courses',
         component: StudentCoursesComponent,
-        data: new RouteData('Курсы'),
+        data: new RouteData('Курсы')
       },
       {
         path: 'groups',
         component: StudentGroupsComponent,
-        data: new RouteData('Группы'),
+        data: new RouteData('Группы')
       },
       {
         path: 'manuals',
         component: StudentBrowseManualsComponent,
-        data: new RouteData('Полезные материалы'),
+        data: new RouteData('Полезные материалы')
       },
       {
         path: '',
@@ -62,5 +62,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class StudentsRoutingModule {
-}
+export class StudentsRoutingModule {}

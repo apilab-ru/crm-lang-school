@@ -8,11 +8,7 @@ import { CorporateTransactionsComponent } from './transactions/transactions.comp
 import { CorporateTransactionsAddComponent } from './transactions/add/add.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    CorporateRoutingModule,
-    SharedModule
-  ],
+  imports: [CommonModule, CorporateRoutingModule, SharedModule],
   declarations: [
     CorporateComponent,
     CorporateGroupsComponent,
@@ -20,5 +16,4 @@ import { CorporateTransactionsAddComponent } from './transactions/add/add.compon
     CorporateTransactionsAddComponent
   ]
 })
-export class CorporateUserModule {
-}
+export class CorporateUserModule {}

@@ -8,17 +8,14 @@ import { take } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class AttendanceService {
-
   statuses = new ReplaySubject<AttendanceStatus[]>(1);
 
   constructor(private http: CrmHttpService) {
-    this.loadStatuses()
-      .subscribe(list => this.statuses.next(list));
+    this.loadStatuses().subscribe(list => this.statuses.next(list));
   }
 
   loadStatuses(): Observable<AttendanceStatus[]> {
-    return this.http.get<AttendanceStatus[]>('attendances/statuses')
-      .pipe(take(1));
+    return this.http.get<AttendanceStatus[]>('attendances/statuses').pipe(take(1));
   }
 
   getStatuses(): Observable<AttendanceStatus[]> {

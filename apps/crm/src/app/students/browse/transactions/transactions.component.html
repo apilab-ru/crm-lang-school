@@ -1,5 +1,5 @@
 <app-filters>
-  <mat-form-field class="item" >
+  <mat-form-field class="item">
     <mat-select placeholder="Тип" [(ngModel)]="type">
       <mat-option [value]="null">Все</mat-option>
       <mat-option *ngFor="let type of types" [value]="type.key">
@@ -8,9 +8,7 @@
     </mat-select>
   </mat-form-field>
 
-  <div class="balance item-right">
-    {{ balance }}руб.
-  </div>
+  <div class="balance item-right">{{ balance }}руб.</div>
   <app-button (click)="add()" [appRole]="['manager', 'admin']">Добавить</app-button>
 </app-filters>
 
@@ -37,10 +35,12 @@
       {{ item.description }}
     </grid-cell>
     <grid-cell [control]="true">
-      <app-button [appRole]="['admin', 'manager']"
-                  icon="trash"
-                  (click)="$event.stopPropagation(); deleteTransaction(item.id)"
-                  subtype="danger"></app-button>
+      <app-button
+        [appRole]="['admin', 'manager']"
+        icon="trash"
+        (click)="$event.stopPropagation(); deleteTransaction(item.id)"
+        subtype="danger"
+      ></app-button>
     </grid-cell>
   </grid-row>
 </grid>

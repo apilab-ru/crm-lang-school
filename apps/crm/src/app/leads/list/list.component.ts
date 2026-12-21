@@ -16,7 +16,6 @@ import { StudentsEditComponent } from '../../students/edit/edit.component';
   styleUrls: ['./list.component.css']
 })
 export class LeadsListComponent implements OnInit {
-
   loading = false;
 
   list: LeadData[] = [];
@@ -35,14 +34,11 @@ export class LeadsListComponent implements OnInit {
     private confirmService: ConfirmService,
     private noticeService: NoticeService,
     private dateService: DateService,
-    private leadsService: LeadsService,
-  ) {
-  }
+    private leadsService: LeadsService
+  ) {}
 
   get listFromFilter(): Lead[] {
-    return this.list
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByActual.bind(this));
+    return this.list.filter(this.filterByName.bind(this)).filter(this.filterByActual.bind(this));
   }
 
   get dateCompare(): SortFunction {
@@ -57,15 +53,16 @@ export class LeadsListComponent implements OnInit {
 
   reload(): void {
     this.loading = true;
-    this.leadsService
-      .getListData()
-      .subscribe(list => {
+    this.leadsService.getListData().subscribe(
+      list => {
         this.list = list;
         this.loading = false;
-      }, error => {
+      },
+      error => {
         this.loading = false;
         this.noticeService.error(error);
-      });
+      }
+    );
   }
 
   filterByName(item: LeadData): boolean {
@@ -98,11 +95,10 @@ export class LeadsListComponent implements OnInit {
     this.confirmService
       .confirm('Удалить лида?')
       .pipe(mergeMap(() => this.leadsService.delete(id)))
-      .subscribe(
-        () => {
-          this.noticeService.complete('Удалён');
-          this.reload();
-        });
+      .subscribe(() => {
+        this.noticeService.complete('Удалён');
+        this.reload();
+      });
   }
 
   createStudent(lead: LeadData): void {

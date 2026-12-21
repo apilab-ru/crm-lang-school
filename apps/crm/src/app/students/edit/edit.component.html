@@ -25,12 +25,8 @@
       <div class="form-group">
         <label class="field-name">Пол</label>
         <mat-radio-group formControlName="sex">
-          <mat-radio-button value="male">
-            Мужской
-          </mat-radio-button>
-          <mat-radio-button value="female">
-            Женский
-          </mat-radio-button>
+          <mat-radio-button value="male"> Мужской </mat-radio-button>
+          <mat-radio-button value="female"> Женский </mat-radio-button>
         </mat-radio-group>
       </div>
 
@@ -88,13 +84,15 @@
 
       <div class="form-group flex-line">
         <label class="field-name">Лояльность</label>
-        <mat-slider class="flex"
-                    formControlName="loyalty"
-                    [max]="10"
-                    [min]="0"
-                    [thumbLabel]="true"
-                    [tickInterval]="true"
-                    [step]="1">
+        <mat-slider
+          class="flex"
+          formControlName="loyalty"
+          [max]="10"
+          [min]="0"
+          [thumbLabel]="true"
+          [tickInterval]="true"
+          [step]="1"
+        >
         </mat-slider>
       </div>
 

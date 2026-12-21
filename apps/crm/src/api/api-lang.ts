@@ -4,4 +4,3 @@ export interface Lang {
   name_dative: string;
   color: string;
 }
-

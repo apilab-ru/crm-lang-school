@@ -9,15 +9,13 @@ import { SortFunction } from '../utils';
   styleUrls: ['./cell.component.scss']
 })
 export class GridCellComponent<T> implements OnInit {
-
   id: string;
 
   @Input() sortFunction: SortFunction;
 
   @Input() sortFiled: string;
 
-  constructor(private itemsService: ItemsService<T>) {
-  }
+  constructor(private itemsService: ItemsService<T>) {}
 
   @HostBinding('class.head') get isHead(): boolean {
     return !!this.sortFiled;
@@ -61,5 +59,4 @@ export class GridCellComponent<T> implements OnInit {
     }
     return text;
   }
-
 }

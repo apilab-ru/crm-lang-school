@@ -8,27 +8,13 @@
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
-      Имя
-    </grid-cell>
-    <grid-cell sortFiled="status">
-      Статус
-    </grid-cell>
-    <grid-cell>
-      Источник
-    </grid-cell>
-    <grid-cell sortFiled="phone">
-      Телефон
-    </grid-cell>
-    <grid-cell sortFiled="date_create" [sortFunction]="dateCompare">
-      Дата создания
-    </grid-cell>
-    <grid-cell sortFiled="date_change" [sortFunction]="dateCompare">
-      Дата редактирвоания
-    </grid-cell>
-    <grid-cell sortFiled="comment">
-      Комментарий
-    </grid-cell>
+    <grid-cell class="cell-name" sortFiled="name"> Имя </grid-cell>
+    <grid-cell sortFiled="status"> Статус </grid-cell>
+    <grid-cell> Источник </grid-cell>
+    <grid-cell sortFiled="phone"> Телефон </grid-cell>
+    <grid-cell sortFiled="date_create" [sortFunction]="dateCompare"> Дата создания </grid-cell>
+    <grid-cell sortFiled="date_change" [sortFunction]="dateCompare"> Дата редактирвоания </grid-cell>
+    <grid-cell sortFiled="comment"> Комментарий </grid-cell>
     <grid-cell [control]="true"></grid-cell>
     <grid-cell [control]="true"></grid-cell>
     <grid-cell [control]="true"></grid-cell>
@@ -40,7 +26,7 @@
     </grid-cell>
 
     <grid-cell>
-      <ng-container *ngFor="let status of statuses;">
+      <ng-container *ngFor="let status of statuses">
         <ng-container *ngIf="status.key === item.status">{{ status.name }}</ng-container>
       </ng-container>
     </grid-cell>
@@ -68,24 +54,30 @@
     </grid-cell>
 
     <grid-cell title="Создать ученика" [control]="true">
-      <app-button icon="plus"
-                  *ngIf="!item.student_id"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); createStudent(item)"
-                  subtype="primary"></app-button>
+      <app-button
+        icon="plus"
+        *ngIf="!item.student_id"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); createStudent(item)"
+        subtype="primary"
+      ></app-button>
     </grid-cell>
 
     <grid-cell title="Редактировать" [control]="true">
-      <app-button icon="pencil"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); edit(item.id)"
-                  subtype="warning"></app-button>
+      <app-button
+        icon="pencil"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); edit(item.id)"
+        subtype="warning"
+      ></app-button>
     </grid-cell>
     <grid-cell title="Удалить" [control]="true">
-      <app-button icon="trash"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); delete(item.id)"
-                  subtype="danger"></app-button>
+      <app-button
+        icon="trash"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); delete(item.id)"
+        subtype="danger"
+      ></app-button>
     </grid-cell>
   </grid-row>
 </grid>

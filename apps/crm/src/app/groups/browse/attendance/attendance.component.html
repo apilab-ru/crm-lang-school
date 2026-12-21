@@ -1,37 +1,36 @@
 <div class="flex-box">
   <form class="col" [formGroup]="form">
     <mat-form-field>
-      <app-datepicker placeholder="Дата занятия"
-                      formControlName="date"></app-datepicker>
+      <app-datepicker placeholder="Дата занятия" formControlName="date"></app-datepicker>
     </mat-form-field>
 
     <div class="lesson-list">
       <div class="list">
-        <div class="item"
-             *ngFor="let lesson of lessons"
-             [class.selected]="selected && selected.id === lesson.id"
-             (click)="loadLesson(lesson)">
+        <div
+          class="item"
+          *ngFor="let lesson of lessons"
+          [class.selected]="selected && selected.id === lesson.id"
+          (click)="loadLesson(lesson)"
+        >
           {{ lesson.time_start | appTime }}
         </div>
       </div>
 
-      <div *ngIf="!date" class="placeholder">
-        Выберите дату
-      </div>
+      <div *ngIf="!date" class="placeholder">Выберите дату</div>
 
-      <div *ngIf="date && !lessons.length" class="placeholder">
-        Нет занятий в расписании
-      </div>
+      <div *ngIf="date && !lessons.length" class="placeholder">Нет занятий в расписании</div>
     </div>
   </form>
   <div class="col" [hidden]="!selected">
-    <h3 class="students-title"> Список посетивших учеников </h3>
+    <h3 class="students-title">Список посетивших учеников</h3>
     <div class="students-list">
       <div class="list">
-        <app-attendance-item *ngFor="let item of attendances"
-                             [group]="group"
-                             [statuses]="statuses"
-                             [item]="item"></app-attendance-item>
+        <app-attendance-item
+          *ngFor="let item of attendances"
+          [group]="group"
+          [statuses]="statuses"
+          [item]="item"
+        ></app-attendance-item>
       </div>
     </div>
     <div class="comment-box">

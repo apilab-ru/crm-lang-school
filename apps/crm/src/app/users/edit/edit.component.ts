@@ -16,7 +16,6 @@ export type EventSave = number | null;
   styleUrls: ['./edit.component.scss']
 })
 export class UsersEditComponent {
-
   user: User;
 
   form: FormGroup;
@@ -27,14 +26,16 @@ export class UsersEditComponent {
 
   @ViewChild(ModalComponent) private modal: ModalComponent;
 
-  constructor(private fb: FormBuilder,
-              private usersService: UsersService,
-              private noticeService: NoticeService) {
+  constructor(
+    private fb: FormBuilder,
+    private usersService: UsersService,
+    private noticeService: NoticeService
+  ) {
     this.initForm();
   }
 
   get type(): UserRole {
-    return this.form && this.form.get('role').value as UserRole;
+    return this.form && (this.form.get('role').value as UserRole);
   }
 
   get isCorporate(): boolean {
@@ -47,9 +48,12 @@ export class UsersEditComponent {
       assignDataToForm(user, this.form);
     } else {
       this.user = null;
-      assignDataToForm({
-        role: 'manager'
-      }, this.form);
+      assignDataToForm(
+        {
+          role: 'manager'
+        },
+        this.form
+      );
     }
   }
 
@@ -76,26 +80,21 @@ export class UsersEditComponent {
   send(): void {
     this.addOrUpdate(this.form.value)
       .pipe(take(1))
-      .subscribe(result => {
-        this.close();
-      }, response => {
-        this.noticeService.error('Ошибка');
-      });
+      .subscribe(
+        result => {
+          this.close();
+        },
+        response => {
+          this.noticeService.error('Ошибка');
+        }
+      );
   }
 
   addOrUpdate(form: UserClient): Observable<BaseResponse> {
     if (this.user) {
-      return this.usersService.updateUser(form, this.user.id)
-        .pipe(
-          tap(result => this.save.emit(null))
-        );
+      return this.usersService.updateUser(form, this.user.id).pipe(tap(result => this.save.emit(null)));
     } else {
-      return this.usersService.addUser(form)
-        .pipe(
-          tap(result => this.save.emit(null))
-        );
+      return this.usersService.addUser(form).pipe(tap(result => this.save.emit(null)));
     }
-
   }
-
 }

@@ -23,14 +23,14 @@ import { GroupsService } from '../groups/groups.service';
   providedIn: 'root'
 })
 export class TeachersService {
-
   list: Teacher[] = null;
 
-  constructor(private http: CrmHttpService,
-              private langsService: LangsService,
-              private coursesService: CoursesService,
-              private levelsService: LevelsService) {
-  }
+  constructor(
+    private http: CrmHttpService,
+    private langsService: LangsService,
+    private coursesService: CoursesService,
+    private levelsService: LevelsService
+  ) {}
 
   getFullList(): Observable<Teacher[]> {
     if (this.list) {
@@ -41,15 +41,11 @@ export class TeachersService {
   }
 
   getList(): Observable<Teacher[]> {
-    return this.http.get<Teacher[]>('teachers')
-      .pipe(
-        tap(list => this.list = list)
-      );
+    return this.http.get<Teacher[]>('teachers').pipe(tap(list => (this.list = list)));
   }
 
   loadTeacher(id: number): Observable<TeacherDetail> {
-    return this.http.get<TeacherDetail>(`teachers/${id}`)
-      .pipe(take(1));
+    return this.http.get<TeacherDetail>(`teachers/${id}`).pipe(take(1));
   }
 
   updateTeacher(form: TeacherDetail, id: number): Observable<BaseResponse> {
@@ -93,10 +89,7 @@ export class TeachersService {
   }
 
   loadLessons(teacherId: number): Observable<LessonData[]> {
-    return forkJoin(
-      this.http.get<Lesson[]>(`lessons/teacher/${teacherId}`),
-      this.getGroups(teacherId)
-    ).pipe(
+    return forkJoin(this.http.get<Lesson[]>(`lessons/teacher/${teacherId}`), this.getGroups(teacherId)).pipe(
       map(data => {
         const list: LessonData[] = [];
         const [lessons, groups] = data;

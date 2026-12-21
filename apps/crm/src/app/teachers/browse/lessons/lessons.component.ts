@@ -20,7 +20,6 @@ interface TableEvent {
   styleUrls: ['./lessons.component.css']
 })
 export class TeacherLessonsComponent extends ManagedComponent implements OnInit {
-
   teacher: TeacherDetail;
 
   list: AttendanceData[] = [];
@@ -29,9 +28,11 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
 
   group: string;
 
-  constructor(private browseService: TeacherBrowseService,
-              private router: Router,
-              private dateService: DateService) {
+  constructor(
+    private browseService: TeacherBrowseService,
+    private router: Router,
+    private dateService: DateService
+  ) {
     super();
   }
 
@@ -40,15 +41,14 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
       .getTeacher()
       .pipe(
         takeUntil(this.destroyed),
-        tap(teacher => this.teacher = teacher),
+        tap(teacher => (this.teacher = teacher)),
         mergeMap(() => this.load())
       )
       .subscribe();
   }
 
   get listFromFilter(): AttendanceData[] {
-    return this.list
-      .filter(this.filterByGroup.bind(this))
+    return this.list.filter(this.filterByGroup.bind(this));
   }
 
   get compareByTime(): SortFunction {
@@ -72,12 +72,10 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
 
   load(): Observable<AttendanceData[]> {
     this.loading = true;
-    return this.browseService
-      .loadAttendancesData(this.teacher.id)
-      .pipe(
-        tap(() => this.loading = false),
-        tap(list => this.list = list)
-      );
+    return this.browseService.loadAttendancesData(this.teacher.id).pipe(
+      tap(() => (this.loading = false)),
+      tap(list => (this.list = list))
+    );
   }
 
   onClick(event: TableEvent): void {
@@ -85,5 +83,4 @@ export class TeacherLessonsComponent extends ManagedComponent implements OnInit 
       this.router.navigate(['/groups', event.row.group_id]);
     }
   }
-
 }

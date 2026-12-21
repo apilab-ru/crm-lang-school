@@ -17,7 +17,6 @@ import { SpinnerService } from '../../core/spinner.service';
   styleUrls: ['./edit.component.scss']
 })
 export class CoursesEditComponent implements OnInit {
-
   form: FormGroup;
 
   course: Course = null;
@@ -33,7 +32,7 @@ export class CoursesEditComponent implements OnInit {
     private fb: FormBuilder,
     private langsService: LangsService,
     private noticeService: NoticeService,
-    private spinner: SpinnerService,
+    private spinner: SpinnerService
   ) {
     this.initForm();
   }
@@ -42,7 +41,7 @@ export class CoursesEditComponent implements OnInit {
     this.langsService
       .getFullList()
       .pipe(take(1))
-      .subscribe(list => this.langs = list);
+      .subscribe(list => (this.langs = list));
   }
 
   initForm(): void {
@@ -75,28 +74,27 @@ export class CoursesEditComponent implements OnInit {
   }
 
   send(): void {
-    this.addOrUpdate(this.form.value)
-      .subscribe(() => {
+    this.addOrUpdate(this.form.value).subscribe(
+      () => {
         this.close();
-      }, error => {
+      },
+      error => {
         this.noticeService.error(error);
-      });
+      }
+    );
   }
 
   addOrUpdate(form: Course): Observable<BaseResponse> {
     if (this.course) {
-      return this.coursesService.update(form, this.course.id)
-        .pipe(
-          tap(result => this.save.emit(null)),
-          tap(() => this.noticeService.complete('Курс сохранён'))
-        );
+      return this.coursesService.update(form, this.course.id).pipe(
+        tap(result => this.save.emit(null)),
+        tap(() => this.noticeService.complete('Курс сохранён'))
+      );
     } else {
-      return this.coursesService.add(form)
-        .pipe(
-          tap(result => this.save.emit(result.id)),
-          tap(() => this.noticeService.complete('Курс добавлен'))
-        );
+      return this.coursesService.add(form).pipe(
+        tap(result => this.save.emit(result.id)),
+        tap(() => this.noticeService.complete('Курс добавлен'))
+      );
     }
   }
 }
-

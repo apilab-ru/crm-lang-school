@@ -25,7 +25,6 @@ import { DateService } from '../../../core/date.service';
   styleUrls: ['./attendance.component.scss']
 })
 export class StudentAttendanceComponent implements OnInit {
-
   name: string;
 
   loading = false;
@@ -38,15 +37,15 @@ export class StudentAttendanceComponent implements OnInit {
 
   private readonly homeWorkStatusList = HOMEWORK_STATUS_LIST;
 
-  constructor(private studentBrowseService: StudentBrowseService,
-              private attendanceService: AttendanceService,
-              private dateService: DateService,
-              private studentService: StudentService) {
-  }
+  constructor(
+    private studentBrowseService: StudentBrowseService,
+    private attendanceService: AttendanceService,
+    private dateService: DateService,
+    private studentService: StudentService
+  ) {}
 
   get listFromFilter() {
-    return this.list
-      .filter(this.findByName.bind(this));
+    return this.list.filter(this.findByName.bind(this));
   }
 
   get dateSort(): SortFunction {
@@ -69,7 +68,7 @@ export class StudentAttendanceComponent implements OnInit {
     this.studentBrowseService
       .getStudent()
       .pipe(
-        tap(student => this.student = student),
+        tap(student => (this.student = student)),
         mergeMap(student => this.loadList(student.id))
       )
       .subscribe();
@@ -77,7 +76,7 @@ export class StudentAttendanceComponent implements OnInit {
     this.attendanceService
       .getStatuses()
       .pipe(take(1))
-      .subscribe(list => this.statuses = list);
+      .subscribe(list => (this.statuses = list));
   }
 
   reload(): void {
@@ -86,11 +85,13 @@ export class StudentAttendanceComponent implements OnInit {
 
   loadList(studentId: number): Observable<AttendanceStudent[]> {
     this.loading = true;
-    return this.studentService.getAttendancesData(studentId)
-      .pipe(
-        tap(list => this.list = list),
-        tap(() => this.loading = false, () => this.loading = false)
-      );
+    return this.studentService.getAttendancesData(studentId).pipe(
+      tap(list => (this.list = list)),
+      tap(
+        () => (this.loading = false),
+        () => (this.loading = false)
+      )
+    );
   }
 
   findByName(item: AttendanceStudentData): boolean {
@@ -106,8 +107,6 @@ export class StudentAttendanceComponent implements OnInit {
   }
 
   getHomeWorkStatus(item: AttendanceStudentData): HomeworkStatusDto {
-    return !item.homework_status ? null
-      : this.homeWorkStatusList.find(st => st.key === item.homework_status);
+    return !item.homework_status ? null : this.homeWorkStatusList.find(st => st.key === item.homework_status);
   }
-
 }

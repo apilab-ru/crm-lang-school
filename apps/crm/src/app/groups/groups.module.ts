@@ -21,7 +21,7 @@ import { ItemComponent } from './browse/attendance/item/item.component';
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    CalendarModule.forRoot(),
+    CalendarModule.forRoot()
   ],
   declarations: [
     GroupsListComponent,
@@ -35,5 +35,4 @@ import { ItemComponent } from './browse/attendance/item/item.component';
     ItemComponent
   ]
 })
-export class GroupsModule {
-}
+export class GroupsModule {}

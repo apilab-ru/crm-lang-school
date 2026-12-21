@@ -1,4 +1,4 @@
-@import "../../../../styles/variables";
+@import '../../../../styles/variables';
 
 .flex-box {
   display: flex;
@@ -20,7 +20,8 @@
     padding: 5px;
     text-align: center;
 
-    &:hover, &.selected {
+    &:hover,
+    &.selected {
       border-color: $primary;
     }
 

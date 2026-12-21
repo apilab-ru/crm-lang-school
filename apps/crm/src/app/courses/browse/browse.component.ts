@@ -7,19 +7,16 @@ import { CourseData } from '../../../api';
 @Component({
   selector: 'app-browse',
   templateUrl: './browse.component.html',
-  providers: [
-    CoursesBrowseService
-  ]
+  providers: [CoursesBrowseService]
 })
 export class CoursesBrowseComponent implements OnInit {
-
   course: CourseData;
 
   constructor(
     private route: ActivatedRoute,
     private coursesBrowseService: CoursesBrowseService,
-    private spinner: SpinnerService,
-  ) { }
+    private spinner: SpinnerService
+  ) {}
 
   ngOnInit(): void {
     this.load(+this.route.snapshot.paramMap.get('id'));
@@ -29,8 +26,7 @@ export class CoursesBrowseComponent implements OnInit {
     this.spinner.show();
     this.coursesBrowseService
       .loadCourse(id)
-      .subscribe(course => this.course = course)
+      .subscribe(course => (this.course = course))
       .add(() => this.spinner.hide());
   }
-
 }

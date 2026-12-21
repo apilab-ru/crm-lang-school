@@ -13,15 +13,16 @@ import { StudentContractComponent } from './contract/contract.component';
   styleUrls: ['./groups.component.scss']
 })
 export class StudentGroupsComponent extends ManagedComponent implements OnInit {
-
   groups: GroupStudent[];
 
   student: StudentData;
 
   @ViewChild(StudentContractComponent) private contract: StudentContractComponent;
 
-  constructor(private studentBrowseService: StudentBrowseService,
-              private spinner: SpinnerService) {
+  constructor(
+    private studentBrowseService: StudentBrowseService,
+    private spinner: SpinnerService
+  ) {
     super();
   }
 
@@ -31,15 +32,18 @@ export class StudentGroupsComponent extends ManagedComponent implements OnInit {
       .getStudent()
       .pipe(
         takeUntil(this.destroyed),
-        tap(student => this.student = student),
+        tap(student => (this.student = student)),
         mergeMap(student => this.studentBrowseService.loadGroups(student.id))
       )
-      .subscribe(groups => {
-        this.groups = groups;
-        this.spinner.hide();
-      }, () => {
-        this.spinner.hide();
-      });
+      .subscribe(
+        groups => {
+          this.groups = groups;
+          this.spinner.hide();
+        },
+        () => {
+          this.spinner.hide();
+        }
+      );
   }
 
   onEventDeleteGroup(id: number): void {
@@ -50,5 +54,4 @@ export class StudentGroupsComponent extends ManagedComponent implements OnInit {
   onCreateContract(group: GroupStudent): void {
     this.contract.open(this.student, group);
   }
-
 }

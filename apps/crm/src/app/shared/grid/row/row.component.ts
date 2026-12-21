@@ -6,12 +6,11 @@ import { Component, HostBinding, Input } from '@angular/core';
   styleUrls: ['./row.component.scss']
 })
 export class RowComponent {
-
   @HostBinding('class.point')
-  @Input() point = false;
+  @Input()
+  point = false;
 
   @HostBinding('class.multiline')
-  @Input() multiline = false;
-
-
+  @Input()
+  multiline = false;
 }

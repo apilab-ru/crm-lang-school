@@ -8,18 +8,14 @@ import { RoleDto, User, USER_ROLE_LIST, UserRole } from '../../../api';
   styleUrls: ['./user.component.css']
 })
 export class UserComponent implements OnInit {
-
   user: User;
 
   userRoleList = USER_ROLE_LIST;
 
-  constructor(private userService: UserService) {
-  }
+  constructor(private userService: UserService) {}
 
   ngOnInit(): void {
-    this.userService
-      .getUser()
-      .subscribe(user => this.user = user);
+    this.userService.getUser().subscribe(user => (this.user = user));
   }
 
   get isCorporate(): boolean {
@@ -41,5 +37,4 @@ export class UserComponent implements OnInit {
   logout(): void {
     this.userService.logout();
   }
-
 }

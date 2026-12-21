@@ -8,17 +8,7 @@ import { CoursesBrowseComponent } from './browse/browse.component';
 import { CoursesBrowseLinksComponent } from './browse/links/links.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    CoursesRoutingModule,
-    SharedModule,
-  ],
-  declarations: [
-    CoursesListComponent,
-    CoursesEditComponent,
-    CoursesBrowseComponent,
-    CoursesBrowseLinksComponent
-  ]
+  imports: [CommonModule, CoursesRoutingModule, SharedModule],
+  declarations: [CoursesListComponent, CoursesEditComponent, CoursesBrowseComponent, CoursesBrowseLinksComponent]
 })
-export class CoursesModule {
-}
+export class CoursesModule {}

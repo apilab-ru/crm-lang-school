@@ -60,7 +60,7 @@ export const HOMEWORK_STATUS_LIST: HomeworkStatusDto[] = [
   {
     name: 'Не готово',
     key: HomeworkStatus.not_ready
-  },
+  }
 ];
 
 export interface AttendanceStudent extends Attendance {

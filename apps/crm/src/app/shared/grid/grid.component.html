@@ -5,15 +5,15 @@
 
   <div class="grid-data" [hidden]="loading">
     <!--ng-content select="app-grid-placeholder" *ngIf="!hasData"></ng-content-->
-    <div class="placeholder" *ngIf="!hasData">
-      Нет данных для отображения
-    </div>
+    <div class="placeholder" *ngIf="!hasData">Нет данных для отображения</div>
 
-    <ng-template *ngIf="hasData"
-                 ngFor
-                 [ngForOf]="data"
-                 [ngForTrackBy]="trackBy"
-                 [ngForTemplate]="rowTemplate"></ng-template>
+    <ng-template
+      *ngIf="hasData"
+      ngFor
+      [ngForOf]="data"
+      [ngForTrackBy]="trackBy"
+      [ngForTemplate]="rowTemplate"
+    ></ng-template>
 
     <grid-pagination [isShowTotal]="isShowTotal" *ngIf="hasData"></grid-pagination>
   </div>

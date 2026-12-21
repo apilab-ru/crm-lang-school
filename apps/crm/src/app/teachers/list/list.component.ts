@@ -16,7 +16,6 @@ import { DateService } from '../../core/date.service';
   styleUrls: ['./list.component.scss']
 })
 export class TeachersListComponent implements OnInit {
-
   loading = false;
 
   name: string;
@@ -27,17 +26,16 @@ export class TeachersListComponent implements OnInit {
 
   @ViewChild(TeachersEditComponent) teachersEdit: TeachersEditComponent;
 
-  constructor(private teachersService: TeachersService,
-              private confirmService: ConfirmService,
-              private router: Router,
-              private dateService: DateService,
-              private spinner: SpinnerService) {
-  }
+  constructor(
+    private teachersService: TeachersService,
+    private confirmService: ConfirmService,
+    private router: Router,
+    private dateService: DateService,
+    private spinner: SpinnerService
+  ) {}
 
   get listFromFilter(): Teacher[] {
-    return this.list
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByPhone.bind(this));
+    return this.list.filter(this.filterByName.bind(this)).filter(this.filterByPhone.bind(this));
   }
 
   ngOnInit(): void {
@@ -45,9 +43,7 @@ export class TeachersListComponent implements OnInit {
   }
 
   reload(): void {
-    this.teachersService
-      .getList()
-      .subscribe(list => this.list = list);
+    this.teachersService.getList().subscribe(list => (this.list = list));
   }
 
   openTeacher(id: number): void {
@@ -74,11 +70,9 @@ export class TeachersListComponent implements OnInit {
 
   edit(id: number): void {
     this.spinner.show();
-    this.teachersService
-      .loadTeacher(id)
-      .subscribe(teacher => {
-        this.teachersEdit.open(teacher);
-      });
+    this.teachersService.loadTeacher(id).subscribe(teacher => {
+      this.teachersEdit.open(teacher);
+    });
   }
 
   onSave(): void {

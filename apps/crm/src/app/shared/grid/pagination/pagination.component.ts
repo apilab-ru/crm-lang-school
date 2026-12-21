@@ -7,10 +7,9 @@ import { ItemsService, PaginationItem } from '../items.service';
   styleUrls: ['./pagination.component.scss']
 })
 export class PaginationComponent<T> {
-
   @Input() isShowTotal = true;
 
-  constructor(private itemsService: ItemsService<T>) { }
+  constructor(private itemsService: ItemsService<T>) {}
 
   get pages(): PaginationItem[] {
     return this.itemsService.pages;
@@ -43,5 +42,4 @@ export class PaginationComponent<T> {
   get total(): number {
     return this.itemsService.data.length;
   }
-
 }

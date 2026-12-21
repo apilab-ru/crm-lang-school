@@ -38,8 +38,7 @@ export enum EntityStatus {
   archive = 'archive'
 }
 
-export interface DateTimeDto extends DateDto, TimeDto {
-}
+export interface DateTimeDto extends DateDto, TimeDto {}
 
 export interface Link {
   id: number;

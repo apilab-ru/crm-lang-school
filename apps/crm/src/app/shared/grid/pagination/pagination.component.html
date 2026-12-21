@@ -1,16 +1,17 @@
-<div class="total" *ngIf="isShowTotal">
-  Всего: {{ total }}
-</div>
+<div class="total" *ngIf="isShowTotal">Всего: {{ total }}</div>
 <div class="pages">
   <div class="push"></div>
   <div class="pages-list" *ngIf="showPagination">
     <button class="page control" (click)="back()" [disabled]="first">
       <span class="grid-icon prev"></span>
     </button>
-    <button class="page" *ngFor="let page of pages"
-            (click)="navigateTo(page.number)"
-            [class.separator]="page.separator"
-            [class.active]="page.active">
+    <button
+      class="page"
+      *ngFor="let page of pages"
+      (click)="navigateTo(page.number)"
+      [class.separator]="page.separator"
+      [class.active]="page.active"
+    >
       {{ page.caption }}
     </button>
     <button class="page control" (click)="forward()" [disabled]="last">
@@ -19,4 +20,3 @@
   </div>
   <div class="push"></div>
 </div>
-

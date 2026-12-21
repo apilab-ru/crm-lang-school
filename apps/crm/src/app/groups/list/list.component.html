@@ -4,12 +4,8 @@
 
   <mat-form-field class="item status">
     <mat-select placeholder="Статус" [(ngModel)]="status">
-      <mat-option value="active">
-        Активные
-      </mat-option>
-      <mat-option value="archive">
-        Архивные
-      </mat-option>
+      <mat-option value="active"> Активные </mat-option>
+      <mat-option value="archive"> Архивные </mat-option>
     </mat-select>
   </mat-form-field>
 
@@ -18,39 +14,25 @@
 
 <grid [list]="listFromFilter" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
-      Название
-    </grid-cell>
-    <grid-cell sortFiled="status">
-      Статус
-    </grid-cell>
-    <grid-cell sortFiled="level" [sortFunction]="sortByName">
-      Уровень
-    </grid-cell>
-    <grid-cell sortFiled="lang" [sortFunction]="sortByName">
-      Язык
-    </grid-cell>
-    <grid-cell sortFiled="course" [sortFunction]="sortByName">
-      Курс
-    </grid-cell>
-    <grid-cell sortFiled="date_start" class="cell-date" [sortFunction]="dateSort">
-      Дата начала
-    </grid-cell>
-    <grid-cell sortFiled="date_end" class="cell-date" [sortFunction]="dateSort">
-      Дата конца
-    </grid-cell>
-    <grid-cell sortFiled="teacher" class="cell-teacher" [sortFunction]="sortByName">
-      Педагог
-    </grid-cell>
+    <grid-cell class="cell-name" sortFiled="name"> Название </grid-cell>
+    <grid-cell sortFiled="status"> Статус </grid-cell>
+    <grid-cell sortFiled="level" [sortFunction]="sortByName"> Уровень </grid-cell>
+    <grid-cell sortFiled="lang" [sortFunction]="sortByName"> Язык </grid-cell>
+    <grid-cell sortFiled="course" [sortFunction]="sortByName"> Курс </grid-cell>
+    <grid-cell sortFiled="date_start" class="cell-date" [sortFunction]="dateSort"> Дата начала </grid-cell>
+    <grid-cell sortFiled="date_end" class="cell-date" [sortFunction]="dateSort"> Дата конца </grid-cell>
+    <grid-cell sortFiled="teacher" class="cell-teacher" [sortFunction]="sortByName"> Педагог </grid-cell>
     <grid-cell [control]="true"></grid-cell>
     <grid-cell [control]="true"></grid-cell>
   </grid-header>
 
-  <grid-row *gridIterator="let item of listFromFilter"
-            [point]="true"
-            title="Открыть"
-            (click)="openGroup(item.id)"
-            [style.background]="item.lang?.color">
+  <grid-row
+    *gridIterator="let item of listFromFilter"
+    [point]="true"
+    title="Открыть"
+    (click)="openGroup(item.id)"
+    [style.background]="item.lang?.color"
+  >
     <grid-cell class="cell-name">
       {{ item.name }}
     </grid-cell>
@@ -86,22 +68,28 @@
     </grid-cell>
 
     <grid-cell title="Редактировать" [control]="true">
-      <app-button icon="pencil"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); edit(item.id)"
-                  subtype="warning"></app-button>
+      <app-button
+        icon="pencil"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); edit(item.id)"
+        subtype="warning"
+      ></app-button>
     </grid-cell>
     <grid-cell title="Восстановить" [control]="true" *ngIf="isStatusArchive">
-      <app-button icon="history"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); restore(item.id)"
-                  subtype="primary"></app-button>
+      <app-button
+        icon="history"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); restore(item.id)"
+        subtype="primary"
+      ></app-button>
     </grid-cell>
     <grid-cell title="Архивировать" [control]="true" *ngIf="!isStatusArchive">
-      <app-button icon="trash"
-                  [appRole]="['admin', 'manager']"
-                  (click)="$event.stopPropagation(); archive(item.id)"
-                  subtype="danger"></app-button>
+      <app-button
+        icon="trash"
+        [appRole]="['admin', 'manager']"
+        (click)="$event.stopPropagation(); archive(item.id)"
+        subtype="danger"
+      ></app-button>
     </grid-cell>
   </grid-row>
 </grid>

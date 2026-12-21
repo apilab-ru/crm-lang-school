@@ -5,9 +5,7 @@ import { DateDto } from '../../../api';
   name: 'appDate'
 })
 export class AppDatePipe implements PipeTransform {
-
-  constructor() {
-  }
+  constructor() {}
 
   transform(dateDto: DateDto, format: string = 'dd MMMM yyyy'): string {
     if (!dateDto) {
@@ -15,5 +13,4 @@ export class AppDatePipe implements PipeTransform {
     }
     return `${dateDto.day}.${dateDto.month}.${dateDto.year}`;
   }
-
 }

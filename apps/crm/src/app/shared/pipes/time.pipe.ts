@@ -6,12 +6,9 @@ import { TimeDto } from '../../../api';
   name: 'appTime'
 })
 export class TimePipe implements PipeTransform {
-
-  constructor(private dateService: DateService) {
-  }
+  constructor(private dateService: DateService) {}
 
   transform(value: TimeDto): string {
     return this.dateService.timeToString(value);
   }
-
 }

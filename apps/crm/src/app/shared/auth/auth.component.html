@@ -6,7 +6,6 @@
     <p class="login-box-msg">Демо-версия: выберите роль для входа</p>
 
     <form [formGroup]="form" (submit)="auth(); $event.preventDefault()">
-
       <mat-radio-group class="role-select" formControlName="role">
         <mat-radio-button *ngFor="let role of roleList" class="item" [value]="role.key">
           {{ role.name }}
@@ -22,6 +21,5 @@
         </div>
       </div>
     </form>
-
   </div>
 </div>

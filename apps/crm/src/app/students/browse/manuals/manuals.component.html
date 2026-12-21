@@ -1,5 +1,4 @@
 <div class="manuals">
-
   <ng-container *ngIf="links.length">
     <h3>Полезные ссылки и видео</h3>
     <a class="link" *ngFor="let link of links" [href]="link.link" target="_blank">
@@ -23,8 +22,5 @@
     </div>
   </div>
 
-  <div class="placeholder" *ngIf="isShowPlaceholder">
-    Нет данных для отображения
-  </div>
-
+  <div class="placeholder" *ngIf="isShowPlaceholder">Нет данных для отображения</div>
 </div>

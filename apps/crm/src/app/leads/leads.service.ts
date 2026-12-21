@@ -29,12 +29,12 @@ export const LeadsStatuses = [
   providedIn: 'root'
 })
 export class LeadsService {
-
   list: Lead[] = null;
 
-  constructor(private http: CrmHttpService,
-              private sourcesService: SourcesService) {
-  }
+  constructor(
+    private http: CrmHttpService,
+    private sourcesService: SourcesService
+  ) {}
 
   getFullList(): Observable<Lead[]> {
     if (this.list) {
@@ -45,17 +45,11 @@ export class LeadsService {
   }
 
   getList(): Observable<Lead[]> {
-    return this.http.get<Lead[]>('leads')
-      .pipe(
-        tap(list => this.list = list)
-      );
+    return this.http.get<Lead[]>('leads').pipe(tap(list => (this.list = list)));
   }
 
   getListData(): Observable<LeadData[]> {
-    return forkJoin(
-      this.getList(),
-      this.sourcesService.getList()
-    ).pipe(
+    return forkJoin(this.getList(), this.sourcesService.getList()).pipe(
       map(data => {
         const [leads, sources] = data;
         const list: LeadData[] = [];

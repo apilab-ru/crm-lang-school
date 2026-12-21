@@ -14,11 +14,9 @@ export enum ButtonSubtype {
   styleUrls: ['./button.component.scss']
 })
 export class ButtonComponent {
-
   @Input() type: string = 'submit';
 
   @Input() subtype: ButtonSubtype = ButtonSubtype.primary;
 
   @Input() icon: string;
-
 }

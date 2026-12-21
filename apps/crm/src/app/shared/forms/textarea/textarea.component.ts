@@ -1,5 +1,5 @@
 import { Component, HostBinding, OnDestroy } from '@angular/core';
-import { ControlValueAccessor} from '@angular/forms';
+import { ControlValueAccessor } from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material';
 import { MatFieldBase } from '../mat-field-base';
 
@@ -7,14 +7,12 @@ import { MatFieldBase } from '../mat-field-base';
   selector: 'app-textarea',
   templateUrl: './textarea.component.html',
   styleUrls: ['./textarea.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: TextareaComponent }
-  ]
+  providers: [{ provide: MatFormFieldControl, useExisting: TextareaComponent }]
 })
 export class TextareaComponent
   extends MatFieldBase
-  implements ControlValueAccessor, MatFormFieldControl<string>, OnDestroy {
-
+  implements ControlValueAccessor, MatFormFieldControl<string>, OnDestroy
+{
   controlType = 'my-text-area';
 
   protected _value: string;

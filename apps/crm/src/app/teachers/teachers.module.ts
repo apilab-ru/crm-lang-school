@@ -11,20 +11,14 @@ import { TeacherBrowseComponent } from './browse/browse.component';
 import { CalendarModule } from 'angular-calendar';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    TeachersRoutingModule,
-    SharedModule,
-    CalendarModule.forRoot(),
-  ],
+  imports: [CommonModule, TeachersRoutingModule, SharedModule, CalendarModule.forRoot()],
   declarations: [
     TeachersListComponent,
     TeachersEditComponent,
     TeacherGroupsComponent,
     TeacherScheduleComponent,
     TeacherLessonsComponent,
-    TeacherBrowseComponent,
+    TeacherBrowseComponent
   ]
 })
-export class TeachersModule {
-}
+export class TeachersModule {}

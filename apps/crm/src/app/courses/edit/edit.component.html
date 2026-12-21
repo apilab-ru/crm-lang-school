@@ -1,14 +1,11 @@
 <app-modal>
-  <form class="modal-form box box-primary"
-        [formGroup]="form"
-        (submit)="send(); $event.preventDefault()">
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !course ? 'Добавление' : 'Редактирование' }} курса</h3>
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
 
     <div class="box-body">
-
       <div class="form-group">
         <label>Название</label>
         <app-input formControlName="name" placeholder="Имя"></app-input>
@@ -32,8 +29,11 @@
         <app-input type="number" formControlName="total_price" placeholder="Цена"></app-input>
       </div>
 
-      <div class="comment" title="Пример: интенсивного обучения разговорному немецкому языку по курсу для Учеников с
-        начальным уровнем владения немецким языком">
+      <div
+        class="comment"
+        title="Пример: интенсивного обучения разговорному немецкому языку по курсу для Учеников с
+        начальным уровнем владения немецким языком"
+      >
         Обучение проводится по авторской программе Исполнителя Leon ...
       </div>
       <mat-form-field class="line">
@@ -44,6 +44,5 @@
     <div class="submit-line">
       <app-button class="submit"> Сохранить </app-button>
     </div>
-
   </form>
 </app-modal>

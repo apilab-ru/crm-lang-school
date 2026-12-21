@@ -13,7 +13,6 @@ export enum TimeUnit {
   providedIn: 'root'
 })
 export class DateService {
-
   months = [
     'Январь',
     'Февраль',
@@ -26,13 +25,12 @@ export class DateService {
     'Сентябрь',
     'Октябрь',
     'Ноябрь',
-    'Декабрь',
+    'Декабрь'
   ];
 
   private readonly minutesInHour = 60;
 
-  constructor() {
-  }
+  constructor() {}
 
   getDateDtoFromString(date: string): DateDto {
     const [year, month, day] = date.split('-');
@@ -82,17 +80,17 @@ export class DateService {
 
     const minute = time ? time.minute : 0;
 
-    return new Date(dateDto.year,
-      dateDto.month - 1,
-      dateDto.day,
-      hour,
-      minute);
+    return new Date(dateDto.year, dateDto.month - 1, dateDto.day, hour, minute);
   }
 
   dateDtoEq(dateOne: DateDto, dateTwo: DateDto): boolean {
-    return (dateOne) && (dateTwo) && (dateOne.year === dateTwo.year
-      && dateOne.month === dateTwo.month
-      && dateOne.day === dateTwo.day);
+    return (
+      dateOne &&
+      dateTwo &&
+      dateOne.year === dateTwo.year &&
+      dateOne.month === dateTwo.month &&
+      dateOne.day === dateTwo.day
+    );
   }
 
   getStringFromDto(date: DateDto, padStr: boolean = false): string {
@@ -131,7 +129,7 @@ export class DateService {
     return {
       year: date.getFullYear(),
       month: date.getMonth() + 1,
-      day: date.getDate(),
+      day: date.getDate()
     };
   }
 
@@ -161,7 +159,7 @@ export class DateService {
 
     return {
       hour: +hour,
-      minute: +minute,
+      minute: +minute
     };
   }
 
@@ -174,9 +172,7 @@ export class DateService {
   }
 
   getWeekdayFromDateDto(dateDto: DateDto): number {
-    return this.jsDateDayToDateDtoDay(
-      this.getDateFromDto(dateDto).getDay(),
-    );
+    return this.jsDateDayToDateDtoDay(this.getDateFromDto(dateDto).getDay());
   }
 
   /**
@@ -184,7 +180,6 @@ export class DateService {
    * REST DateDto days: 1 - понедельник, .. , 7 - воскресенье
    */
   jsDateDayToDateDtoDay(jsDay: number): number {
-
     const monday = 1;
     const tuesday = 2;
     const wednesday = 3;
@@ -232,7 +227,7 @@ export class DateService {
     const minutesBig = this.getMinutesFromTimeDto(timeBig);
     const minutesSmall = this.getMinutesFromTimeDto(timeSmall);
 
-    return (minutesBig > minutesSmall) ? 1 : -1;
+    return minutesBig > minutesSmall ? 1 : -1;
   }
 
   isSameTimeDto(t1: TimeDto, t2: TimeDto): boolean {
@@ -247,7 +242,7 @@ export class DateService {
     const hour = Math.floor(minutes / this.minutesInHour);
     return {
       hour,
-      minute: minutes - (hour * this.minutesInHour)
+      minute: minutes - hour * this.minutesInHour
     };
   }
 
@@ -277,5 +272,4 @@ export class DateService {
 
     return this.getDtoFromDate(jsDate);
   }
-
 }

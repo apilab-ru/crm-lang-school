@@ -81,16 +81,17 @@
 </div>
 <div class="row">
   <div class="col-md-9">
-    <canvas baseChart
-            [datasets]="lineChartData"
-            [labels]="lineChartLabels"
-            [options]="lineChartOptions"
-            [colors]="lineChartColors"
-            [legend]="lineChartLegend"
-            [chartType]="lineChartType"></canvas>
+    <canvas
+      baseChart
+      [datasets]="lineChartData"
+      [labels]="lineChartLabels"
+      [options]="lineChartOptions"
+      [colors]="lineChartColors"
+      [legend]="lineChartLegend"
+      [chartType]="lineChartType"
+    ></canvas>
   </div>
   <div class="col-md-3">
-
     <div class="small-box bg-maroon">
       <div class="inner">
         <div class="stat-count" *ngIf="statisticLeadTotal?.new">
@@ -110,29 +111,18 @@
         </div>
       </div>
       <div class="icon">
-        <i class="fa  fa-paw"></i>
+        <i class="fa fa-paw"></i>
       </div>
       <a routerLink="/leads" class="small-box-footer">Список лидов <i class="fa fa-arrow-circle-right"></i></a>
     </div>
 
     <grid [list]="listFromFilter" [loading]="loading" class="grid" [limit]="100">
       <grid-header class="table-head-line">
-        <grid-cell class="head-cell cell-date cell" sortFiled="dateDto" [sortFunction]="dateCompare">
-          Дата
-        </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-new cell" sortFiled="new">
-          Новых
-        </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-work cell" sortFiled="work">
-          В работе
-        </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-complete cell" sortFiled="complete">
-          Завершённые
-        </grid-cell>
-        <grid-cell class="head-cell cell-stat cell-cancel cell" sortFiled="cancel">
-          Отменёные
-        </grid-cell>
-
+        <grid-cell class="head-cell cell-date cell" sortFiled="dateDto" [sortFunction]="dateCompare"> Дата </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-new cell" sortFiled="new"> Новых </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-work cell" sortFiled="work"> В работе </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-complete cell" sortFiled="complete"> Завершённые </grid-cell>
+        <grid-cell class="head-cell cell-stat cell-cancel cell" sortFiled="cancel"> Отменёные </grid-cell>
       </grid-header>
 
       <grid-row *gridIterator="let item of listFromFilter" class="table-line">

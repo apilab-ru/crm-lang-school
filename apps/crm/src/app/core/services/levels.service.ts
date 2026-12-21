@@ -8,12 +8,10 @@ import { Observable, throwError } from 'rxjs';
   providedIn: 'root'
 })
 export class LevelsService {
-
   /** Cached list, shared between all concurrent subscribers. */
   private list$: Observable<Level[]> = null;
 
-  constructor(private http: CrmHttpService) {
-  }
+  constructor(private http: CrmHttpService) {}
 
   getList(): Observable<Level[]> {
     if (!this.list$) {

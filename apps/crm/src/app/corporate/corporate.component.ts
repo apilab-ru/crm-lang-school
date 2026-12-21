@@ -12,13 +12,9 @@ import { CorporateUserService } from './corporate-user.service';
   selector: 'app-corporate',
   templateUrl: './corporate.component.html',
   styleUrls: ['./corporate.component.scss'],
-  providers: [
-    CorporateBrowseService,
-    CorporateUserService
-  ]
+  providers: [CorporateBrowseService, CorporateUserService]
 })
 export class CorporateComponent extends ManagedComponent {
-
   user: UserClient;
 
   constructor(
@@ -28,11 +24,9 @@ export class CorporateComponent extends ManagedComponent {
     private spinner: SpinnerService
   ) {
     super();
-    this.route.params
-      .pipe(takeUntil(this.destroyed))
-      .subscribe(() => {
-        this.load(+this.route.snapshot.paramMap.get('id'));
-      });
+    this.route.params.pipe(takeUntil(this.destroyed)).subscribe(() => {
+      this.load(+this.route.snapshot.paramMap.get('id'));
+    });
   }
 
   get balance(): number {
@@ -41,17 +35,14 @@ export class CorporateComponent extends ManagedComponent {
 
   private load(id: number): void {
     this.spinner.show();
-    this.browseService
-      .loadUser(id)
-      .subscribe(
-        user => {
-          this.user = user;
-          this.spinner.hide();
-          this.browseService.refreshBalance().subscribe();
-        },
-        () => this.spinner.hide(),
-        () => this.spinner.hide()
-      );
+    this.browseService.loadUser(id).subscribe(
+      user => {
+        this.user = user;
+        this.spinner.hide();
+        this.browseService.refreshBalance().subscribe();
+      },
+      () => this.spinner.hide(),
+      () => this.spinner.hide()
+    );
   }
-
 }

@@ -1,8 +1,7 @@
 import { Component, forwardRef, HostBinding, HostListener, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-const NOOP = _ => {
-};
+const NOOP = _ => {};
 
 type ChangeValueListener = (value: string) => void;
 type TouchInputListener = () => void;
@@ -11,12 +10,9 @@ type TouchInputListener = () => void;
   selector: 'app-input',
   templateUrl: './input.component.html',
   styleUrls: ['./input.component.scss'],
-  providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => AppInputComponent), multi: true },
-  ]
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => AppInputComponent), multi: true }]
 })
 export class AppInputComponent implements ControlValueAccessor {
-
   value: string;
 
   error: string;
@@ -54,7 +50,5 @@ export class AppInputComponent implements ControlValueAccessor {
     this.propagateChange = fn;
   }
 
-  registerOnTouched(fb: TouchInputListener): void {
-  }
-
+  registerOnTouched(fb: TouchInputListener): void {}
 }

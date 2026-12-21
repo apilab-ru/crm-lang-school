@@ -11,7 +11,6 @@ import { MENU_ITEMS, MenuItem } from '../../menu-items';
   styleUrls: ['./sidebar.component.scss']
 })
 export class SideBarComponent implements OnInit {
-
   user: User;
 
   list: MenuItem[] = MENU_ITEMS;
@@ -19,24 +18,20 @@ export class SideBarComponent implements OnInit {
   constructor(
     private userService: UserService,
     private sidebarService: SidebarService
-  ) {
-  }
+  ) {}
 
   get size(): PhotoSize {
     return this.sidebarService.isCollapse ? PhotoSize.sm : PhotoSize.md;
   }
 
   get menu(): MenuItem[] {
-    return this.list
-      .filter(it => {
-        return this.user && it.data.roles.find(role => role === this.user.role);
-      });
+    return this.list.filter(it => {
+      return this.user && it.data.roles.find(role => role === this.user.role);
+    });
   }
 
   ngOnInit(): void {
-    this.userService
-      .getUser()
-      .subscribe(user => this.user = user);
+    this.userService.getUser().subscribe(user => (this.user = user));
   }
 
   checkHiddenItem(item: MenuItem): boolean {
@@ -48,5 +43,4 @@ export class SideBarComponent implements OnInit {
     }
     return false;
   }
-
 }

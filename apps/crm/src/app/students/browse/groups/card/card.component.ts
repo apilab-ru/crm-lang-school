@@ -14,7 +14,6 @@ import { StudentService } from '../../../student.service';
   styleUrls: ['./card.component.scss']
 })
 export class StudentGroupCardComponent implements OnInit {
-
   @Input() group: GroupStudent;
 
   @Output() eventDeleteGroup = new EventEmitter<number>();
@@ -23,19 +22,18 @@ export class StudentGroupCardComponent implements OnInit {
 
   student: StudentData;
 
-  constructor(private fb: FormBuilder,
-              private studentBrowseService: StudentBrowseService,
-              private studentService: StudentService,
-              private spinner: SpinnerService,
-              private groupService: GroupsService,
-              private notice: NoticeService,
-              private confirmService: ConfirmService) {
-  }
+  constructor(
+    private fb: FormBuilder,
+    private studentBrowseService: StudentBrowseService,
+    private studentService: StudentService,
+    private spinner: SpinnerService,
+    private groupService: GroupsService,
+    private notice: NoticeService,
+    private confirmService: ConfirmService
+  ) {}
 
   ngOnInit(): void {
-    this.studentBrowseService
-      .getStudent()
-      .subscribe(student => this.student = student);
+    this.studentBrowseService.getStudent().subscribe(student => (this.student = student));
   }
 
   get isSimple(): boolean {
@@ -48,36 +46,32 @@ export class StudentGroupCardComponent implements OnInit {
       teacher_id: this.group.teacher_id,
       loyalty: rate
     };
-    this.studentService
-      .updateTeacherRate(this.student.id, this.group.teacher_id, rate)
-      .subscribe(() => {
-        this.notice.complete('Оценка педагогу сохранена');
-      });
+    this.studentService.updateTeacherRate(this.student.id, this.group.teacher_id, rate).subscribe(() => {
+      this.notice.complete('Оценка педагогу сохранена');
+    });
   }
 
   deleteGroup(groupId: number): void {
-    this.confirmService
-      .confirm('Покинуть группу?')
-      .subscribe(() => {
-        this.spinner.show();
-        this.groupService
-          .deleteStudent(groupId, this.student.id)
-          .subscribe(() => {
-            this.spinner.hide();
-            this.eventDeleteGroup.emit(groupId);
-            this.notice.complete('Ученик покинул группу');
-          }, () => {
-            this.spinner.hide();
-          });
-      });
+    this.confirmService.confirm('Покинуть группу?').subscribe(() => {
+      this.spinner.show();
+      this.groupService.deleteStudent(groupId, this.student.id).subscribe(
+        () => {
+          this.spinner.hide();
+          this.eventDeleteGroup.emit(groupId);
+          this.notice.complete('Ученик покинул группу');
+        },
+        () => {
+          this.spinner.hide();
+        }
+      );
+    });
   }
 
   getWidthProgress(group: GroupStudent): string {
-    return group.course && (group.attendee_count / group.course.lessons * 100 + '%');
+    return group.course && (group.attendee_count / group.course.lessons) * 100 + '%';
   }
 
   createContract(): void {
     this.eventCreateContract.emit();
   }
-
 }

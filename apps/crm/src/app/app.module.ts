@@ -13,22 +13,12 @@ import localeRu from '@angular/common/locales/ru';
 registerLocaleData(localeRu, 'ru');
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    AuthComponent
-  ],
-  imports: [
-    HttpClientModule,
-    BrowserModule,
-    CoreModule,
-    SharedModule,
-    AppRoutingModule
-  ],
+  declarations: [AppComponent, AuthComponent],
+  imports: [HttpClientModule, BrowserModule, CoreModule, SharedModule, AppRoutingModule],
   providers: [
     { provide: 'API', useValue: environment.apiUrl },
     { provide: 'apiDomen', useValue: environment.apiDomen }
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {
-}
+export class AppModule {}

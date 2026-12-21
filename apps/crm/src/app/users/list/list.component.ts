@@ -12,7 +12,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./list.component.scss']
 })
 export class UsersListComponent implements OnInit {
-
   loading = false;
 
   users: UserClient[] = [];
@@ -28,14 +27,11 @@ export class UsersListComponent implements OnInit {
   constructor(
     private usersService: UsersService,
     private confirmService: ConfirmService,
-    private router: Router,
-  ) {
-  }
+    private router: Router
+  ) {}
 
   get listFromFilter(): User[] {
-    return this.users
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByEmail.bind(this));
+    return this.users.filter(this.filterByName.bind(this)).filter(this.filterByEmail.bind(this));
   }
 
   ngOnInit(): void {
@@ -58,14 +54,15 @@ export class UsersListComponent implements OnInit {
 
   reload(): void {
     this.loading = true;
-    this.usersService
-      .getList()
-      .subscribe(list => {
+    this.usersService.getList().subscribe(
+      list => {
         this.users = list;
         this.loading = false;
-      }, error => {
+      },
+      error => {
         this.loading = false;
-      });
+      }
+    );
   }
 
   onSave(): void {
@@ -86,8 +83,7 @@ export class UsersListComponent implements OnInit {
     return filterByString(item.email, this.email);
   }
 
-  onClick(event): void {
-  }
+  onClick(event): void {}
 
   add(): void {
     this.userEdit.open();
@@ -98,11 +94,8 @@ export class UsersListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    this.confirmService
-      .confirm('Удалить пользователя?', 'Удалить')
-      .subscribe(() => {
-        this.usersService.deleteUser(id)
-          .subscribe(result => this.reload());
-      });
+    this.confirmService.confirm('Удалить пользователя?', 'Удалить').subscribe(() => {
+      this.usersService.deleteUser(id).subscribe(result => this.reload());
+    });
   }
 }

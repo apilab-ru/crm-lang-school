@@ -8,18 +8,17 @@ import { TeacherDetail } from '../../../api';
 @Component({
   templateUrl: './browse.component.html',
   styleUrls: ['./browse.component.css'],
-  providers: [
-    TeacherBrowseService
-  ]
+  providers: [TeacherBrowseService]
 })
 export class TeacherBrowseComponent extends ManagedComponent implements OnInit {
-
   teacher: TeacherDetail;
 
-  constructor(private teacherBrowseService: TeacherBrowseService,
-              private spinner: SpinnerService,
-              private router: Router,
-              private route: ActivatedRoute) {
+  constructor(
+    private teacherBrowseService: TeacherBrowseService,
+    private spinner: SpinnerService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {
     super();
   }
 
@@ -29,14 +28,14 @@ export class TeacherBrowseComponent extends ManagedComponent implements OnInit {
 
   load(id: number): void {
     this.spinner.show();
-    this.teacherBrowseService
-      .loadTeacher(id)
-      .subscribe(teacher => {
+    this.teacherBrowseService.loadTeacher(id).subscribe(
+      teacher => {
         this.spinner.hide();
         this.teacher = teacher;
-      }, er => {
+      },
+      er => {
         this.spinner.hide();
-      });
+      }
+    );
   }
-
 }

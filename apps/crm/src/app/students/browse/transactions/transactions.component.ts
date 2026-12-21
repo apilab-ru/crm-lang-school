@@ -13,7 +13,6 @@ import { SortFunction } from '../../../shared/grid/utils';
   styleUrls: ['./transactions.component.scss']
 })
 export class StudentTransactionsComponent implements OnInit {
-
   loading = false;
 
   transactions: Transaction[] = [];
@@ -28,19 +27,19 @@ export class StudentTransactionsComponent implements OnInit {
 
   @ViewChild(AddTransactionComponent) addTransaction: AddTransactionComponent;
 
-  constructor(private studentService: StudentService,
-              private confirmService: ConfirmService,
-              private dateService: DateService,
-              private studentBrowseService: StudentBrowseService) {
-  }
+  constructor(
+    private studentService: StudentService,
+    private confirmService: ConfirmService,
+    private dateService: DateService,
+    private studentBrowseService: StudentBrowseService
+  ) {}
 
   ngOnInit(): void {
     this.load();
   }
 
   get listFromFilter(): Transaction[] {
-    return this.transactions
-      .filter(this.filterByType.bind(this));
+    return this.transactions.filter(this.filterByType.bind(this));
   }
 
   filterByType(item: Transaction): boolean {
@@ -56,19 +55,20 @@ export class StudentTransactionsComponent implements OnInit {
     this.studentBrowseService
       .getStudent()
       .pipe(
-        tap(student => this.student = student),
+        tap(student => (this.student = student)),
         mergeMap(student => this.studentService.loadTransactions(student.id)),
         take(1)
       )
-      .subscribe(list => this.transactions = list)
-      .add(() => this.loading = false);
+      .subscribe(list => (this.transactions = list))
+      .add(() => (this.loading = false));
 
     this.studentBrowseService
       .getStudent()
       .pipe(
         mergeMap(student => this.studentService.loadBalance(student.id)),
-        tap(balance => this.balance = balance)
-      ).subscribe();
+        tap(balance => (this.balance = balance))
+      )
+      .subscribe();
   }
 
   deleteTransaction(id: number): void {
@@ -91,5 +91,4 @@ export class StudentTransactionsComponent implements OnInit {
       return this.dateService.dateDtoCompare(a, b);
     };
   }
-
 }

@@ -14,7 +14,6 @@ import { NoticeService } from '../../../../shared/notice.service';
   styleUrls: ['./add-transaction.component.scss']
 })
 export class AddTransactionComponent implements OnInit {
-
   form: FormGroup;
 
   student: StudentData;
@@ -25,18 +24,18 @@ export class AddTransactionComponent implements OnInit {
 
   @ViewChild(ModalComponent) private readonly modal: ModalComponent;
 
-  constructor(private studentBrowseService: StudentBrowseService,
-              private studentService: StudentService,
-              private noticeService: NoticeService,
-              private spinner: SpinnerService,
-              private fb: FormBuilder) {
+  constructor(
+    private studentBrowseService: StudentBrowseService,
+    private studentService: StudentService,
+    private noticeService: NoticeService,
+    private spinner: SpinnerService,
+    private fb: FormBuilder
+  ) {
     this.initForm();
   }
 
   ngOnInit(): void {
-    this.studentBrowseService
-      .getStudent()
-      .subscribe(student => this.student = student);
+    this.studentBrowseService.getStudent().subscribe(student => (this.student = student));
   }
 
   initForm(): void {
@@ -61,7 +60,8 @@ export class AddTransactionComponent implements OnInit {
 
   send(): void {
     this.spinner.show();
-    this.studentService.addTransaction(this.student.id, this.form.value)
+    this.studentService
+      .addTransaction(this.student.id, this.form.value)
       .pipe(take(1))
       .subscribe(() => {
         this.save.emit();
@@ -70,5 +70,4 @@ export class AddTransactionComponent implements OnInit {
       })
       .add(() => this.spinner.hide());
   }
-
 }

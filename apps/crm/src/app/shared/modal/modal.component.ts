@@ -27,7 +27,6 @@ import { ManagedComponent } from '../managed-component';
   animations: MODAL_ANIMATE
 })
 export class ModalComponent extends ManagedComponent implements OnInit {
-
   @ViewChild('modalContent') modalContent: TemplateRef<{}>;
 
   @Output() backdropClick = new EventEmitter<{}>();
@@ -40,17 +39,19 @@ export class ModalComponent extends ManagedComponent implements OnInit {
 
   private overlayRef: OverlayRef;
 
-  constructor(private overlay: Overlay,
-              private injector: Injector,
-              private viewContainer: ViewContainerRef,
-              private router: Router) {
+  constructor(
+    private overlay: Overlay,
+    private injector: Injector,
+    private viewContainer: ViewContainerRef,
+    private router: Router
+  ) {
     super();
   }
 
   ngOnInit(): void {
     this.router.events
       .pipe(
-        filter((event) => event instanceof NavigationStart),
+        filter(event => event instanceof NavigationStart),
         takeUntil(this.destroyed)
       )
       .subscribe(() => {
@@ -75,10 +76,7 @@ export class ModalComponent extends ManagedComponent implements OnInit {
     if (this.position) {
       positionStrategy = this.position;
     } else {
-      positionStrategy = this.overlay.position()
-        .global()
-        .centerHorizontally()
-        .centerVertically();
+      positionStrategy = this.overlay.position().global().centerHorizontally().centerVertically();
     }
 
     const overlayConfig = new OverlayConfig({
@@ -90,7 +88,8 @@ export class ModalComponent extends ManagedComponent implements OnInit {
 
     this.overlayRef = this.overlay.create(overlayConfig);
 
-    this.overlayRef.backdropClick()
+    this.overlayRef
+      .backdropClick()
       .pipe(take(1))
       .subscribe(() => this.onBackdropClick());
 
@@ -124,5 +123,4 @@ export class ModalComponent extends ManagedComponent implements OnInit {
       this.overlayRef.dispose();
     }
   }
-
 }

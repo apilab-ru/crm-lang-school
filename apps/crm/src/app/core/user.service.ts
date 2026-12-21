@@ -9,7 +9,6 @@ import { clearToken, saveToken } from './auth-token';
   providedIn: 'root'
 })
 export class UserService {
-
   userSubject = new ReplaySubject<UserClient>(1);
 
   currentRole: UserRole;
@@ -23,11 +22,10 @@ export class UserService {
   }
 
   loadUser(): Observable<UserClient> {
-    return this.http.get<UserClient>('auth/me')
-      .pipe(
-        take(1),
-        tap(user => this.setUser(user))
-      );
+    return this.http.get<UserClient>('auth/me').pipe(
+      take(1),
+      tap(user => this.setUser(user))
+    );
   }
 
   getUser(): Observable<UserClient> {
@@ -35,13 +33,12 @@ export class UserService {
   }
 
   auth(form: AuthSend, remember: boolean): Observable<UserClient> {
-    return this.http.post<AuthResponse>('auth/demo', form)
-      .pipe(
-        take(1),
-        tap(response => saveToken(response.token, remember)),
-        map(response => response.user),
-        tap(user => this.setUser(user))
-      );
+    return this.http.post<AuthResponse>('auth/demo', form).pipe(
+      take(1),
+      tap(response => saveToken(response.token, remember)),
+      map(response => response.user),
+      tap(user => this.setUser(user))
+    );
   }
 
   logout(): void {

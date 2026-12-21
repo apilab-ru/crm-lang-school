@@ -7,14 +7,12 @@ import { MatFormFieldControl } from '@angular/material';
   selector: 'app-color-picker',
   templateUrl: './color-picker.component.html',
   styleUrls: ['./color-picker.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: ColorPickerComponent }
-  ]
+  providers: [{ provide: MatFormFieldControl, useExisting: ColorPickerComponent }]
 })
 export class ColorPickerComponent
   extends MatFieldBase
-  implements ControlValueAccessor, MatFormFieldControl<string>, OnDestroy {
-
+  implements ControlValueAccessor, MatFormFieldControl<string>, OnDestroy
+{
   controlType = 'my-color-picker';
 
   protected _value: string;
@@ -30,5 +28,4 @@ export class ColorPickerComponent
   }
 
   @HostBinding() id = `my-color-picker-${ColorPickerComponent.nextId++}`;
-
 }

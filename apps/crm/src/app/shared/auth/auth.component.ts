@@ -12,7 +12,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./auth.component.scss']
 })
 export class AuthComponent implements OnInit {
-
   form: FormGroup;
 
   user: User = null;
@@ -24,7 +23,7 @@ export class AuthComponent implements OnInit {
     private noticeService: NoticeService,
     private router: Router,
     private spinner: SpinnerService,
-    private userService: UserService,
+    private userService: UserService
   ) {
     this.form = this.fb.group({
       role: UserRole.admin,
@@ -37,12 +36,9 @@ export class AuthComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.userService
-      .getUser()
-      .subscribe(user => this.user = user);
+    this.userService.getUser().subscribe(user => (this.user = user));
 
-    this.userService.loadUser().subscribe(null, error => {
-    });
+    this.userService.loadUser().subscribe(null, error => {});
   }
 
   auth(): void {
@@ -50,7 +46,8 @@ export class AuthComponent implements OnInit {
 
     this.spinner.show();
 
-    this.userService.auth({ role }, remember)
+    this.userService
+      .auth({ role }, remember)
       .subscribe(
         user => {
           this.noticeService.complete('Добро пожаловать !');
@@ -69,8 +66,8 @@ export class AuthComponent implements OnInit {
         },
         () => {
           // Errors are already shown by CrmHttpService via NoticeService.
-        })
+        }
+      )
       .add(() => this.spinner.hide());
   }
-
 }

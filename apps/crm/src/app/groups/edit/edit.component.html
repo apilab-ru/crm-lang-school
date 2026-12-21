@@ -1,7 +1,5 @@
 <app-modal>
-  <form class="modal-form box box-primary"
-        [formGroup]="form"
-        (submit)="send(); $event.preventDefault()">
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !group ? 'Добавление' : 'Редактирование' }} группы</h3>
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
@@ -67,9 +65,7 @@
 
       <mat-form-field class="line">
         <mat-select placeholder="Тип посещений" formControlName="type_visit">
-          <mat-option *ngFor="let item of typeVisitList" [value]="item.key">
-            {{ item.name }} группа
-          </mat-option>
+          <mat-option *ngFor="let item of typeVisitList" [value]="item.key"> {{ item.name }} группа </mat-option>
         </mat-select>
       </mat-form-field>
 
@@ -81,7 +77,6 @@
       <mat-form-field class="line">
         <app-textarea formControlName="note" placeholder="Заметка"></app-textarea>
       </mat-form-field>
-
     </div>
     <div class="submit-line">
       <app-button class="submit"> Сохранить </app-button>

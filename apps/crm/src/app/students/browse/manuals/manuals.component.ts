@@ -13,7 +13,6 @@ import { NoticeService } from '../../../shared/notice.service';
   styleUrls: ['./manuals.component.scss']
 })
 export class StudentBrowseManualsComponent implements OnInit {
-
   links: Link[] = [];
 
   linksStudent: Link[] = [];
@@ -25,9 +24,8 @@ export class StudentBrowseManualsComponent implements OnInit {
     private spinner: SpinnerService,
     private studentBrowseService: StudentBrowseService,
     private studentService: StudentService,
-    private userService: UserService,
-  ) {
-  }
+    private userService: UserService
+  ) {}
 
   get isEditable(): boolean {
     return this.user && this.checkEditUser();
@@ -45,16 +43,16 @@ export class StudentBrowseManualsComponent implements OnInit {
       .pipe(
         filter(user => !!user),
         take(1)
-      ).subscribe(user => this.user = user);
+      )
+      .subscribe(user => (this.user = user));
   }
 
   saveLinksStudent(): void {
     this.spinner.show();
     this.studentBrowseService
       .getStudent()
-      .pipe(
-        mergeMap(student => this.studentService.updateStudentLinks(student.id, this.linksStudent))
-      ).subscribe(() => {
+      .pipe(mergeMap(student => this.studentService.updateStudentLinks(student.id, this.linksStudent)))
+      .subscribe(() => {
         this.notice.complete('Ссылки сохранены');
         this.spinner.hide();
       })
@@ -83,5 +81,4 @@ export class StudentBrowseManualsComponent implements OnInit {
       })
       .add(() => this.spinner.hide());
   }
-
 }

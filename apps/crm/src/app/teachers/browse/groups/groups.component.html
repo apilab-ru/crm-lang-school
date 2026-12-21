@@ -1,20 +1,10 @@
 <grid [list]="groups" [loading]="loading" class="grid">
   <grid-header>
-    <grid-cell class="cell-name" sortFiled="name">
-      Имя
-    </grid-cell>
-    <grid-cell sortFiled="students_count">
-      Учеников
-    </grid-cell>
-    <grid-cell sortFiled="lang" [sortFunction]="sortByName">
-      Язык
-    </grid-cell>
-    <grid-cell sortFiled="level" [sortFunction]="sortByName">
-      Уровень
-    </grid-cell>
-    <grid-cell sortFiled="course" [sortFunction]="sortByName">
-      Курс
-    </grid-cell>
+    <grid-cell class="cell-name" sortFiled="name"> Имя </grid-cell>
+    <grid-cell sortFiled="students_count"> Учеников </grid-cell>
+    <grid-cell sortFiled="lang" [sortFunction]="sortByName"> Язык </grid-cell>
+    <grid-cell sortFiled="level" [sortFunction]="sortByName"> Уровень </grid-cell>
+    <grid-cell sortFiled="course" [sortFunction]="sortByName"> Курс </grid-cell>
   </grid-header>
 
   <grid-row *gridIterator="let item of groups" (click)="onClick(item)">
@@ -33,6 +23,5 @@
     <grid-cell>
       {{ item.course.name }}
     </grid-cell>
-
   </grid-row>
 </grid>

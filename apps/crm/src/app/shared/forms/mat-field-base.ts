@@ -8,13 +8,11 @@ import { DateDto, TimeDto } from '../../../api';
 type ChangeValueListener = (value: string) => void;
 type TouchInputListener = () => void;
 
-const NOOP = _ => {
-};
+const NOOP = _ => {};
 
 export type valueType = string | TimeDto | DateDto;
 
 export class MatFieldBase implements OnDestroy {
-
   static nextId = 0;
   controlType = 'custom-control';
   focused = false;
@@ -23,9 +21,11 @@ export class MatFieldBase implements OnDestroy {
   @HostBinding('attr.aria-describedby') describedBy = '';
   protected propagateChange = NOOP;
 
-  constructor(@Optional() @Self() public ngControl: NgControl,
-              protected fm: FocusMonitor,
-              protected elRef: ElementRef) {
+  constructor(
+    @Optional() @Self() public ngControl: NgControl,
+    protected fm: FocusMonitor,
+    protected elRef: ElementRef
+  ) {
     if (this.ngControl != null) {
       this.ngControl.valueAccessor = this;
     }
@@ -92,8 +92,7 @@ export class MatFieldBase implements OnDestroy {
     this.stateChanges.next();
   }
 
-  onContainerClick(event: MouseEvent) {
-  }
+  onContainerClick(event: MouseEvent) {}
 
   setDescribedByIds(ids: string[]) {
     this.describedBy = ids.join(' ');
@@ -112,12 +111,10 @@ export class MatFieldBase implements OnDestroy {
     this.propagateChange = fn;
   }
 
-  registerOnTouched(fb: TouchInputListener): void {
-  }
+  registerOnTouched(fb: TouchInputListener): void {}
 
   ngOnDestroy() {
     this.stateChanges.complete();
     this.fm.stopMonitoring(this.elRef.nativeElement);
   }
-
 }

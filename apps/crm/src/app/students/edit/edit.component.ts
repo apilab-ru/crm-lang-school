@@ -40,7 +40,6 @@ export type EventSave = number | null;
   styleUrls: ['./edit.component.scss']
 })
 export class StudentsEditComponent implements OnInit {
-
   categories: Category[];
 
   form: FormGroup;
@@ -114,28 +113,18 @@ export class StudentsEditComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.sourceService
-      .getList()
-      .subscribe(list => this.sources = list);
+    this.sourceService.getList().subscribe(list => (this.sources = list));
 
-    this.langsService
-      .getList()
-      .subscribe(list => this.langs = list);
+    this.langsService.getList().subscribe(list => (this.langs = list));
 
-    this.categoriesService
-      .getList()
-      .subscribe(list => this.categories = list);
+    this.categoriesService.getList().subscribe(list => (this.categories = list));
 
-    this.levelsService
-      .getList()
-      .subscribe(list => this.levels = list);
+    this.levelsService.getList().subscribe(list => (this.levels = list));
 
-    this.usersService
-      .getList()
-      .subscribe(list => {
-        this.userList = list;
-        this.corporateUserList = list.filter(user => user.role === UserRole.corporate);
-      });
+    this.usersService.getList().subscribe(list => {
+      this.userList = list;
+      this.corporateUserList = list.filter(user => user.role === UserRole.corporate);
+    });
   }
 
   init(student?: Student): void {
@@ -144,11 +133,14 @@ export class StudentsEditComponent implements OnInit {
       assignDataToForm(student, this.form);
     } else {
       this.student = null;
-      assignDataToForm({
-        sex: Sex.male,
-        type: StudentType.simple,
-        loyalty: 5
-      }, this.form);
+      assignDataToForm(
+        {
+          sex: Sex.male,
+          type: StudentType.simple,
+          loyalty: 5
+        },
+        this.form
+      );
     }
   }
 
@@ -183,9 +175,7 @@ export class StudentsEditComponent implements OnInit {
     this.init(student);
 
     if (this.addGroups) {
-      this.groupsService
-        .getList()
-        .subscribe(groups => this.groups = groups);
+      this.groupsService.getList().subscribe(groups => (this.groups = groups));
     }
   }
 
@@ -230,51 +220,52 @@ export class StudentsEditComponent implements OnInit {
 
     this.addOrUpdate(form)
       .pipe(take(1))
-      .subscribe(result => {
-        this.close();
-        this.spinner.hide();
-      }, error => {
-        this.spinner.hide();
-      });
+      .subscribe(
+        result => {
+          this.close();
+          this.spinner.hide();
+        },
+        error => {
+          this.spinner.hide();
+        }
+      );
   }
 
   addOrUpdate(form: StudentForm): Observable<BaseResponse> {
     if (this.student && this.student.id) {
-      return this.studentService.updateStudent(form, this.student.id)
-        .pipe(
-          tap(result => this.save.emit(null)),
-          tap(() => this.noticeService.complete('Ученик сохранён'))
-        );
+      return this.studentService.updateStudent(form, this.student.id).pipe(
+        tap(result => this.save.emit(null)),
+        tap(() => this.noticeService.complete('Ученик сохранён'))
+      );
     } else {
-      return this.studentService.addStudent(form)
-        .pipe(
-          mergeMap(result => this.postAddProcessing(result)),
-          tap(result => this.save.emit(result.id)),
-          tap(() => this.noticeService.complete('Ученик добавлен'))
-        );
+      return this.studentService.addStudent(form).pipe(
+        mergeMap(result => this.postAddProcessing(result)),
+        tap(result => this.save.emit(result.id)),
+        tap(() => this.noticeService.complete('Ученик добавлен'))
+      );
     }
   }
 
   private postAddProcessing(result: BaseResponse): Observable<BaseResponse> {
     if (this.lead) {
       return this.leadsService
-        .update({
-          comment: this.lead.comment,
-          date_change: this.lead.date_change,
-          date_create: this.lead.date_create,
-          email: this.lead.email,
-          id: this.lead.id,
-          name: this.lead.name,
-          phone: this.lead.phone,
-          sources: this.lead.sources,
-          status: this.lead.status,
-          student_id: result.id
-        }, this.lead.id)
-        .pipe(
-          map(() => result)
-        );
+        .update(
+          {
+            comment: this.lead.comment,
+            date_change: this.lead.date_change,
+            date_create: this.lead.date_create,
+            email: this.lead.email,
+            id: this.lead.id,
+            name: this.lead.name,
+            phone: this.lead.phone,
+            sources: this.lead.sources,
+            status: this.lead.status,
+            student_id: result.id
+          },
+          this.lead.id
+        )
+        .pipe(map(() => result));
     }
     return of(result);
   }
-
 }

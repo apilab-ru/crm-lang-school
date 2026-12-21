@@ -20,7 +20,6 @@ import { CorporateTransactionsAddComponent } from './add/add.component';
   styleUrls: ['./transactions.component.scss']
 })
 export class CorporateTransactionsComponent extends ManagedComponent implements OnInit {
-
   loading: boolean;
 
   list: TransactionUserCorporate[] = [];
@@ -43,8 +42,7 @@ export class CorporateTransactionsComponent extends ManagedComponent implements 
   }
 
   get listFromFilter(): TransactionUserCorporate[] {
-    return this.list
-      .filter(this.filterByType.bind(this));
+    return this.list.filter(this.filterByType.bind(this));
   }
 
   filterByType(item: Transaction): boolean {
@@ -60,32 +58,26 @@ export class CorporateTransactionsComponent extends ManagedComponent implements 
   }
 
   ngOnInit(): void {
-    this.browseService
-      .userChange
-      .pipe(takeUntil(this.destroyed))
-      .subscribe(userId => {
-        this.userId = userId;
-        this.load(userId);
-      });
+    this.browseService.userChange.pipe(takeUntil(this.destroyed)).subscribe(userId => {
+      this.userId = userId;
+      this.load(userId);
+    });
   }
 
   load(id: number): void {
     this.loading = true;
     this.service
       .loadTransactionsData(id)
-      .subscribe(list => this.list = list)
-      .add(() => this.loading = false);
+      .subscribe(list => (this.list = list))
+      .add(() => (this.loading = false));
   }
 
   add(): void {
-    this.browseService
-      .user
-      .subscribe(user => this.transactionAdd.open(user));
+    this.browseService.user.subscribe(user => this.transactionAdd.open(user));
   }
 
   refresh(): void {
     this.load(this.userId);
     this.browseService.refreshBalance().subscribe();
   }
-
 }

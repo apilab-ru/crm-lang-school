@@ -8,9 +8,8 @@ describe('StubComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ StubComponent ]
-    })
-    .compileComponents();
+      declarations: [StubComponent]
+    }).compileComponents();
   }));
 
   beforeEach(() => {

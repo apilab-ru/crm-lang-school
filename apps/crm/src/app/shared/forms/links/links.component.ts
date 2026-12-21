@@ -2,19 +2,15 @@ import { Component, forwardRef } from '@angular/core';
 import { Link } from '../../../../api';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
-const NOOP = _ => {
-};
+const NOOP = _ => {};
 
 @Component({
   selector: 'app-links',
   templateUrl: './links.component.html',
   styleUrls: ['./links.component.scss'],
-  providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => LinksComponent), multi: true },
-  ]
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => LinksComponent), multi: true }]
 })
 export class LinksComponent implements ControlValueAccessor {
-
   links: Link[] = [];
 
   private propagateChange = NOOP;
@@ -23,8 +19,7 @@ export class LinksComponent implements ControlValueAccessor {
     this.propagateChange = fn;
   }
 
-  registerOnTouched(fb): void {
-  }
+  registerOnTouched(fb): void {}
 
   writeValue(value: Link[]): void {
     this.links = value;
@@ -48,5 +43,4 @@ export class LinksComponent implements ControlValueAccessor {
     this.links.splice(index, 1);
     this.propagateChange(this.links);
   }
-
 }

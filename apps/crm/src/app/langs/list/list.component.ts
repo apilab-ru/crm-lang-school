@@ -8,10 +8,9 @@ import { mergeMap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-langs-list',
-  templateUrl: './list.component.html',
+  templateUrl: './list.component.html'
 })
 export class LangsListComponent implements OnInit {
-
   loading = false;
 
   list: Lang[] = [];
@@ -20,13 +19,13 @@ export class LangsListComponent implements OnInit {
 
   @ViewChild(LangsEditComponent) langsEdit: LangsEditComponent;
 
-  constructor(private langsService: LangsService,
-              private confirmService: ConfirmService) {
-  }
+  constructor(
+    private langsService: LangsService,
+    private confirmService: ConfirmService
+  ) {}
 
   get listFromFilter(): Lang[] {
-    return this.list
-      .filter(this.filterByName.bind(this));
+    return this.list.filter(this.filterByName.bind(this));
   }
 
   ngOnInit(): void {
@@ -42,14 +41,15 @@ export class LangsListComponent implements OnInit {
 
   reload(): void {
     this.loading = true;
-    this.langsService
-      .getList()
-      .subscribe(list => {
+    this.langsService.getList().subscribe(
+      list => {
         this.list = list;
         this.loading = false;
-      }, () => {
+      },
+      () => {
         this.loading = false;
-      });
+      }
+    );
   }
 
   add(): void {

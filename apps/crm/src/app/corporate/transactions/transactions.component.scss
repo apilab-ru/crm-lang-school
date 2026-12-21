@@ -1,12 +1,11 @@
-@import "~src/styles/variables";
+@import '~src/styles/variables';
 
 .transaction-type {
-
   &.positive {
     color: $positive;
 
     &:before {
-      content: "+";
+      content: '+';
     }
   }
 
@@ -14,10 +13,9 @@
     color: $negative;
 
     &:before {
-      content: "-";
+      content: '-';
     }
   }
-
 }
 
 .filters {

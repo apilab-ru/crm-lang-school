@@ -9,7 +9,6 @@ import { CorporateUserService } from './corporate-user.service';
   providedIn: 'root'
 })
 export class CorporateBrowseService {
-
   balance: number;
 
   private userChangeSubject = new ReplaySubject<number>(1);
@@ -19,36 +18,28 @@ export class CorporateBrowseService {
   constructor(
     private usersService: UsersService,
     private corporateUserService: CorporateUserService
-  ) {
-  }
+  ) {}
 
   get userChange(): Observable<number> {
     return this.userChangeSubject.asObservable();
   }
 
   get user(): Observable<UserClient> {
-    return this.userSubject
-      .asObservable()
-      .pipe(take(1));
+    return this.userSubject.asObservable().pipe(take(1));
   }
 
   loadUser(id: number): Observable<UserClient> {
     this.userChangeSubject.next(id);
-    return this.usersService
-      .loadUser(id)
-      .pipe(
-        tap(user => this.userSubject.next(user))
-      );
+    return this.usersService.loadUser(id).pipe(tap(user => this.userSubject.next(user)));
   }
 
   refreshBalance(): Observable<number> {
-    return this.userChange
-      .pipe(
-        take(1),
-        mergeMap(userId => this.corporateUserService.loadBalance(userId)),
-        tap(balance => {
-          this.balance = balance;
-        })
-      );
+    return this.userChange.pipe(
+      take(1),
+      mergeMap(userId => this.corporateUserService.loadBalance(userId)),
+      tap(balance => {
+        this.balance = balance;
+      })
+    );
   }
 }

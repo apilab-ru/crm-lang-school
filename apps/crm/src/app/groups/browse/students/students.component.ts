@@ -15,7 +15,6 @@ import { ConfirmService } from '../../../core/services/confirm.service';
   styleUrls: ['./students.component.scss']
 })
 export class GroupStudentsComponent implements OnInit {
-
   group: GroupData;
 
   students: Student[] = [];
@@ -26,44 +25,39 @@ export class GroupStudentsComponent implements OnInit {
 
   @ViewChild('addStudent') addStudent: ModalComponent;
 
-  constructor(private groupBrowseService: GroupBrowseService,
-              private spinner: SpinnerService,
-              private studentService: StudentService,
-              private confirmService: ConfirmService,
-              private groupService: GroupsService) {
-  }
+  constructor(
+    private groupBrowseService: GroupBrowseService,
+    private spinner: SpinnerService,
+    private studentService: StudentService,
+    private confirmService: ConfirmService,
+    private groupService: GroupsService
+  ) {}
 
   get studentsAvailable(): Student[] {
-    return this.fullList.filter(
-      item => !this.students.find(it => it.id === item.id)
-    );
+    return this.fullList.filter(item => !this.students.find(it => it.id === item.id));
   }
 
   ngOnInit(): void {
     this.groupBrowseService
       .getGroup()
       .pipe(
-        tap(group => this.group = group),
+        tap(group => (this.group = group)),
         mergeMap(group => this.loadListStudents())
       )
       .subscribe();
 
-    this.studentService
-      .getFullList()
-      .subscribe(list => this.fullList = list);
+    this.studentService.getFullList().subscribe(list => (this.fullList = list));
   }
 
   loadListStudents(): Observable<Student[]> {
     this.spinner.show();
-    return this.groupService
-      .getListStudents(this.group.id)
-      .pipe(
-        tap(list => this.students = list),
-        tap(
-          () => this.spinner.hide(),
-          () => this.spinner.hide()
-        )
-      );
+    return this.groupService.getListStudents(this.group.id).pipe(
+      tap(list => (this.students = list)),
+      tap(
+        () => this.spinner.hide(),
+        () => this.spinner.hide()
+      )
+    );
   }
 
   reload(): void {
@@ -71,15 +65,13 @@ export class GroupStudentsComponent implements OnInit {
   }
 
   deleteStudent(id: number): void {
-    this.confirmService
-      .confirm('Удалить ученика из списка группы?')
-      .subscribe(() => {
-        this.spinner.show();
-        this.groupService
-          .deleteStudent(this.group.id, id)
-          .pipe(mergeMap(() => this.loadListStudents()))
-          .subscribe();
-      });
+    this.confirmService.confirm('Удалить ученика из списка группы?').subscribe(() => {
+      this.spinner.show();
+      this.groupService
+        .deleteStudent(this.group.id, id)
+        .pipe(mergeMap(() => this.loadListStudents()))
+        .subscribe();
+    });
   }
 
   openAddStudent(): void {
@@ -88,16 +80,15 @@ export class GroupStudentsComponent implements OnInit {
 
   send(): void {
     this.spinner.show();
-    this.groupService
-      .addStudent(this.group.id, this.selectedStudent)
-      .subscribe(() => {
+    this.groupService.addStudent(this.group.id, this.selectedStudent).subscribe(
+      () => {
         this.spinner.hide();
         this.reload();
         this.addStudent.close();
-      }, () => {
+      },
+      () => {
         this.spinner.hide();
-      });
+      }
+    );
   }
 }
-
-

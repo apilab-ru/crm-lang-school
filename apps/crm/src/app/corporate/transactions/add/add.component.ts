@@ -13,7 +13,6 @@ import { CorporateUserService } from '../../corporate-user.service';
   styleUrls: ['./add.component.scss']
 })
 export class CorporateTransactionsAddComponent {
-
   form: FormGroup;
 
   types = TRANSACTION_TYPES;
@@ -33,7 +32,6 @@ export class CorporateTransactionsAddComponent {
   ) {
     this.initForm();
   }
-
 
   initForm(): void {
     this.form = this.fb.group({
@@ -67,5 +65,4 @@ export class CorporateTransactionsAddComponent {
       })
       .add(() => this.spinner.hide());
   }
-
 }

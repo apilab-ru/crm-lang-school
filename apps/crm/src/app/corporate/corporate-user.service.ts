@@ -9,25 +9,19 @@ import { map } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class CorporateUserService {
-
   constructor(
     private http: CrmHttpService,
     private studentService: StudentService
-  ) {
-  }
+  ) {}
 
   loadTransactionsData(userId: number): Observable<TransactionUserCorporate[]> {
-    return forkJoin(
-      this.studentService.getFullList(),
-      this.loadTransactions(userId)
-    ).pipe(
+    return forkJoin(this.studentService.getFullList(), this.loadTransactions(userId)).pipe(
       map(data => {
         const [students, transactions] = data;
         return transactions.map(transaction => {
           return {
             ...transaction,
-            student: !this.isStudentTransaction(transaction) ? null
-              : students.find(s => s.id === transaction.entity_id)
+            student: !this.isStudentTransaction(transaction) ? null : students.find(s => s.id === transaction.entity_id)
           };
         });
       })
@@ -39,10 +33,9 @@ export class CorporateUserService {
   }
 
   loadBalance(id: number): Observable<number> {
-    return this.http.get<BalanceResponse>(`transactions/corporate-user/${id}/balance`)
-      .pipe(
-        map(response => response.balance)
-      );
+    return this.http
+      .get<BalanceResponse>(`transactions/corporate-user/${id}/balance`)
+      .pipe(map(response => response.balance));
   }
 
   private isStudentTransaction(transaction: Transaction): boolean {

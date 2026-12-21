@@ -33,7 +33,6 @@ interface CalendarClick {
   ]
 })
 export class TeacherScheduleComponent extends ManagedComponent implements OnInit {
-
   view: CalendarMode = CalendarMode.week;
 
   viewDate: Date = new Date();
@@ -54,11 +53,13 @@ export class TeacherScheduleComponent extends ManagedComponent implements OnInit
 
   activeDayIsOpen = false;
 
-  constructor(private dateService: DateService,
-              private spinner: SpinnerService,
-              private router: Router,
-              private teacherService: TeachersService,
-              private teacherBrowseService: TeacherBrowseService) {
+  constructor(
+    private dateService: DateService,
+    private spinner: SpinnerService,
+    private router: Router,
+    private teacherService: TeachersService,
+    private teacherBrowseService: TeacherBrowseService
+  ) {
     super();
   }
 
@@ -103,32 +104,26 @@ export class TeacherScheduleComponent extends ManagedComponent implements OnInit
   gen(): void {
     this.events = [];
     this.lessons.forEach(it => {
-      this.events.push(... this.genEventsFromSchedule(it));
+      this.events.push(...this.genEventsFromSchedule(it));
     });
     this.refresh.next();
   }
 
   genEventsFromSchedule(lesson: LessonData): CalendarEvent[] {
-
     const list: CalendarEvent[] = [];
 
     if (!lesson.is_regular) {
-
       const dateDto = lesson.date;
       list.push({
-        title:
-          `${lesson.group.name} 
+        title: `${lesson.group.name} 
            ${this.getStringTime(lesson.time_start)}-${this.getStringTime(lesson.time_end)}`,
         color: colors.blue,
         start: this.dateService.getDateFromDto(dateDto, lesson.time_start),
         end: this.dateService.getDateFromDto(dateDto, lesson.time_end),
         lesson: lesson
       });
-
     } else {
-
       for (let week = 0; week < 6; week++) {
-
         const date = startOfWeek(this.viewDate, {
           weekStartsOn: 1
         });
@@ -138,15 +133,13 @@ export class TeacherScheduleComponent extends ManagedComponent implements OnInit
         const dateDto = this.dateService.getDtoFromWeek(lesson.day_week, date);
 
         list.push({
-          title:
-            `${lesson.group.name} 
+          title: `${lesson.group.name} 
              ${this.getStringTime(lesson.time_start)}-${this.getStringTime(lesson.time_end)}`,
           color: colors.blue,
           start: this.dateService.getDateFromDto(dateDto, lesson.time_start),
           end: this.dateService.getDateFromDto(dateDto, lesson.time_end),
           lesson: lesson
         });
-
       }
     }
 
@@ -163,15 +156,15 @@ export class TeacherScheduleComponent extends ManagedComponent implements OnInit
 
   load(): void {
     this.spinner.show();
-    this.teacherService
-      .loadLessons(this.teacher.id)
-      .subscribe(lessons => {
+    this.teacherService.loadLessons(this.teacher.id).subscribe(
+      lessons => {
         this.lessons = lessons;
         this.gen();
         this.spinner.hide();
-      }, () => {
+      },
+      () => {
         this.spinner.hide();
-      });
+      }
+    );
   }
-
 }

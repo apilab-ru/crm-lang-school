@@ -6,7 +6,6 @@ import { getToken } from './auth-token';
 /** Adds `Authorization: Bearer <token>` to every request when the user is logged in. */
 @Injectable()
 export class ApiInterceptor implements HttpInterceptor {
-
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = getToken();
 
@@ -14,8 +13,10 @@ export class ApiInterceptor implements HttpInterceptor {
       return next.handle(req);
     }
 
-    return next.handle(req.clone({
-      setHeaders: { Authorization: `Bearer ${token}` }
-    }));
+    return next.handle(
+      req.clone({
+        setHeaders: { Authorization: `Bearer ${token}` }
+      })
+    );
   }
 }

@@ -10,12 +10,9 @@ import { MatFormFieldControl } from '@angular/material';
   selector: 'app-time-edit',
   templateUrl: './time-edit.component.html',
   styleUrls: ['./time-edit.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: TimeEditComponent }
-  ]
+  providers: [{ provide: MatFormFieldControl, useExisting: TimeEditComponent }]
 })
 export class TimeEditComponent extends MatFieldBase {
-
   controlType = 'my-time-edit';
 
   @HostBinding() id = `my-time-edit-${TimeEditComponent.nextId++}`;
@@ -24,10 +21,12 @@ export class TimeEditComponent extends MatFieldBase {
 
   private lastTime: string;
 
-  constructor(@Optional() @Self() public ngControl: NgControl,
-              protected fm: FocusMonitor,
-              protected elRef: ElementRef,
-              private dateService: DateService) {
+  constructor(
+    @Optional() @Self() public ngControl: NgControl,
+    protected fm: FocusMonitor,
+    protected elRef: ElementRef,
+    private dateService: DateService
+  ) {
     super(ngControl, fm, elRef);
   }
 
@@ -53,16 +52,16 @@ export class TimeEditComponent extends MatFieldBase {
   get preset() {
     return {
       mask: [/[0-9]/, /[0-9]/, ':', /[0-9]/, /[0-9]/],
-      guide: true,
+      guide: true
     };
   }
 
   get stringTime(): string {
-    return (this.lastTime) ? this.lastTime : this.dateService.timeToString(this.value);
+    return this.lastTime ? this.lastTime : this.dateService.timeToString(this.value);
   }
 
   set stringTime(time: string) {
-    if (!this.lastTime  || this.lastTime !== time) {
+    if (!this.lastTime || this.lastTime !== time) {
       this.lastTime = time;
       const timeDto = this.dateService.stringToTime(time);
       if (time && timeDto) {

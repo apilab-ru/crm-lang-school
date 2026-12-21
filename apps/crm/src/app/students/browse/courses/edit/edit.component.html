@@ -5,7 +5,6 @@
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
     <div class="box-body">
-
       <mat-form-field class="line">
         <mat-select placeholder="Курс" formControlName="course">
           <mat-option *ngFor="let course of availableCourses" [value]="course.id">
@@ -13,7 +12,6 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
-
     </div>
 
     <div class="submit-line">

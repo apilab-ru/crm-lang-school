@@ -33,18 +33,27 @@ export const TRANSACTION_TYPES = [
 ];
 
 export const TRANSACTION_TYPE_MAP = new Map<TransactionType, TransactionTypeDto>([
-  [TransactionType.DEPOSIT, {
-    name: 'Пополнение',
-    direction: TransactionDirection.POSITIVE
-  }],
-  [TransactionType.PAYMENT, {
-    name: 'Оплата',
-    direction: TransactionDirection.NEGATIVE
-  }],
-  [TransactionType.WITHDRAWAL, {
-    name: 'Снятие',
-    direction: TransactionDirection.NEGATIVE
-  }]
+  [
+    TransactionType.DEPOSIT,
+    {
+      name: 'Пополнение',
+      direction: TransactionDirection.POSITIVE
+    }
+  ],
+  [
+    TransactionType.PAYMENT,
+    {
+      name: 'Оплата',
+      direction: TransactionDirection.NEGATIVE
+    }
+  ],
+  [
+    TransactionType.WITHDRAWAL,
+    {
+      name: 'Снятие',
+      direction: TransactionDirection.NEGATIVE
+    }
+  ]
 ]);
 
 export enum TransactionEntity {

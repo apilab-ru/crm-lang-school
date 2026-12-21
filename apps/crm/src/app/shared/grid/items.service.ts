@@ -10,7 +10,8 @@ export interface PaginationItem {
 }
 
 export enum SortType {
-  DESC, ASC
+  DESC,
+  ASC
 }
 
 const firstPage = 1;
@@ -21,7 +22,6 @@ const DEFAULT_PAGINATION_OFFSET = 2;
   providedIn: 'root'
 })
 export class ItemsService<T> {
-
   data: T[];
 
   limit = 10;
@@ -46,13 +46,13 @@ export class ItemsService<T> {
     return !this.sortCell
       ? this.data
       : this.data.sort((a, b) => {
-        const res = this.sortFunction(a[this.sortCell.sortFiled], b[this.sortCell.sortFiled]);
-        if (this.sortType === SortType.ASC) {
-          return res;
-        } else {
-          return res * -1;
-        }
-      });
+          const res = this.sortFunction(a[this.sortCell.sortFiled], b[this.sortCell.sortFiled]);
+          if (this.sortType === SortType.ASC) {
+            return res;
+          } else {
+            return res * -1;
+          }
+        });
   }
 
   get paginationOffset(): number {
@@ -76,9 +76,7 @@ export class ItemsService<T> {
   }
 
   get sortFunction(): SortFunction {
-    return (this.sortCell && this.sortCell.sortFunction)
-      ? this.sortCell.sortFunction
-      : baseSort;
+    return this.sortCell && this.sortCell.sortFunction ? this.sortCell.sortFunction : baseSort;
   }
 
   buildPagination(currentPage: number, lastPage: number, paginationOffset: number): PaginationItem[] {
@@ -103,37 +101,27 @@ export class ItemsService<T> {
       }
     }
 
-    return pagination
-      .filter(item => item !== null)
-      .map(item => this.mapPaginationItem(item, currentPage));
+    return pagination.filter(item => item !== null).map(item => this.mapPaginationItem(item, currentPage));
   }
 
   generateSeparator(page: number, currentPage: number, paginationOffset: number): string {
-    return Math.abs(page - currentPage) > (paginationOffset + 1) ? SEPARATOR_CAPTION : null;
+    return Math.abs(page - currentPage) > paginationOffset + 1 ? SEPARATOR_CAPTION : null;
   }
 
   generateOffsetLeft(currentPage: number, paginationOffset: number): number[] {
     return this.makeRange(1, paginationOffset + 1)
-      .map(value =>
-        Math.abs(value - currentPage - 1) <= firstPage + 1
-          ? null
-          : Math.abs(value - currentPage)).reverse();
+      .map(value => (Math.abs(value - currentPage - 1) <= firstPage + 1 ? null : Math.abs(value - currentPage)))
+      .reverse();
   }
 
   generateOffsetRight(lastPage: number, currentPage: number, paginationOffset: number): number[] {
-    return this.makeRange(1, paginationOffset + 1)
-      .map(value =>
-        currentPage + value >= lastPage
-          ? null
-          : currentPage + value
-      );
-
+    return this.makeRange(1, paginationOffset + 1).map(value =>
+      currentPage + value >= lastPage ? null : currentPage + value
+    );
   }
 
   generateCurrentPage(lastPage: number, currentPage: number): number {
-    return currentPage !== firstPage && currentPage !== lastPage
-      ? currentPage
-      : null;
+    return currentPage !== firstPage && currentPage !== lastPage ? currentPage : null;
   }
 
   mapPaginationItem(item: string | number, currentPage: number): PaginationItem {

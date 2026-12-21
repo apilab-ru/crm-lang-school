@@ -1,4 +1,4 @@
-@import "./styles/variables";
+@import './styles/variables';
 // Bootstrap 3.3.7
 @import './bower_components/bootstrap/dist/css/bootstrap.css';
 //  Font Awesome -->
@@ -9,7 +9,7 @@
 @import 'assets/css/AdminLTE';
 @import 'assets/css/skins/skin-blue';
 
-@import "../node_modules/angular-calendar/css/angular-calendar.css";
+@import '../node_modules/angular-calendar/css/angular-calendar.css';
 
 .cal-event-title {
   width: 100%;
@@ -30,15 +30,17 @@ datatable-header-cell:first-child {
   width: 60px !important;
 }
 
-@import "~@angular/cdk/a11y-prebuilt.css";
-@import "~@angular/cdk/overlay-prebuilt.css";
+@import '~@angular/cdk/a11y-prebuilt.css';
+@import '~@angular/cdk/overlay-prebuilt.css';
 @import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
 
-[hidden], template {
+[hidden],
+template {
   display: none !important;
 }
 
-.mat-progress-spinner circle, .mat-spinner circle {
+.mat-progress-spinner circle,
+.mat-spinner circle {
   stroke: $primary;
 }
 
@@ -59,14 +61,12 @@ label {
 }
 
 .point {
-
   .datatable-body {
     cursor: pointer;
   }
 }
 
 .center {
-
   .datatable-body-cell-label {
     text-align: center;
   }
@@ -74,7 +74,6 @@ label {
   .datatable-header-cell-template-wrap {
     text-align: center;
   }
-
 }
 
 .field-name {
@@ -103,4 +102,4 @@ app-filters {
   display: none !important;
 }
 
-@import "./styles/modal";
+@import './styles/modal';

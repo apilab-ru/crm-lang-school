@@ -10,14 +10,12 @@ import { findById } from '../shared/utils/filters-utils';
   providedIn: 'root'
 })
 export class CoursesService {
-
   list: Course[] = null;
 
   constructor(
     private http: CrmHttpService,
-    private langsService: LangsService,
-  ) {
-  }
+    private langsService: LangsService
+  ) {}
 
   getFullList(): Observable<Course[]> {
     if (this.list) {
@@ -28,17 +26,11 @@ export class CoursesService {
   }
 
   getList(): Observable<Course[]> {
-    return this.http.get<Course[]>('courses')
-      .pipe(
-        tap(list => this.list = list)
-      );
+    return this.http.get<Course[]>('courses').pipe(tap(list => (this.list = list)));
   }
 
   getListData(): Observable<CourseData[]> {
-    return forkJoin(
-      this.getList(),
-      this.langsService.getFullList()
-    ).pipe(
+    return forkJoin(this.getList(), this.langsService.getFullList()).pipe(
       map(data => {
         const [courses, langs] = data;
         const list: CourseData[] = [];
@@ -58,10 +50,7 @@ export class CoursesService {
   }
 
   loadData(id: number): Observable<CourseData> {
-    return forkJoin(
-      this.langsService.getFullList(),
-      this.load(id)
-    ).pipe(
+    return forkJoin(this.langsService.getFullList(), this.load(id)).pipe(
       map(data => {
         const [langs, course] = data;
         return {

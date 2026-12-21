@@ -7,16 +7,7 @@ import { SharedModule } from '../shared/shared.module';
 import { ChartsModule } from 'ng2-charts';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    DashboardRoutingModule,
-    FormsModule,
-    ReactiveFormsModule,
-    SharedModule,
-    ChartsModule,
-  ],
-  declarations: [
-    DashboardComponent
-  ]
+  imports: [CommonModule, DashboardRoutingModule, FormsModule, ReactiveFormsModule, SharedModule, ChartsModule],
+  declarations: [DashboardComponent]
 })
-export class DashboardModule { }
+export class DashboardModule {}

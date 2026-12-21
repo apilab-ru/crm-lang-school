@@ -5,12 +5,9 @@ import { RowContext } from './grid.component';
   selector: '[gridIterator][gridIteratorOf]'
 })
 export class GridIteratorDirective<T> {
-
   @Input() gridIterator: TrackByFunction<T>;
 
   @Input() gridIteratorOf: T[];
 
-  constructor(public template: TemplateRef<RowContext<T>>) {
-  }
-
+  constructor(public template: TemplateRef<RowContext<T>>) {}
 }

@@ -13,7 +13,6 @@ import { sortByName } from '../../../shared/sort.utils';
   styleUrls: ['./groups.component.scss']
 })
 export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
-
   teacher: TeacherDetail;
 
   groups: GroupDetailData[];
@@ -22,9 +21,11 @@ export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
 
   sortByName = sortByName;
 
-  constructor(private browseService: TeacherBrowseService,
-              private teachersService: TeachersService,
-              private router: Router) {
+  constructor(
+    private browseService: TeacherBrowseService,
+    private teachersService: TeachersService,
+    private router: Router
+  ) {
     super();
   }
 
@@ -43,8 +44,8 @@ export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
     this.teachersService
       .getGroupsDetail(this.teacher.id)
       .pipe(take(1))
-      .subscribe(list => this.groups = list)
-      .add(() => this.loading = false);
+      .subscribe(list => (this.groups = list))
+      .add(() => (this.loading = false));
   }
 
   onClick(event): void {
@@ -52,5 +53,4 @@ export class TeacherGroupsComponent extends ManagedComponent implements OnInit {
       this.router.navigate(['groups', event.row.id]);
     }
   }
-
 }

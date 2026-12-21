@@ -13,7 +13,6 @@ import { NoticeService } from '../../../../shared/notice.service';
   styleUrls: ['./edit.component.scss']
 })
 export class StudentCourseEditComponent implements OnInit {
-
   courses: CourseData[];
 
   form: FormGroup;
@@ -31,20 +30,21 @@ export class StudentCourseEditComponent implements OnInit {
     private fb: FormBuilder,
     private spinner: SpinnerService,
     private studentService: StudentService,
-    private noticeService: NoticeService,
+    private noticeService: NoticeService
   ) {
     this.initForm();
   }
 
   get availableCourses(): CourseData[] {
-    return this.courses && this.studentCourses
-      && this.courses.filter(course => !this.studentCourses.find(sc => sc.course_id === course.id));
+    return (
+      this.courses &&
+      this.studentCourses &&
+      this.courses.filter(course => !this.studentCourses.find(sc => sc.course_id === course.id))
+    );
   }
 
   ngOnInit(): void {
-    this.courseService
-      .getListData()
-      .subscribe(list => this.courses = list);
+    this.courseService.getListData().subscribe(list => (this.courses = list));
   }
 
   initForm(): void {
@@ -77,5 +77,4 @@ export class StudentCourseEditComponent implements OnInit {
       })
       .add(() => this.spinner.hide());
   }
-
 }

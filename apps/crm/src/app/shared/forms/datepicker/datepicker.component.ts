@@ -20,8 +20,7 @@ import { TimeEditComponent } from '../time-edit/time-edit.component';
     { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS }
   ]
 })
-export class DatepickerComponent extends MatFieldBase implements ControlValueAccessor  {
-
+export class DatepickerComponent extends MatFieldBase implements ControlValueAccessor {
   @Input() placeholder = '';
 
   value: DateDto;
@@ -34,10 +33,12 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
 
   protected lastStringDate: moment.Moment = null;
 
-  constructor(private dateService: DateService,
-              @Optional() @Self() public ngControl: NgControl,
-              protected fm: FocusMonitor,
-              protected elRef: ElementRef) {
+  constructor(
+    private dateService: DateService,
+    @Optional() @Self() public ngControl: NgControl,
+    protected fm: FocusMonitor,
+    protected elRef: ElementRef
+  ) {
     super(ngControl, fm, elRef);
   }
 
@@ -51,7 +52,7 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
       return null;
     }
     if (!this.lastStringDate) {
-      this.lastStringDate = moment( this.dateService.getDateFromDto(this.value) );
+      this.lastStringDate = moment(this.dateService.getDateFromDto(this.value));
     }
     return this.lastStringDate;
   }
@@ -77,5 +78,4 @@ export class DatepickerComponent extends MatFieldBase implements ControlValueAcc
       this.propagateChange(value);
     });
   }
-
 }

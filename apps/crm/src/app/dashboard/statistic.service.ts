@@ -8,10 +8,10 @@ import { DateService } from '../core/date.service';
   providedIn: 'root'
 })
 export class StatisticService {
-
-  constructor(private http: CrmHttpService,
-              private dateService: DateService) {
-  }
+  constructor(
+    private http: CrmHttpService,
+    private dateService: DateService
+  ) {}
 
   loadTotal(): Observable<Statistic> {
     return this.http.get<Statistic>('statistic');

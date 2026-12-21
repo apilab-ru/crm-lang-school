@@ -23,7 +23,6 @@ enum GroupStatus {
   styleUrls: ['./list.component.scss']
 })
 export class GroupsListComponent implements OnInit {
-
   loading = false;
 
   groups: GroupData[] = [];
@@ -45,9 +44,8 @@ export class GroupsListComponent implements OnInit {
     private confirmService: ConfirmService,
     private router: Router,
     private dateService: DateService,
-    private spinner: SpinnerService,
-  ) {
-  }
+    private spinner: SpinnerService
+  ) {}
 
   get listFromFilter(): GroupData[] {
     return this.groups
@@ -85,24 +83,23 @@ export class GroupsListComponent implements OnInit {
   }
 
   filterByActivity(item: GroupData): boolean {
-    return this.isStatusArchive
-      ? item.status === 'archive'
-      : item.status !== 'archive';
+    return this.isStatusArchive ? item.status === 'archive' : item.status !== 'archive';
   }
 
   reload(): void {
     this.loading = true;
     this.groupsService
       .getList()
-      .pipe(
-        mergeMap(list => this.groupsService.getListData(list))
-      )
-      .subscribe(list => {
-        this.groups = list;
-        this.loading = false;
-      }, () => {
-        this.loading = false;
-      });
+      .pipe(mergeMap(list => this.groupsService.getListData(list)))
+      .subscribe(
+        list => {
+          this.groups = list;
+          this.loading = false;
+        },
+        () => {
+          this.loading = false;
+        }
+      );
   }
 
   add(): void {

@@ -8,7 +8,6 @@ import { GroupStudentsComponent } from './browse/students/students.component';
 import { RouteData } from '../menu-items';
 import { GroupStatisticComponent } from './browse/statistic/statistic.component';
 
-
 const routes: Routes = [
   {
     path: '',
@@ -51,5 +50,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class GroupsRoutingModule {
-}
+export class GroupsRoutingModule {}

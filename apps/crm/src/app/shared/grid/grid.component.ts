@@ -10,20 +10,16 @@ export interface RowContext<T> {
   selector: 'grid',
   templateUrl: './grid.component.html',
   styleUrls: ['./grid.component.scss'],
-  providers: [
-    ItemsService
-  ]
+  providers: [ItemsService]
 })
 export class GridComponent<T> implements OnInit {
-
   @Input() loading = false;
 
   @Input() isShowTotal = true;
 
   @ContentChild(GridIteratorDirective) private gridIterator: GridIteratorDirective<T>;
 
-  constructor(private itemsService: ItemsService<T>) {
-  }
+  constructor(private itemsService: ItemsService<T>) {}
 
   @Input() set list(list: T[]) {
     this.itemsService.list = list;
@@ -49,7 +45,5 @@ export class GridComponent<T> implements OnInit {
     return this.gridIterator.template;
   }
 
-  ngOnInit() {
-  }
-
+  ngOnInit() {}
 }

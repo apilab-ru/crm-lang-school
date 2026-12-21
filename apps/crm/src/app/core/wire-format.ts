@@ -6,8 +6,17 @@
 
 /** Response fields that hold a date, a time or a moment. Text in other fields is never converted. */
 const WIRE_FIELDS = [
-  'birthday', 'employment_date', 'date_start', 'date_end', 'date', 'date_create', 'date_change', 'keys',
-  'time', 'time_start', 'time_end'
+  'birthday',
+  'employment_date',
+  'date_start',
+  'date_end',
+  'date',
+  'date_create',
+  'date_change',
+  'keys',
+  'time',
+  'time_start',
+  'time_end'
 ];
 
 const DATE = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}):\d{2}\+00:00)?$/;
@@ -21,7 +30,7 @@ export function fromWire(value: any, field?: string): any {
   }
   if (value !== null && typeof value === 'object') {
     const result = {};
-    Object.keys(value).forEach(key => result[key] = fromWire(value[key], key));
+    Object.keys(value).forEach(key => (result[key] = fromWire(value[key], key)));
     return result;
   }
   return typeof value === 'string' && WIRE_FIELDS.indexOf(field) !== -1 ? parse(value) : value;
@@ -33,7 +42,13 @@ export function toWire(value: any): any {
     return value.map(toWire);
   }
   // Objects with their own JSON form (Date) and binary bodies stay as they are.
-  if (value === null || typeof value !== 'object' || 'toJSON' in value || value instanceof Blob || value instanceof FormData) {
+  if (
+    value === null ||
+    typeof value !== 'object' ||
+    'toJSON' in value ||
+    value instanceof Blob ||
+    value instanceof FormData
+  ) {
     return value;
   }
 
@@ -51,7 +66,7 @@ export function toWire(value: any): any {
   }
 
   const result = {};
-  Object.keys(value).forEach(key => result[key] = toWire(value[key]));
+  Object.keys(value).forEach(key => (result[key] = toWire(value[key])));
   return result;
 }
 
@@ -69,11 +84,11 @@ function parse(value: string): any {
   return date[4] ? { ...result, hour: +date[4], minute: +date[5] } : result;
 }
 
-function formatDate(date: { year: number, month: number, day: number }): string {
+function formatDate(date: { year: number; month: number; day: number }): string {
   return `${pad(date.year, 4)}-${pad(date.month, 2)}-${pad(date.day, 2)}`;
 }
 
-function formatTime(time: { hour: number, minute: number }): string {
+function formatTime(time: { hour: number; minute: number }): string {
   return `${pad(time.hour, 2)}:${pad(time.minute, 2)}`;
 }
 

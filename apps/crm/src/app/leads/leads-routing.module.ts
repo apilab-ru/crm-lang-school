@@ -6,7 +6,7 @@ const routes: Routes = [
   {
     path: '',
     component: LeadsListComponent
-  },
+  }
   /*{
     path: ':id',
     loadChildren: './browse/student-browse.module#StudentBrowseModule'
@@ -17,5 +17,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class LeadsRoutingModule {
-}
+export class LeadsRoutingModule {}

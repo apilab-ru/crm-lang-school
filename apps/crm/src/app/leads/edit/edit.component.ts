@@ -18,7 +18,6 @@ import { NoticeService } from '../../shared/notice.service';
   styleUrls: ['./edit.component.css']
 })
 export class LeadsEditComponent {
-
   form: FormGroup;
 
   lead: Lead = null;
@@ -33,12 +32,14 @@ export class LeadsEditComponent {
 
   @Output() save = new EventEmitter<EventSave>();
 
-  constructor(private fb: FormBuilder,
-              private studentService: StudentService,
-              private dateService: DateService,
-              private sourcesServices: SourcesService,
-              private leadsService: LeadsService,
-              private noticeService: NoticeService) {
+  constructor(
+    private fb: FormBuilder,
+    private studentService: StudentService,
+    private dateService: DateService,
+    private sourcesServices: SourcesService,
+    private leadsService: LeadsService,
+    private noticeService: NoticeService
+  ) {
     this.initForm();
   }
 
@@ -50,7 +51,7 @@ export class LeadsEditComponent {
       phone: null,
       sources: null,
       status: LeadStatus.new,
-      student_id: null,
+      student_id: null
     });
   }
 
@@ -66,19 +67,18 @@ export class LeadsEditComponent {
       assignDataToForm(lead, this.form);
     } else {
       this.lead = null;
-      assignDataToForm({
-        date_create: this.dateService.getDtoNow(),
-        status: LeadStatus.new
-      }, this.form);
+      assignDataToForm(
+        {
+          date_create: this.dateService.getDtoNow(),
+          status: LeadStatus.new
+        },
+        this.form
+      );
     }
 
-    this.studentService
-      .getFullList()
-      .subscribe(list => this.students = list);
+    this.studentService.getFullList().subscribe(list => (this.students = list));
 
-    this.sourcesServices
-      .getList()
-      .subscribe(list => this.sources = list);
+    this.sourcesServices.getList().subscribe(list => (this.sources = list));
   }
 
   close(): void {
@@ -86,29 +86,21 @@ export class LeadsEditComponent {
   }
 
   send(): void {
-    this.addOrUpdate(this.form.getRawValue())
-      .subscribe(
-        () => {
-          this.close();
-        },
-        error => {
-          this.noticeService.error('Ошибка сохранения');
-        }
-      );
+    this.addOrUpdate(this.form.getRawValue()).subscribe(
+      () => {
+        this.close();
+      },
+      error => {
+        this.noticeService.error('Ошибка сохранения');
+      }
+    );
   }
 
   addOrUpdate(form: Lead): Observable<BaseResponse> {
     if (this.lead) {
-      return this.leadsService.update(form, this.lead.id)
-        .pipe(
-          tap(() => this.save.emit())
-        );
+      return this.leadsService.update(form, this.lead.id).pipe(tap(() => this.save.emit()));
     } else {
-      return this.leadsService.add(form)
-        .pipe(
-          tap(result => this.save.emit(result.id))
-        );
+      return this.leadsService.add(form).pipe(tap(result => this.save.emit(result.id)));
     }
   }
-
 }

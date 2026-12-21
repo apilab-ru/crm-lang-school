@@ -6,14 +6,16 @@
         mwlCalendarPreviousView
         [view]="view"
         [(viewDate)]="viewDate"
-        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()">
+        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()"
+      >
         <
       </div>
       <div
         class="btn btn-outline-secondary"
         mwlCalendarToday
         (viewDateChange)="activeDayIsOpen = true; onViewDateChange()"
-        [(viewDate)]="viewDate">
+        [(viewDate)]="viewDate"
+      >
         Сегодня
       </div>
       <div
@@ -21,7 +23,8 @@
         mwlCalendarNextView
         [view]="view"
         [(viewDate)]="viewDate"
-        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()">
+        (viewDateChange)="activeDayIsOpen = false; onViewDateChange()"
+      >
         >
       </div>
     </div>
@@ -32,29 +35,14 @@
   </div>
 
   <div class="cur-date">
-    {{ viewDate | calendarDate:(view + 'ViewTitle'):'ru' }}
+    {{ viewDate | calendarDate: view + 'ViewTitle' : 'ru' }}
   </div>
 
   <div class="control">
     <div class="btn-group">
-      <div
-        class="btn btn-primary"
-        (click)="setModeMonth()"
-        [class.active]="isModeMonth">
-        Месяц
-      </div>
-      <div
-        class="btn btn-primary"
-        (click)="setModeWeek()"
-        [class.active]="isModeWeek">
-        Неделя
-      </div>
-      <div
-        class="btn btn-primary"
-        (click)="setModeDay()"
-        [class.active]="isModeDay">
-        День
-      </div>
+      <div class="btn btn-primary" (click)="setModeMonth()" [class.active]="isModeMonth">Месяц</div>
+      <div class="btn btn-primary" (click)="setModeWeek()" [class.active]="isModeWeek">Неделя</div>
+      <div class="btn btn-primary" (click)="setModeDay()" [class.active]="isModeDay">День</div>
     </div>
   </div>
 </div>
@@ -69,7 +57,8 @@
     [weekStartsOn]="weekStartsOn"
     (eventClicked)="eventClicked($event)"
     (dayClicked)="viewDate = $event.day.date; view = 'day'"
-    [weekendDays]="weekendDays">
+    [weekendDays]="weekendDays"
+  >
   </mwl-calendar-month-view>
   <mwl-calendar-week-view
     *ngSwitchCase="'week'"
@@ -80,7 +69,8 @@
     [weekStartsOn]="weekStartsOn"
     (eventClicked)="eventClicked($event)"
     (dayHeaderClicked)="viewDate = $event.day.date; view = 'day'"
-    [weekendDays]="weekendDays">
+    [weekendDays]="weekendDays"
+  >
   </mwl-calendar-week-view>
   <mwl-calendar-day-view
     [dayStartHour]="8"
@@ -90,14 +80,15 @@
     [refresh]="refresh"
     (eventClicked)="eventClicked($event)"
     [events]="events"
-    [locale]="locale">
+    [locale]="locale"
+  >
   </mwl-calendar-day-view>
 </div>
 
-<app-fa-button [appRole]="['admin', 'manager', 'teacher']"
-               (click)="addLesson()"
-               title="Добавить урок"></app-fa-button>
+<app-fa-button [appRole]="['admin', 'manager', 'teacher']" (click)="addLesson()" title="Добавить урок"></app-fa-button>
 
-<app-schedule-edit-lesson (eventDelete)="onEventDelete($event)"
-                          (eventAdd)="onEventAdd($event)"
-                          (eventUpdate)="onEventUpdate($event)"></app-schedule-edit-lesson>
+<app-schedule-edit-lesson
+  (eventDelete)="onEventDelete($event)"
+  (eventAdd)="onEventAdd($event)"
+  (eventUpdate)="onEventUpdate($event)"
+></app-schedule-edit-lesson>

@@ -12,7 +12,6 @@ import { DocPrint } from '../../../../docs/doc-print';
   styleUrls: ['./contract.component.scss']
 })
 export class StudentContractComponent {
-
   document: SafeHtml = null;
 
   docPrint: DocPrint;
@@ -32,7 +31,8 @@ export class StudentContractComponent {
   open(student: StudentData, group: GroupStudent): void {
     this.document = null;
     this.spinner.show();
-    this.studentService.loadContract(student.id, group.id)
+    this.studentService
+      .loadContract(student.id, group.id)
       .subscribe(html => {
         // Trusted: the HTML is rendered by our own API.
         this.document = this.sanitizer.bypassSecurityTrustHtml(html);
@@ -44,5 +44,4 @@ export class StudentContractComponent {
   print(): void {
     this.docPrint.printToWord(this.doc.nativeElement.contentDocument.documentElement, 'Договор.docx');
   }
-
 }

@@ -14,7 +14,6 @@ import { NoticeService } from '../../shared/notice.service';
   templateUrl: './edit.component.html'
 })
 export class LangsEditComponent {
-
   form: FormGroup;
 
   lang: Lang = null;
@@ -23,9 +22,11 @@ export class LangsEditComponent {
 
   @Output() save = new EventEmitter<EventSave>();
 
-  constructor(private fb: FormBuilder,
-              private langsService: LangsService,
-              private noticeService: NoticeService) {
+  constructor(
+    private fb: FormBuilder,
+    private langsService: LangsService,
+    private noticeService: NoticeService
+  ) {
     this.initForm();
   }
 
@@ -59,25 +60,21 @@ export class LangsEditComponent {
   send(): void {
     this.addOrUpdate(this.form.value)
       .pipe(take(1))
-      .subscribe(result => {
-        this.close();
-      }, error => {
-        this.noticeService.error('Ошибка');
-      });
+      .subscribe(
+        result => {
+          this.close();
+        },
+        error => {
+          this.noticeService.error('Ошибка');
+        }
+      );
   }
 
   addOrUpdate(form: Lang): Observable<BaseResponse> {
     if (this.lang) {
-      return this.langsService.updateLang(form, this.lang.id)
-        .pipe(
-          tap(result => this.save.emit(null))
-        );
+      return this.langsService.updateLang(form, this.lang.id).pipe(tap(result => this.save.emit(null)));
     } else {
-      return this.langsService.addLang(form)
-        .pipe(
-          tap(result => this.save.emit(result.id))
-        );
+      return this.langsService.addLang(form).pipe(tap(result => this.save.emit(result.id)));
     }
   }
-
 }

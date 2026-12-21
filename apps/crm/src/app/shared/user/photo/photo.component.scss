@@ -1,4 +1,4 @@
-@import "../../../../styles/variables";
+@import '../../../../styles/variables';
 
 :host {
   display: inline-block;
@@ -24,7 +24,6 @@
   }
 
   &.xl {
-
     .photo-box {
       height: 90px;
       width: 90px;
@@ -33,7 +32,6 @@
   }
 
   &.md {
-
     .photo-box {
       height: 45px;
       width: 45px;
@@ -42,14 +40,10 @@
   }
 
   &.sm {
-
     .photo-box {
       height: 21px;
       width: 21px;
       font-size: 15px;
     }
-
   }
-
 }
-

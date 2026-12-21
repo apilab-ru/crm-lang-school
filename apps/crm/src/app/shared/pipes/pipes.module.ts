@@ -4,16 +4,8 @@ import { AppDatePipe } from './app-date.pipe';
 import { TimePipe } from './time.pipe';
 
 @NgModule({
-  imports: [
-    CommonModule
-  ],
-  declarations: [
-    AppDatePipe,
-    TimePipe
-  ],
-  exports: [
-    AppDatePipe,
-    TimePipe
-  ]
+  imports: [CommonModule],
+  declarations: [AppDatePipe, TimePipe],
+  exports: [AppDatePipe, TimePipe]
 })
-export class PipesModule { }
+export class PipesModule {}

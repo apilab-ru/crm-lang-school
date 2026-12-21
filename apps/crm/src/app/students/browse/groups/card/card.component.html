@@ -10,9 +10,7 @@
     </div>
   </div>
 
-  <div class="text-title">
-    Оценка педагогу {{ group?.loyalty?.loyalty }}
-  </div>
+  <div class="text-title">Оценка педагогу {{ group?.loyalty?.loyalty }}</div>
   <mat-slider
     [ngModel]="group?.loyalty?.loyalty"
     (ngModelChange)="updateLoyalty($event)"
@@ -22,7 +20,8 @@
     [min]="0"
     [thumbLabel]="true"
     [tickInterval]="true"
-    [step]="1">
+    [step]="1"
+  >
   </mat-slider>
 
   <div class="progress-box">
@@ -31,22 +30,20 @@
   </div>
 
   <div class="line">
-    <app-button icon="print"
-                *ngIf="isSimple"
-                [appRole]="['admin', 'manager']"
-                subtype="info"
-                (click)="$event.stopPropagation(); createContract()">
+    <app-button
+      icon="print"
+      *ngIf="isSimple"
+      [appRole]="['admin', 'manager']"
+      subtype="info"
+      (click)="$event.stopPropagation(); createContract()"
+    >
       Договор
     </app-button>
-
   </div>
 
   <div>
-    <app-button subtype="danger"
-                (click)="$event.stopPropagation(); deleteGroup(group.id)">
+    <app-button subtype="danger" (click)="$event.stopPropagation(); deleteGroup(group.id)">
       Покинуть группу
     </app-button>
   </div>
 </form>
-
-

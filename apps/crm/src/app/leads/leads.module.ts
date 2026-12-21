@@ -7,13 +7,7 @@ import { LeadsEditComponent } from './edit/edit.component';
 import { StudentEditModule } from '../students/edit/edit.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    LeadsRoutingModule,
-    SharedModule,
-    StudentEditModule,
-  ],
+  imports: [CommonModule, LeadsRoutingModule, SharedModule, StudentEditModule],
   declarations: [LeadsListComponent, LeadsEditComponent]
 })
-export class LeadsModule {
-}
+export class LeadsModule {}

@@ -1,13 +1,10 @@
 <app-modal>
-  <form class="modal-form box box-primary"
-        [formGroup]="form"
-        (submit)="send(); $event.preventDefault()">
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !lead ? 'Добавление' : 'Редактирование' }} лидов</h3>
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
     <div class="box-body">
-
       <div class="form-group">
         <label>Имя</label>
         <app-input formControlName="name" placeholder="Имя"></app-input>
@@ -40,9 +37,7 @@
 
       <mat-form-field class="line">
         <mat-select placeholder="Ученик" formControlName="student_id">
-          <mat-option [value]="null">
-            Не выбран
-          </mat-option>
+          <mat-option [value]="null"> Не выбран </mat-option>
           <mat-option *ngFor="let student of students" [value]="student.id">
             {{ student.name }}
           </mat-option>
@@ -52,7 +47,6 @@
       <mat-form-field class="line">
         <app-textarea placeholder="Комментарий" formControlName="comment"></app-textarea>
       </mat-form-field>
-
     </div>
 
     <div class="submit-line">

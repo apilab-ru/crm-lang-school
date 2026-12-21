@@ -33,11 +33,9 @@ import { GridModule } from './grid/grid.module';
     MatSnackBarModule,
     ModalModule,
     PipesModule,
-    RouterModule,
+    RouterModule
   ],
-  entryComponents: [
-    ConfirmComponent
-  ],
+  entryComponents: [ConfirmComponent],
   declarations: [
     BreadcrumbsComponent,
     ConfirmComponent,
@@ -51,7 +49,7 @@ import { GridModule } from './grid/grid.module';
     TabComponent,
     TabsComponent,
     UserComponent,
-    UserPhotoComponent,
+    UserPhotoComponent
   ],
   exports: [
     AppFormsModule,
@@ -72,11 +70,8 @@ import { GridModule } from './grid/grid.module';
     TabComponent,
     TabsComponent,
     UserComponent,
-    UserPhotoComponent,
+    UserPhotoComponent
   ],
-  providers: [
-    MatSnackBar
-  ]
+  providers: [MatSnackBar]
 })
-export class SharedModule {
-}
+export class SharedModule {}

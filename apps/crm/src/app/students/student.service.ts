@@ -4,11 +4,14 @@ import {
   AttendanceStudentData,
   BalanceResponse,
   BaseResponse,
-  GroupStudent, Link,
+  GroupStudent,
+  Link,
   Student,
   StudentCourse,
   StudentCourseData,
-  StudentData, StudentForm, StudentManualsResponse,
+  StudentData,
+  StudentForm,
+  StudentManualsResponse,
   TeacherLoyalty,
   Transaction,
   TransactionType
@@ -28,23 +31,20 @@ import { CoursesService } from '../courses/courses.service';
   providedIn: 'root'
 })
 export class StudentService {
-
   list: Student[];
 
-  constructor(private http: CrmHttpService,
-              private sourceService: SourcesService,
-              private courseService: CoursesService,
-              private langService: LangsService,
-              private levelsService: LevelsService,
-              private groupService: GroupsService,
-              private categoriesService: CategoriesService) {
-  }
+  constructor(
+    private http: CrmHttpService,
+    private sourceService: SourcesService,
+    private courseService: CoursesService,
+    private langService: LangsService,
+    private levelsService: LevelsService,
+    private groupService: GroupsService,
+    private categoriesService: CategoriesService
+  ) {}
 
   getList(): Observable<Student[]> {
-    return this.http.get<Student[]>('students')
-      .pipe(
-        tap(list => this.list = list)
-      );
+    return this.http.get<Student[]>('students').pipe(tap(list => (this.list = list)));
   }
 
   getFullList(): Observable<Student[]> {
@@ -91,10 +91,7 @@ export class StudentService {
   }
 
   deleteStudent(id: number): Observable<BaseResponse> {
-    return this.http.delete<BaseResponse>(`students/${id}`)
-      .pipe(
-        take(1)
-      );
+    return this.http.delete<BaseResponse>(`students/${id}`).pipe(take(1));
   }
 
   loadStudent(id: number): Observable<Student> {
@@ -110,16 +107,15 @@ export class StudentService {
       this.categoriesService.getList()
     ).pipe(
       map(data => {
-          const [student, sources, langs, levels, categories] = data;
-          return {
-            ...student,
-            source: sources.filter(filterByIds(student.sources)),
-            lang: langs.find(it => it.id === student.lang_id),
-            level: levels.find(it => it.id === student.level_id),
-            category: categories.find(it => it.id === student.category_id)
-          };
-        }
-      )
+        const [student, sources, langs, levels, categories] = data;
+        return {
+          ...student,
+          source: sources.filter(filterByIds(student.sources)),
+          lang: langs.find(it => it.id === student.lang_id),
+          level: levels.find(it => it.id === student.level_id),
+          category: categories.find(it => it.id === student.category_id)
+        };
+      })
     );
   }
 
@@ -136,10 +132,7 @@ export class StudentService {
   }
 
   loadBalance(id: number): Observable<number> {
-    return this.http.get<BalanceResponse>(`students/${id}/balance`)
-      .pipe(
-        map(response => response.balance)
-      );
+    return this.http.get<BalanceResponse>(`students/${id}/balance`).pipe(map(response => response.balance));
   }
 
   addTransaction(studentId: number, form): Observable<BaseResponse> {
@@ -151,10 +144,7 @@ export class StudentService {
   }
 
   getAttendancesData(studentId: number): Observable<AttendanceStudentData[]> {
-    return forkJoin(
-      this.getAttendances(studentId),
-      this.groupService.getList()
-    ).pipe(
+    return forkJoin(this.getAttendances(studentId), this.groupService.getList()).pipe(
       map(data => {
         const [attendances, groups] = data;
         const list: AttendanceStudentData[] = [];
@@ -185,10 +175,7 @@ export class StudentService {
   }
 
   getCourses(studentId: number): Observable<StudentCourseData[]> {
-    return forkJoin(
-      this.courseService.getListData(),
-      this.loadStudentCourses(studentId)
-    ).pipe(
+    return forkJoin(this.courseService.getListData(), this.loadStudentCourses(studentId)).pipe(
       map(data => {
         const [courses, studentCourses] = data;
         return studentCourses.map(studentCourse => {

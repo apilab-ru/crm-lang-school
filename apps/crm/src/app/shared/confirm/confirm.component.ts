@@ -12,10 +12,10 @@ export interface ConfirmData {
   styleUrls: ['./confirm.component.scss']
 })
 export class ConfirmComponent {
-
-  constructor(public dialogRef: MatDialogRef<ConfirmComponent>,
-              @Inject(MAT_DIALOG_DATA) public data: ConfirmData) {
-  }
+  constructor(
+    public dialogRef: MatDialogRef<ConfirmComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: ConfirmData
+  ) {}
 
   confirm(): void {
     this.dialogRef.close(true);

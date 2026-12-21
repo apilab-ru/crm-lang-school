@@ -18,7 +18,6 @@ import { CategoriesService } from '../../core/services/categories.service';
   styleUrls: ['./list.component.css']
 })
 export class StudentsListComponent implements OnInit {
-
   students: StudentData[] = [];
 
   name: string;
@@ -46,8 +45,7 @@ export class StudentsListComponent implements OnInit {
     private dateService: DateService,
     private confirmService: ConfirmService,
     private categoriesService: CategoriesService
-  ) {
-  }
+  ) {}
 
   get listFromFilter(): StudentData[] {
     return this.students
@@ -73,9 +71,7 @@ export class StudentsListComponent implements OnInit {
   ngOnInit(): void {
     this.reload();
 
-    this.categoriesService
-      .getList()
-      .subscribe(list => this.categories = list);
+    this.categoriesService.getList().subscribe(list => (this.categories = list));
   }
 
   filterByName(item: StudentData): boolean {
@@ -115,14 +111,15 @@ export class StudentsListComponent implements OnInit {
 
   reload(): void {
     this.loading = true;
-    this.studentService
-      .getListData()
-      .subscribe(list => {
+    this.studentService.getListData().subscribe(
+      list => {
         this.students = list;
         this.loading = false;
-      }, error => {
+      },
+      error => {
         this.loading = false;
-      });
+      }
+    );
   }
 
   openStudent(id: number): void {
@@ -144,9 +141,7 @@ export class StudentsListComponent implements OnInit {
   deleteStudent(id: number): void {
     this.confirmService
       .confirm('Удалить ученика?')
-      .pipe(
-        mergeMap(() => this.studentService.deleteStudent(id))
-      )
+      .pipe(mergeMap(() => this.studentService.deleteStudent(id)))
       .subscribe(
         success => {
           this.noticeService.complete('Ученик удалён');

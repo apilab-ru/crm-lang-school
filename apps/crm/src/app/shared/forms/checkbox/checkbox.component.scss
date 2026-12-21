@@ -11,7 +11,7 @@ label {
   position: relative;
   margin-bottom: 0;
 
-  [type="checkbox"] {
+  [type='checkbox'] {
     opacity: 0;
     position: absolute;
 
@@ -23,7 +23,7 @@ label {
       min-height: $checkbox-size;
       padding-left: #{$checkbox-size + 10px};
       position: relative;
-      transition: color .1s ease-in;
+      transition: color 0.1s ease-in;
 
       &::before {
         border: 1px solid $border-input;
@@ -33,9 +33,10 @@ label {
         left: 0;
         position: absolute;
         top: 0;
-        transition: border .1s ease-in, background .1s ease-in;
+        transition:
+          border 0.1s ease-in,
+          background 0.1s ease-in;
         width: $checkbox-size;
-
       }
 
       &::after {
@@ -44,7 +45,9 @@ label {
         left: 0;
         position: absolute;
         top: 0;
-        transition: height .1s ease-in-out, width .1s ease-in-out;
+        transition:
+          height 0.1s ease-in-out,
+          width 0.1s ease-in-out;
         width: 0;
       }
     }
@@ -55,7 +58,6 @@ label {
     }
 
     &:not(:checked) {
-
       &[disabled] + .label {
         &::before {
           background: #fff9e5;
@@ -64,9 +66,7 @@ label {
     }
 
     &:checked {
-
       & + .label {
-
         &::after {
           border-bottom: 2px solid $primary;
           border-left: 2px solid $primary;
@@ -87,11 +87,9 @@ label {
         }
       }
     }
-
   }
 
-  &:hover [type="checkbox"] + .label:before {
+  &:hover [type='checkbox'] + .label:before {
     border-color: $border-input-focus;
   }
-
 }

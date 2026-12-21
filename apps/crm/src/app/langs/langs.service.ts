@@ -8,12 +8,10 @@ import { Observable, throwError } from 'rxjs';
   providedIn: 'root'
 })
 export class LangsService {
-
   /** Cached list, shared between all concurrent subscribers. */
   private list$: Observable<Lang[]> = null;
 
-  constructor(private http: CrmHttpService) {
-  }
+  constructor(private http: CrmHttpService) {}
 
   getFullList(): Observable<Lang[]> {
     if (!this.list$) {
@@ -33,18 +31,15 @@ export class LangsService {
   }
 
   updateLang(form: Lang, id: number): Observable<BaseResponse> {
-    return this.http.patch<BaseResponse>(`langs/${id}`, form)
-      .pipe(tap(() => this.resetCache()));
+    return this.http.patch<BaseResponse>(`langs/${id}`, form).pipe(tap(() => this.resetCache()));
   }
 
   addLang(form: Lang): Observable<BaseResponse> {
-    return this.http.post<BaseResponse>(`langs`, form)
-      .pipe(tap(() => this.resetCache()));
+    return this.http.post<BaseResponse>(`langs`, form).pipe(tap(() => this.resetCache()));
   }
 
   delete(id: number): Observable<BaseResponse> {
-    return this.http.delete<BaseResponse>(`langs/${id}`)
-      .pipe(tap(() => this.resetCache()));
+    return this.http.delete<BaseResponse>(`langs/${id}`).pipe(tap(() => this.resetCache()));
   }
 
   resetCache(): void {

@@ -5,11 +5,9 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class SidebarService {
-
   isOpen = new BehaviorSubject<boolean>(true);
 
-  constructor() {
-  }
+  constructor() {}
 
   get isCollapse(): boolean {
     return !this.isOpen.getValue();

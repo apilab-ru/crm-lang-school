@@ -8,9 +8,7 @@ import { take } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class UsersService {
-
-  constructor(private http: CrmHttpService) {
-  }
+  constructor(private http: CrmHttpService) {}
 
   loadUser(id: number): Observable<UserClient> {
     return this.http.get<UserClient>(`users/${id}`);
@@ -21,23 +19,14 @@ export class UsersService {
   }
 
   addUser(user: UserClient): Observable<BaseResponse> {
-    return this.http.post<BaseResponse>('users', user)
-      .pipe(
-        take(1)
-      );
+    return this.http.post<BaseResponse>('users', user).pipe(take(1));
   }
 
   updateUser(user: UserClient, id: number): Observable<BaseResponse> {
-    return this.http.patch<BaseResponse>(`users/${id}`, user)
-      .pipe(
-        take(1)
-      );
+    return this.http.patch<BaseResponse>(`users/${id}`, user).pipe(take(1));
   }
 
   deleteUser(id: number): Observable<BaseResponse> {
-    return this.http.delete<BaseResponse>(`users/${id}`)
-      .pipe(
-        take(1)
-      );
+    return this.http.delete<BaseResponse>(`users/${id}`).pipe(take(1));
   }
 }

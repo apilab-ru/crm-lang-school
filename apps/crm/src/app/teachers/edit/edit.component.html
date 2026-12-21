@@ -1,14 +1,11 @@
 <app-modal>
-  <form class="modal-form box box-primary"
-        [formGroup]="form"
-        (submit)="send(); $event.preventDefault()">
+  <form class="modal-form box box-primary" [formGroup]="form" (submit)="send(); $event.preventDefault()">
     <div class="box-header with-border">
       <h3 class="box-title">{{ !teacher ? 'Добавление' : 'Редактирование' }} педагога</h3>
       <i class="action-close fa fa-fw fa-close" (click)="close()"></i>
     </div>
 
     <div class="box-body">
-
       <div class="form-group">
         <label>Имя</label>
         <app-input formControlName="name" placeholder="Имя"></app-input>
@@ -32,12 +29,8 @@
       <div class="form-group">
         <label class="field-name">Пол</label>
         <mat-radio-group formControlName="sex">
-          <mat-radio-button value="male">
-            Мужской
-          </mat-radio-button>
-          <mat-radio-button value="female">
-            Женский
-          </mat-radio-button>
+          <mat-radio-button value="male"> Мужской </mat-radio-button>
+          <mat-radio-button value="female"> Женский </mat-radio-button>
         </mat-radio-group>
       </div>
 
@@ -76,12 +69,10 @@
           </mat-option>
         </mat-select>
       </mat-form-field>
-
     </div>
 
     <div class="submit-line">
       <app-button class="submit"> Сохранить</app-button>
     </div>
-
   </form>
 </app-modal>

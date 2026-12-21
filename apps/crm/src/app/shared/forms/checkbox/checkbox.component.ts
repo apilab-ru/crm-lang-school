@@ -3,19 +3,15 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 type CheckboxValueChangeListener = (value: boolean) => void;
 type CheckboxTouchListener = () => void;
-const NOOP = _ => {
-};
+const NOOP = _ => {};
 
 @Component({
   selector: 'app-checkbox',
   templateUrl: './checkbox.component.html',
   styleUrls: ['./checkbox.component.scss'],
-  providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => AppCheckboxComponent), multi: true }
-  ]
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => AppCheckboxComponent), multi: true }]
 })
 export class AppCheckboxComponent implements ControlValueAccessor {
-
   disabled = false;
 
   private propagateChange = NOOP;
@@ -33,7 +29,7 @@ export class AppCheckboxComponent implements ControlValueAccessor {
 
   writeValue(value: boolean): void {
     if (typeof value !== 'undefined') {
-      setTimeout(() => this.checkboxValue = value);
+      setTimeout(() => (this.checkboxValue = value));
     }
   }
 
@@ -41,11 +37,9 @@ export class AppCheckboxComponent implements ControlValueAccessor {
     this.propagateChange = fn;
   }
 
-  registerOnTouched(fn: CheckboxTouchListener): void {
-  }
+  registerOnTouched(fn: CheckboxTouchListener): void {}
 
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
-
 }

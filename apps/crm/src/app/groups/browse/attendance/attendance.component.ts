@@ -25,7 +25,6 @@ import { NoticeService } from '../../../shared/notice.service';
   styleUrls: ['./attendance.component.scss']
 })
 export class GroupAttendanceComponent extends ManagedComponent implements OnInit {
-
   form: FormGroup;
 
   group: GroupData;
@@ -46,13 +45,15 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
 
   private readonly debounceTime = 1500;
 
-  constructor(private fb: FormBuilder,
-              private groupBrowseService: GroupBrowseService,
-              private spinner: SpinnerService,
-              private dateService: DateService,
-              private attendanceService: AttendanceService,
-              private notice: NoticeService,
-              private groupsService: GroupsService) {
+  constructor(
+    private fb: FormBuilder,
+    private groupBrowseService: GroupBrowseService,
+    private spinner: SpinnerService,
+    private dateService: DateService,
+    private attendanceService: AttendanceService,
+    private notice: NoticeService,
+    private groupsService: GroupsService
+  ) {
     super();
     this.initForm();
   }
@@ -66,9 +67,9 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       .getGroup()
       .pipe(
         take(1),
-        tap(group => this.group = group),
+        tap(group => (this.group = group)),
         mergeMap(group => this.groupsService.getListStudents(group.id)),
-        tap(students => this.students = students)
+        tap(students => (this.students = students))
       )
       .subscribe(group => {
         const date = this.dateService.getDtoNow();
@@ -78,9 +79,7 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
         this.loadLessons(date);
       });
 
-    this.attendanceService
-      .getStatuses()
-      .subscribe(list => this.statuses = list);
+    this.attendanceService.getStatuses().subscribe(list => (this.statuses = list));
   }
 
   initForm(): void {
@@ -88,22 +87,20 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       date: null
     });
 
-    this.form.valueChanges
-      .pipe(takeUntil(this.destroyed))
-      .subscribe((res: AttendanceForm) => {
-        this.loadLessons(res.date);
-      });
+    this.form.valueChanges.pipe(takeUntil(this.destroyed)).subscribe((res: AttendanceForm) => {
+      this.loadLessons(res.date);
+    });
 
-    this.homeWorkControl
-      .valueChanges
+    this.homeWorkControl.valueChanges
       .pipe(
         debounceTime(this.debounceTime),
         takeUntil(this.destroyed),
         filter(homeWork => homeWork !== this.lessonAttendance.home_work)
-      ).subscribe(homeWork => {
-      this.lessonAttendance.home_work = homeWork;
-      this.updateLessonAttendee();
-    });
+      )
+      .subscribe(homeWork => {
+        this.lessonAttendance.home_work = homeWork;
+        this.updateLessonAttendee();
+      });
   }
 
   loadLessons(date: DateDto): void {
@@ -115,9 +112,7 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       .getLessonsGroup(this.group.id)
       .pipe(
         take(1),
-        map(list => list.filter(
-          it => it.day_week === dayWeek || this.dateService.isSameDateDto(it.date, date)
-        ))
+        map(list => list.filter(it => it.day_week === dayWeek || this.dateService.isSameDateDto(it.date, date)))
       )
       .subscribe(list => {
         this.lessons = list.sort((a, b) => this.dateService.timeDtoCompare(a.time_start, b.time_start));
@@ -168,11 +163,8 @@ export class GroupAttendanceComponent extends ManagedComponent implements OnInit
       date: this.date,
       time: this.selected.time_start
     };
-    this.groupsService
-      .updateLessonAttendance(attendee)
-      .subscribe(() => {
-        this.notice.complete('Домашнее задание сохранено');
-      });
+    this.groupsService.updateLessonAttendance(attendee).subscribe(() => {
+      this.notice.complete('Домашнее задание сохранено');
+    });
   }
-
 }

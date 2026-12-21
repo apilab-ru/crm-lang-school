@@ -10,10 +10,9 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-courses-list',
-  templateUrl: './list.component.html',
+  templateUrl: './list.component.html'
 })
 export class CoursesListComponent implements OnInit {
-
   loading = false;
 
   list: CourseData[] = [];
@@ -30,14 +29,11 @@ export class CoursesListComponent implements OnInit {
     private confirmService: ConfirmService,
     private coursesService: CoursesService,
     private notice: NoticeService,
-    private router: Router,
-  ) {
-  }
+    private router: Router
+  ) {}
 
   get listFromFilter(): Course[] {
-    return this.list
-      .filter(this.filterByName.bind(this))
-      .filter(this.filterByLang.bind(this));
+    return this.list.filter(this.filterByName.bind(this)).filter(this.filterByLang.bind(this));
   }
 
   ngOnInit() {
@@ -60,14 +56,15 @@ export class CoursesListComponent implements OnInit {
 
   reload(): void {
     this.loading = true;
-    this.coursesService
-      .getListData()
-      .subscribe(list => {
+    this.coursesService.getListData().subscribe(
+      list => {
         this.list = list;
         this.loading = false;
-      }, error => {
+      },
+      error => {
         this.loading = false;
-      });
+      }
+    );
   }
 
   openCourse(id: number): void {
@@ -87,13 +84,11 @@ export class CoursesListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    this.confirmService
-      .confirm('Удалить?', 'Удалить')
-      .subscribe(() => {
-        this.coursesService.delete(id).subscribe(() => {
-          this.reload();
-          this.notice.complete('Курс удалён');
-        });
+    this.confirmService.confirm('Удалить?', 'Удалить').subscribe(() => {
+      this.coursesService.delete(id).subscribe(() => {
+        this.reload();
+        this.notice.complete('Курс удалён');
       });
+    });
   }
 }
