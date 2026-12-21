@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema.json
+doctrine:
+    dbal:
+        url: '%env(resolve:DATABASE_URL)%'
+
+        # IMPORTANT: You MUST configure your server version,
+        # either here or in the DATABASE_URL env var (see .env file)
+        #server_version: '16'
+
+        profiling_collect_backtrace: '%kernel.debug%'
+
+        # Doctrine manages only tables that have entities. The other tables were
+        # created by migrations for the legacy data (src/Migrations) and get
+        # entities as their endpoints are built: add them here when they do,
+        # or `doctrine:migrations:diff` would propose dropping them.
+        schema_filter: '~^(users|api_tokens|students|teachers|langs|levels|categories|sources|attendance_status|courses|links|groups|lessons|attendance|attendance_students|transactions|leads|lead_statuses|doctrine_migration_versions)$~'
+    orm:
+        validate_xml_mapping: true
+        use_schema_editor_api: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore
+        identity_generation_preferences:
+            Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
+        auto_mapping: true
+        mappings:
+            App:
+                dir: '%kernel.project_dir%/src/Entity'
+                prefix: 'App\Entity'
+
+when@test:
+    doctrine:
+        dbal:
+            # crm -> crm_test ("TEST_TOKEN" is set by ParaTest)
+            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+
+when@prod:
+    doctrine:
+        orm:
+            query_cache_driver:
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                pool: doctrine.result_cache_pool
+
+    cache:
+        pools:
+            doctrine.result_cache_pool: null
+            doctrine.system_cache_pool:
+                adapter: cache.system

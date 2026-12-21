@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# All API routes live under /api, the same prefix the Angular client calls
+# (and the dev proxy in apps/crm/proxy.conf.json forwards).
+#   bin/console debug:router
+
+controllers:
+    resource: routing.controllers
+    prefix: /api
+    defaults:
+        _format: json
