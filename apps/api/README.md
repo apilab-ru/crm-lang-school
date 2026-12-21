@@ -44,9 +44,10 @@ createdb -O crm crm_test             # tests: the "_test" suffix is added automa
 
 ## Restoring the database dump
 
-The data comes from the legacy MySQL database (`crm_lang`, test data). It was converted once to this
+The data comes from the legacy MySQL database (`crm_lang`). All of it is generated: there are no real people
+or contacts in it. It was converted once to this
 PostgreSQL schema and saved as a PostgreSQL dump (schema + data, without `api_tokens` rows).
-The dump is not in the repository because it contains personal data. Restore it into an empty database:
+The dump is not in the repository. Restore it into an empty database:
 
 ```sh
 dropdb crm && createdb -O crm crm      # start from an empty database

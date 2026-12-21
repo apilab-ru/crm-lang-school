@@ -10,9 +10,14 @@
     "api:setup": "nx run api:setup",
     "api:serve": "nx run api:serve",
     "api:test": "nx run api:test",
-    "graph": "nx graph"
+    "lint": "nx run api:lint",
+    "lint:crm": "npm --prefix apps/crm run lint",
+    "graph": "nx graph",
+    "prettify": "prettier --write .",
+    "prettify:check": "prettier --check ."
   },
   "devDependencies": {
-    "nx": "24.1.1"
+    "nx": "24.1.1",
+    "prettier": "3.10.3"
   }
 }
