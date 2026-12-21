@@ -341,7 +341,6 @@ Lead {
   id: number
   name: string
   phone: string
-  email: string
   comment: string
   status: 'new' | 'work' | 'cancel' | 'complete'
   sources: number[]          // Source ids
@@ -606,13 +605,15 @@ ResponseLeadStatistic {
 }
 ```
 
-- Buckets [inferred]:
+- Buckets:
   - `day`: one bucket per calendar day, inclusive of `from` and `to`.
   - `week`: the Monday of each week.
   - `month`: the 1st of the month. The client shows the month name.
   - `year`: Jan 1. The client shows the year.
-- Each array holds the count of leads **created** in that bucket, grouped by their **current** status. Emit zero-filled buckets so the chart has no gaps. **[inferred]**
-- `totalStatistic` covers the same range. `total` is the sum of the four counts. **[inferred]**
+- Each array holds the count of leads **created** in that bucket, grouped by their **current** status. Empty buckets are zero-filled.
+- Only leads created from `from` to `to` are counted, also when the first bucket starts before `from`.
+- `totalStatistic` covers the same range. `total` is the sum of the four counts.
+- 400 for an unknown mode, an impossible date, `from` after `to`, or more than 3700 buckets.
 
 `GET statistic` response:
 
@@ -620,11 +621,9 @@ ResponseLeadStatistic {
 Statistic { leads: number; leadsWeek: number; students: number; groups: number }
 ```
 
-[inferred]:
-
-- `leads`: open leads (no `student_id`, status not `cancel`/`complete`), or all leads.
-- `leadsWeek`: leads created in the last 7 days.
-- `students`: number of students.
+- `leads`: all leads (the dashboard card says "Лидов всего").
+- `leadsWeek`: leads created in the last 7 days, today included.
+- `students`: number of students, hidden ones excluded.
 - `groups`: number of non-archived groups.
 
 ### 6.10 Courses, languages, lookups
@@ -799,7 +798,7 @@ These are places where the client is inconsistent with itself or leaves somethin
 | 7 | ~~`AuthSend.type` is typed as `UserRole`.~~ | Fixed: it is now `UserAuthType`. |
 | 8 | The add and remove group-member calls are typed as returning `Student[]`. | Return `BaseResponse`; nothing reads the body. |
 | 9 | Only the client defines `Lead.date_create` (as today). | The server should default it when null and always maintain `date_change`. |
-| 10 | The meanings of `GroupStudentStatistic` fields, the `Statistic` counters and the lead-statistic bucketing are not defined anywhere. | Confirm the [inferred] definitions in §6.5 and §6.9. |
+| 10 | The meanings of `GroupStudentStatistic` fields, the `Statistic` counters and the lead-statistic bucketing are not defined anywhere. | §6.5 and §6.9 describe what the API does. |
 | 11 | The billing model (§7.3) is inferred. | Confirm: charge per attended lesson = `group.cost`? Is it skipped for groups linked to a pre-paid `course.total_price`? |
 | 12 | Attendance is keyed by time, not by lesson id (§7.4). | Accept for now. Plan a `lesson_id` link later. |
 | 13 | ~~`remember: false` gives the client no token.~~ | Fixed: the token is always returned; the client keeps it in `sessionStorage` (§2.1). |
@@ -853,7 +852,7 @@ attendance_details   id, lesson_attendance_id FK, student_id FK, status_id FK NU
 transactions     id, type ENUM(deposit,payment,withdrawal), entity_type ENUM(student,user),
                  entity_id, value DECIMAL > 0, description, created_at DATETIME,
                  attendance_detail_id FK NULL UNIQUE               -- idempotent lesson charges
-leads            id, name, phone, email, comment, status ENUM(new,work,cancel,complete),
+leads            id, name, phone, comment, status ENUM(new,work,cancel,complete),
                  student_id FK NULL, date_create DATE, date_change DATE
 lead_sources     lead_id, source_id
 ```

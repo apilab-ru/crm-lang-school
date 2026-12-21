@@ -50,6 +50,12 @@ final class Permission
     /** Homework of a held lesson (record rules: Voter\GroupVoter). */
     public const ATTENDANCE_EDIT = 'attendance.edit';
 
+    /** Leads: list, create, update, delete. */
+    public const LEADS_MANAGE = 'leads.manage';
+
+    /** The dashboard: totals and the lead statistic. */
+    public const STATISTICS_VIEW = 'statistics.view';
+
     /** @var array<string, list<string>> permission => roles that have it */
     public const MATRIX = [
         self::CATALOG_EDIT => ['admin', 'manager'],
@@ -65,5 +71,7 @@ final class Permission
         self::STUDENT_BALANCE_VIEW => ['admin', 'manager', 'student'],
         self::TRANSACTIONS_MANAGE => ['admin', 'manager'],
         self::ATTENDANCE_EDIT => ['admin', 'manager', 'teacher'],
+        self::LEADS_MANAGE => ['admin', 'manager'],
+        self::STATISTICS_VIEW => ['admin', 'manager'],
     ];
 }

@@ -216,6 +216,32 @@ final class TestData
         );
     }
 
+    /** The lead status lookup rows. Needed before lead(). @return array<string, int> key => id */
+    public function leadStatuses(): array
+    {
+        $ids = [];
+        foreach (['new' => 'Новый', 'work' => 'В работе', 'cancel' => 'Отменён', 'complete' => 'Завершён'] as $key => $name) {
+            $ids[$key] = (int) $this->db->fetchOne('INSERT INTO lead_statuses (name, key) VALUES (?, ?) RETURNING id', [$name, $key]);
+        }
+
+        return $ids;
+    }
+
+    /** @return int lead id */
+    public function lead(string $name = 'Lead', string $status = 'new', ?string $dateCreate = null, ?string $phone = null, ?string $comment = null, ?int $studentId = null): int
+    {
+        return (int) $this->db->fetchOne(
+            'INSERT INTO leads (name, status, date_create, phone, comment, student_id)
+             VALUES (?, (SELECT id FROM lead_statuses WHERE key = ?), ?, ?, ?, ?) RETURNING id',
+            [$name, $status, $dateCreate ?? gmdate('Y-m-d'), $phone, $comment, $studentId],
+        );
+    }
+
+    public function leadSource(int $leadId, int $sourceId): void
+    {
+        $this->db->insert('leads_sources', ['lead_id' => $leadId, 'source_id' => $sourceId]);
+    }
+
     public function member(Student $student, int $groupId): void
     {
         $this->db->insert('members', ['student_id' => $student->getId(), 'group_id' => $groupId]);

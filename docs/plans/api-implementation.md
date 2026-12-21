@@ -243,7 +243,7 @@ own, past and foreign groups).
   - `students/browse/attendance`: the page failed on a mark without a status (117 in the restored
     data).
 
-## Phase 8. Leads and statistics (1.5 days)
+## Phase 8. Leads and statistics (1.5 days) · done 2026-12-21
 
 `GET/POST leads`, `PATCH/DELETE leads/{id}`, `GET leads/statistic/{from}/{to}/{mode}`, `GET statistic`.
 
@@ -254,6 +254,21 @@ own, past and foreign groups).
   column or drop it from the contract.
 - Statistic buckets day/week/month/year with zero-filled gaps (§6.9), one SQL query with
   `generate_series`.
+
+*Done*, with tests for every role.
+- Admins and managers only (`Permission::LEADS_MANAGE`, `STATISTICS_VIEW`).
+- `email` is dropped from the contract: the form has no field for it.
+- `date_create` and `date_change` are dates. Migration `Version20261221210000` converts
+  `date_create`: the legacy values are local midnight stored in UTC, so 4 hours are added before
+  the time is cut off. It also seeds the four statuses on an empty database.
+- A new lead gets a history row. A later row is added only when the status changes.
+- `date_change` is set on create and on every update.
+- `student_id` must be a visible student; a lead already linked to a hidden student keeps it.
+  Linking a student doesn't change the status.
+- **D5**: `statistic.leads` counts all leads (the card says "Лидов всего"), `leadsWeek` the last
+  7 days.
+- Checked on the restored dump with the repository queries; the client screens were not clicked
+  through (Phase 10).
 
 ## Phase 9. Contract document (1 day, blocked by D3)
 
