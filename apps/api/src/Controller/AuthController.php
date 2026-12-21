@@ -2,10 +2,12 @@
 
 namespace App\Controller;
 
+use App\Dto\DemoLoginRequest;
 use App\Dto\LoginRequest;
 use App\Http\ApiException;
 use App\Security\AccountRegistry;
 use App\Security\AccountUser;
+use App\Security\DemoAccounts;
 use App\Security\TokenService;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Http\ApiJsonResponse;
@@ -47,6 +49,21 @@ final class AuthController
             $account->setPassword($this->hasher->hashPassword($user, $request->password));
             $this->em->flush();
         }
+
+        return new ApiJsonResponse([
+            'token' => $this->tokens->issue($account),
+            'user' => $account->toClient(),
+        ]);
+    }
+
+    /** Password-less login for the portfolio demo: opens the demo account of the role. */
+    #[Route('/demo', name: 'demo', methods: ['POST'])]
+    public function demo(
+        #[MapRequestPayload(validationFailedStatusCode: 400)] DemoLoginRequest $request,
+        DemoAccounts $demoAccounts,
+    ): ApiJsonResponse {
+        $account = $demoAccounts->find($request->role)
+            ?? throw ApiException::notFound('Демо-аккаунт для этой роли недоступен');
 
         return new ApiJsonResponse([
             'token' => $this->tokens->issue($account),

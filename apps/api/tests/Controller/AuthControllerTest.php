@@ -9,6 +9,7 @@ use App\Enum\StaffRole;
 use App\Security\AccountUser;
 use App\Tests\DatabaseTestCase;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class AuthControllerTest extends DatabaseTestCase
@@ -158,6 +159,53 @@ final class AuthControllerTest extends DatabaseTestCase
 
         $this->login('teacher@mail.ru', 'teacher-pass', 'teacher');
         self::assertResponseStatusCodeSame(401);
+    }
+
+    #[DataProvider('demoRoles')]
+    public function testDemoLoginOpensTheAccountOfTheRole(string $role): void
+    {
+        $this->data->user(StaffRole::Manager);
+        $this->data->teacher();
+        $this->data->student();
+
+        $data = $this->json('POST', '/api/auth/demo', ['role' => $role]);
+        self::assertResponseIsSuccessful();
+        self::assertSame($role, $data['user']['role']);
+
+        $me = $this->json('GET', '/api/auth/me', token: $data['token']);
+        self::assertResponseIsSuccessful();
+        self::assertSame($data['user'], $me);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function demoRoles(): iterable
+    {
+        foreach (['admin', 'manager', 'teacher', 'student'] as $role) {
+            yield $role => [$role];
+        }
+    }
+
+    public function testDemoLoginWithoutTheAccountIs404(): void
+    {
+        $this->json('POST', '/api/auth/demo', ['role' => 'corporate']);
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testDemoLoginRefusesAnAccountWhoseRoleChanged(): void
+    {
+        $this->data->user(StaffRole::Admin); // id 2, configured as the demo manager
+
+        $this->json('POST', '/api/auth/demo', ['role' => 'manager']);
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testDemoLoginWithUnknownRoleIs400(): void
+    {
+        $this->json('POST', '/api/auth/demo', ['role' => 'boss']);
+
+        self::assertResponseStatusCodeSame(400);
     }
 
     public function testWrongPasswordIs401(): void

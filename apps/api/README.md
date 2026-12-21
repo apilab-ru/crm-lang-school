@@ -70,6 +70,7 @@ replaced with a modern hash (`migrate_from` in `security.yaml`) on the first suc
 | Endpoint | |
 |---|---|
 | `POST /api/auth/login` | `{login, password, type}` → `{token, user}`; 401 on bad credentials |
+| `POST /api/auth/demo` | `{role}` → `{token, user}`; no password, opens the account set for the role in `DEMO_ACCOUNTS` (`.env`); 404 when there is none |
 | `GET /api/auth/me` | current account (`UserClient`) |
 | `POST /api/auth/logout` | revokes the token |
 | `GET /api/health` | public; `{status, database}` |

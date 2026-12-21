@@ -35,7 +35,7 @@ export class UserService {
   }
 
   auth(form: AuthSend, remember: boolean): Observable<UserClient> {
-    return this.http.post<AuthResponse>('auth/login', form)
+    return this.http.post<AuthResponse>('auth/demo', form)
       .pipe(
         take(1),
         tap(response => saveToken(response.token, remember)),

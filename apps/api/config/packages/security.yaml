@@ -36,7 +36,7 @@ security:
     # App\Security\Permission (role matrix) and App\Security\Voter\* (record rules).
     # Only the first matching rule is applied.
     access_control:
-        - { path: ^/api/auth/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/auth/(login|demo)$, roles: PUBLIC_ACCESS }
         - { path: ^/api/health$, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
 

@@ -110,6 +110,14 @@ Stateless Bearer-token authentication. **[client]**
 
 ### 2.2 Endpoints
 
+#### `POST auth/demo`: log in to a demo account
+
+The portfolio login form uses this endpoint instead of `auth/login`. No password is needed.
+
+- Request: `{ "role": "admin" }`, one of `admin`, `manager`, `corporate`, `teacher`, `student`.
+- Response 200: same as `POST auth/login`.
+- 400 for an unknown role, 404 when no demo account is configured for the role (`DEMO_ACCOUNTS`).
+
 #### `POST auth/login`: log in
 
 Request:
@@ -382,6 +390,7 @@ Each endpoint lists who may call it, using the roles A = admin, M = manager, C =
 | Method & path | Request | Response | Roles |
 |---|---|---|---|
 | `POST auth/login` | `{login, password, type}` | `{token, user: UserClient}` | public |
+| `POST auth/demo` | `{role}` | `{token, user: UserClient}` | public |
 | `GET auth/me` | — | `UserClient` | any authenticated |
 | `POST auth/logout` | — | `BaseResponse` | any authenticated |
 
@@ -871,6 +880,7 @@ Serialization helpers needed everywhere:
 
 ```
 POST   auth/login
+POST   auth/demo
 GET    auth/me
 POST   auth/logout
 

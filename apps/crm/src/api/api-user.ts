@@ -63,24 +63,3 @@ export interface User extends Entity {
 export interface UserClient extends User {
   company: string;
 }
-
-export enum UserAuthType {
-  user = 'user',
-  student = 'student',
-  teacher = 'teacher'
-}
-
-export const USER_AUTH_TYPE_LIST = [
-  {
-    key: UserAuthType.user,
-    name: 'Пользователь'
-  },
-  {
-    key: UserAuthType.student,
-    name: 'Ученик'
-  },
-  {
-    key: UserAuthType.teacher,
-    name: 'Педагог'
-  }
-];

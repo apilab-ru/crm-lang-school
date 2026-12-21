@@ -1,11 +1,10 @@
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { UserService } from '../../core/user.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthSend, User, USER_AUTH_TYPE_LIST, UserAuthType } from '../../../api';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { User, USER_ROLE_LIST, UserRole } from '../../../api';
 import { NoticeService } from '../notice.service';
 import { SpinnerService } from '../../core/spinner.service';
 import { Router } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-auth',
@@ -18,9 +17,7 @@ export class AuthComponent implements OnInit {
 
   user: User = null;
 
-  type = UserAuthType.user;
-
-  typeList = USER_AUTH_TYPE_LIST;
+  roleList = USER_ROLE_LIST;
 
   constructor(
     private fb: FormBuilder,
@@ -30,8 +27,7 @@ export class AuthComponent implements OnInit {
     private userService: UserService,
   ) {
     this.form = this.fb.group({
-      login: ['', Validators.required], // admin@admin.ru
-      password: ['', Validators.required], // admin
+      role: UserRole.admin,
       remember: true
     });
   }
@@ -50,40 +46,29 @@ export class AuthComponent implements OnInit {
   }
 
   auth(): void {
-    if (this.form.invalid) {
-      this.noticeService.error('Заполните обязательные поля!');
-      return;
-    }
-
-    const { login, password, remember } = this.form.getRawValue();
-    const form: AuthSend = { login, password, type: this.type };
+    const { role, remember } = this.form.getRawValue();
 
     this.spinner.show();
 
-    this.userService.auth(form, remember)
+    this.userService.auth({ role }, remember)
       .subscribe(
-        () => {
+        user => {
           this.noticeService.complete('Добро пожаловать !');
-          switch (form.type) {
-            case UserAuthType.user:
+          switch (user.role) {
+            case UserRole.student:
+              this.router.navigate(['/students', user.id]);
+              break;
+
+            case UserRole.teacher:
+              this.router.navigate(['/teachers', user.id]);
+              break;
+
+            default:
               this.router.navigate(['/']);
-              break;
-
-            case UserAuthType.student:
-              this.router.navigate(['/students', this.user.id]);
-              break;
-
-            case UserAuthType.teacher:
-              this.router.navigate(['/teachers', this.user.id]);
-              break;
           }
         },
-        (error: HttpErrorResponse) => {
-          // Only 401 means wrong credentials. Other errors (server down, 500, ...)
-          // are already shown by CrmHttpService via NoticeService.
-          if (error && error.status === 401) {
-            this.noticeService.error('Логин или пароль не верны');
-          }
+        () => {
+          // Errors are already shown by CrmHttpService via NoticeService.
         })
       .add(() => this.spinner.hide());
   }

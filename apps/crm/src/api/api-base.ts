@@ -1,4 +1,4 @@
-import { UserAuthType, UserClient } from './api-user';
+import { UserClient, UserRole } from './api-user';
 
 export interface BaseResponse {
   error?: string;
@@ -6,14 +6,12 @@ export interface BaseResponse {
   id?: number;
 }
 
-/** Body of `POST auth/login`. */
+/** Body of `POST auth/demo`: opens the demo account of the role, no password needed. */
 export interface AuthSend {
-  login: string;
-  password: string;
-  type: UserAuthType;
+  role: UserRole;
 }
 
-/** Response of `POST auth/login`. The token is sent back as `Authorization: Bearer <token>`. */
+/** Response of `POST auth/demo`. The token is sent back as `Authorization: Bearer <token>`. */
 export interface AuthResponse {
   token: string;
   user: UserClient;

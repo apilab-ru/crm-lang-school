@@ -14,7 +14,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class PermissionDeclarationTest extends KernelTestCase
 {
     private const OPEN_TO_ANY_ACCOUNT = [
-        'auth_login', 'auth_me', 'auth_logout', 'health',
+        'auth_login', 'auth_demo', 'auth_me', 'auth_logout', 'health',
         'levels', 'sources', 'categories', 'attendance_statuses',
         'langs_list', 'courses_list', 'courses_show', 'teachers_list',
         'groups_list',
