@@ -19,8 +19,12 @@ class LinkRepository extends ServiceEntityRepository
         parent::__construct($registry, Link::class);
     }
 
-    /** @return list<Link> */
-    public function findFor(LinkEntity $entity, int $entityId): array
+    /**
+     * @param int|list<int> $entityId one record or several
+     *
+     * @return list<Link>
+     */
+    public function findFor(LinkEntity $entity, int|array $entityId): array
     {
         return $this->findBy(['entity' => $entity, 'entityId' => $entityId], ['id' => 'ASC']);
     }

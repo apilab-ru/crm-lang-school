@@ -41,6 +41,44 @@ final class Input
         return null === $value ? null : number_format($value, 2, '.', '');
     }
 
+    /** @throws ApiException 400 when the value is not a whole number from 0 to 10 (docs/api-spec.md §4) */
+    public static function loyalty(int|float|string|null $value, string $label): ?int
+    {
+        $value = self::count($value, $label);
+        if (null !== $value && $value > 10) {
+            throw ApiException::badRequest(sprintf('Поле «%s» должно быть от 0 до 10', $label));
+        }
+
+        return $value;
+    }
+
+    /**
+     * Ids of a multiple select: numbers or numeric strings; `null` and "" mean none.
+     *
+     * @param array<mixed>|string|null $values
+     *
+     * @return list<int> unique ids
+     *
+     * @throws ApiException 400 for anything else
+     */
+    public static function ids(array|string|null $values, string $label): array
+    {
+        if (null === $values || '' === $values) {
+            return [];
+        }
+
+        $ids = [];
+        foreach (\is_array($values) ? $values : [$values] as $value) {
+            $id = filter_var($value, \FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2147483647]]);
+            if (false === $id || \is_bool($value)) {
+                throw ApiException::badRequest(sprintf('Поле «%s»: некорректный список', $label));
+            }
+            $ids[$id] = $id;
+        }
+
+        return array_values($ids);
+    }
+
     private static function number(int|float|string|null $value, string $label): ?float
     {
         if (\is_string($value)) {

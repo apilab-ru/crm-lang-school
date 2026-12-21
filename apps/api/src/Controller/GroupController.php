@@ -14,6 +14,7 @@ use App\Http\ApiException;
 use App\Http\ApiJsonResponse;
 use App\Http\Input;
 use App\Repository\GroupRepository;
+use App\Repository\StudentRepository;
 use App\Security\AccessScope;
 use App\Security\AccountUser;
 use App\Security\Permission;
@@ -37,6 +38,7 @@ final class GroupController
 {
     public function __construct(
         private readonly GroupRepository $groups,
+        private readonly StudentRepository $students,
         private readonly AccessScope $scope,
         private readonly EntityManagerInterface $em,
     ) {
@@ -117,10 +119,7 @@ final class GroupController
     #[IsGranted(GroupVoter::VIEW, subject: 'group', statusCode: 404)]
     public function students(Group $group, #[CurrentUser] AccountUser $me): ApiJsonResponse
     {
-        return new ApiJsonResponse(array_map(
-            static fn (Student $s): array => $s->toCard(),
-            $this->groups->members($group, $this->scope->studentIds($me)),
-        ));
+        return new ApiJsonResponse($this->students->cards($this->groups->members($group, $this->scope->studentIds($me))));
     }
 
     /** Enrolling twice is a no-op (§7.2). */

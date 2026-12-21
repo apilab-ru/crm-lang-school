@@ -26,6 +26,21 @@ final class Permission
     /** Groups: create, update, delete, archive (record rules for members/schedule: Voter\GroupVoter). */
     public const GROUPS_MANAGE = 'groups.manage';
 
+    /** The student list, scoped by AccessScope (record rules: Voter\StudentVoter). */
+    public const STUDENTS_LIST = 'students.list';
+
+    /** Students and their courses: create, update, delete. */
+    public const STUDENTS_MANAGE = 'students.manage';
+
+    /** A student's marks for teachers: a student gives its own. */
+    public const TEACHER_RATE = 'teacher.rate';
+
+    /** Manuals of a student: course links and personal links. */
+    public const STUDENT_MANUALS_VIEW = 'student_manuals.view';
+
+    /** Personal links of a student (links/student/{id}). */
+    public const STUDENT_LINKS_EDIT = 'student_links.edit';
+
     /** @var array<string, list<string>> permission => roles that have it */
     public const MATRIX = [
         self::CATALOG_EDIT => ['admin', 'manager'],
@@ -33,5 +48,10 @@ final class Permission
         self::USERS_MANAGE => ['admin', 'manager'],
         self::TEACHERS_MANAGE => ['admin', 'manager'],
         self::GROUPS_MANAGE => ['admin', 'manager'],
+        self::STUDENTS_LIST => ['admin', 'manager', 'corporate', 'teacher'],
+        self::STUDENTS_MANAGE => ['admin', 'manager'],
+        self::TEACHER_RATE => ['admin', 'manager', 'student'],
+        self::STUDENT_MANUALS_VIEW => ['admin', 'manager', 'teacher', 'student'],
+        self::STUDENT_LINKS_EDIT => ['admin', 'manager', 'teacher'],
     ];
 }

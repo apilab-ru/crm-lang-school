@@ -43,7 +43,11 @@ export class StudentGroupCardComponent implements OnInit {
   }
 
   updateLoyalty(rate: number): void {
-    this.group.loyalty.loyalty = rate;
+    // No mark yet: the group comes without `loyalty`.
+    this.group.loyalty = {
+      teacher_id: this.group.teacher_id,
+      loyalty: rate
+    };
     this.studentService
       .updateTeacherRate(this.student.id, this.group.teacher_id, rate)
       .subscribe(() => {

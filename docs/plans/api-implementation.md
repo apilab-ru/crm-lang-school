@@ -136,7 +136,7 @@ own, past and foreign groups).
   all statuses, `students_count` counts visible members.
 - Migration: indexes on `groups.level_id` and `groups.lang_id`.
 
-## Phase 5. Students (2 days)
+## Phase 5. Students (2 days) · done 2026-12-21
 
 | Endpoints | Notes |
 |---|---|
@@ -148,6 +148,25 @@ own, past and foreign groups).
 
 - `sources: number[]`: the legacy text column holds source ids. Migrate it to a
   `student_sources` link table (spec §10) with a data migration, then drop the column.
+
+*Done*, with tests for every role.
+- Access: `StudentVoter::VIEW` (AccessScope, 404) for reading; role permissions for the list,
+  writes, marks, manuals and personal links. A student gets 403 on the list.
+- Corporate users also read `loyalty` and `courses` of their own employees: the client loads the
+  marks together with the groups tab, and spec §8 gives them the courses. Manuals stay closed (403).
+- Only the name is required. An empty e-mail is stored as `null`. The e-mail of a hidden student
+  stays taken (409). `loyalty` defaults to 5 on create.
+- `corporate_manager` must be a corporate user. It may be empty (the restored data has such
+  students) and is cleared for type `simple`.
+- `attendee_count` counts attendance rows whose status has `visited = true` (D5). The endpoint
+  returns current memberships of every status.
+- A student rates only teachers of its current and past groups; admins and managers any teacher.
+- `manuals.links`: the student's own courses plus the courses of its current groups.
+- Delete keeps the memberships, so restoring a student only needs `deleted_at` cleared.
+- Migration `Version20261221120000`: source ids without a row in `sources` are dropped. In the
+  restored data these are 35 students with `0` and 15 with the deleted source 2.
+- Client fix: `updateLoyalty()` in `students/browse/groups/card` failed when the student had no mark
+  for the teacher yet, so a first mark couldn't be given.
 
 ## Phase 6. Transactions and balances (1 day)
 

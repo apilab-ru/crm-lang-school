@@ -55,10 +55,6 @@ class Student implements AuthAccount
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $address = null;
 
-    /** Legacy: source id(s) as text. The API exposes it as `sources: number[]`. */
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $sources = null;
-
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Lang $lang = null;
@@ -223,18 +219,6 @@ class Student implements AuthAccount
         return $this;
     }
 
-    public function getSources(): ?string
-    {
-        return $this->sources;
-    }
-
-    public function setSources(?string $sources): static
-    {
-        $this->sources = $sources;
-
-        return $this;
-    }
-
     public function getLang(): ?Lang
     {
         return $this->lang;
@@ -385,20 +369,15 @@ class Student implements AuthAccount
         ];
     }
 
-    /** @return list<int> source ids; the legacy column holds them as text ("3" or "1,4") */
-    public function getSourceIds(): array
-    {
-        preg_match_all('/\d+/', (string) $this->sources, $m);
-
-        return array_values(array_unique(array_map('intval', $m[0])));
-    }
-
     /**
      * The student card (docs/api-spec.md §5.2), also used by the lists. The password is never returned.
+     * StudentRepository::cards() loads the source ids for many students at once.
+     *
+     * @param list<int> $sourceIds
      *
      * @return array<string, mixed>
      */
-    public function toCard(): array
+    public function toCard(array $sourceIds): array
     {
         return [
             'id' => $this->id,
@@ -411,7 +390,7 @@ class Student implements AuthAccount
             'sex' => $this->sex?->value,
             'birthday' => DateDto::fromNullable($this->birthday),
             'address' => $this->address,
-            'sources' => $this->getSourceIds(),
+            'sources' => $sourceIds,
             'lang_id' => $this->lang?->getId(),
             'level_id' => $this->level?->getId(),
             'category_id' => $this->category?->getId(),

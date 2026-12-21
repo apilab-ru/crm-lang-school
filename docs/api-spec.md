@@ -415,9 +415,9 @@ Notes:
 | `GET students/{id}/groups` | — | `(Group & {attendee_count})[]` | A, M, T, C, S (self) |
 | `GET students/{id}/attendances` | — | `AttendanceStudent[]` (below) | A, M, T, C, S (self) |
 | `GET students/{id}/balance` | — | `{balance: number}` | A, M, S (self) |
-| `GET students/{id}/loyalty` | — | `{teacher_id, loyalty}[]` | A, M, T, S (self) |
+| `GET students/{id}/loyalty` | — | `{teacher_id, loyalty}[]` | A, M, T, C (own employees), S (self) |
 | `POST students/{id}/loyalty` | `{teacher_id, loyalty}` | `BaseResponse` | S (self), A, M |
-| `GET students/{id}/courses` | — | `{student_id, course_id}[]` | A, M, T, S (self) |
+| `GET students/{id}/courses` | — | `{student_id, course_id}[]` | A, M, T, C (own employees), S (self) |
 | `POST students/{id}/courses/{courseId}` | — | `BaseResponse` | A, M |
 | `DELETE students/{id}/courses/{courseId}` | — | `BaseResponse` | A, M |
 | `GET students/{id}/manuals` | — | `{links: Link[], linksStudent: Link[]}` | A, M, T, S (self) |
@@ -446,7 +446,7 @@ Notes:
 
 The client looks up the group name in `GET groups`, so that call must return every group that appears here (see §6.5).
 
-**`loyalty`** is the student's rating of their group's teacher, from 0 to 10. There is one row per (student, teacher). `POST` is an upsert.
+**`loyalty`** is the student's rating of their group's teacher, from 0 to 10. There is one row per (student, teacher). `POST` is an upsert. A student may rate only the teachers of its current and past groups. Corporate users can read the marks of their employees, because the client loads them together with the groups tab. **[client]**
 
 **`manuals`** [inferred]:
 

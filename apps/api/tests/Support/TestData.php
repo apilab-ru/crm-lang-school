@@ -128,13 +128,54 @@ final class TestData
     }
 
     /** @return int group id */
-    public function group(Teacher $teacher, ?Lang $lang = null, string $status = 'work'): int
+    public function group(Teacher $teacher, ?Lang $lang = null, string $status = 'work', ?Course $course = null): int
     {
         $lang ??= $this->lang();
 
         return (int) $this->db->fetchOne(
-            'INSERT INTO groups (name, status, lang_id, teacher_id) VALUES (?, ?, ?, ?) RETURNING id',
-            ['Group '.++$this->sequence, $status, $lang->getId(), $teacher->getId()],
+            'INSERT INTO groups (name, status, lang_id, teacher_id, course_id) VALUES (?, ?, ?, ?, ?) RETURNING id',
+            ['Group '.++$this->sequence, $status, $lang->getId(), $teacher->getId(), $course?->getId()],
+        );
+    }
+
+    /** @return int source id */
+    public function source(string $name = 'Instagram'): int
+    {
+        return (int) $this->db->fetchOne('INSERT INTO sources (name) VALUES (?) RETURNING id', [$name]);
+    }
+
+    public function studentSource(Student $student, int $sourceId): void
+    {
+        $this->db->insert('student_sources', ['student_id' => $student->getId(), 'source_id' => $sourceId]);
+    }
+
+    /** @return int level id */
+    public function level(string $name = 'A1'): int
+    {
+        return (int) $this->db->fetchOne('INSERT INTO levels (name) VALUES (?) RETURNING id', [$name]);
+    }
+
+    /** @return int category id */
+    public function category(string $name = 'Взрослые', int $age = 18): int
+    {
+        return (int) $this->db->fetchOne('INSERT INTO categories (name, age) VALUES (?, ?) RETURNING id', [$name, $age]);
+    }
+
+    /** @return int attendance status id */
+    public function attendanceStatus(string $name = 'Посетил', bool $charge = true, bool $visited = true): int
+    {
+        return (int) $this->db->fetchOne(
+            'INSERT INTO attendance_status (name, charge, visited) VALUES (?, ?, ?) RETURNING id',
+            [$name, $charge ? 'true' : 'false', $visited ? 'true' : 'false'],
+        );
+    }
+
+    /** A manual link of a course or a personal link of a student. @return int link id */
+    public function link(string $entity, int $entityId, string $name = 'Manual', string $url = 'https://example.com'): int
+    {
+        return (int) $this->db->fetchOne(
+            'INSERT INTO links (name, link, entity, entity_id) VALUES (?, ?, ?, ?) RETURNING id',
+            [$name, $url, $entity, $entityId],
         );
     }
 
@@ -166,14 +207,16 @@ final class TestData
     }
 
     /** Records that the student attended a lesson of the group (without being a member now). */
-    public function attended(Student $student, int $groupId, string $date = '2026-01-15', string $time = '18:00'): void
+    public function attended(Student $student, int $groupId, string $date = '2026-01-15', string $time = '18:00', ?int $statusId = null): void
     {
         $attendanceId = (int) $this->db->fetchOne(
             'INSERT INTO attendance (group_id, date, time) VALUES (?, ?, ?)
              ON CONFLICT (group_id, date, time) DO UPDATE SET date = EXCLUDED.date RETURNING id',
             [$groupId, $date, $time],
         );
-        $this->db->insert('attendance_students', ['attendance_id' => $attendanceId, 'student_id' => $student->getId()]);
+        $this->db->insert('attendance_students', [
+            'attendance_id' => $attendanceId, 'student_id' => $student->getId(), 'status_id' => $statusId,
+        ]);
     }
 
     /**

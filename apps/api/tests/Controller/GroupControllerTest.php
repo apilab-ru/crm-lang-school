@@ -259,13 +259,16 @@ final class GroupControllerTest extends DatabaseTestCase
     {
         $groupId = $this->data->group($this->data->teacher());
         $student = $this->data->student();
-        $student->setSources('2, 5')->setLoyalty(7)->setBirthday(new \DateTimeImmutable('2010-03-04'));
+        $student->setLoyalty(7)->setBirthday(new \DateTimeImmutable('2010-03-04'));
         $this->em()->flush();
+        $this->data->source('A');
+        $this->data->studentSource($student, $this->data->source('B'));
+        $this->data->studentSource($student, $this->data->source('C'));
         $this->data->member($student, $groupId);
 
         $card = $this->json('GET', "/api/groups/$groupId/students", token: $this->tokenAs('admin'))[0];
 
-        self::assertSame([2, 5], $card['sources']);
+        self::assertSame([2, 3], $card['sources']);
         self::assertSame(7, $card['loyalty']);
         self::assertSame(['year' => 2010, 'month' => 3, 'day' => 4], $card['birthday']);
         self::assertSame('simple', $card['type']);

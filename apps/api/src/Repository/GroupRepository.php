@@ -45,6 +45,22 @@ class GroupRepository extends ServiceEntityRepository
         return $this->findBy(['teacher' => $teacher], ['id' => 'ASC']);
     }
 
+    /** @return list<Group> groups the student is a member of now, every status */
+    public function findByStudent(Student $student): array
+    {
+        $ids = $this->getEntityManager()->getConnection()->fetchFirstColumn(
+            'SELECT group_id FROM members WHERE student_id = ?', [$student->getId()],
+        );
+
+        return $this->findBy(['id' => array_map('intval', $ids)], ['id' => 'ASC']);
+    }
+
+    /** @param list<int> $groupIds whether the teacher teaches one of these groups */
+    public function hasTeacher(array $groupIds, Teacher $teacher): bool
+    {
+        return $this->count(['id' => $groupIds, 'teacher' => $teacher]) > 0;
+    }
+
     /**
      * Visible (not hidden) members of each group.
      *
