@@ -2,6 +2,8 @@
 
 A web app that runs a language school's daily work in one place: from a new enquiry, through groups, schedule and attendance, to payments.
 
+This is a public copy of a CRM built for a real language school, with generated data and a rebuilt backend.
+
 **[Open the live demo → crm-lang.apilab.ru](https://crm-lang.apilab.ru)**
 
 No registration or password: choose a role and press «Войти» (Log in). The interface is in Russian. All names, contacts and payments in the demo are generated; there is no real personal data.
